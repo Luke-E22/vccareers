@@ -1,0 +1,264 @@
+{
+  "slug": "software-developer",
+  "title": "Software developer",
+  "industry": "technology",
+  "summary": "Plan, write and test the code behind apps and websites. Moorpark, Ventura and Oxnard colleges all offer a computer science transfer degree.",
+  "description": "Software developers figure out what a program needs to do, then design it, write the code and test it. They also fix bugs, update older programs so they work on new equipment, and write notes and reports so others can follow the work.\n\nMost of the day is spent at a computer. You often work as part of a team with other programmers, engineers and the people who will use the software. It fits people who like solving puzzles one step at a time and keeping track of details.\n\nThe usual starting point is a bachelor's degree. In Ventura County, you can start with dual enrollment or a community college transfer degree. Then you can finish a computer science degree at CSU Channel Islands or California Lutheran University.",
+  "day_in_life": [
+    "Meet with your team to plan what a new feature should do",
+    "Write code, then test it to make sure it works",
+    "Track down a bug and fix it",
+    "Update an older program so it runs on new equipment",
+    "Write a short update on how the project is going"
+  ],
+  "skills": [
+    "Breaking a big problem into small steps",
+    "Writing code in languages like Python or Java",
+    "Testing your work and finding mistakes",
+    "Explaining technical ideas to people who don't code",
+    "Working as part of a team"
+  ],
+  "onet_codes": [
+    "15-1252.00"
+  ],
+  "riasec": {
+    "r": 3.61,
+    "i": 6.05,
+    "a": 2.37,
+    "s": 1.81,
+    "e": 1.87,
+    "c": 5.62
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 15-1252.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 5,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 163893,
+  "entry_pay_annual": 130730,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 15-1252 Software Developers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 162,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 15-1252 Software Developers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +11.38% growth vs +5.96% for all jobs (meets); 162 openings a year (1,620 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "data-analyst",
+    "product-designer"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take a college class at Moorpark College while you're in high school",
+      "body": "Through dual enrollment, high school students can earn college units at Moorpark College that may count toward a degree and your diploma. Ask your counselor about programming or computer science classes.",
+      "duration_text": null,
+      "cost_text": "No fees for classes your high school arranges with Moorpark College; for classes you sign up for on your own, tuition is waived but campus fees run about $30 to $50, plus course materials",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/student-services/dual-enrollment",
+      "source_url": "https://www.moorparkcollege.edu/departments/student-services/dual-enrollment"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Computer Science transfer degree (AS-T) at Moorpark College",
+      "body": "The Associate in Science for Transfer covers programming, computer architecture, discrete math and calculus, and guarantees admission to the CSU system, though not to a specific campus. Ventura College and Oxnard College offer the same transfer degree.",
+      "duration_text": "60 semester units; Moorpark's 2026-2027 program map spreads it over 5 terms",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-science/computer-science-ast/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for the B.S. in Computer Science",
+      "body": "CSUCI's computer science major covers data structures, operating systems, software engineering and algorithms, plus electives such as databases and computer security, and ends with a senior capstone project. With an AS-T that the major accepts, you need no more than 60 more units to graduate.",
+      "duration_text": "120 units in all, and no more than 60 after transfer with an accepted AS-T; CSUCI also posts 4-year and 5-year roadmaps for students who start there",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bscs.html",
+      "source_url": "https://www.csuci.edu/cost-aid/"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.S. in Computer Science at California Lutheran University",
+      "body": "Cal Lutheran, a private university in Thousand Oaks, says its computer science students can finish in four years. Its 4+1 option lets you start graduate courses early and finish a related master's degree in one more year.",
+      "duration_text": "4 years",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/computer-science/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "onet_codes",
+      "label": "data/sources/onet.json career_type_map: software-developer uses 15-1252.00 Software Developers (O*NET 31.0)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 15-1252.00: R 3.61, I 6.05, A 2.37, S 1.81, E 1.87, C 5.62 (high-point code IC; dated 02/2026, Machine Learning/Expert)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 15-1252: median annual $163,893 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 15-1252: 25th percentile annual $130,730 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 projections, Ventura County, SOC 15-1252: 1,620 total openings over 10 years = 162 a year (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "edd-projections.json rule: +11.38% growth (2,460 to 2,740 jobs) vs +5.96% for all jobs, and 162 openings a year (50 minimum): in demand",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 projections file, SOC 15-1252 typical entry-level education: Bachelor's degree, mapped to bachelor by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 projections file, SOC 15-1252 typical on-the-job training: None, so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Bachelor's degree is typical (EDD). Moorpark's AS-T is 60 units with no more than 60 more after transfer; CSUCI's 4-year graduation roadmap for the B.S. in Computer Science; Cal Lutheran says its B.S. can be finished in four years",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/images/roadmaps/bscs-roadmap-4yr.pdf",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "CSUCI posts a 5-year graduation roadmap for the B.S. in Computer Science alongside the 4-year one",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bscs.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 work context, 15-1252.00: spend time sitting mean 4.95 of 5 (95.46% continually); outdoors mean 1.01 (99.05% never); indoors, environmentally controlled mean 3.20. Judged office",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 work context, 15-1252.00: work schedules 98.43% regular; typical work week 90.35% 40 hours. Judged regular",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Plain-language summary of O*NET 31.0 top tasks for 15-1252.00 (analyze user needs, test and document software, confer with engineers, modify software to fix errors or fit new hardware, prepare status reports)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary",
+      "label": "Computer Science AS-T offered at Moorpark College, Ventura College and Oxnard College (VCCCD 2026-2027 catalog)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/computer-science/computer-science-adt/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary",
+      "label": "Oxnard College Computer Science, Associate in Science for Transfer (VCCCD 2026-2027 catalog)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-science/computer-science-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College dual enrollment: High School Partnership Pathway has no student fees; Academic Enrichment Pathway waives tuition but charges health, activity and rep fees ($30-$50 total); units may count toward a degree and a high school diploma",
+      "url": "https://www.moorparkcollege.edu/departments/student-services/dual-enrollment",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Computer Science, Associate in Science for Transfer: 60 CSU-transferable units, 32 major units, guaranteed CSU system admission, no more than 60 units after transfer",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-science/computer-science-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College program map, catalog year 2026-2027: Computer Science AS-T, 62-74 units, 5 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/computer-science/?year=2026",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the state",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540 students who show financial need (FAFSA or California Dream Act application)",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, BS Computer Science page (program description, 4-year and 5-year roadmaps) and 4-year roadmap PDF (Comp 350 Software Engineering, Comp 362 Operating Systems, Math 354 Analysis of Algorithms, Comp 420 Databases or Comp 464 Computer Graphics I, Comp 491 and 499 Capstone)",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bscs.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "CSU Channel Islands, Computer Science B.S. Degree Chart (last modified 2/27/26), linked from the BS Computer Science page: total units 120; required COMP 151, 232, 262, 350, 362, 454, 491, 499 and MATH 354; 12 elective units from a list that includes COMP 420 Databases and COMP 424 Computer System Security",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bscs-chart-20260227.pdf",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Computer Science major: B.S. can be completed in four years; 4+1 option adds one year for a related graduate degree",
+      "url": "https://www.callutheran.edu/academics/majors/computer-science/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, 2026-2027 undergraduate tuition (12-18 credits per semester): $26,825 per semester, $53,650 per academic year",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Does CSU Channel Islands accept the Computer Science AS-T as 'similar' to its B.S. in Computer Science? The 60-units-after-transfer promise in step 3 depends on it, and the CSU ADT search tool needs an interactive lookup.]",
+    "[CONFIRM: Which Ventura County high schools have Moorpark College partnership dual enrollment classes in computer science? Step 1 points students to their counselor because the partnership class list is not public.]"
+  ]
+}

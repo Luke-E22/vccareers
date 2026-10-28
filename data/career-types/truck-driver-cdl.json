@@ -1,0 +1,108 @@
+{
+  "slug": "truck-driver-cdl",
+  "title": "Truck driver (CDL)",
+  "industry": "transportation-logistics",
+  "summary": "Drive big trucks that haul goods across California and beyond. A school in Simi Valley trains you for a Class A license in weeks.",
+  "description": "Truck drivers move freight in tractor-trailers and other large trucks. Before each trip they inspect the truck, tie down the load and check that the paperwork matches the cargo. On the road they follow strict safety rules and keep a log of their working hours.\n\nMost of the day is spent sitting behind the wheel, in every kind of weather. Many drivers work more than 40 hours a week, and schedules often change from week to week. Routes can be local, regional or long distance.\n\nYou need a commercial driver's license (CDL). In California you can drive a big truck within the state at 18 and across state lines at 21. Training at a truck driving school takes weeks, not years.",
+  "day_in_life": [
+    "Walk around the truck to check the tires, lights and brakes before you leave",
+    "Strap down the load and check it so nothing shifts on the road",
+    "Drive for hours on freeways and city streets while following safety rules",
+    "Get a signature when you drop off the load, then log your hours"
+  ],
+  "skills": [
+    "Driving a large vehicle safely",
+    "Checking equipment and spotting problems early",
+    "Tying down and securing cargo",
+    "Reading maps and planning a trip",
+    "Following rules and keeping accurate logs"
+  ],
+  "onet_codes": ["53-3032.00"],
+  "riasec": { "r": 7, "i": 1.92, "a": 1, "s": 1.33, "e": 1.3, "c": 4.1 },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 53-3032.00",
+  "education_level": "certificate",
+  "training_years_min": 0.1,
+  "training_years_max": 0.2,
+  "paid_training": false,
+  "setting": "field",
+  "schedule": "shifts",
+  "median_pay_annual": 60414,
+  "entry_pay_annual": 48203,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 53-3032 Heavy and Tractor-Trailer Truck Drivers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 393,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 53-3032 Heavy and Tractor-Trailer Truck Drivers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +5.31% growth vs +5.96% for all jobs (below); 393 openings a year (3,930 over 10 years, meets the 50 minimum)",
+  "related_slugs": ["delivery-driver", "dispatcher", "warehouse-operations", "logistics-coordinator"],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Apply for a commercial learner's permit at the California DMV",
+      "body": "You need a regular California Class C license, a DOT medical exam from a certified examiner, and passing scores on the written knowledge tests. You can drive a big truck within California at 18 and across state lines at 21.",
+      "duration_text": "Hold the permit at least 14 days before the skills test",
+      "cost_text": "$100 DMV application fee for an original Class A or B license; the application is good for 12 months",
+      "institution": null,
+      "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/",
+      "source_url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/"
+    },
+    {
+      "position": 2,
+      "title": "Complete Class A driver training at Sergio School of Trucking in Simi Valley",
+      "body": "Federal rules say new CDL drivers must train with a school on the FMCSA Training Provider Registry, and Sergio is listed there for Class A classroom and behind-the-wheel training. California also requires at least 15 hours behind the wheel.",
+      "duration_text": "3 to 5 weeks, the school's home page says (checked October 28, 2026)",
+      "cost_text": "The school's home page advertises Class A training for $1,900 (checked October 28, 2026); ask what the price covers",
+      "institution": "sergio-school-of-trucking",
+      "url": "https://www.sergioschooloftrucking.com/programs/",
+      "source_url": "https://www.sergioschooloftrucking.com/"
+    },
+    {
+      "position": 3,
+      "title": "Pass the CDL skills test at the California DMV",
+      "body": "The test has a vehicle inspection, a basic control test and a road test, and you get three tries. When you pass, the DMV gives you an interim CDL that is good for 60 days until your card arrives.",
+      "duration_text": null,
+      "cost_text": "$46 for each skills retest (DMV fee table)",
+      "institution": null,
+      "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/",
+      "source_url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/"
+    },
+    {
+      "position": 4,
+      "title": "Take the Logistics certificate at Oxnard College to move toward dispatch or planning",
+      "body": "The certificate covers supply chains, transportation systems and imports and exports. Oxnard College built the program with the Navy and the Port of Hueneme.",
+      "duration_text": "18 units; the catalog plan fits it in one semester",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/logistics",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    { "field": "riasec", "label": "O*NET 31.0 Database, Career Interest Types (OI), 53-3032.00 (data/sources/onet.json)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, day_in_life, skills", "label": "O*NET 31.0 Task Ratings for 53-3032.00: safety procedures for dangerous goods, securing cargo, checking load papers, inspecting the truck, getting receipts, keeping hours-of-service logs (summarized in our words)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "setting", "label": "O*NET 31.0 Work Context, 53-3032.00: Outdoors, Exposed to All Weather Conditions mean 4.76 of 5 (76.46% every day); Spend Time Sitting 56.36% continually; Indoors, Environmentally Controlled 57.15% never. Judged field.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "schedule", "label": "O*NET 31.0 Work Context, 53-3032.00: Work Schedules 60.89% irregular, 37.86% regular, 1.26% seasonal; Duration of Typical Work Week 80.17% more than 40 hours. Judged shifts.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "median_pay_annual, entry_pay_annual", "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, 53-3032: median $60,414, 25th percentile $48,203 (data/sources/edd-oews.json)", "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html", "accessed": "2026-10-27" },
+    { "field": "openings_annual, in_demand, education_level, paid_training", "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 53-3032: 3,930 total openings, +5.31%, Postsecondary non-degree award, Short-term on-the-job training (data/sources/edd-projections.json and its rules)", "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html", "accessed": "2026-10-27" },
+    { "field": "training_years_min, training_years_max", "label": "0.1 = 3 weeks, the low end of the 3 to 5 weeks Sergio School of Trucking advertises on its home page (checked 2026-10-27), rounded to one decimal. 0.2 = 5 weeks of school plus up to 1 month of short-term on-the-job training (BLS category printed in the EDD projections file; BLS defines short-term as 1 month or less), about 9 weeks, rounded to one decimal.", "url": "https://www.bls.gov/emp/documentation/education/tech.htm", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1], description", "label": "California DMV, Commercial Driver's Licenses: Class C license first, online CDL application, medical exam report and certificate, knowledge tests, hold the CLP 14 days, application valid 12 months, 18 for intrastate and 21 for interstate (page modified 2026-08-07)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1].cost_text, pathway_steps[3].cost_text", "label": "California DMV licensing fees: Commercial Class A or B original application $100; commercial driving or skill retest $46 (page modified 2026-08-07)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "California DMV, Entry Level Driver Training: required from a provider on the federal Training Provider Registry for an original Class A or B CDL; California adds a 15-hour behind-the-wheel minimum (DL 1236)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "FMCSA Training Provider Registry public search: Sergio School of Trucking, inc. (Sarggeos enterprises, inc.), 45 W. Easy St. Suite 7, Simi Valley, listed for Class A, Class B and passenger training (theory, behind-the-wheel on public roads and on a range) and hazardous materials theory; not in review. The same search lists other public Class A providers in Ventura (Easy CDL Ventura, Maatson Trucking School, Ventura County Trucking Academy, AGT Trucking School, 101 School of Trucking), cached in .cache/sources/career-types/transport/tpr-near-oxnard.json.", "url": "https://tpr.fmcsa.dot.gov/Search", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2].duration_text, pathway_steps[2].cost_text", "label": "Sergio School of Trucking home page, checked 2026-10-28: 'CLASS A FOR ONLY $1,900' and 'Complete training in 3-5 weeks' (no Class B price shown; elsewhere the same page says the CDL program can take as little as four weeks). Its newest catalog, for 01/01/2025 - 12/31/2025 and still the latest on its Annual Reports page, listed 168 hours over 6-8 weeks and $4,925 for Class A; those expired figures are no longer used.", "url": "https://www.sergioschooloftrucking.com/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[2], description", "label": "Sergio School of Trucking programs page: requires a valid CA Class C license and a DOT physical exam and drug test; training covers pre-trip and air brake inspection, backing, freeway and street driving and drop and hooks. Home page: drivers can pick local, regional or over-the-road routes. Class A and Class B training per the FMCSA Training Provider Registry entry.", "url": "https://www.sergioschooloftrucking.com/programs/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[3]", "label": "California DMV: skills test is a vehicle inspection, basic control skills test and road test; three tries; interim CDL valid 60 days", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4]", "label": "Oxnard College Logistics program page: Certificate of Achievement, LOGI R100 to R105, 18 units; created with the Navy and the Port of Hueneme", "url": "https://www.oxnardcollege.edu/departments/academic/logistics", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4].duration_text", "label": "VCCCD 2026-2027 catalog, Logistics, Certificate of Achievement: 18 total units; plan of study places all 18 units in Year 1, Fall Semester", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4].cost_text", "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)", "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees", "accessed": "2026-10-27" }
+  ],
+  "confirm": [
+    "[CONFIRM: Sergio School of Trucking's home page advertises Class A training for $1,900 in 3 to 5 weeks, but its newest catalog (for 2025, now expired) listed $4,925 and 6 to 8 weeks. The pathway step quotes the home page. Ask the school for its 2026 catalog and what the $1,900 covers.]",
+    "[CONFIRM: The FMCSA Training Provider Registry also lists Easy CDL Ventura, Maatson Trucking School, Ventura County Trucking Academy and AGT Trucking School (all in Ventura) for public Class A training. Add any of them to institutions.json?]",
+    "[CONFIRM: schedule is set to shifts because O*NET shows 60.89% of heavy truck drivers on irregular schedules. OK?]",
+    "[CONFIRM: The O*NET 31.0 interest scores for 53-3032.00 are dated 02/2026 and come from O*NET's machine learning and expert method, not worker surveys. Should the page say so next to the quiz match?]"
+  ]
+}

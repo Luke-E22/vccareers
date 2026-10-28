@@ -1,0 +1,9 @@
+[
+  {
+    "employer_slug": "curri",
+    "status": "active",
+    "weight": 1,
+    "notes": "Founding partner",
+    "confirm": ["[CONFIRM: Curri featured placement term and whether it is billed (SPEC 9.3, 15 item 2)]"]
+  }
+]

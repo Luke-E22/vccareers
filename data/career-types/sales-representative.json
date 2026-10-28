@@ -1,0 +1,267 @@
+{
+  "slug": "sales-representative",
+  "title": "Sales representative",
+  "industry": "sales-marketing",
+  "summary": "Sell a company's products to stores and other businesses: learn what buyers need, quote prices, close deals and help after the sale.",
+  "description": "Sales representatives for wholesalers and manufacturers sell products to stores and other businesses, not to shoppers one at a time. They learn what each buyer needs, suggest the right products and answer questions about prices, delivery dates and payment terms.\n\nA lot of the job is relationships. Reps check in with the same customers again and again and keep an eye on how much stock a store has. They suggest displays and promotions, and step in when something goes wrong after a sale. They also negotiate prices and contract details.\n\nMany reps spend part of the day on the road and part at a desk, and most work more than 40 hours a week. A high school diploma is the usual starting point, and employers train new reps on the job while they are paid. College classes in sales, marketing and business can help you move up.",
+  "day_in_life": [
+    "Visit a store to check stock and suggest a better shelf spot",
+    "Call a buyer to find out what they need next month",
+    "Put together a price quote with delivery dates",
+    "Negotiate a deal and write up the order",
+    "Follow up with a customer whose order had a problem"
+  ],
+  "skills": [
+    "Talking easily with people you just met",
+    "Asking questions to find out what a customer needs",
+    "Negotiating prices and terms",
+    "Knowing your products inside and out",
+    "Keeping track of customers, orders and follow-ups"
+  ],
+  "onet_codes": [
+    "41-4012.00"
+  ],
+  "riasec": {
+    "r": 2.63,
+    "i": 2.24,
+    "a": 1.65,
+    "s": 2.69,
+    "e": 6.12,
+    "c": 4.92
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 41-4012.00",
+  "education_level": "high_school",
+  "training_years_min": 0,
+  "training_years_max": 4,
+  "paid_training": true,
+  "setting": "mixed",
+  "schedule": "regular",
+  "median_pay_annual": 78004,
+  "entry_pay_annual": 58962,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 293,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 293 openings a year (2,930 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "account-manager",
+    "customer-support-specialist",
+    "digital-marketing-specialist"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take Sales Techniques at Moorpark College while you are in high school",
+      "body": "Dual enrollment lets high school students take college classes. Sales Techniques (BUS M35) covers finding customers, handling objections, negotiating and closing; the college suggests Introduction to Business and college English first.",
+      "duration_text": "One 3-unit class (52.5 hours of lecture)",
+      "cost_text": "Tuition is waived in the Academic Enrichment Pathway; students pay $30 to $50 in health, activity and representation fees, plus any course materials",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/student-services/dual-enrollment",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Business Administration certificate at Moorpark College",
+      "body": "You study accounting, management, marketing, business law and business information systems. Electives include Sales Techniques and Business Communication.",
+      "duration_text": "24 units, about 2 semesters at a full-time load",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 24 units come to $1,104 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Keep going with the Business Administration 2.0 AS-T at Moorpark College",
+      "body": "Optional, for higher-level sales and marketing jobs. This transfer degree guarantees admission to the CSU system, though not to a specific campus or major.",
+      "duration_text": "60 units, about 2 years at 15 units a semester",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 60 units come to $2,760 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/"
+    },
+    {
+      "position": 4,
+      "title": "Finish a BS in Business with the marketing emphasis at CSU Channel Islands",
+      "body": "The emphasis prepares students for marketing, advertising and brand jobs, with hands-on projects such as running digital ad campaigns.",
+      "duration_text": "No more than 60 units after transfer with an AS-T",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 41-4012.00; interest profile dated 02/2026, source Machine Learning/Expert (extract: data/sources/onet.json)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "onet_codes",
+      "label": "O*NET 31.0 code choice: Kept the soc_hint (wholesale and manufacturing). 41-3091.00 (sales reps of services) may fit a delivery-service seller like Curri better.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, Oxnard-Thousand Oaks-Ventura MSA, SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products: median annual $78,004 (extract: data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, SOC 41-4012: 25th percentile annual $58,962",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), Ventura County, SOC 41-4012: 2,930 total openings over 10 years = 293 a year (extract: data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: 0% change 2023-2033 vs 5.96% for all occupations; rule in edd-projections.json rules.in_demand",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: typical entry-level education \"High school diploma or equivalent\" (BLS category printed by EDD), mapped by rules.education_level",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: typical on-the-job training \"Moderate-term on-the-job training\", mapped by rules.paid_training",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 41-4012.00 (08/2020, Incumbent): Indoors, Environmentally Controlled mean 4.63 (71.64% every day); Outdoors, Exposed to All Weather Conditions mean 2.74 (50.16% never, 38.6% every day); Spend Time Sitting mean 3.35 (24.5% continually). Judged mixed: indoor work most days, but more than a third report being outdoors every day and fewer than half sit for most of the day, which fits time on the road and in customer stores",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 41-4012.00: Work Schedules 87.51% regular, 11.58% irregular, 0.91% seasonal; Duration of Typical Work Week 66.05% more than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "EDD prints \"High school diploma or equivalent\" and \"Moderate-term on-the-job training\" for 41-4012, so the minimum is 0 years of school. The pathway goes up to an optional bachelor's: the AS-T is 60 units (15 units a semester is normal progress per the VCCCD catalog, about 2 years) and an AS-T holder needs no more than 60 units after transfer, so the maximum is 4 years.",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "EDD prints \"High school diploma or equivalent\" and \"Moderate-term on-the-job training\" for 41-4012, so the minimum is 0 years of school. The pathway goes up to an optional bachelor's: the AS-T is 60 units (15 units a semester is normal progress per the VCCCD catalog, about 2 years) and an AS-T holder needs no more than 60 units after transfer, so the maximum is 4 years.",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary, description, day_in_life, skills",
+      "label": "Written in plain words from the O*NET 31.0 top task statements for 41-4012.00 (data/sources/onet.json top_tasks); the hours line uses the Duration of Typical Work Week work context (66.05% more than 40 hours)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCCCD 2026-2027 catalog, Moorpark College Business Administration courses: BUS M35 Sales Techniques, 3 units, 52.5 lecture hours, advisories BUS M30 and ENGL C1000",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "Moorpark College Dual Enrollment: Academic Enrichment Pathway, tuition waived; Health Fee, Student Activity fee and Rep Fee ($30-$50 total); 11 unit maximum",
+      "url": "https://www.moorparkcollege.edu/departments/student-services/dual-enrollment",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VCCCD 2026-2027 catalog, Moorpark College: Business Administration, Certificate of Achievement, 24 units; prepares students for business jobs including sales",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].duration_text",
+      "label": "VCCCD catalog, Moorpark College, Educational Work Load: full time is 12 or more units a semester",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/registration/educationalworkload/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "VCCCD 2026-2027 catalog, Moorpark College: Business Administration 2.0, Associate in Science for Transfer; 60 CSU-transferable units; guaranteed admission to the CSU system, not to a particular campus or major",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "VCCCD catalog, Moorpark College, Educational Work Load: 15 units a semester is normal progress toward an associate degree or transfer",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/registration/educationalworkload/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands, Martin V. Smith School of Business & Economics: Bachelor of Science in Business (Main Campus), Marketing emphasis",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].duration_text",
+      "label": "VCCCD catalog, Business Administration 2.0 AS-T: students transferring to a CSU campus that accepts it complete no more than 60 units after transfer (unless high-unit major)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: sales-representative uses 41-4012.00 (wholesale and manufacturing, the soc_hint). Should it be 41-3091.00 (sales reps of services), closer to how Curri sells delivery services? EDD rows for 41-3091 are not in the extracts yet.]",
+    "[CONFIRM: in_demand is false: EDD projects 0% change for 41-4012 in Ventura County (293 openings a year). Keep?]",
+    "[CONFIRM: Steps 3 and 4 (AS-T and bachelor's) are optional for this high-school-entry job; training_years_max is 4 to cover them. Use 1 instead?]",
+    "[CONFIRM: Programs are from the VCCCD 2026-2027 catalog and CSUCI pages; whether Sales Techniques runs this term was not checked.]"
+  ]
+}

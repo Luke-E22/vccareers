@@ -1,0 +1,25 @@
+{
+  "note": "The first 20 career types (SPEC 7 and 15 item 8, [CONFIRM: Luke picks the first 20]). The 14 marked curri are the types SPEC 9.3 says Curri hires for. SOC hints are starting points; the research agent confirms the O*NET-SOC code(s) and records the final ones in onet_codes.",
+  "career_types": [
+    { "slug": "truck-driver-cdl", "title": "Truck driver (CDL)", "industry": "transportation-logistics", "soc_hint": ["53-3032"], "curri": true },
+    { "slug": "delivery-driver", "title": "Delivery and courier driver", "industry": "transportation-logistics", "soc_hint": ["53-3033", "43-5021"], "curri": true },
+    { "slug": "warehouse-operations", "title": "Warehouse operations", "industry": "transportation-logistics", "soc_hint": ["53-7065", "53-7062", "53-7051"], "curri": true },
+    { "slug": "dispatcher", "title": "Dispatcher", "industry": "transportation-logistics", "soc_hint": ["43-5032"], "curri": true },
+    { "slug": "logistics-coordinator", "title": "Logistics coordinator", "industry": "transportation-logistics", "soc_hint": ["13-1081"], "curri": true },
+    { "slug": "customer-support-specialist", "title": "Customer support specialist", "industry": "sales-marketing", "soc_hint": ["43-4051"], "curri": true },
+    { "slug": "sales-representative", "title": "Sales representative", "industry": "sales-marketing", "soc_hint": ["41-4012"], "curri": true },
+    { "slug": "account-manager", "title": "Account manager", "industry": "sales-marketing", "soc_hint": ["41-4012", "11-2022"], "curri": true },
+    { "slug": "digital-marketing-specialist", "title": "Digital marketing specialist", "industry": "sales-marketing", "soc_hint": ["13-1161"], "curri": true },
+    { "slug": "recruiter", "title": "Recruiter", "industry": "finance-business", "soc_hint": ["13-1071"], "curri": true },
+    { "slug": "accountant", "title": "Accountant", "industry": "finance-business", "soc_hint": ["13-2011"], "curri": true },
+    { "slug": "software-developer", "title": "Software developer", "industry": "technology", "soc_hint": ["15-1252"], "curri": true },
+    { "slug": "data-analyst", "title": "Data analyst", "industry": "technology", "soc_hint": ["15-2051"], "curri": true },
+    { "slug": "product-designer", "title": "Product designer", "industry": "technology", "soc_hint": ["15-1255"], "curri": true },
+    { "slug": "registered-nurse", "title": "Registered nurse", "industry": "healthcare", "soc_hint": ["29-1141"], "curri": false },
+    { "slug": "medical-assistant", "title": "Medical assistant", "industry": "healthcare", "soc_hint": ["31-9092"], "curri": false },
+    { "slug": "electrician", "title": "Electrician", "industry": "construction-trades", "soc_hint": ["47-2111"], "curri": false },
+    { "slug": "cnc-machinist", "title": "CNC machinist", "industry": "manufacturing", "soc_hint": ["51-4041", "51-9161"], "curri": false },
+    { "slug": "biotech-lab-technician", "title": "Biotech lab technician", "industry": "life-sciences", "soc_hint": ["19-4021"], "curri": false },
+    { "slug": "elementary-teacher", "title": "Elementary school teacher", "industry": "education", "soc_hint": ["25-2021"], "curri": false }
+  ]
+}

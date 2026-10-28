@@ -1,0 +1,255 @@
+{
+  "slug": "biotech-lab-technician",
+  "title": "Biotech lab technician",
+  "industry": "life-sciences",
+  "summary": "Prepare samples, run tests and record results in labs that research or make medicines. Moorpark College offers biotech training up to a bachelor's.",
+  "description": "Biotech lab technicians help scientists run experiments and make products such as medicines. They prepare samples, set up and watch tests and enter results into databases. They follow strict lab rules so the work is safe and accurate. Some jobs also involve collecting samples outdoors or caring for lab animals.\n\nMoorpark College's biotechnology program focuses on manufacturing. Students learn to grow bacteria and animal cells and collect the proteins those cells make. They also learn good manufacturing practices, which help products meet quality standards and government rules.\n\nMost jobs start with a bachelor's degree. Moorpark College offers a Bachelor of Science in Biomanufacturing. Its shorter biotechnology certificate is designed to prepare students for entry-level biotech jobs.",
+  "day_in_life": [
+    "Prepare samples and set up an experiment",
+    "Check on cell cultures and write down what you see",
+    "Enter test results into a database",
+    "Clean and check equipment so the lab meets its standards",
+    "Follow a written procedure step by step"
+  ],
+  "skills": [
+    "Following procedures exactly",
+    "Careful record keeping",
+    "Biology and chemistry basics",
+    "Using lab equipment safely",
+    "Noticing when a result looks wrong"
+  ],
+  "onet_codes": [
+    "19-4021.00"
+  ],
+  "riasec": {
+    "r": 5.6,
+    "i": 5.36,
+    "a": 1.2,
+    "s": 1.97,
+    "e": 1.31,
+    "c": 5.62
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 19-4021.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "workshop_lab",
+  "schedule": "regular",
+  "median_pay_annual": 59870,
+  "entry_pay_annual": 48038,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 19-4021 Biological Technicians; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 13,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 19-4021 Biological Technicians",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +10% growth vs +5.96% for all jobs (meets); 13 openings a year (130 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "medical-assistant",
+    "cnc-machinist"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Biotechnology certificate at Moorpark College",
+      "body": "This Certificate of Achievement prepares students for entry-level biotech jobs. You take biology and chemistry, then learn to grow cells, recover the proteins they make and follow good manufacturing practices.",
+      "duration_text": "39 units; Moorpark's 2026-2027 program map spreads it over 4 terms",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-coa/",
+      "source_url": "https://programmap.moorparkcollege.edu/program/biotechnology/?year=2026"
+    },
+    {
+      "position": 2,
+      "title": "Finish the Biotechnology associate degree at Moorpark College",
+      "body": "The Associate in Science adds general education to the same biotechnology courses. With it you can apply to Moorpark's bachelor's program in biomanufacturing, transfer to a university or apply for entry-level biotech jobs.",
+      "duration_text": "60 semester units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-as/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 3,
+      "title": "Apply to the Bachelor of Science in Biomanufacturing at Moorpark College",
+      "body": "This full-time program, which you must apply to get into, prepares you for technical and quality jobs in biotech manufacturing. Classes cover biology, chemistry, engineering, statistics, quality, regulations and business.",
+      "duration_text": "120 semester units; Moorpark's plan of study runs four years",
+      "cost_text": "$46 per unit enrollment fee, plus an extra $84 per unit for upper-division bachelor's courses (2026-2027 catalog)",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biomanufacturing-bachelor-degree/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 4,
+      "title": "Compare a B.S. in Biology at CSU Channel Islands",
+      "body": "CSUCI's biology program offers B.A., B.S. and M.S. degrees, with research from whole ecosystems down to cells and molecules. It posts four-, five- and six-year degree plans for the B.S.",
+      "duration_text": null,
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/biology/programs/undergraduate.html",
+      "source_url": "https://www.csuci.edu/cost-aid/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "onet_codes",
+      "label": "data/sources/onet.json career_type_map: biotech-lab-technician uses 19-4021.00 Biological Technicians (O*NET lists 'Biotechnician' there)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 19-4021.00: R 5.60, I 5.36, A 1.20, S 1.97, E 1.31, C 5.62 (high-point code CRI; dated 02/2026, Machine Learning/Expert)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 19-4021: median annual $59,870 (data/sources/edd-oews.json; employment 80, RSE 19.9%)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 19-4021: 25th percentile annual $48,038 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 projections, Ventura County, SOC 19-4021: 130 total openings over 10 years = 13 a year (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "edd-projections.json rule: +10% growth (100 to 110 jobs) meets the +5.96% all-jobs rate, but 13 openings a year is under the 50 minimum: not in demand",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 projections file, SOC 19-4021 typical entry-level education: Bachelor's degree, mapped to bachelor",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 projections file, SOC 19-4021 typical on-the-job training: None, so paid_training is false",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Bachelor's degree is typical (EDD). Moorpark College's B.S. in Biomanufacturing is 120 units with a plan of study for Years 1 to 4",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biomanufacturing-bachelor-degree/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Same four-year plan of study. CSUCI also posts five- and six-year plans for its B.S. in Biology (step 4, an alternative); max kept at 4 to match the Moorpark plan [CONFIRM]",
+      "url": "https://www.csuci.edu/arts-sciences/biology/programs/bio-roadmaps.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 work context, 19-4021.00: indoors, environmentally controlled every day 56.07% and once a week or more 33.37%; outdoors every day 20.1%; spend time sitting mean 3.15 (36.61% less than half the time). Judged workshop_lab",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 work context, 19-4021.00: work schedules 67.14% regular, 11.73% irregular, 21.13% seasonal (seasonal flagged low precision). Judged regular",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Plain-language summary of O*NET 31.0 top tasks for 19-4021.00 (collect samples such as water, soil, plants and animals; monitor experiments and record data; help make medicines; feed lab animals; input data into databases; prepare specimens; monitor lab work against standards)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Moorpark College 2026-2027 catalog, Biotechnology: students grow bacterial and mammalian cells, recover the proteins they produce, and follow good manufacturing practices for quality assurance and government regulations",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Biotechnology, Certificate of Achievement: 39 units; prepares graduates for entry-level biotechnology positions",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College program map, catalog year 2026-2027: Biotechnology Certificate of Achievement, 39 units, 4 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/biotechnology/?year=2026",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540 students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Biotechnology, Associate in Science: 60 units (39 major units); graduates can apply to the biomanufacturing baccalaureate, transfer, or apply for entry-level biotech jobs",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-as/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College 2026-2027 catalog, Bachelor of Science in Biomanufacturing: full-time, admission by application, minimum 120 semester units (87 major units), plan of study Year 1 to Year 4; prepares for technical or quality positions in biotech manufacturing",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biomanufacturing-bachelor-degree/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: Upper Division Enrollment Fee $84 per unit, additional, for specific baccalaureate courses",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands Biology Program: BA, BS and MS degrees with research at the ecosystem, population, organismal, cellular and molecular levels; Bachelor of Science in Biology listed",
+      "url": "https://www.csuci.edu/arts-sciences/biology/programs/undergraduate.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands Biology, Undergraduate Graduation Roadmaps: four-, five- and six-year degree plans for the B.S. in Biology",
+      "url": "https://www.csuci.edu/arts-sciences/biology/programs/bio-roadmaps.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    { "field": "pathway_steps[1].cost_text", "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit", "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/", "accessed": "2026-10-28" }
+  ],
+  "confirm": [
+    "[CONFIRM: training_years is 4 to 4: a bachelor's degree (EDD's typical entry education) on Moorpark's four-year biomanufacturing plan. Moorpark's 39-unit Biotechnology certificate says it prepares students for entry-level biotech jobs, and CSUCI also posts five- and six-year biology plans. Should the min or max change?]",
+    "[CONFIRM: Ventura County has few of these jobs in EDD's data: about 80 workers in the MSA (employment RSE 19.9%, so rough) and 13 openings a year. OK to publish?]",
+    "[CONFIRM: Moorpark's program trains biomanufacturing workers, while O*NET 19-4021 (Biological Technicians) also covers field sampling and animal care. Should this type also map a manufacturing technician code?]",
+    "[CONFIRM: CSUCI does not list a biotechnology emphasis for the B.S. in Biology on its program pages, and catalog.csuci.edu blocked automated reading. Keep step 4 as a general biology option?]"
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  { "slug": "healthcare", "name": "Healthcare", "description": "Hospitals, clinics, medical offices and care for patients.", "icon": "heart-pulse", "sort_order": 1 },
+  { "slug": "transportation-logistics", "name": "Transportation and logistics", "description": "Moving goods and people: trucking, delivery, warehousing, ports and dispatch.", "icon": "truck", "sort_order": 2 },
+  { "slug": "technology", "name": "Technology", "description": "Software, data and digital products.", "icon": "laptop", "sort_order": 3 },
+  { "slug": "manufacturing", "name": "Manufacturing", "description": "Making things: machining, assembly, fabrication and production.", "icon": "factory", "sort_order": 4 },
+  { "slug": "construction-trades", "name": "Construction and skilled trades", "description": "Building, wiring, plumbing and fixing homes, businesses and infrastructure.", "icon": "hard-hat", "sort_order": 5 },
+  { "slug": "life-sciences", "name": "Biotech and life sciences", "description": "Labs and companies that research and make medicines and biological products.", "icon": "flask-conical", "sort_order": 6 },
+  { "slug": "education", "name": "Education", "description": "Schools, colleges and the people who teach and support students.", "icon": "graduation-cap", "sort_order": 7 },
+  { "slug": "finance-business", "name": "Business, finance and HR", "description": "Accounting, hiring, operations and the offices that keep organizations running.", "icon": "briefcase", "sort_order": 8 },
+  { "slug": "sales-marketing", "name": "Sales, marketing and customer service", "description": "Finding customers, keeping them happy and telling the story of a product.", "icon": "megaphone", "sort_order": 9 },
+  { "slug": "agriculture", "name": "Agriculture and food", "description": "Farms, packing houses, growers and food companies.", "icon": "sprout", "sort_order": 10 },
+  { "slug": "government-public-safety", "name": "Government and public safety", "description": "Cities, the County, fire, law enforcement and public agencies.", "icon": "landmark", "sort_order": 11 },
+  { "slug": "aerospace-defense", "name": "Aerospace and defense", "description": "Military bases, defense contractors and aerospace suppliers.", "icon": "plane", "sort_order": 12 },
+  { "slug": "hospitality-retail", "name": "Hospitality and retail", "description": "Stores, restaurants, hotels and tourism.", "icon": "store", "sort_order": 13 }
+]

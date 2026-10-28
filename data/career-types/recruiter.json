@@ -1,0 +1,318 @@
+{
+  "slug": "recruiter",
+  "title": "Recruiter",
+  "industry": "finance-business",
+  "summary": "Find and hire people for a company. You post jobs, talk with people who apply, check references and explain benefits and work rules.",
+  "description": "Recruiters help companies find and hire the right people. They post job openings, look through applications, set up interviews, and check references and backgrounds before an offer is made. Then they handle the hiring paperwork so a new employee can start.\n\nO*NET groups recruiters with human resources specialists, so the job often covers more than hiring. HR specialists explain company rules and benefits and keep employee records up to date. They help sort out workplace problems and keep up with laws about fair hiring.\n\nMost of the work happens indoors at a desk on a regular schedule. A bachelor's degree is the usual starting point. Human Resource Management at Ventura College and the management emphasis at CSU Channel Islands are two local ways to get there.",
+  "day_in_life": [
+    "Post a new job opening and sort through the applications",
+    "Interview two people for an open job",
+    "Call a past employer to check a reference",
+    "Walk a new hire through their paperwork and benefits",
+    "Answer an employee's question about a company rule"
+  ],
+  "skills": [
+    "Talking with all kinds of people",
+    "Judging how well someone fits a job",
+    "Keeping private information private",
+    "Staying organized with lots of paperwork",
+    "Knowing the basics of fair hiring laws"
+  ],
+  "onet_codes": [
+    "13-1071.00"
+  ],
+  "riasec": {
+    "r": 1.03,
+    "i": 2.52,
+    "a": 1.35,
+    "s": 3.78,
+    "e": 5.67,
+    "c": 5.52
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1071.00",
+  "education_level": "bachelor",
+  "training_years_min": 3,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 81912,
+  "entry_pay_annual": 65765,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 13-1071 Human Resources Specialists; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 154,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 13-1071 Human Resources Specialists",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +5.81% growth vs +5.96% for all jobs (below); 154 openings a year (1,540 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "customer-support-specialist",
+    "account-manager",
+    "accountant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take Human Resource Management at Ventura College",
+      "body": "BUS V32 covers recruiting and choosing employees, labor laws, training, pay and benefits. High school students can take it through dual enrollment.",
+      "duration_text": "One 3-unit class (52.5 hours of lecture)",
+      "cost_text": "$46 a unit (2026-2027 catalog), so this 3-unit class comes to $138 by our math; waived for dual enrollment students taking 11 units or less and for eligible California College Promise Grant students",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/",
+      "source_url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Business Management certificate at Ventura College",
+      "body": "Human Resource Management counts toward this certificate. It also covers management, business communication and Excel, and you can choose Managing Workplace Diversity.",
+      "duration_text": "2 semesters (21 units) in the college plan of study",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 21 units come to $966 by our math; the California College Promise Grant waives enrollment fees for eligible students, and the Ventura College Promise covers them for eligible first-time, full-time students in their first two years",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Complete the Business Administration 2.0 AS-T at Ventura College",
+      "body": "This transfer degree guarantees admission to the CSU system, though not to a specific campus or major.",
+      "duration_text": "2 years (60 units) in the college plan of study",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 60 units come to $2,760 by our math; the California College Promise Grant waives enrollment fees for eligible students, and the Ventura College Promise covers them for eligible first-time, full-time students in their first two years",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/"
+    },
+    {
+      "position": 4,
+      "title": "Transfer to CSU Channel Islands for the management emphasis of the BS in Business",
+      "body": "In this emphasis you can focus on topics like human resource management and how people act at work (organizational behavior).",
+      "duration_text": "No more than 60 units after transfer with an AS-T",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/management.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    },
+    {
+      "position": 5,
+      "title": "Compare the management emphasis at California Lutheran University",
+      "body": "A private option in Thousand Oaks. The BS in Business Administration's management emphasis offers classes such as Human Resource Management and Negotiation and Persuasion.",
+      "duration_text": "3 to 4 years for first-year students",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "source_url": "https://catalog.callutheran.edu/programs/UG.BS.BUS"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 13-1071.00; interest profile dated 02/2026, source Machine Learning/Expert (extract: data/sources/onet.json)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "onet_codes",
+      "label": "O*NET 31.0 code choice: O*NET lists 'Recruiter' under 13-1071.00 (Human Resources Specialists).",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, Oxnard-Thousand Oaks-Ventura MSA, SOC 13-1071 Human Resources Specialists: median annual $81,912 (extract: data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, SOC 13-1071: 25th percentile annual $65,765",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), Ventura County, SOC 13-1071: 1,540 total openings over 10 years = 154 a year (extract: data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1071: 5.81% change 2023-2033 vs 5.96% for all occupations; rule in edd-projections.json rules.in_demand",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1071: typical entry-level education \"Bachelor's degree\" (BLS category printed by EDD), mapped by rules.education_level",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1071: typical on-the-job training \"None\", mapped by rules.paid_training",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 13-1071.00 (08/2019, Incumbent): Indoors, Environmentally Controlled mean 4.87 (96.79% every day); Outdoors, Exposed to All Weather Conditions mean 1.46 (81.92% never, 0% every day); Spend Time Sitting mean 4.18 (49.8% continually). Judged office: nearly all indoor desk work",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 13-1071.00: Work Schedules 98.74% regular, 1.26% irregular, 0% seasonal; Duration of Typical Work Week 28.04% more than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "EDD prints \"Bachelor's degree\" and no on-the-job training for 13-1071. Local bachelor's routes: Ventura College's AS-T plan of study is 2 years (60 units) and an AS-T holder needs no more than 60 units at a CSU after transfer (about 4 years in all); Cal Lutheran says first-year students can graduate in as little as 3 years or follow the 4-year plan. So 3 to 4 years.",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "EDD prints \"Bachelor's degree\" and no on-the-job training for 13-1071. Local bachelor's routes: Ventura College's AS-T plan of study is 2 years (60 units) and an AS-T holder needs no more than 60 units at a CSU after transfer (about 4 years in all); Cal Lutheran says first-year students can graduate in as little as 3 years or follow the 4-year plan. So 3 to 4 years.",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary, description, day_in_life, skills",
+      "label": "Written in plain words from the O*NET 31.0 top task statements for 13-1071.00 (data/sources/onet.json top_tasks); the recruiting lines also draw on the Ventura College BUS V32 course description (recruitment and selection)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Business courses: BUS V32 Human Resource Management, 3 units, 52.5 lecture hours; covers labor laws, recruitment and selection, training, pay and benefits",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Admission: enrollment fees are waived for Dual Enrollment students enrolled in 11 units or less",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/admission/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College: Business Management, Certificate of Achievement, 21 units, required core includes BUS V32 Human Resource Management and an option of BUS V75 Managing Workplace Diversity",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].duration_text",
+      "label": "Same page: plan of study grid, Year 1 fall 9 units and spring 12 units",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Financial Aid: Ventura College Promise",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College: Business Administration 2.0, Associate in Science for Transfer, intended for transfer to a CSU bachelor's in business, management and similar majors",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "Same page: the plan of study meets the degree requirements in two years",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands: Bachelor of Science in Business (Main Campus), Management emphasis; topics include Human Resource Management and Organizational Behavior",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/management.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].duration_text",
+      "label": "VCCCD catalog, Ventura College Business Administration 2.0 AS-T: no more than 60 units after transfer (unless high-unit major)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Cal Lutheran 2026-2027 catalog, Bachelor of Science - Business Administration: Management Emphasis, minimum 12 credits from courses including BUS 368 Human Resource Management and BUS 369 Negotiation and Persuasion",
+      "url": "https://catalog.callutheran.edu/programs/UG.BS.BUS",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5].duration_text",
+      "label": "Cal Lutheran Business Administration major page: graduate in as little as 3 years or do the traditional 4 year plan",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year; mandatory fees of $280, $300 and $250 ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: O*NET has no separate recruiter code; 13-1071 Human Resources Specialists covers recruiters and general HR work, so pay, openings and riasec are for all HR specialists. OK?]",
+    "[CONFIRM: in_demand is false by a small margin: EDD projects +5.81% for 13-1071 vs +5.96% for all jobs (154 openings a year). Keep the strict rule?]",
+    "[CONFIRM: Programs are from the VCCCD 2026-2027 catalog, CSUCI and Cal Lutheran pages; class schedules were not checked.]"
+  ]
+}

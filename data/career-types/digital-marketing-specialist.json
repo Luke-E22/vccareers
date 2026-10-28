@@ -1,0 +1,320 @@
+{
+  "slug": "digital-marketing-specialist",
+  "title": "Digital marketing specialist",
+  "industry": "sales-marketing",
+  "summary": "Plan and run online ads, social media and web content for a business, then use data to see what works. Ventura College offers a certificate.",
+  "description": "Digital marketing specialists help a business reach people online. They plan social media posts, online ads and website content. Then they look at the results to see what gets people to click, sign up or buy.\n\nThe job mixes creative work with research. Specialists study who the customers are and what they want. They look at what competitors are doing and run surveys. They turn the results into charts and short reports that help the business decide what to do next.\n\nMost of the work happens at a computer on a regular schedule. A bachelor's degree is the usual starting point. Ventura College's digital marketing certificate and the marketing emphasis at CSU Channel Islands are two local ways to build these skills.",
+  "day_in_life": [
+    "Write and schedule a week of social media posts",
+    "Check how last week's posts and ads did",
+    "Build a chart that shows how a campaign went",
+    "Look at what a competitor is doing online",
+    "Write survey questions to learn what customers want"
+  ],
+  "skills": [
+    "Writing short, clear posts and ads",
+    "Reading data and spotting patterns",
+    "Using social media and ad tools",
+    "Researching customers and competitors",
+    "Explaining results in a simple report"
+  ],
+  "onet_codes": [
+    "13-1161.00"
+  ],
+  "riasec": {
+    "r": 1.08,
+    "i": 4.6,
+    "a": 2.56,
+    "s": 2.47,
+    "e": 5.52,
+    "c": 4.62
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1161.00",
+  "education_level": "bachelor",
+  "training_years_min": 3,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 81444,
+  "entry_pay_annual": 63457,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 13-1161 Market Research Analysts and Marketing Specialists; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 147,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 13-1161 Market Research Analysts and Marketing Specialists",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +6.54% growth vs +5.96% for all jobs (meets); 147 openings a year (1,470 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "product-designer",
+    "data-analyst",
+    "sales-representative",
+    "account-manager"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take Introduction to Digital Marketing at Ventura College while you are in high school",
+      "body": "Dual enrollment lets high school students take college classes. BUS V49 teaches social media strategy and how to run a campaign as part of a marketing plan.",
+      "duration_text": "One 3-unit class (52.5 hours of lecture)",
+      "cost_text": "Enrollment fees are waived for dual enrollment students taking 11 units or less; other fees apply",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/student-services/dual-enrollment",
+      "source_url": "https://catalog.vcccd.edu/ventura/admissions-registration/admission/"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Digital Marketing certificate at Ventura College",
+      "body": "You take Introduction to Business and Introduction to Digital Marketing. Then you finish with Digital Content Marketing, a final class built around a real-world business problem.",
+      "duration_text": "2 semesters (18 units) in the college plan of study",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 18 units come to $828 by our math; the California College Promise Grant waives enrollment fees for eligible students, and the Ventura College Promise covers them for eligible first-time, full-time students in their first two years",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/social-media-marketing-coa/",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/business/social-media-marketing-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Complete the Business Administration 2.0 AS-T at Ventura College",
+      "body": "This transfer degree guarantees admission to the CSU system, though not to a specific campus or major.",
+      "duration_text": "2 years (60 units) in the college plan of study",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 60 units come to $2,760 by our math; the California College Promise Grant waives enrollment fees for eligible students, and the Ventura College Promise covers them for eligible first-time, full-time students in their first two years",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/"
+    },
+    {
+      "position": 4,
+      "title": "Transfer to CSU Channel Islands for the marketing emphasis of the BS in Business",
+      "body": "Third- and fourth-year electives include search ads through the Google Online Marketing Challenge and running ad campaigns on several platforms.",
+      "duration_text": "No more than 60 units after transfer with an AS-T",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    },
+    {
+      "position": 5,
+      "title": "Compare the marketing emphasis at California Lutheran University",
+      "body": "A private option in Thousand Oaks. The BS in Business Administration's marketing emphasis offers classes such as Digital Marketing and Marketing Research/Consumer Behavior.",
+      "duration_text": "3 to 4 years for first-year students",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "source_url": "https://catalog.callutheran.edu/programs/UG.BS.BUS"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 13-1161.00; interest profile dated 02/2026, source Machine Learning/Expert (extract: data/sources/onet.json)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "onet_codes",
+      "label": "O*NET 31.0 code choice: O*NET lists the exact title 'Digital Marketing Specialist' under 13-1161.00.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, Oxnard-Thousand Oaks-Ventura MSA, SOC 13-1161 Market Research Analysts and Marketing Specialists: median annual $81,444 (extract: data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, SOC 13-1161: 25th percentile annual $63,457",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), Ventura County, SOC 13-1161: 1,470 total openings over 10 years = 147 a year (extract: data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1161: 6.54% change 2023-2033 vs 5.96% for all occupations; rule in edd-projections.json rules.in_demand",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1161: typical entry-level education \"Bachelor's degree\" (BLS category printed by EDD), mapped by rules.education_level",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 13-1161: typical on-the-job training \"None\", mapped by rules.paid_training",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 13-1161.00 (08/2026, Occupational Expert): Indoors, Environmentally Controlled mean 3.85 (70% every day); Outdoors, Exposed to All Weather Conditions mean 1 (100% never, 0% every day); Spend Time Sitting mean 4.4 (75% continually). Judged office: never outdoors and sitting most of the day; 25% are never in an environmentally controlled indoor space, which the source does not explain",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 13-1161.00: Work Schedules 78.95% regular, 21.05% irregular, 0% seasonal; Duration of Typical Work Week 31.58% more than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "EDD prints \"Bachelor's degree\" and no on-the-job training for 13-1161. Local bachelor's routes: Ventura College's AS-T plan of study is 2 years (60 units) and an AS-T holder needs no more than 60 units at a CSU after transfer (about 4 years in all); Cal Lutheran says first-year students can graduate in as little as 3 years or follow the 4-year plan. So 3 to 4 years.",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "EDD prints \"Bachelor's degree\" and no on-the-job training for 13-1161. Local bachelor's routes: Ventura College's AS-T plan of study is 2 years (60 units) and an AS-T holder needs no more than 60 units at a CSU after transfer (about 4 years in all); Cal Lutheran says first-year students can graduate in as little as 3 years or follow the 4-year plan. So 3 to 4 years.",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary, description, day_in_life, skills",
+      "label": "Written in plain words from the O*NET 31.0 top task statements for 13-1161.00 (data/sources/onet.json top_tasks); social media and campaign lines also draw on the Ventura College Digital Marketing course descriptions (BUS V49, BUS V52) and the CSUCI marketing emphasis page",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Business courses: BUS V49 Introduction to Digital Marketing, 3 units, 52.5 lecture hours, social media strategies and campaigns",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College Dual Enrollment page: K-12 students may take college classes, maximum 11 units a semester",
+      "url": "https://www.venturacollege.edu/departments/student-services/dual-enrollment",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Admission: enrollment fees are waived for Dual Enrollment students enrolled in 11 units or less; all other fees apply",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/admission/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College: Digital Marketing, Certificate of Achievement (catalog URL slug social-media-marketing-coa), 18 units, no prerequisites",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/social-media-marketing-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].duration_text",
+      "label": "Same page: plan of study grid, Year 1 fall 12 units and spring 6 units",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/social-media-marketing-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].body",
+      "label": "VCCCD catalog, Ventura College Business courses: BUS V52 Digital Content Marketing is the capstone of the Digital Marketing program, prerequisite BUS V49",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Financial Aid: the Ventura College Promise covers enrollment fees for eligible first-time, full-time students during their first two years",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College: Business Administration 2.0, Associate in Science for Transfer; intended for transfer to a CSU bachelor's in business, marketing and similar majors; guaranteed CSU system admission, not a particular campus",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "Same page: the plan of study illustrates one sequence of courses to meet the degree requirements in two years",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Ventura College Financial Aid: Ventura College Promise",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands: Bachelor of Science in Business (Main Campus), Marketing emphasis; electives include the Google Online Marketing Challenge in Search Advertising and multi-platform campaigns in Digital Advertising",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].duration_text",
+      "label": "VCCCD catalog, Ventura College Business Administration 2.0 AS-T: no more than 60 units after transfer (unless high-unit major)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Cal Lutheran 2026-2027 catalog, Bachelor of Science - Business Administration: Marketing Emphasis, minimum 12 credits from courses including BUS 466 Digital Marketing and BUS 342 Marketing Research/Consumer Behavior",
+      "url": "https://catalog.callutheran.edu/programs/UG.BS.BUS",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5].duration_text",
+      "label": "Cal Lutheran Business Administration major page: graduate in as little as 3 years or do the traditional 4 year plan",
+      "url": "https://www.callutheran.edu/academics/majors/business-administration/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); ASCLU $280, technology $300 and wellness $250 mandatory fees",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: EDD pay and openings for 13-1161 cover market research analysts and marketing specialists together, and the EDD wage tool prints an unexplained asterisk after this title. OK to show them for digital marketing?]",
+    "[CONFIRM: 13-1161.01 Search Marketing Strategists was considered and not used; keep 13-1161.00 alone?]",
+    "[CONFIRM: Ventura College's catalog URL still says social-media-marketing-coa while the program is now titled Digital Marketing; check the link stays stable.]",
+    "[CONFIRM: Programs are from the VCCCD 2026-2027 catalog, CSUCI and Cal Lutheran pages; class schedules were not checked.]"
+  ]
+}

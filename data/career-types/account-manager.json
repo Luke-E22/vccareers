@@ -1,0 +1,269 @@
+{
+  "slug": "account-manager",
+  "title": "Account manager",
+  "industry": "sales-marketing",
+  "summary": "Be the main contact for a group of business customers: solve their problems, track what they buy and find ways to grow each account.",
+  "description": "Account managers look after a set of business customers over months and years. They don't make one sale and move on. They keep each customer happy, answer questions, handle complaints about sales or service, and look for new things the customer might need.\n\nThey also work with numbers. Account managers review sales records to see how each account is doing and track what customers prefer. They also help set prices and discounts and plan sales for the months ahead. In bigger companies they may lead other sales staff.\n\nMost of the work happens indoors at a desk, with some trips to see customers. O*NET lists account manager as a title under sales managers, and similar account titles under sales representatives. Some people start with a high school diploma and learn on the job, while sales manager jobs usually ask for a bachelor's degree.",
+  "day_in_life": [
+    "Check in with a long-time customer about their last order",
+    "Look over sales reports to see which accounts are growing",
+    "Work out a price and discount for a bigger order",
+    "Sort out a service complaint with your own company's team",
+    "Plan next quarter's sales goals with your manager"
+  ],
+  "skills": [
+    "Building trust with customers over time",
+    "Fixing problems before they grow",
+    "Reading sales numbers and reports",
+    "Negotiating prices and terms",
+    "Planning ahead and staying organized"
+  ],
+  "onet_codes": [
+    "41-4012.00",
+    "11-2022.00"
+  ],
+  "riasec": {
+    "r": 2.06,
+    "i": 1.96,
+    "a": 1.51,
+    "s": 3.03,
+    "e": 6.56,
+    "c": 5.23
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 41-4012.00 and 11-2022.00",
+  "education_level": "high_school",
+  "training_years_min": 0,
+  "training_years_max": 4,
+  "paid_training": true,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 78004,
+  "entry_pay_annual": 58962,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products (first code); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 293,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 293 openings a year (2,930 over 10 years, meets the 50 minimum). Per the multi_soc rule, 41-4012 decides. Other code: 11-2022 Sales Managers, +0.52% growth and 146 openings a year (not in demand)",
+  "related_slugs": [
+    "sales-representative",
+    "customer-support-specialist",
+    "digital-marketing-specialist",
+    "logistics-coordinator"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Business Management certificate at Oxnard College",
+      "body": "You study accounting, management, human resources, business law and business communication. You can add classes like Marketing for Small Business and Social Media Marketing.",
+      "duration_text": "About 2 years, including one summer, in the college plan of study (32 units)",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 32 units come to $1,472 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-management-coa/",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-management-coa/"
+    },
+    {
+      "position": 2,
+      "title": "Complete the Business Administration 2.0 AS-T at Oxnard College",
+      "body": "This transfer degree guarantees admission to the CSU system, though not to a specific campus or major.",
+      "duration_text": "60 units, about 2 years at 15 units a semester",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 60 units come to $2,760 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for a BS in Business with the marketing emphasis",
+      "body": "Third- and fourth-year classes include consulting projects on brands and marketing plans.",
+      "duration_text": "No more than 60 units after transfer with an AS-T",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    },
+    {
+      "position": 4,
+      "title": "Finish a bachelor's while you work through California Lutheran University's BS in Business Management",
+      "body": "This degree completion program is for students who already have some college credit. Classes are fully online or one evening a week in Thousand Oaks.",
+      "duration_text": "As little as 2 years",
+      "cost_text": "$500 per credit, plus $60 technology and $40 wellness fees each term (Fall 2026 to Summer 2027)",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/programs/undergraduate/bs-in-business-management/",
+      "source_url": "https://www.callutheran.edu/financial-aid/professionals/tuition-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), mean of 41-4012.00 and 11-2022.00; interest profile dated 02/2026, source Machine Learning/Expert (extract: data/sources/onet.json)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "onet_codes",
+      "label": "O*NET 31.0 code choice: O*NET lists 'Account Manager' under 11-2022.00 (Sales Managers) and account titles under 41-4012.00; the role sits between the two.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, Oxnard-Thousand Oaks-Ventura MSA, SOC 41-4012 Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products: median annual $78,004 (extract: data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, SOC 41-4012: 25th percentile annual $58,962",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), Ventura County, SOC 41-4012: 2,930 total openings over 10 years = 293 a year (extract: data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: 0% change 2023-2033 vs 5.96% for all occupations; rule in edd-projections.json rules.in_demand",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: typical entry-level education \"High school diploma or equivalent\" (BLS category printed by EDD), mapped by rules.education_level",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 41-4012: typical on-the-job training \"Moderate-term on-the-job training\", mapped by rules.paid_training",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 11-2022.00 (08/2025, Occupational Expert): Indoors, Environmentally Controlled mean 4.45 (65% every day); Outdoors, Exposed to All Weather Conditions mean 1.85 (50% never, 0% every day); Spend Time Sitting mean 4.1 (28.57% continually). Judged office: both codes are mostly indoor; Sales Managers (11-2022) sit more than half the day (80.95%) and 50% are never outdoors, so the account role leans office, with 41-4012 adding some time on the road",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 11-2022.00: Work Schedules 66.67% regular, 28.57% irregular, 4.76% seasonal; Duration of Typical Work Week 85.71% more than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "By the multi_soc rule the first code, 41-4012, sets education: EDD prints \"High school diploma or equivalent\" and \"Moderate-term on-the-job training\", so the minimum is 0 years of school. 11-2022 Sales Managers is \"Bachelor's degree\" in the same file, and the pathway reaches a bachelor's (60-unit AS-T, then no more than 60 units after transfer), so the maximum is 4 years.",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "By the multi_soc rule the first code, 41-4012, sets education: EDD prints \"High school diploma or equivalent\" and \"Moderate-term on-the-job training\", so the minimum is 0 years of school. 11-2022 Sales Managers is \"Bachelor's degree\" in the same file, and the pathway reaches a bachelor's (60-unit AS-T, then no more than 60 units after transfer), so the maximum is 4 years.",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary, description, day_in_life, skills",
+      "label": "Written in plain words from the O*NET 31.0 top task statements for 41-4012.00 and 11-2022.00 (data/sources/onet.json top_tasks); the sales manager education line uses the 11-2022 row in edd-projections.json (typical entry education: Bachelor's degree)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCCCD 2026-2027 catalog, Oxnard College: Business Management, Certificate of Achievement, 32 units",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].duration_text",
+      "label": "Same page: plan of study grid across Year 1 (fall, spring, summer) and Year 2 (fall, spring)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/oxnard/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VCCCD 2026-2027 catalog, Oxnard College: Business Administration 2.0, Associate in Science for Transfer; 60 CSU-transferable units; guaranteed admission to the CSU system but not to a particular campus or major",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].duration_text",
+      "label": "VCCCD catalog, Moorpark College, Educational Work Load: 15 units a semester is normal progress toward an associate degree or transfer",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/registration/educationalworkload/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/oxnard/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands: Bachelor of Science in Business (Main Campus), Marketing emphasis; electives include consultancy projects in Brand Management and Marketing Strategy",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/marketing.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "VCCCD catalog, Oxnard College Business Administration 2.0 AS-T: no more than 60 units after transfer (unless high-unit major)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran Bachelor's Degree for Professionals: Bachelor of Science in Business Management, degree completion for learners with previous college credit; online or in person in Thousand Oaks with evening classes once a week; complete in as little as two years",
+      "url": "https://www.callutheran.edu/programs/undergraduate/bs-in-business-management/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees, Bachelor's Degree for Professionals, Fall 2026 - Summer 2027: tuition $500 per credit, technology fee $60 per term, wellness fee $40 per term",
+      "url": "https://www.callutheran.edu/financial-aid/professionals/tuition-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: account-manager averages 41-4012.00 and 11-2022.00 (Sales Managers) for riasec. Use only 41-4012.00 for an entry-level account role?]",
+    "[CONFIRM: Pay, openings, education_level and paid_training all use 41-4012 (first code, multi_soc rule). Sales Managers (11-2022) earn a median $109,527 with a 25th percentile of $76,136 and typically need a bachelor's degree. Is high_school with paid on-the-job training right for account manager?]",
+    "[CONFIRM: Luke OK with the first-code rule for multi-SOC career types]",
+    "[CONFIRM: setting is office, judged from 11-2022 work context; 41-4012 alone would read as mixed. Which fits the account managers you have in mind?]"
+  ]
+}

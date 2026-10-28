@@ -1,0 +1,103 @@
+{
+  "slug": "dispatcher",
+  "title": "Dispatcher",
+  "industry": "transportation-logistics",
+  "summary": "Plan where drivers and crews go each day and stay in touch by phone and radio. Start after high school and learn the job with paid training.",
+  "description": "Dispatchers connect customers with drivers and work crews. They take requests, build the day's schedule, send drivers or crews where they are needed and keep a record of every job. When a truck breaks down or a job runs late, they find a fix and update everyone.\n\nMost of the work happens indoors at a desk with phones, radios and computers. Many dispatchers work more than 40 hours a week.\n\nThis career covers dispatchers for trucks, delivery, service crews and similar work. Police, fire and ambulance dispatchers are a separate career. Most people start with a high school diploma and learn the job over one to twelve months of on-the-job training.",
+  "day_in_life": [
+    "Answer calls from customers who need a pickup, delivery or repair",
+    "Build the day's schedule and assign a driver or crew to each job",
+    "Radio a driver with a new address or a change in plans",
+    "Set up a repair when a truck breaks down and shuffle jobs to stay on time",
+    "Log each job and its charges in the computer"
+  ],
+  "skills": [
+    "Speaking and listening clearly on the phone and radio",
+    "Planning and juggling schedules",
+    "Solving problems quickly",
+    "Keeping accurate records",
+    "Using computers"
+  ],
+  "onet_codes": ["43-5032.00"],
+  "riasec": { "r": 5.27, "i": 1.42, "a": 1, "s": 2.69, "e": 2.92, "c": 5.4 },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 43-5032.00",
+  "education_level": "high_school",
+  "training_years_min": 0.1,
+  "training_years_max": 1,
+  "paid_training": true,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 51685,
+  "entry_pay_annual": 46003,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 43-5032 Dispatchers, Except Police, Fire, and Ambulance; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 45,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 43-5032 Dispatchers, Except Police, Fire, and Ambulance",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 45 openings a year (450 over 10 years, below the 50 minimum)",
+  "related_slugs": ["logistics-coordinator", "truck-driver-cdl", "customer-support-specialist", "delivery-driver"],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Finish high school, or earn a free diploma at Ventura Adult and Career Education",
+      "body": "Most dispatch jobs ask for a high school diploma. VACE offers day, evening and hybrid diploma classes, and you can enroll any time during the school year.",
+      "duration_text": null,
+      "cost_text": "Free",
+      "institution": "ventura-adult-and-career-education",
+      "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency",
+      "source_url": null
+    },
+    {
+      "position": 2,
+      "title": "Build phone and computer skills in the Business Information Worker Quick Start certificate at Oxnard College",
+      "body": "This noncredit program covers keyboarding, computer basics, email, Word and Excel, plus phone skills, scheduling and keeping files. Those are the tools a dispatcher uses all day.",
+      "duration_text": "345 hours; the catalog plan fits it in one fall semester",
+      "cost_text": "Tuition free (noncredit); you may need to buy textbooks or other materials",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/",
+      "source_url": "https://catalog.vcccd.edu/oxnard/graduation-requirements/earn-cocn/"
+    },
+    {
+      "position": 3,
+      "title": "Take the Logistics certificate at Oxnard College",
+      "body": "Courses cover transportation systems, supply chains and imports and exports, which helps you understand the loads and routes you will schedule. Oxnard College built the program with the Navy and the Port of Hueneme.",
+      "duration_text": "18 units; the catalog plan fits it in one semester",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/logistics",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/"
+    },
+    {
+      "position": 4,
+      "title": "Learn the job through paid on-the-job training with a local employer",
+      "body": "Most dispatchers are trained by their employer after they are hired, so you earn a paycheck while you learn the phones, radios, computer system and routes.",
+      "duration_text": "More than 1 month and up to 12 months (moderate-term on-the-job training)",
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://www.bls.gov/emp/documentation/education/tech.htm"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    { "field": "riasec", "label": "O*NET 31.0 Database, Career Interest Types (OI), 43-5032.00 (data/sources/onet.json)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, day_in_life, skills", "label": "O*NET 31.0 Task Ratings for 43-5032.00: dispatch crews and vehicles by radio or phone, prepare daily run schedules, confer with customers, relay work orders, keep records of requests, work and charges, arrange repairs to restore schedules (summarized in our words)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description", "label": "O*NET 31.0 Occupation Data, 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance: schedule and dispatch workers, crews, equipment or service vehicles for freight, passengers, installation, service or repairs", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "setting", "label": "O*NET 31.0 Work Context, 43-5032.00: Indoors, Environmentally Controlled 56.24% every day; Spend Time Sitting 58.9% continually; Outdoors, Exposed to All Weather Conditions 45.26% never. Judged office.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "schedule, description", "label": "O*NET 31.0 Work Context, 43-5032.00: Work Schedules 61.3% regular, 31.29% irregular (low precision), 7.41% seasonal; Duration of Typical Work Week 75.46% more than 40 hours. Judged regular.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "median_pay_annual, entry_pay_annual", "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, 43-5032: median $51,685, 25th percentile $46,003 (data/sources/edd-oews.json)", "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html", "accessed": "2026-10-27" },
+    { "field": "openings_annual, in_demand, education_level, paid_training", "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 43-5032: 450 total openings, 0% change, High school diploma, Moderate-term on-the-job training (data/sources/edd-projections.json and its rules)", "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html", "accessed": "2026-10-27" },
+    { "field": "training_years_min, training_years_max, pathway_steps[4].duration_text", "label": "BLS education and training categories: moderate-term on-the-job training is more than 1 month and up to 12 months. 0.1 = just over 1 month; 1.0 = 12 months. The optional Oxnard College certificates in steps 2 and 3 take one fall semester each in their catalog plans and can overlap with work, so they do not raise the maximum.", "url": "https://www.bls.gov/emp/documentation/education/tech.htm", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1]", "label": "Ventura Adult and Career Education, High School Diploma and Equivalency: diploma for free, day and evening classes, hybrid options, enroll any time, 160 credits", "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "VCCCD 2026-2027 catalog, Oxnard College Business Information Worker Quick Start, Certificate of Completion Noncredit: CAOT R800 to R807 (Introduction to Business Information Worker, two keyboarding courses, Computer Literacy, MS Outlook, MS Word, MS Excel, MS PowerPoint), 345 total hours, plan of study in one fall semester; outcomes include effective telephone techniques, scheduling appointments and keeping paper and electronic files; noncredit courses are tuition free", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[2].cost_text", "label": "VCCCD 2026-2027 catalog, Oxnard College, Earn a Certificate of Completion: noncredit courses are offered free of charge, except required textbooks and other instructional materials; Business Information Worker Quick Start is on the list", "url": "https://catalog.vcccd.edu/oxnard/graduation-requirements/earn-cocn/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[3]", "label": "VCCCD 2026-2027 catalog, Oxnard College Logistics, Certificate of Achievement: LOGI R100 to R103 required plus two of LOGI R104 and R105, 18 units, plan of study in one fall semester; LOGI R102 Transportation Systems covers modes, regulations and costs. Oxnard College program page: created with the Navy and the Port of Hueneme.", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].cost_text", "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)", "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees", "accessed": "2026-10-27" }
+  ],
+  "confirm": [
+    "[CONFIRM: Step 4 (paid on-the-job training) names no institution and links no program page, because the training happens at the employer (url is null; source_url is the BLS page that defines moderate-term on-the-job training). OK to keep a step like this?]",
+    "[CONFIRM: schedule is regular (61.3% regular in O*NET), although the irregular share is flagged low precision and many dispatch desks run long hours. OK?]"
+  ]
+}

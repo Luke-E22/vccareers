@@ -1,0 +1,296 @@
+{
+  "slug": "accountant",
+  "title": "Accountant",
+  "industry": "finance-business",
+  "summary": "Keep money records accurate, find and fix mistakes, and prepare taxes and reports. Moorpark, Ventura and Oxnard colleges all teach accounting.",
+  "description": "Accountants keep track of the money coming into and going out of a business, nonprofit or government office. They check records for errors, match up accounts that don't agree and process bills for payment. They also prepare tax returns and write reports that show how an organization is doing. Auditors review records to make sure they follow the rules.\n\nMost of the work is at a desk with spreadsheets and accounting software. Weeks longer than 40 hours are common.\n\nThe usual starting point is a bachelor's degree. Some accountants go on to earn a CPA (certified public accountant) license from the California Board of Accountancy.",
+  "day_in_life": [
+    "Check invoices before bills get paid",
+    "Find out why two accounts don't match and fix the difference",
+    "Prepare a tax return",
+    "Put together a monthly report on money in and money out",
+    "Review a set of records for errors or missing items"
+  ],
+  "skills": [
+    "Careful attention to detail",
+    "Math and working with numbers",
+    "Spreadsheets and accounting software",
+    "Following rules and meeting deadlines",
+    "Writing clear reports"
+  ],
+  "onet_codes": [
+    "13-2011.00"
+  ],
+  "riasec": {
+    "r": 1.14,
+    "i": 3.57,
+    "a": 1.08,
+    "s": 2.13,
+    "e": 3.87,
+    "c": 7
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-2011.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 5,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 91856,
+  "entry_pay_annual": 74794,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 13-2011 Accountants and Auditors; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 207,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 13-2011 Accountants and Auditors",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +4.33% growth vs +5.96% for all jobs (below); 207 openings a year (2,070 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "data-analyst",
+    "logistics-coordinator",
+    "recruiter"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Accounting I certificate at Moorpark College",
+      "body": "This short Certificate of Achievement prepares you for entry-level bookkeeping jobs at small businesses, with hands-on practice on paper and computer accounting systems. Oxnard College and Ventura College also offer accounting programs.",
+      "duration_text": "9 units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/accounting-one-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Complete the Business Administration 2.0 transfer degree (AS-T) at Moorpark College",
+      "body": "This associate degree for transfer guarantees admission to the CSU system, though not to a specific campus or major. If you would rather stop at two years, Moorpark, Ventura and Oxnard colleges each offer an Associate in Science in Accounting.",
+      "duration_text": "60 semester units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for the B.S. in Business, Accounting Emphasis",
+      "body": "Classes cover financial and managerial accounting, taxes, auditing and accounting data, with an optional internship course. CSUCI says graduates meet the minimum accounting education needed to sit for the California CPA Exam.",
+      "duration_text": "No more than 60 units after transfer with an AS-T the major accepts",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/accounting.html",
+      "source_url": "https://www.csuci.edu/cost-aid/"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.S. in Accounting at California Lutheran University",
+      "body": "Cal Lutheran's accounting major in Thousand Oaks prepares students for the CPA Exam and for work in business, nonprofits and government. Its 4+1 option lets you finish a related master's degree in one more year.",
+      "duration_text": null,
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/accounting/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    },
+    {
+      "position": 5,
+      "title": "Earn a CPA license from the California Board of Accountancy (optional)",
+      "body": "With a bachelor's degree and enough accounting and business classes, you can apply to take the CPA Exam. Under the current rules a license also takes 150 semester units and at least 12 months of accounting work, but new rules start January 1, 2027.",
+      "duration_text": "At least 12 months of general accounting experience (current rules)",
+      "cost_text": "$100 exam application fee for first-time applicants, plus exam section fees paid to NASBA; $250 license application fee and $400 initial license fee",
+      "institution": null,
+      "url": "https://www.dca.ca.gov/cba/outreach/guide-to-the-new-cpa-licensure-requirements.shtml",
+      "source_url": "https://www.dca.ca.gov/cba/applicants/initial-license-faqs.shtml"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "onet_codes",
+      "label": "data/sources/onet.json career_type_map: accountant uses 13-2011.00 Accountants and Auditors (O*NET 31.0)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 13-2011.00: R 1.14, I 3.57, A 1.08, S 2.13, E 3.87, C 7.00 (high-point code CEI; dated 02/2026, Machine Learning/Expert)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 13-2011: median annual $91,856 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 13-2011: 25th percentile annual $74,794 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 projections, Ventura County, SOC 13-2011: 2,070 total openings over 10 years = 207 a year (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "edd-projections.json rule: +4.33% growth (2,540 to 2,650 jobs) is below the +5.96% all-jobs rate, though 207 openings a year meets the 50 minimum: not in demand",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 projections file, SOC 13-2011 typical entry-level education: Bachelor's degree, mapped to bachelor",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 projections file, SOC 13-2011 typical on-the-job training: None, so paid_training is false",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Bachelor's degree is typical (EDD). CSUCI lists its accounting emphasis courses by second, third and fourth year; Moorpark's AS-T is 60 units with no more than 60 more after transfer",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/accounting.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Cal Lutheran's 4+1 option adds one year after the bachelor's for a related graduate degree; the CBA's current licensure rules require 150 semester units in total",
+      "url": "https://www.callutheran.edu/academics/majors/accounting/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 work context, 13-2011.00: indoors, environmentally controlled every day 89.29%; spend time sitting mean 4.52 (58.62% continually); outdoors 72.41% never. Judged office",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 work context, 13-2011.00: work schedules 82.76% regular, 10.34% irregular, 6.9% seasonal; typical work week 50% more than 40 hours. Judged regular",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Plain-language summary of O*NET 31.0 top tasks for 13-2011.00 (prepare and examine financial records, process invoices, reconcile accounts, compute taxes and prepare returns, report audit findings); 'weeks longer than 40 hours are common' from the work week context (50% more than 40 hours)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary",
+      "label": "VCCCD 2026-2027 catalogs: Accounting, Associate in Science at Ventura College and at Oxnard College; Accounting programs at Moorpark College",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/accounting-as/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary",
+      "label": "Oxnard College 2026-2027 catalog, Accounting, Associate in Science (26 major units)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/accounting/accounting-as/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Accounting I, Certificate of Achievement: 9 units; entry-level bookkeeping positions in small businesses; manual and computerized accounting systems",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/accounting-one-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540 students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Business Administration 2.0, Associate in Science for Transfer: 60 CSU-transferable units, guaranteed CSU system admission, no more than 60 units after transfer",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Accounting, Associate in Science: minimum 60 units, 27 major units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/accounting-as/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, B.S. in Business, Accounting Emphasis: ACCT 210, 220, 300, 310, 320, 330 Federal Taxation, 420 Auditing and Analytics, 430; optional ACCT 492 Internship; graduates meet the minimum accounting education requirements to sit for the California CPA Exam and the CMA Exam",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/accounting.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Accounting major (Bachelor of Science): prepares students for the CPA Exam and for work in private industry, nonprofits, higher education and government; 4+1 option",
+      "url": "https://www.callutheran.edu/academics/majors/accounting/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, 2026-2027 undergraduate tuition: $53,650 per academic year (12-18 credits per semester)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Board of Accountancy, Guide to the new CPA licensure requirements: exam needs a bachelor's degree, 24 units of accounting and 24 units of business-related subjects; AB 1175 changes take effect January 1, 2027, and the current pathway stays valid through December 31, 2028",
+      "url": "https://www.dca.ca.gov/cba/outreach/guide-to-the-new-cpa-licensure-requirements.shtml",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Board of Accountancy, Educational Requirements for CPA Licensure: bachelor's degree and 150 semester units in total under current rules",
+      "url": "https://www.dca.ca.gov/cba/applicants/ed-requirements.shtml",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Board of Accountancy, Initial Licensing FAQs: minimum 12 months of general accounting experience; initial application $250, initial license fee $400",
+      "url": "https://www.dca.ca.gov/cba/applicants/initial-license-faqs.shtml",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Board of Accountancy, CPA Exam application instructions: $100 fee for first-time applicants; exam section fees are paid to NASBA",
+      "url": "https://www.cba.ca.gov/cbt_public/CBT_Instructions",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    { "field": "pathway_steps[3].duration_text", "label": "Moorpark College 2026-2027 catalog, Business Administration 2.0 AS-T: CSU campuses name the majors that can be finished within 60 units once a student transfers with this degree", "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/", "accessed": "2026-10-28" }
+  ],
+  "confirm": [
+    "[CONFIRM: California CPA licensure rules change on January 1, 2027 (AB 1175: the 150-unit and extra accounting-study requirements drop, 3 ethics units are added for the exam, and the experience rule changes). Step 5 describes the current rules; update it in January 2027.]",
+    "[CONFIRM: Does CSU Channel Islands accept Moorpark's Business Administration 2.0 AS-T for the B.S. in Business, Accounting Emphasis? The 60-units-after-transfer duration in step 3 depends on it.]",
+    "[CONFIRM: The CBA FAQ also lists a $49 hard-copy fingerprint processing fee, and the CPA Exam section fees paid to NASBA were not looked up. Both are left out of cost_text. Add them?]",
+    "[CONFIRM: Accountant is not in demand only because growth (+4.33%) is below the all-jobs rate (+5.96%), even with 207 openings a year. Keep the rule as is?]"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "product-designer",
+  "title": "Product designer",
+  "industry": "technology",
+  "summary": "Design the screens and layouts people use in apps and websites, then test and improve them. Moorpark College offers a UI/UX design certificate.",
+  "description": "Product designers, often called UX or UI designers, plan how an app or website looks and works. They sketch ideas, build layouts, test them with real users and change the design based on feedback. Many also write some code and work closely with the developers who build the product.\n\nThe work is mostly at a computer, and it mixes art with problem solving. It suits people who like visual design and also want to understand why people get stuck or confused when they use something.\n\nThe usual starting point is a bachelor's degree. Moorpark College's UI/UX Design Basics certificate ends with a portfolio class. Cal Lutheran's design major has students build a portfolio, a collection of their best work, in their final year.",
+  "day_in_life": [
+    "Sketch a new screen for an app",
+    "Watch someone try your design and note where they get stuck",
+    "Change a layout based on feedback from users or your team",
+    "Work with developers to build and test a website",
+    "Keep up with new design tools and ways of working"
+  ],
+  "skills": [
+    "Visual design: layout, color and type",
+    "Seeing a problem from the user's side",
+    "Using design software",
+    "Basic web coding, like HTML and JavaScript",
+    "Taking feedback and making changes"
+  ],
+  "onet_codes": [
+    "15-1255.00"
+  ],
+  "riasec": {
+    "r": 2.59,
+    "i": 4.88,
+    "a": 4.48,
+    "s": 2.2,
+    "e": 3.13,
+    "c": 4.4
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 15-1255.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": null,
+  "entry_pay_annual": null,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 15-1255 Web and Digital Interface Designers: not published for this MSA in this release, so pay is null",
+  "pay_as_of": null,
+  "openings_annual": 19,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 15-1255 Web and Digital Interface Designers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 19 openings a year (190 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "software-developer",
+    "digital-marketing-specialist",
+    "data-analyst"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the UI/UX Design Basics certificate at Moorpark College",
+      "body": "This Certificate of Achievement covers digital media, design basics, social media design, web design and UI/UX design. It ends with a design portfolio class and a class on the business side of design.",
+      "duration_text": "21 units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/ui_ux_design_basics-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Add coding skills with the Web Design certificate at Moorpark College",
+      "body": "This optional computer science certificate teaches the code behind interactive web pages: HTML and JavaScript, PHP, Python, Java and databases. It helps designers work closely with developers.",
+      "duration_text": "17 units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-science/web-design-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for the B.A. in Art, Studio Art emphasis",
+      "body": "CSUCI has no separate graphic design degree. Its studio art major mixes fine art with digital media and communication design, and the program says graduates have gone into interface and interactive design and product design.",
+      "duration_text": null,
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/studio-art.html",
+      "source_url": "https://www.csuci.edu/cost-aid/"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.A. in Digital Media and Design at California Lutheran University",
+      "body": "Cal Lutheran's Interactive Media concentration prepares students for web design, user interface (UI) design and interaction design. Students put together a professional portfolio in their final year.",
+      "duration_text": null,
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/multimedia/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "onet_codes",
+      "label": "data/sources/onet.json career_type_map: product-designer uses 15-1255.00 Web and Digital Interface Designers (O*NET lists 'UX Designer' there); 27-1021.00 considered and not used",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 15-1255.00: R 2.59, I 4.88, A 4.48, S 2.20, E 3.13, C 4.40 (high-point code IAC; dated 02/2026, Machine Learning/Expert)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA: SOC 15-1255 not in the xlsx file or the Wages Data Search Tool (flag not_published_in_release in data/sources/edd-oews.json). Null.",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "Same as median_pay_annual: not published for the MSA in the 2026 1st Quarter release. Null.",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 projections, Ventura County, SOC 15-1255: 190 total openings over 10 years = 19 a year (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "edd-projections.json rule: 0% growth (280 to 280 jobs) vs +5.96% for all jobs, and 19 openings a year (50 minimum): not in demand",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 projections file, SOC 15-1255 typical entry-level education: Bachelor's degree, mapped to bachelor",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 projections file, SOC 15-1255 typical on-the-job training: None, so paid_training is false",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Bachelor's degree is typical (EDD). The CSUCI and Cal Lutheran design pages do not state a length in years; 4 is a full-time bachelor's degree [CONFIRM]",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Same as training_years_min [CONFIRM]",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 work context, 15-1255.00: spend time sitting mean 4.69 (69.45% continually); outdoors mean 1.58 (70.18% never, low precision); indoors, environmentally controlled mean 2.89. Judged office",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 work context, 15-1255.00: work schedules 99.97% regular; typical work week 67.87% 40 hours. Judged regular",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Plain-language summary of O*NET 31.0 top tasks for 15-1255.00 (fix problems found in testing or customer feedback, design and build sites, write supporting code, collaborate with developers, develop and revise visual design concepts from feedback)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, UI/UX Design Basics, Certificate of Achievement: 21 units (DES M121, M130, M135, M150, M151 UI/UX Design, M190 Design Portfolio, M191 Design Business Practices)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/ui_ux_design_basics-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540 students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Web Design, Certificate of Achievement: 17 units (CS M10DB, CS M10J Java, CS M10P Python, CS M15W HTML/JavaScript, CS M16PH PHP)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-science/web-design-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, Studio Art Major: emphasis covers digital media art and communication design technology; graduates have gone into interface and interactive design, graphic design and product design",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/studio-art.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Art FAQ: no separate degree in Graphic Design; students take design, web and multimedia courses within studio art",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/faq.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Digital Media and Design (Bachelor of Arts): Interactive Media concentration prepares for web design and development, UI design and interaction design; portfolio assembled in the final year",
+      "url": "https://www.callutheran.edu/academics/majors/multimedia/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, 2026-2027 undergraduate tuition: $53,650 per academic year (12-18 credits per semester)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: EDD's 2026 1st Quarter OEWS release does not publish SOC 15-1255 for the Oxnard-Thousand Oaks-Ventura MSA, so pay is null. Use the 2025 1st Quarter values instead (median $106,426, 25th percentile $71,738, as of 2025-03-31, in edd-oews.json prior_release), keep null, or switch codes?]",
+    "[CONFIRM: product-designer uses 15-1255.00 (digital UX/UI). The exact O*NET title 'Product Designer' is under 27-1021.00 (commercial and industrial designers, physical products). Keep 15-1255.00?]",
+    "[CONFIRM: training_years 4 to 4 assumes a full-time bachelor's degree; the CSUCI and Cal Lutheran design pages do not state a length, and the CSUCI catalog (catalog.csuci.edu) blocked automated reading.]",
+    "[CONFIRM: CSUCI has no UX or graphic design degree; step 3 uses its Art B.A. (Studio Art emphasis) as the closest CSU option. Keep it?]",
+    "[CONFIRM: Only 19 openings a year and 0% projected growth in Ventura County. OK to publish this type as is?]"
+  ]
+}

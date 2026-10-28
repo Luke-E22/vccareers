@@ -1,0 +1,34 @@
+{
+  "curri": {
+    "description": "Curri is a delivery and logistics company headquartered in Ventura. It helps distributors and suppliers, many of them in construction and the trades, get materials to job sites and customers quickly. Customers can book rush, same-day or scheduled deliveries and follow each one on a live tracking link. They can also keep paperwork such as proof of delivery in one place.\n\nCurri's network runs from cars and pickup trucks to cargo vans, box trucks and flatbeds. Besides one-off deliveries, it offers dedicated trucks and drivers, carrier management and route planning. Its API lets shippers quote, book and track deliveries from their own systems. The company traces its start to late 2018, when a plumber told its founders how much of his day went to driving around for supplies.",
+    "careers_url": "https://www.curri.com/careers",
+    "logo_url": null,
+    "sources": [
+      {
+        "label": "Curri home page (services, vehicle types, customers)",
+        "url": "https://www.curri.com/",
+        "accessed": "2026-10-27"
+      },
+      {
+        "label": "Curri About us (founding story: late 2018 and the plumber)",
+        "url": "https://www.curri.com/about-us",
+        "accessed": "2026-10-28"
+      },
+      {
+        "label": "Curri careers page (open roles, including Customer Service Operations Representative in Ventura, CA)",
+        "url": "https://www.curri.com/careers",
+        "accessed": "2026-10-28"
+      },
+      {
+        "label": "Curri job posting: Customer Service Operations Representative (Ventura, CA)",
+        "url": "https://www.curri.com/careers/customer-service-operations-representative-ventura-ca-c5ac9049",
+        "accessed": "2026-10-27"
+      },
+      {
+        "label": "Curri job posting: Software Engineer (\"Our headquarters are in Ventura, CA\"; fleet of cars, trucks and flatbeds; founded in 2018)",
+        "url": "https://www.curri.com/careers/software-engineer-25fff41f",
+        "accessed": "2026-10-28"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "employer_slug": "curri",
+    "tier": "weekly",
+    "status": "active",
+    "confirm": ["[CONFIRM: Curri's membership tier, term and whether it is billed (SPEC 15 item 2). Seeded as an active Weekly membership with no Stripe subscription.]"]
+  }
+]

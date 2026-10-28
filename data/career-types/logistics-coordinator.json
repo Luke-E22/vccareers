@@ -1,0 +1,100 @@
+{
+  "slug": "logistics-coordinator",
+  "title": "Logistics coordinator",
+  "industry": "transportation-logistics",
+  "summary": "Plan how goods get from suppliers to customers on time and at the right cost. Most jobs ask for a bachelor's degree, which you can earn locally.",
+  "description": "Logistics coordinators and logisticians plan how products and supplies move from suppliers, through warehouses, to customers. They track orders, work with trucking companies and other partners, check results against targets and look for ways to cut cost and delay.\n\nMost of the work happens at a desk, on the phone and in meetings with customers and partners, on a regular schedule. Some days you may visit a warehouse, port or job site.\n\nThe pay and openings shown are for logisticians, a job that usually calls for a bachelor's degree. Some entry-level coordinator jobs are closer to freight agent work and need less school. In Ventura County, Oxnard College offers a logistics certificate, and CSU Channel Islands offers a business degree.",
+  "day_in_life": [
+    "Check where each shipment is and update customers who are waiting",
+    "Call a trucking company to book a pickup and compare prices",
+    "Meet with a customer to go over late orders and how to fix them",
+    "Plan a better route or warehouse setup to save time and money"
+  ],
+  "skills": [
+    "Planning and organizing",
+    "Working with numbers and costs",
+    "Writing and speaking clearly",
+    "Building good working relationships",
+    "Solving problems on a deadline"
+  ],
+  "onet_codes": ["13-1081.00"],
+  "riasec": { "r": 2.35, "i": 3.81, "a": 1.1, "s": 2.33, "e": 5.02, "c": 5.44 },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1081.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 4.5,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 110158,
+  "entry_pay_annual": 79431,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 13-1081 Logisticians; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 108,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 13-1081 Logisticians",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +14.42% growth vs +5.96% for all jobs (meets); 108 openings a year (1,080 over 10 years, meets the 50 minimum)",
+  "related_slugs": ["dispatcher", "warehouse-operations", "account-manager", "data-analyst"],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Start with the Logistics certificate at Oxnard College",
+      "body": "Oxnard College built this program with the Navy and the Port of Hueneme, and its courses cover logistics systems, supply chains, transportation and imports and exports. The courses transfer to the CSU but are not required for the business transfer degree, so plan them as electives.",
+      "duration_text": "18 units; the catalog plan fits it in one semester",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/logistics",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/"
+    },
+    {
+      "position": 2,
+      "title": "Complete the Business Administration 2.0 transfer degree (AS-T) at Oxnard College",
+      "body": "This degree guarantees you a spot in the CSU system, though not at a particular campus or major, and Moorpark and Ventura colleges offer it too. At a CSU campus that accepts it, you need no more than 60 more units for a bachelor's degree.",
+      "duration_text": "60 semester units",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/",
+      "source_url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for a Bachelor of Science in Business",
+      "body": "You can focus on accounting, starting a business, finance, management or marketing. The Channel Islands Tuition Promise pays tuition and required fees for full-time California students who have financial need and qualify.",
+      "duration_text": "120 units in all; about two years after transfer at 15 units a semester",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/index.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    { "field": "riasec", "label": "O*NET 31.0 Database, Career Interest Types (OI), 13-1081.00 (data/sources/onet.json)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, day_in_life, skills", "label": "O*NET 31.0 Task Ratings for 13-1081.00: build relationships with customers' logistics staff, meet customer needs, manage subcontractors, prepare cost proposals, review performance against targets, direct materials and products, redesign the movement of goods to cut cost (summarized in our words)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description", "label": "data/sources/onet.json career_type_map mapping note: O*NET lists the title 'Logistics Coordinator' under 13-1081.00 (Logisticians, job zone 4) and 43-5011.00 (Cargo and Freight Agents, job zone 1-2)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "setting", "label": "O*NET 31.0 Work Context, 13-1081.00: Indoors, Environmentally Controlled 62.5% every day; Spend Time Sitting 54.17% more than half the time; Outdoors, Exposed to All Weather Conditions 37.5% once a year or more, 16.67% every day. Judged office.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "schedule", "label": "O*NET 31.0 Work Context, 13-1081.00: Work Schedules 83.33% regular, 16.67% irregular; Duration of Typical Work Week 75% more than 40 hours. Judged regular.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "median_pay_annual, entry_pay_annual", "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, 13-1081: median $110,158, 25th percentile $79,431 (data/sources/edd-oews.json)", "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html", "accessed": "2026-10-27" },
+    { "field": "openings_annual, in_demand, education_level, paid_training", "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 13-1081: 1,080 total openings, +14.42%, Bachelor's degree, no on-the-job training (data/sources/edd-projections.json and its rules)", "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html", "accessed": "2026-10-27" },
+    { "field": "training_years_min, training_years_max", "label": "4.0 = a 120-unit bachelor's degree at 15 units each fall and spring (CSUCI Business advising: four years as a freshman, two years as a transfer). 4.5 = adds one semester if the 18-unit Oxnard College Logistics certificate is taken on top of degree units (catalog plan of study: one fall semester).", "url": "https://www.csuci.edu/business/about-us/advising.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1]", "label": "VCCCD 2026-2027 catalog, Oxnard College Logistics, Certificate of Achievement: 18 units, plan of study in one fall semester; LOGI R100 to R105 list 'Transfer Credit: CSU'. Oxnard College program page: created with the Navy and the Port of Hueneme.", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1].cost_text, pathway_steps[2].cost_text", "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)", "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "VCCCD 2026-2027 catalog, Oxnard College Business Administration 2.0, Associate in Science for Transfer: 60 total units including Cal-GETC; guaranteed admission to the CSU system but not a particular campus or major; no more than 60 units after transfer at a CSU that accepts it", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1].body", "label": "VCCCD 2026-2027 catalog, Oxnard College Business Administration 2.0 AS-T course list: ACCT R101, ACCT R102, BUS R111, ECON C2001, ECON C2002, STAT C1000, MATH R106 or MATH C2210, BUS R120 or BUS R140 (28 to 29 major units), Cal-GETC 34, 3 to 4 free elective units; no LOGI course is on the list", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/business/business-administration-20-ast/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[2].body", "label": "VCCCD 2026-2027 catalog: Business Administration 2.0, Associate in Science for Transfer, also at Ventura College (60 units; guaranteed admission to the CSU system, not a particular campus or major) and Moorpark College (guaranteed admission to the CSU system, not a particular campus or major)", "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-administration-2.0-ast/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[2].body", "label": "VCCCD 2026-2027 catalog, Moorpark College Business Administration 2.0, Associate in Science for Transfer", "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/business-administration-ast-2.0/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[3]", "label": "CSU Channel Islands, Bachelor of Science in Business (Main Campus): emphases Accounting, Entrepreneurship, Finance, Management, Marketing", "url": "https://www.csuci.edu/business/programs/bachelor-of-science-business/index.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].duration_text", "label": "CSUCI Business program advising: 120 units to graduate; four years as a freshman or two years as a transfer at 15 units each fall and spring", "url": "https://www.csuci.edu/business/about-us/advising.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].cost_text", "label": "CSUCI Student Business Services, Spring 2027 Tuition and Fees, undergraduate, 6.1+ units: Tuition Fee $3,419.00, Total $4,086.00", "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].body", "label": "CSUCI Channel Islands Tuition Promise: covers tuition and mandatory fees through non-loan aid for eligible California residents (FAFSA, financial need by SAI and income, full-time) entering Fall 2026 to Spring 2028; up to two years for transfers", "url": "https://www.csuci.edu/cost-aid/financial-aid/tuitionpromise.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].cost_text", "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (nine-month academic year)", "url": "https://www.csuci.edu/cost-aid/", "accessed": "2026-10-27" }
+  ],
+  "confirm": [
+    "[CONFIRM: logistics-coordinator uses 13-1081.00 (Logisticians, job zone 4), so pay ($110,158 median) and the bachelor's education level describe logisticians. Entry-level coordinator jobs may match 43-5011.00 (Cargo and Freight Agents, job zone 1-2) better. Keep 13-1081.00?]",
+    "[CONFIRM: CSU Channel Islands has no supply chain or logistics emphasis; its BS in Business emphases are accounting, entrepreneurship, finance, management and marketing. Recommend one (management?) in step 3?]",
+    "[CONFIRM: No LOGI course is on the Business Administration 2.0 AS-T major list; only its 3 to 4 free elective units could take one. Is the 18-unit certificate still worth recommending before transfer, since it adds about a semester?]",
+    "[CONFIRM: The CSUCI cost is the Spring 2027 rate; CSU tuition changes by term.]"
+  ]
+}

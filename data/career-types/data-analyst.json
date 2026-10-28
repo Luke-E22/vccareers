@@ -1,0 +1,269 @@
+{
+  "slug": "data-analyst",
+  "title": "Data analyst",
+  "industry": "technology",
+  "summary": "Clean up data, find patterns and turn them into charts and reports. Moorpark College and Ventura College offer data science certificates.",
+  "description": "Data analysts collect information, clean it up and look for patterns. They use spreadsheets, databases and statistics software, then turn what they find into charts, dashboards and reports that managers can act on.\n\nSome analysts focus on business questions, like which products sell best or where costs are going up. Others build and test models that predict what might happen next. Most of the work is at a computer, and a big part of the job is explaining results in plain words.\n\nThe usual starting point is a bachelor's degree. Locally, you can start with a data science certificate at Moorpark College or Ventura College. Then you can finish a data science degree at CSU Channel Islands or California Lutheran University.",
+  "day_in_life": [
+    "Pull numbers from a database and fix messy or missing entries",
+    "Run statistics to look for a pattern or trend",
+    "Build a chart or dashboard that shows what you found",
+    "Present your results to a manager and suggest a next step",
+    "Update regular reports so everyone has current numbers"
+  ],
+  "skills": [
+    "Working with spreadsheets and databases",
+    "Statistics and math",
+    "Coding in a language like Python, R or SQL",
+    "Making clear charts",
+    "Explaining numbers in plain words"
+  ],
+  "onet_codes": [
+    "15-2051.00",
+    "15-2051.01"
+  ],
+  "riasec": {
+    "r": 1.71,
+    "i": 6.2,
+    "a": 2.27,
+    "s": 1.76,
+    "e": 3.07,
+    "c": 5.59
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 15-2051.00 and 15-2051.01",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 129897,
+  "entry_pay_annual": 97269,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 15-2051 Data Scientists (the EDD code for both O*NET codes); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 44,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 15-2051 Data Scientists (the EDD code for both O*NET codes)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +27.08% growth vs +5.96% for all jobs (meets); 44 openings a year (440 over 10 years, below the 50 minimum). Both O*NET codes (15-2051.00 and 15-2051.01) fall under SOC 15-2051.",
+  "related_slugs": [
+    "software-developer",
+    "accountant",
+    "digital-marketing-specialist"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Data Science certificate at Moorpark College",
+      "body": "This Certificate of Achievement covers data science, cloud machine learning and statistics, plus one or two emphasis courses in an area such as programming, databases, math or business, and is built for students who plan to transfer. Ventura College offers a similar Data Science and Artificial Intelligence certificate.",
+      "duration_text": "15 to 16 units",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/mathematics/data-science-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Transfer to CSU Channel Islands for the B.S. in Data Science",
+      "body": "CSUCI's data science major, new in fall 2025, teaches R, Python and SQL along with calculus, linear algebra, statistics and data ethics. Seniors finish with a capstone project or a data science internship.",
+      "duration_text": "120 units; CSUCI's course flow chart lays the major out over four years",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/math/programs/undergraduate/mathematics-data-science-bs.html",
+      "source_url": "https://www.csuci.edu/cost-aid/"
+    },
+    {
+      "position": 3,
+      "title": "Compare the B.S. in Data Science at California Lutheran University",
+      "body": "Cal Lutheran, a private university in Thousand Oaks, offers a data science bachelor's degree. Its 4+1 option lets you start graduate courses early and finish a related master's degree in one more year.",
+      "duration_text": null,
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/data-science/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    },
+    {
+      "position": 4,
+      "title": "Go further with the M.S. in Business Analytics at CSU Channel Islands",
+      "body": "This optional master's degree is for people who already have a bachelor's degree. Classes meet on weekday evenings, mostly in person, and cover data mining, statistical modeling, business intelligence and machine learning for business.",
+      "duration_text": "30 units over 20 months, full time",
+      "cost_text": "CSUCI estimates total tuition for the program at under $25,000, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/business/programs/ms-business-analytics/index.html",
+      "source_url": "https://www.csuci.edu/business/programs/ms-business-analytics/tuition.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "onet_codes",
+      "label": "data/sources/onet.json career_type_map: data-analyst uses 15-2051.00 Data Scientists and 15-2051.01 Business Intelligence Analysts; O*NET lists 'Data Analyst' under both",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI): unweighted mean of 15-2051.00 (R 2.17, I 6.98, A 2.61, S 1.66, E 1.71, C 5.39) and 15-2051.01 (R 1.24, I 5.41, A 1.93, S 1.85, E 4.42, C 5.79); dated 02/2026, Machine Learning/Expert",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 15-2051 Data Scientists: median annual $129,897 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, SOC 15-2051: 25th percentile annual $97,269 (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 projections, Ventura County, SOC 15-2051: 440 total openings over 10 years = 44 a year (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "edd-projections.json rule: +27.08% growth (480 to 610 jobs) meets the +5.96% all-jobs rate, but 44 openings a year is under the 50 minimum: not in demand",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 projections file, SOC 15-2051 typical entry-level education: Bachelor's degree, mapped to bachelor",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 projections file, SOC 15-2051 typical on-the-job training: None, so paid_training is false",
+      "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Bachelor's degree is typical (EDD); CSUCI's Data Science B.S. is 120 units and its course flow chart runs Year 1 Fall to Year 4 Spring",
+      "url": "https://www.csuci.edu/arts-sciences/math/programs/undergraduate/data-science-bs-flowchart-4year.pdf",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Same four-year flow chart; the M.S. in Business Analytics (20 months) is an optional extra step, not counted",
+      "url": "https://www.csuci.edu/arts-sciences/math/programs/undergraduate/data-science-bs-flowchart-4year.pdf",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 work context: spend time sitting mean 4.76 (15-2051.00) and 4.77 (15-2051.01); indoors, environmentally controlled every day 91.3% and 80.95%; outdoors never 95.65% and 95.24%. Judged office",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 work context: work schedules regular 84% (15-2051.00) and 90.91% (15-2051.01); seasonal 0%. Judged regular",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Plain-language summary of O*NET 31.0 top tasks for 15-2051.00 (process large data sets, clean raw data, build visualizations, test models, present results) and 15-2051.01 (generate business reports, maintain dashboards, analyze industry trends)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College 2026-2027 catalog, Data Science and Artificial Intelligence, Certificate of Achievement (16 units)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/computer-science/data-science-and-artificial-intelligence-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary",
+      "label": "Moorpark College Data Science, Certificate of Achievement and Ventura College Data Science and Artificial Intelligence, Certificate of Achievement (VCCCD 2026-2027 catalogs)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/mathematics/data-science-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Data Science, Certificate of Achievement: 15-16 units (CS M10DS, CS M10ML, STAT C1000, plus one emphasis: Data Science Essential, Business Administration, Computer Science or Hospitality Management); designed for students preparing to transfer for a bachelor's in data science or a related field",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/mathematics/data-science-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540 students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands, Data Science, B.S.: new as of Fall 2025, 120 units; R, Python and SQL; calculus, linear algebra, probability and statistics; data ethics; capstone",
+      "url": "https://www.csuci.edu/arts-sciences/math/programs/undergraduate/mathematics-data-science-bs.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSUCI Data Science B.S. 4-year flow chart: DATA 491 and DATA 499 Capstone, or DATA 492 Internship in Data Science and MATH 499",
+      "url": "https://www.csuci.edu/arts-sciences/math/programs/undergraduate/data-science-bs-flowchart-4year.pdf",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands Cost and Aid: estimated 2026-2027 full-time undergraduate tuition and fees $8,172",
+      "url": "https://www.csuci.edu/cost-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California Lutheran University, Data Science major: Bachelor of Science; 4+1 option adds one year for a related graduate degree",
+      "url": "https://www.callutheran.edu/academics/majors/data-science/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California Lutheran University, 2026-2027 undergraduate tuition: $53,650 per academic year (12-18 credits per semester)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Channel Islands, Master of Science in Business Analytics: STEM-designated, 30-unit curriculum, 20-month full-time program, hybrid (over 50% in person), cohort-based, evenings 6:30 to 9:30 p.m.; applications open for Fall 2027",
+      "url": "https://www.csuci.edu/business/programs/ms-business-analytics/index.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "CSU Channel Islands, M.S. in Business Analytics, Tuition and Fees: CSU systemwide tuition plus campus mandatory fees; total estimated cost of tuition is under $25,000",
+      "url": "https://www.csuci.edu/business/programs/ms-business-analytics/tuition.html",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-10-28"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Pay and openings use SOC 15-2051 Data Scientists, the only EDD code covering this career type. O*NET's 'Data Analyst' title also sits under Business Intelligence Analysts (15-2051.01), which EDD does not report separately. OK to show data scientist pay and openings for 'Data analyst'?]",
+    "[CONFIRM: riasec averages 15-2051.00 and 15-2051.01 (see data/sources/onet.json). Use only one?]",
+    "[CONFIRM: Not in demand only because Ventura County projects 44 openings a year, under the 50 minimum, even though growth is +27.08%. Keep the 50-openings rule for this type?]",
+    "[CONFIRM: CSUCI's M.S. in Business Analytics overview shows an unlabeled '$21,000', while its Tuition and Fees page says total estimated tuition is under $25,000. Step 4 uses the Tuition and Fees wording. Is $21,000 the actual program tuition?]",
+    "[CONFIRM: No associate degree for transfer in data science was found at the VCCCD colleges. Which transfer degree should step 1 point to for CSUCI's Data Science B.S. (for example Moorpark's Mathematics 2.0 AS-T)?]"
+  ]
+}

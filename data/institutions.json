@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "conejo-valley-adult-education",
+    "name": "Conejo Valley Adult Education",
+    "type": "adult_school",
+    "city": "Thousand Oaks",
+    "url": "https://conejoadulted.org/",
+    "source_url": "https://conejoadulted.org/"
+  },
+  {
+    "slug": "moorpark-adult-school",
+    "name": "Moorpark Adult School",
+    "type": "adult_school",
+    "city": "Moorpark",
+    "url": "https://adulted.mrpk.org/",
+    "source_url": "https://adulted.mrpk.org/"
+  },
+  {
+    "slug": "oxnard-adult-school",
+    "name": "Oxnard Adult School",
+    "type": "adult_school",
+    "city": "Oxnard",
+    "url": "https://www.oxnardadulted.us/",
+    "source_url": "https://www.oxnardadulted.us/"
+  },
+  {
+    "slug": "simi-institute-for-careers-and-education",
+    "name": "Simi Institute for Careers & Education",
+    "type": "adult_school",
+    "city": "Simi Valley",
+    "url": "https://www.simiinstitute.org/",
+    "source_url": "https://www.simiinstitute.org/"
+  },
+  {
+    "slug": "ventura-adult-and-career-education",
+    "name": "Ventura Adult and Career Education",
+    "type": "adult_school",
+    "city": "Ventura",
+    "url": "https://www.adultedventura.edu/",
+    "source_url": "https://www.adultedventura.edu/"
+  },
+  {
+    "slug": "ventura-county-electrical-apprenticeship",
+    "name": "Ventura County Electrical Apprenticeship Program",
+    "type": "apprenticeship",
+    "city": "Oxnard",
+    "url": "https://electricalcareersvc.com/",
+    "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=437"
+  },
+  {
+    "slug": "moorpark-college",
+    "name": "Moorpark College",
+    "type": "community_college",
+    "city": "Moorpark",
+    "url": "https://www.moorparkcollege.edu/",
+    "source_url": "https://www.moorparkcollege.edu/"
+  },
+  {
+    "slug": "oxnard-college",
+    "name": "Oxnard College",
+    "type": "community_college",
+    "city": "Oxnard",
+    "url": "https://www.oxnardcollege.edu/",
+    "source_url": "https://www.oxnardcollege.edu/"
+  },
+  {
+    "slug": "ventura-college",
+    "name": "Ventura College",
+    "type": "community_college",
+    "city": "Ventura",
+    "url": "https://www.venturacollege.edu/",
+    "source_url": "https://www.venturacollege.edu/"
+  },
+  {
+    "slug": "vcoe-career-education-center",
+    "name": "VCOE Career Education Center",
+    "type": "high_school_program",
+    "city": "Camarillo",
+    "url": "https://www.vcoe.org/Career-Education/Career-Education-Center",
+    "source_url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Training-Adults"
+  },
+  {
+    "slug": "charter-college-oxnard",
+    "name": "Charter College Oxnard",
+    "type": "training_provider",
+    "city": "Oxnard",
+    "url": "https://chartercollege.edu/locations/california/oxnard-ca/",
+    "source_url": "https://chartercollege.edu/locations/california/oxnard-ca/"
+  },
+  {
+    "slug": "sergio-school-of-trucking",
+    "name": "Sergio School of Trucking",
+    "type": "training_provider",
+    "city": "Simi Valley",
+    "url": "https://www.sergioschooloftrucking.com/",
+    "source_url": "https://www.sergioschooloftrucking.com/contact/"
+  },
+  {
+    "slug": "california-lutheran-university",
+    "name": "California Lutheran University",
+    "type": "university",
+    "city": "Thousand Oaks",
+    "url": "https://www.callutheran.edu/",
+    "source_url": "https://www.callutheran.edu/"
+  },
+  {
+    "slug": "csu-channel-islands",
+    "name": "California State University Channel Islands",
+    "type": "university",
+    "city": "Camarillo",
+    "url": "https://www.csuci.edu/",
+    "source_url": "https://www.csuci.edu/about/facts-history/index.html"
+  }
+]

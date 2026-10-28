@@ -1,0 +1,279 @@
+{
+  "slug": "customer-support-specialist",
+  "title": "Customer support specialist",
+  "industry": "sales-marketing",
+  "summary": "Help customers by phone, chat, email or in person. You answer questions, fix order and bill problems and take careful notes on each case.",
+  "description": "Customer support specialists are the people you reach when you call, email or chat with a company. They answer questions, take orders and fix problems like a wrong bill, a missing refund or an account that needs to be changed or closed.\n\nEvery conversation gets written down. Specialists record what the customer asked, what they did about it and what still needs to happen. When a problem is bigger than they can solve, they send it to the right team and check back so the customer gets an answer.\n\nMost of the day is spent indoors at a computer, on a regular schedule. Employers usually hire people with a high school diploma and teach the rest on the job. EDD expects these jobs in Ventura County to shrink from 2023 to 2033. Still, hundreds of openings come up each year as people retire or change careers.",
+  "day_in_life": [
+    "Answer calls and chats from customers with questions",
+    "Look up an order and fix a billing mistake",
+    "Type notes about each call into the customer system",
+    "Send a tricky complaint to the right team and check that it got fixed",
+    "Call a customer back to explain what changed on their account"
+  ],
+  "skills": [
+    "Listening carefully and staying calm",
+    "Explaining things clearly, out loud and in writing",
+    "Typing fast and learning new computer systems",
+    "Solving problems one step at a time",
+    "Keeping accurate records"
+  ],
+  "onet_codes": [
+    "43-4051.00"
+  ],
+  "riasec": {
+    "r": 1.97,
+    "i": 1.63,
+    "a": 1,
+    "s": 3.77,
+    "e": 5.08,
+    "c": 6.32
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 43-4051.00",
+  "education_level": "high_school",
+  "training_years_min": 0,
+  "training_years_max": 1,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 50354,
+  "entry_pay_annual": 44969,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 43-4051 Customer Service Representatives; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 375,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 43-4051 Customer Service Representatives",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: -9.06% growth vs +5.96% for all jobs (below); 375 openings a year (3,750 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "sales-representative",
+    "account-manager",
+    "dispatcher"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Learn office and phone skills in the Business Information Worker Quick Start at Oxnard College",
+      "body": "This free noncredit program covers keyboarding, email, Word, Excel, PowerPoint and phone skills used in office and support jobs.",
+      "duration_text": "345 hours, planned as one semester",
+      "cost_text": "Free: Oxnard College says its noncredit courses are tuition free",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/"
+    },
+    {
+      "position": 2,
+      "title": "Train full time in the Business Administration program at Ventura Adult and Career Education",
+      "body": "For adults 18 or older with a high school diploma. You build Microsoft Office, business English and communication skills, learn HR basics, and finish with job placement workshops and a practice interview.",
+      "duration_text": "30 weeks, on campus 20 hours a week",
+      "cost_text": "$5,016.25 in all ($4,500 tuition, $506.25 books, $10 registration); Pell grants are available to students who qualify",
+      "institution": "ventura-adult-and-career-education",
+      "url": "https://www.adultedventura.edu/programs/career-technical-education/programs-offered-design-2",
+      "source_url": "https://www.adultedventura.edu/fs/resource-manager/view/832c6caf-f211-43db-9f72-2bc13a609346"
+    },
+    {
+      "position": 3,
+      "title": "Earn the Organizational Communication certificate at Moorpark College",
+      "body": "Classes in workplace and online communication, small groups and conflict management help you handle hard conversations with customers and coworkers.",
+      "duration_text": "18 units, one to two semesters",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 18 units come to $828 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "moorpark-college",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/organizational-communication-coa/",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/organizational-communication-coa/"
+    },
+    {
+      "position": 4,
+      "title": "Prepare for a team lead role with the Business Management certificate at Ventura College",
+      "body": "Ventura College made this certificate for people starting out as supervisors. Classes cover managing people, human resources, business communication and Excel.",
+      "duration_text": "2 semesters (21 units) in the college plan of study",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 21 units come to $966 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "ventura-college",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 43-4051.00; interest profile dated 02/2026, source Machine Learning/Expert (extract: data/sources/onet.json)",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "onet_codes",
+      "label": "O*NET 31.0 code choice: Customer Service Representatives. O*NET 31.0 Job Titles lists \"Customer Support Specialist\" under 43-4051.00 and also under 15-1232.00 Computer User Support Specialists",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, Oxnard-Thousand Oaks-Ventura MSA, SOC 43-4051 Customer Service Representatives: median annual $50,354 (extract: data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "EDD OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1, SOC 43-4051: 25th percentile annual $44,969",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "openings_annual",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), Ventura County, SOC 43-4051: 3,750 total openings over 10 years = 375 a year (extract: data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 43-4051: -9.06% change 2023-2033 vs 5.96% for all occupations; rule in edd-projections.json rules.in_demand",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 43-4051: typical entry-level education \"High school diploma or equivalent\" (BLS category printed by EDD), mapped by rules.education_level",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD 2023-2033 Occupational Employment Projections (published April 2026), SOC 43-4051: typical on-the-job training \"Short-term on-the-job training\", mapped by rules.paid_training",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 43-4051.00 (08/2022, Incumbent): Indoors, Environmentally Controlled mean 4.83 (94.09% every day); Outdoors, Exposed to All Weather Conditions mean 1.29 (85.57% never, 4.73% every day); Spend Time Sitting mean 4 (61.15% continually). Judged office: nearly all indoor desk work with very little time outdoors",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 43-4051.00: Work Schedules 87.75% regular, 12.25% irregular, 0% seasonal; Duration of Typical Work Week 16.57% more than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "EDD prints \"High school diploma or equivalent\" and \"Short-term on-the-job training\" for 43-4051, so the minimum is 0 years of school after high school. The longest local program in the pathway, the Ventura College Business Management certificate, is 21 units over 2 semesters in its plan of study, so the maximum is 1 year. The VACE Business Administration program in the pathway is 30 weeks.",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_max",
+      "label": "EDD prints \"High school diploma or equivalent\" and \"Short-term on-the-job training\" for 43-4051, so the minimum is 0 years of school after high school. The longest local program in the pathway, the Ventura College Business Management certificate, is 21 units over 2 semesters in its plan of study, so the maximum is 1 year. The VACE Business Administration program in the pathway is 30 weeks.",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "summary, description, day_in_life, skills",
+      "label": "Written in plain words from the O*NET 31.0 top task statements for 43-4051.00 (data/sources/onet.json top_tasks); the job outlook sentence restates the -9.06% change and 375 openings a year in edd-projections.json",
+      "url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCCCD 2026-2027 catalog, Oxnard College: Business Information Worker Quick Start, Certificate of Completion Noncredit (CAOT R800 to R807; outcomes include effective telephone techniques)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].duration_text",
+      "label": "Same page: Total Hours 345; plan of study puts all courses in one fall semester",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1].cost_text",
+      "label": "Same page: noncredit instruction provides access to courses tuition free",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-applications-office-technologies/business-information-worker-quick-start-cocn-noncredit/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura Adult and Career Education, Career Technical Education Programs Offered: Business Administration is one of three Business and Accounting programs",
+      "url": "https://www.adultedventura.edu/programs/career-technical-education/programs-offered-design-2",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VACE Business Administration Program flyer (Professional Certification Program): Microsoft Office Suite, Business English, Communications, HR, Workforce Readiness and a Business Capstone Project; job possibilities include business support specialist and front office/receptionist",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/832c6caf-f211-43db-9f72-2bc13a609346",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[2].duration_text",
+      "label": "Same flyer: Program Length 30 weeks; FAQ page: students attend on campus 20 hours a week (5 half-days or 3 full days); admission requires age 18 or older and a high school diploma or equivalent",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/832c6caf-f211-43db-9f72-2bc13a609346",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "Same flyer: tuition $4,500, books $506.25, registration $10.00, total cost $5,016.25; FAQ: Pell grants available to those who qualify",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/832c6caf-f211-43db-9f72-2bc13a609346",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[2].cost_text",
+      "label": "VACE Cost of Attendance, effective 09/06/2026: Business Admin, 7.5 months, 30 weeks, tuition and fees $4,510, books and supplies $506",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/e1e44168-d45a-4843-835d-4825a54752bb",
+      "accessed": "2026-10-28"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "VCCCD 2026-2027 catalog, Moorpark College: Organizational Communication, Certificate of Achievement (18 units; outcomes include conflict management)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/organizational-communication-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].duration_text",
+      "label": "VCCCD catalog, Moorpark College, Educational Work Load: 12 or more units is full time, 15 is normal progress, more than 19.5 needs counselor approval",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/registration/educationalworkload/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "VCCCD 2026-2027 catalog, Ventura College: Business Management, Certificate of Achievement, which prepares non-transfer students for entry-level supervisory positions",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].duration_text",
+      "label": "Same page: plan of study grid, Year 1 fall 9 units and spring 12 units, 21 total",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/business-management-coa/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4].cost_text",
+      "label": "VCCCD 2026-2027 catalog (Ventura College), Financial Aid: the California College Promise Grant waives enrollment fees for eligible California residents and AB 540-eligible students who show financial need",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The plan calls this \"Customer support specialist\"; O*NET and EDD data are for 43-4051 Customer Service Representatives (phone, counter and online service). O*NET 31.0 Job Titles lists \"Customer Support Specialist\" under both 43-4051.00 and 15-1232.00 Computer User Support Specialists; the second may fit support at a software company like Curri better. Keep 43-4051.00, or should tech support be a separate type?]",
+    "[CONFIRM: in_demand is false because EDD projects a -9.06% change for 43-4051 in Ventura County even with 375 openings a year. Keep the rule as is?]",
+    "[CONFIRM: The pathway has 4 steps from the VCCCD 2026-2027 catalog and the VACE Business Administration flyer; class schedules for this term were not checked.]",
+    "[CONFIRM: VACE lists office jobs (administrative assistant, business support specialist, front office/receptionist) as outcomes of its Business Administration program, not customer service by name. Keep it as a customer support step?]"
+  ]
+}

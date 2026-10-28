@@ -1,0 +1,5851 @@
+{
+  "dataset": "O*NET 31.0 Database (text release): Career Interest Types, Occupation Data, Job Zones, Job Zone Reference, Task Statements, Task Ratings, Work Context, Education",
+  "publisher": "National Center for O*NET Development, U.S. Department of Labor",
+  "url": "https://www.onetcenter.org/database.html",
+  "download_url": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+  "release": "O*NET 31.0",
+  "as_of": "2026-08-01",
+  "accessed": "2026-10-27",
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.onetcenter.org/license_db.html",
+    "attribution_verbatim": "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA.",
+    "attribution_modified": "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. vccareer.com has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+    "usage_notes": "Use the modified form on vccareer.com pages (RIASEC values are averaged for some career types and tasks are summarized in our own words). Cite the version as 'O*NET 31.0 Database', not 'O*NET Database'. Use O*NET as an adjective ('information from the O*NET database'), never possessive or plural, with the ® symbol. The license page says changed material should be identifiable; career_type_map below records every averaging step."
+  },
+  "notes": "as_of: O*NET states the release date only as 'August 2026' (Read Me.txt, db_releases.html); the day is set to the 1st by convention. Files inside the zip are dated 2026-08-29.\nInterests: the file was renamed from 'Interests' to 'Career Interest Types' in release 30.3 (O*NET data dictionary, file history). OI is the RIASEC level on a 1 to 7 scale. IH high-point values 1 to 6 map to R, I, A, S, E, C; 0 means no high point. high_point_codes lists the first, second and third high points in order.\nInterest profiles for every code here are dated 02/2026 with domain source 'Machine Learning/Expert', not incumbent surveys; O*NET documents the method in its technical report 'Updates to Occupational Interest Profiles and High-Point Codes for the O*NET Program Using the O*NET 30.0 Database' (linked from the Career Interest Types data dictionary page).\nWork context: 31.0 names the outdoor element 'Outdoors, Exposed to All Weather Conditions' (older releases: 'Outdoors, Exposed to Weather'). CX means are on a 1 to 5 scale (1 = never, 5 = every day; for sitting 5 = continually). CT means for work week and schedules are on a 1 to 3 scale. pct values are percent of respondents per category.\nJob zones: release 31.0 merges zones 1 and 2 into 'Job Zone 1-2: Very Little to Some Preparation Needed', stored as 2 (Job Zone Reference.txt). There is no job zone 1 in this release.\nWork context low precision: O*NET flags individual values with Recommend Suppress = Y, defined in the data dictionary as a low precision indicator. mean_low_precision covers the mean; low_precision_categories lists flagged category percentages. Treat flagged values as rough.\ntop_tasks: the 8 task statements with the highest Importance (IM, 1 to 5) from Task Ratings.txt; ties go to Core tasks, then lower task id. Verbatim from O*NET for reference only; never publish them as our copy.\neducation: Required Level of Education (RL) distribution from Education.txt, categories with a share above 0, largest first. Reference only; education_level on a career type must still be sourced per data/README.\nriasec for career types that map to more than one code is the unweighted mean of the OI values, rounded to 2 decimals (career_type_map.riasec_code = 'average'). Employment weighting was not applied.\nRows with alternate_for are codes considered and not used; they are kept so the choice can be revisited.\nRaw files: .cache/sources/onet/db_31_0_text.zip (unzipped in .cache/sources/onet/text/). Re-derive with: node .cache/sources/onet/scripts/build-onet.mjs .cache/sources/onet/text/db_31_0_text data/career-types.plan.json data/sources/onet.json",
+  "confirm": [
+    "[CONFIRM: Credit line names 'vccareer.com' as the party that modified O*NET data; is that the right name, or should it be the operating organization?]",
+    "[CONFIRM: sales-representative uses 41-4012.00 (wholesale and manufacturing, the soc_hint). Should it be 41-3091.00 (sales reps of services), closer to how Curri sells delivery services?]",
+    "[CONFIRM: logistics-coordinator uses 13-1081.00 (Logisticians, job zone 4). Entry-level coordinator jobs may match 43-5011.00 (Cargo and Freight Agents, job zone 1-2) better. Keep 13-1081.00?]",
+    "[CONFIRM: product-designer uses 15-1255.00 (Web and Digital Interface Designers, digital UX/UI). If the type should include physical product design, add 27-1021.00.]",
+    "[CONFIRM: data-analyst averages 15-2051.00 (Data Scientists) and 15-2051.01 (Business Intelligence Analysts). Use only one?]",
+    "[CONFIRM: account-manager averages 41-4012.00 and 11-2022.00 (Sales Managers). Use only 41-4012.00 for an entry-level account role?]",
+    "[CONFIRM: delivery-driver averages 53-3033.00 (Light Truck Drivers) and 43-5021.00 (Couriers and Messengers). Curri-style drivers in their own pickup or van may be 53-3033.00 alone.]"
+  ],
+  "career_type_map": {
+    "truck-driver-cdl": {
+      "title": "Truck driver (CDL)",
+      "soc_hint": [
+        "53-3032"
+      ],
+      "onet_codes": [
+        "53-3032.00"
+      ],
+      "onet_titles": [
+        "Heavy and Tractor-Trailer Truck Drivers"
+      ],
+      "riasec_code": "53-3032.00",
+      "riasec": {
+        "r": 7,
+        "i": 1.92,
+        "a": 1,
+        "s": 1.33,
+        "e": 1.3,
+        "c": 4.1
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 53-3032.00"
+    },
+    "delivery-driver": {
+      "title": "Delivery and courier driver",
+      "soc_hint": [
+        "53-3033",
+        "43-5021"
+      ],
+      "onet_codes": [
+        "53-3033.00",
+        "43-5021.00"
+      ],
+      "onet_titles": [
+        "Light Truck Drivers",
+        "Couriers and Messengers"
+      ],
+      "riasec_code": "average",
+      "riasec": {
+        "r": 5.68,
+        "i": 1.31,
+        "a": 1.01,
+        "s": 2.16,
+        "e": 2.48,
+        "c": 4.75
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 53-3033.00 and 43-5021.00",
+      "mapping_note": "Title covers both light truck drivers and couriers; O*NET lists 'Delivery Driver' as a job title under both codes."
+    },
+    "warehouse-operations": {
+      "title": "Warehouse operations",
+      "soc_hint": [
+        "53-7065",
+        "53-7062",
+        "53-7051"
+      ],
+      "onet_codes": [
+        "53-7065.00",
+        "53-7062.00",
+        "53-7051.00"
+      ],
+      "onet_titles": [
+        "Stockers and Order Fillers",
+        "Laborers and Freight, Stock, and Material Movers, Hand",
+        "Industrial Truck and Tractor Operators"
+      ],
+      "riasec_code": "average",
+      "riasec": {
+        "r": 5.94,
+        "i": 1.3,
+        "a": 1,
+        "s": 1.49,
+        "e": 2.19,
+        "c": 4.97
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 53-7065.00 and 53-7062.00 and 53-7051.00",
+      "mapping_note": "Warehouse work spans order filling, hand material moving and forklift operation; O*NET lists 'Warehouse Worker' / 'Warehouse Associate' under 53-7062.00 and 53-7065.00."
+    },
+    "dispatcher": {
+      "title": "Dispatcher",
+      "soc_hint": [
+        "43-5032"
+      ],
+      "onet_codes": [
+        "43-5032.00"
+      ],
+      "onet_titles": [
+        "Dispatchers, Except Police, Fire, and Ambulance"
+      ],
+      "riasec_code": "43-5032.00",
+      "riasec": {
+        "r": 5.27,
+        "i": 1.42,
+        "a": 1,
+        "s": 2.69,
+        "e": 2.92,
+        "c": 5.4
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 43-5032.00"
+    },
+    "logistics-coordinator": {
+      "title": "Logistics coordinator",
+      "soc_hint": [
+        "13-1081"
+      ],
+      "onet_codes": [
+        "13-1081.00"
+      ],
+      "onet_titles": [
+        "Logisticians"
+      ],
+      "riasec_code": "13-1081.00",
+      "riasec": {
+        "r": 2.35,
+        "i": 3.81,
+        "a": 1.1,
+        "s": 2.33,
+        "e": 5.02,
+        "c": 5.44
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1081.00",
+      "alternates_considered": [
+        "43-5011.00"
+      ],
+      "mapping_note": "O*NET lists 'Logistics Coordinator' under 13-1081.00 (Logisticians), 43-5011.00 (Cargo and Freight Agents) and 11-3071.00; kept the soc_hint."
+    },
+    "customer-support-specialist": {
+      "title": "Customer support specialist",
+      "soc_hint": [
+        "43-4051"
+      ],
+      "onet_codes": [
+        "43-4051.00"
+      ],
+      "onet_titles": [
+        "Customer Service Representatives"
+      ],
+      "riasec_code": "43-4051.00",
+      "riasec": {
+        "r": 1.97,
+        "i": 1.63,
+        "a": 1,
+        "s": 3.77,
+        "e": 5.08,
+        "c": 6.32
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 43-4051.00"
+    },
+    "sales-representative": {
+      "title": "Sales representative",
+      "soc_hint": [
+        "41-4012"
+      ],
+      "onet_codes": [
+        "41-4012.00"
+      ],
+      "onet_titles": [
+        "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products"
+      ],
+      "riasec_code": "41-4012.00",
+      "riasec": {
+        "r": 2.63,
+        "i": 2.24,
+        "a": 1.65,
+        "s": 2.69,
+        "e": 6.12,
+        "c": 4.92
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 41-4012.00",
+      "alternates_considered": [
+        "41-3091.00"
+      ],
+      "mapping_note": "Kept the soc_hint (wholesale and manufacturing). 41-3091.00 (sales reps of services) may fit a delivery-service seller like Curri better."
+    },
+    "account-manager": {
+      "title": "Account manager",
+      "soc_hint": [
+        "41-4012",
+        "11-2022"
+      ],
+      "onet_codes": [
+        "41-4012.00",
+        "11-2022.00"
+      ],
+      "onet_titles": [
+        "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+        "Sales Managers"
+      ],
+      "riasec_code": "average",
+      "riasec": {
+        "r": 2.06,
+        "i": 1.96,
+        "a": 1.51,
+        "s": 3.03,
+        "e": 6.56,
+        "c": 5.23
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 41-4012.00 and 11-2022.00",
+      "mapping_note": "O*NET lists 'Account Manager' under 11-2022.00 (Sales Managers) and account titles under 41-4012.00; the role sits between the two."
+    },
+    "digital-marketing-specialist": {
+      "title": "Digital marketing specialist",
+      "soc_hint": [
+        "13-1161"
+      ],
+      "onet_codes": [
+        "13-1161.00"
+      ],
+      "onet_titles": [
+        "Market Research Analysts and Marketing Specialists"
+      ],
+      "riasec_code": "13-1161.00",
+      "riasec": {
+        "r": 1.08,
+        "i": 4.6,
+        "a": 2.56,
+        "s": 2.47,
+        "e": 5.52,
+        "c": 4.62
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1161.00",
+      "alternates_considered": [
+        "13-1161.01"
+      ],
+      "mapping_note": "O*NET lists the exact title 'Digital Marketing Specialist' under 13-1161.00."
+    },
+    "recruiter": {
+      "title": "Recruiter",
+      "soc_hint": [
+        "13-1071"
+      ],
+      "onet_codes": [
+        "13-1071.00"
+      ],
+      "onet_titles": [
+        "Human Resources Specialists"
+      ],
+      "riasec_code": "13-1071.00",
+      "riasec": {
+        "r": 1.03,
+        "i": 2.52,
+        "a": 1.35,
+        "s": 3.78,
+        "e": 5.67,
+        "c": 5.52
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-1071.00",
+      "mapping_note": "O*NET lists 'Recruiter' under 13-1071.00 (Human Resources Specialists)."
+    },
+    "accountant": {
+      "title": "Accountant",
+      "soc_hint": [
+        "13-2011"
+      ],
+      "onet_codes": [
+        "13-2011.00"
+      ],
+      "onet_titles": [
+        "Accountants and Auditors"
+      ],
+      "riasec_code": "13-2011.00",
+      "riasec": {
+        "r": 1.14,
+        "i": 3.57,
+        "a": 1.08,
+        "s": 2.13,
+        "e": 3.87,
+        "c": 7
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 13-2011.00"
+    },
+    "software-developer": {
+      "title": "Software developer",
+      "soc_hint": [
+        "15-1252"
+      ],
+      "onet_codes": [
+        "15-1252.00"
+      ],
+      "onet_titles": [
+        "Software Developers"
+      ],
+      "riasec_code": "15-1252.00",
+      "riasec": {
+        "r": 3.61,
+        "i": 6.05,
+        "a": 2.37,
+        "s": 1.81,
+        "e": 1.87,
+        "c": 5.62
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 15-1252.00"
+    },
+    "data-analyst": {
+      "title": "Data analyst",
+      "soc_hint": [
+        "15-2051"
+      ],
+      "onet_codes": [
+        "15-2051.00",
+        "15-2051.01"
+      ],
+      "onet_titles": [
+        "Data Scientists",
+        "Business Intelligence Analysts"
+      ],
+      "riasec_code": "average",
+      "riasec": {
+        "r": 1.71,
+        "i": 6.2,
+        "a": 2.27,
+        "s": 1.76,
+        "e": 3.07,
+        "c": 5.59
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 15-2051.00 and 15-2051.01",
+      "mapping_note": "SOC 15-2051 (the wage code) holds both Data Scientists (.00) and Business Intelligence Analysts (.01); O*NET lists 'Data Analyst' under both. .00 alone skews to machine learning work."
+    },
+    "product-designer": {
+      "title": "Product designer",
+      "soc_hint": [
+        "15-1255"
+      ],
+      "onet_codes": [
+        "15-1255.00"
+      ],
+      "onet_titles": [
+        "Web and Digital Interface Designers"
+      ],
+      "riasec_code": "15-1255.00",
+      "riasec": {
+        "r": 2.59,
+        "i": 4.88,
+        "a": 4.48,
+        "s": 2.2,
+        "e": 3.13,
+        "c": 4.4
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 15-1255.00",
+      "alternates_considered": [
+        "27-1021.00"
+      ],
+      "mapping_note": "Technology industry, so digital product (UX/UI) design: O*NET lists 'UX Designer' under 15-1255.00. The exact title 'Product Designer' is under 27-1021.00, which is physical product design."
+    },
+    "registered-nurse": {
+      "title": "Registered nurse",
+      "soc_hint": [
+        "29-1141"
+      ],
+      "onet_codes": [
+        "29-1141.00"
+      ],
+      "onet_titles": [
+        "Registered Nurses"
+      ],
+      "riasec_code": "29-1141.00",
+      "riasec": {
+        "r": 3.46,
+        "i": 4.71,
+        "a": 1.34,
+        "s": 5.57,
+        "e": 2.38,
+        "c": 4.75
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 29-1141.00"
+    },
+    "medical-assistant": {
+      "title": "Medical assistant",
+      "soc_hint": [
+        "31-9092"
+      ],
+      "onet_codes": [
+        "31-9092.00"
+      ],
+      "onet_titles": [
+        "Medical Assistants"
+      ],
+      "riasec_code": "31-9092.00",
+      "riasec": {
+        "r": 4.06,
+        "i": 3.8,
+        "a": 1,
+        "s": 4.8,
+        "e": 1.98,
+        "c": 5.75
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 31-9092.00"
+    },
+    "electrician": {
+      "title": "Electrician",
+      "soc_hint": [
+        "47-2111"
+      ],
+      "onet_codes": [
+        "47-2111.00"
+      ],
+      "onet_titles": [
+        "Electricians"
+      ],
+      "riasec_code": "47-2111.00",
+      "riasec": {
+        "r": 7,
+        "i": 2.7,
+        "a": 1.24,
+        "s": 1.32,
+        "e": 1.81,
+        "c": 4.09
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 47-2111.00"
+    },
+    "cnc-machinist": {
+      "title": "CNC machinist",
+      "soc_hint": [
+        "51-4041",
+        "51-9161"
+      ],
+      "onet_codes": [
+        "51-4041.00",
+        "51-9161.00"
+      ],
+      "onet_titles": [
+        "Machinists",
+        "Computer Numerically Controlled Tool Operators"
+      ],
+      "riasec_code": "average",
+      "riasec": {
+        "r": 6.72,
+        "i": 3.29,
+        "a": 1.57,
+        "s": 1.08,
+        "e": 1.29,
+        "c": 4.89
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 51-4041.00 and 51-9161.00",
+      "mapping_note": "O*NET lists 'CNC Machinist' under both Machinists (51-4041.00) and CNC Tool Operators (51-9161.00)."
+    },
+    "biotech-lab-technician": {
+      "title": "Biotech lab technician",
+      "soc_hint": [
+        "19-4021"
+      ],
+      "onet_codes": [
+        "19-4021.00"
+      ],
+      "onet_titles": [
+        "Biological Technicians"
+      ],
+      "riasec_code": "19-4021.00",
+      "riasec": {
+        "r": 5.6,
+        "i": 5.36,
+        "a": 1.2,
+        "s": 1.97,
+        "e": 1.31,
+        "c": 5.62
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 19-4021.00",
+      "mapping_note": "O*NET lists 'Biotechnician' and 'Biotechnologist' under 19-4021.00 (Biological Technicians)."
+    },
+    "elementary-teacher": {
+      "title": "Elementary school teacher",
+      "soc_hint": [
+        "25-2021"
+      ],
+      "onet_codes": [
+        "25-2021.00"
+      ],
+      "onet_titles": [
+        "Elementary School Teachers, Except Special Education"
+      ],
+      "riasec_code": "25-2021.00",
+      "riasec": {
+        "r": 2.64,
+        "i": 3.35,
+        "a": 3.87,
+        "s": 7,
+        "e": 2.57,
+        "c": 3.78
+      },
+      "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 25-2021.00"
+    }
+  },
+  "rows": {
+    "11-2022.00": {
+      "title": "Sales Managers",
+      "used_by": [
+        "account-manager"
+      ],
+      "riasec": {
+        "r": 1.49,
+        "i": 1.67,
+        "a": 1.36,
+        "s": 3.37,
+        "e": 7,
+        "c": 5.53
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "EC",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2025",
+      "top_tasks": [
+        {
+          "task_id": 14,
+          "task": "Oversee regional and local sales managers and their staffs.",
+          "type": "Core",
+          "importance": 4.65
+        },
+        {
+          "task_id": 1,
+          "task": "Resolve customer complaints regarding sales and service.",
+          "type": "Core",
+          "importance": 4.35
+        },
+        {
+          "task_id": 2,
+          "task": "Monitor customer preferences to determine focus of sales efforts.",
+          "type": "Core",
+          "importance": 4.29
+        },
+        {
+          "task_id": 13,
+          "task": "Confer with potential customers regarding equipment needs, and advise customers on types of equipment to purchase.",
+          "type": "Core",
+          "importance": 4.24
+        },
+        {
+          "task_id": 5,
+          "task": "Review operational records and reports to project sales and determine profitability.",
+          "type": "Core",
+          "importance": 4.21
+        },
+        {
+          "task_id": 11,
+          "task": "Plan and direct staffing, training, and performance evaluations to develop and control sales and service programs.",
+          "type": "Core",
+          "importance": 4.19
+        },
+        {
+          "task_id": 3,
+          "task": "Direct and coordinate activities involving sales of manufactured products, services, commodities, real estate, or other subjects of sale.",
+          "type": "Core",
+          "importance": 4
+        },
+        {
+          "task_id": 4,
+          "task": "Determine price schedules and discount rates.",
+          "type": "Core",
+          "importance": 3.95
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.85,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 50,
+            "once_a_year_or_more": 20,
+            "once_a_month_or_more": 25,
+            "once_a_week_or_more": 5,
+            "every_day": 0
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.45,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 5,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 5,
+            "once_a_week_or_more": 25,
+            "every_day": 65
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.1,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 19.05,
+            "more_than_half_the_time": 52.38,
+            "continually_or_almost_continually": 28.57
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.86,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 14.29,
+            "more_than_40_hours": 85.71
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.38,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 66.67,
+            "irregular": 28.57,
+            "seasonal": 4.76
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 71.43
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 19.05
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 4.76
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 4.76
+          }
+        ],
+        "date": "08/2025",
+        "domain_source": "Occupational Expert"
+      }
+    },
+    "13-1071.00": {
+      "title": "Human Resources Specialists",
+      "used_by": [
+        "recruiter"
+      ],
+      "riasec": {
+        "r": 1.03,
+        "i": 2.52,
+        "a": 1.35,
+        "s": 3.78,
+        "e": 5.67,
+        "c": 5.52
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "ECS",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2019",
+      "top_tasks": [
+        {
+          "task_id": 18861,
+          "task": "Interpret and explain human resources policies, procedures, laws, standards, or regulations.",
+          "type": "Core",
+          "importance": 4.66
+        },
+        {
+          "task_id": 18859,
+          "task": "Hire employees and process hiring-related paperwork.",
+          "type": "Core",
+          "importance": 4.5
+        },
+        {
+          "task_id": 21097,
+          "task": "Administer employee benefit plans.",
+          "type": "Supplemental",
+          "importance": 4.45
+        },
+        {
+          "task_id": 18864,
+          "task": "Maintain current knowledge of Equal Employment Opportunity (EEO) and affirmative action guidelines and laws, such as the Americans with Disabilities Act (ADA).",
+          "type": "Core",
+          "importance": 4.44
+        },
+        {
+          "task_id": 18869,
+          "task": "Schedule or administer skill, intelligence, psychological, or drug tests for current or prospective employees.",
+          "type": "Supplemental",
+          "importance": 4.34
+        },
+        {
+          "task_id": 18866,
+          "task": "Prepare or maintain employment records related to events, such as hiring, termination, leaves, transfers, or promotions, using human resources management system software.",
+          "type": "Core",
+          "importance": 4.33
+        },
+        {
+          "task_id": 18852,
+          "task": "Address employee relations issues, such as harassment allegations, work complaints, or other employee concerns.",
+          "type": "Core",
+          "importance": 4.31
+        },
+        {
+          "task_id": 18855,
+          "task": "Conduct reference or background checks on job applicants.",
+          "type": "Supplemental",
+          "importance": 4.28
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.46,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 81.92,
+            "once_a_year_or_more": 3.58,
+            "once_a_month_or_more": 1.11,
+            "once_a_week_or_more": 13.39,
+            "every_day": 0
+          },
+          "n": 36,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.87,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 3.21,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 96.79
+          },
+          "n": 38,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.18,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 16.01,
+            "about_half_the_time": 0.08,
+            "more_than_half_the_time": 34.11,
+            "continually_or_almost_continually": 49.8
+          },
+          "n": 38,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.26,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 2.28,
+            "40_hours": 69.68,
+            "more_than_40_hours": 28.04
+          },
+          "n": 38,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.01,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 98.74,
+            "irregular": 1.26,
+            "seasonal": 0
+          },
+          "n": 38,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 46.59
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 24.91
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 13.52
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 7.16
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 4.82
+          },
+          {
+            "category": 7,
+            "label": "Post-Baccalaureate Certificate",
+            "pct": 1.69
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 1.31
+          }
+        ],
+        "date": "08/2019",
+        "domain_source": "Incumbent"
+      }
+    },
+    "13-1081.00": {
+      "title": "Logisticians",
+      "used_by": [
+        "logistics-coordinator"
+      ],
+      "riasec": {
+        "r": 2.35,
+        "i": 3.81,
+        "a": 1.1,
+        "s": 2.33,
+        "e": 5.02,
+        "c": 5.44
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CEI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "07/2016",
+      "top_tasks": [
+        {
+          "task_id": 8932,
+          "task": "Maintain and develop positive business relationships with a customer's key personnel involved in, or directly relevant to, a logistics activity.",
+          "type": "Core",
+          "importance": 4.46
+        },
+        {
+          "task_id": 8933,
+          "task": "Develop an understanding of customers' needs and take actions to ensure that such needs are met.",
+          "type": "Core",
+          "importance": 4.33
+        },
+        {
+          "task_id": 8950,
+          "task": "Manage subcontractor activities, reviewing proposals, developing performance specifications, and serving as liaisons between subcontractors and organizations.",
+          "type": "Core",
+          "importance": 4.17
+        },
+        {
+          "task_id": 8943,
+          "task": "Develop proposals that include documentation for estimates.",
+          "type": "Core",
+          "importance": 4.13
+        },
+        {
+          "task_id": 8937,
+          "task": "Review logistics performance with customers against targets, benchmarks, and service agreements.",
+          "type": "Core",
+          "importance": 4.12
+        },
+        {
+          "task_id": 8934,
+          "task": "Direct availability and allocation of materials, supplies, and finished products.",
+          "type": "Core",
+          "importance": 4.1
+        },
+        {
+          "task_id": 8942,
+          "task": "Explain proposed solutions to customers, management, or other interested parties through written proposals and oral presentations.",
+          "type": "Core",
+          "importance": 4.04
+        },
+        {
+          "task_id": 8949,
+          "task": "Redesign the movement of goods to maximize value and minimize costs.",
+          "type": "Core",
+          "importance": 4.04
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.12,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 41.67,
+            "once_a_year_or_more": 37.5,
+            "once_a_month_or_more": 4.17,
+            "once_a_week_or_more": 0,
+            "every_day": 16.67
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.08,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 12.5,
+            "once_a_year_or_more": 8.33,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 16.67,
+            "every_day": 62.5
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 3.92,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 4.17,
+            "about_half_the_time": 20.83,
+            "more_than_half_the_time": 54.17,
+            "continually_or_almost_continually": 20.83
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.75,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 25,
+            "more_than_40_hours": 75
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.17,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 83.33,
+            "irregular": 16.67,
+            "seasonal": 0
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 75
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 8.33
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 8.33
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 8.33
+          }
+        ],
+        "date": "07/2016",
+        "domain_source": "Occupational Expert"
+      }
+    },
+    "13-1161.00": {
+      "title": "Market Research Analysts and Marketing Specialists",
+      "used_by": [
+        "digital-marketing-specialist"
+      ],
+      "riasec": {
+        "r": 1.08,
+        "i": 4.6,
+        "a": 2.56,
+        "s": 2.47,
+        "e": 5.52,
+        "c": 4.62
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "ECI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 5434,
+          "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text.",
+          "type": "Core",
+          "importance": 4.06
+        },
+        {
+          "task_id": 5437,
+          "task": "Seek and provide information to help companies determine their position in the marketplace.",
+          "type": "Core",
+          "importance": 4.06
+        },
+        {
+          "task_id": 5439,
+          "task": "Conduct research on consumer opinions and marketing strategies, collaborating with marketing professionals, statisticians, pollsters, and other professionals.",
+          "type": "Core",
+          "importance": 3.94
+        },
+        {
+          "task_id": 5433,
+          "task": "Collect and analyze data on customer demographics, preferences, needs, and buying habits to identify potential markets and factors affecting product demand.",
+          "type": "Core",
+          "importance": 3.88
+        },
+        {
+          "task_id": 5443,
+          "task": "Devise and evaluate methods and procedures for collecting data, such as surveys, opinion polls, or questionnaires, or arrange to obtain existing data.",
+          "type": "Core",
+          "importance": 3.85
+        },
+        {
+          "task_id": 5441,
+          "task": "Gather data on competitors and analyze their prices, sales, and method of marketing and distribution.",
+          "type": "Core",
+          "importance": 3.65
+        },
+        {
+          "task_id": 5435,
+          "task": "Measure and assess customer and employee satisfaction.",
+          "type": "Core",
+          "importance": 3.62
+        },
+        {
+          "task_id": 5442,
+          "task": "Monitor industry statistics and follow trends in trade literature.",
+          "type": "Core",
+          "importance": 3.53
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 100,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 19,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.85,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 25,
+            "once_a_year_or_more": 5,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 70
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.4,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 5,
+            "less_than_half_the_time": 10,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 10,
+            "continually_or_almost_continually": 75
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.21,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 10.53,
+            "40_hours": 57.89,
+            "more_than_40_hours": 31.58
+          },
+          "n": 19,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.21,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 78.95,
+            "irregular": 21.05,
+            "seasonal": 0
+          },
+          "n": 19,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": null
+    },
+    "13-1161.01": {
+      "title": "Search Marketing Strategists",
+      "used_by": [],
+      "alternate_for": [
+        "digital-marketing-specialist"
+      ],
+      "riasec": {
+        "r": 1,
+        "i": 3.78,
+        "a": 3.23,
+        "s": 2.76,
+        "e": 5.54,
+        "c": 4.68
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "ECI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2021",
+      "top_tasks": [
+        {
+          "task_id": 16182,
+          "task": "Participate in the development or implementation of online marketing strategy.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 16192,
+          "task": "Collect and analyze Web metrics, such as visits, time on site, page views per visit, transaction volume and revenue, traffic mix, click-through rates, conversion rates, cost per acquisition, or cost per click.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 20328,
+          "task": "Manage tracking and reporting of search-related activities and provide analyses to marketing executives.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 20329,
+          "task": "Optimize digital assets, such as text, graphics, or multimedia assets, for search engine optimization (SEO) or for display and usability on internet-connected devices.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 16190,
+          "task": "Optimize Web site exposure by analyzing search engine patterns to direct online placement of keywords or other content.",
+          "type": "Core",
+          "importance": 4.27
+        },
+        {
+          "task_id": 20320,
+          "task": "Coordinate with developers to optimize Web site architecture, server configuration, or page construction for search engine consumption and optimal visibility.",
+          "type": "Core",
+          "importance": 4.26
+        },
+        {
+          "task_id": 20318,
+          "task": "Assist in setting up or optimizing analytics tools for tracking visitors' behaviors.",
+          "type": "Core",
+          "importance": 4.17
+        },
+        {
+          "task_id": 20326,
+          "task": "Identify appropriate Key Performance Indicators (KPIs) and report key metrics from digital campaigns.",
+          "type": "Core",
+          "importance": 4.17
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.04,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 95.65,
+            "once_a_year_or_more": 4.35,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.26,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 17.39,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 4.35,
+            "every_day": 78.26
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.87,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 13.04,
+            "continually_or_almost_continually": 86.96
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.39,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 60.87,
+            "more_than_40_hours": 39.13
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.04,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 95.65,
+            "irregular": 4.35,
+            "seasonal": 0
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 47.83
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 21.74
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 17.39
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 8.7
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 4.35
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Occupational Expert"
+      }
+    },
+    "13-2011.00": {
+      "title": "Accountants and Auditors",
+      "used_by": [
+        "accountant"
+      ],
+      "riasec": {
+        "r": 1.14,
+        "i": 3.57,
+        "a": 1.08,
+        "s": 2.13,
+        "e": 3.87,
+        "c": 7
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CEI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 21514,
+          "task": "Prepare, examine, or analyze accounting records, financial statements, or other financial reports to assess accuracy, completeness, and conformance to reporting and procedural standards.",
+          "type": "Core",
+          "importance": 4.6
+        },
+        {
+          "task_id": 21533,
+          "task": "Process invoices for payment.",
+          "type": "Core",
+          "importance": 4.54
+        },
+        {
+          "task_id": 21516,
+          "task": "Review accounts for discrepancies and reconcile differences.",
+          "type": "Core",
+          "importance": 4.47
+        },
+        {
+          "task_id": 21515,
+          "task": "Prepare adjusting journal entries.",
+          "type": "Core",
+          "importance": 4.29
+        },
+        {
+          "task_id": 21526,
+          "task": "Compute taxes owed and prepare tax returns, ensuring compliance with payment, reporting, or other tax requirements.",
+          "type": "Core",
+          "importance": 4.29
+        },
+        {
+          "task_id": 21508,
+          "task": "Inspect account books and accounting systems for efficiency, effectiveness, and use of accepted accounting procedures to record transactions.",
+          "type": "Core",
+          "importance": 4.18
+        },
+        {
+          "task_id": 21505,
+          "task": "Prepare detailed reports on audit findings.",
+          "type": "Core",
+          "importance": 4.07
+        },
+        {
+          "task_id": 21532,
+          "task": "Prepare, analyze, or verify annual reports, financial statements, and other records, using accepted accounting and statistical procedures to assess financial condition and facilitate financial planning.",
+          "type": "Core",
+          "importance": 4.07
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.28,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 72.41,
+            "once_a_year_or_more": 27.59,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.61,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 7.14,
+            "once_a_year_or_more": 3.57,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 89.29
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.52,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 6.9,
+            "more_than_half_the_time": 34.48,
+            "continually_or_almost_continually": 58.62
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.46,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 3.57,
+            "40_hours": 46.43,
+            "more_than_40_hours": 50
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.24,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 82.76,
+            "irregular": 10.34,
+            "seasonal": 6.9
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": null
+    },
+    "15-1252.00": {
+      "title": "Software Developers",
+      "used_by": [
+        "software-developer"
+      ],
+      "riasec": {
+        "r": 3.61,
+        "i": 6.05,
+        "a": 2.37,
+        "s": 1.81,
+        "e": 1.87,
+        "c": 5.62
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "IC",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2025",
+      "top_tasks": [
+        {
+          "task_id": 21671,
+          "task": "Monitor functioning of equipment to ensure system operates in conformance with specifications.",
+          "type": "Supplemental",
+          "importance": 4.12
+        },
+        {
+          "task_id": 21662,
+          "task": "Analyze user needs and software requirements to determine feasibility of design within time and cost constraints.",
+          "type": "Core",
+          "importance": 4.08
+        },
+        {
+          "task_id": 21669,
+          "task": "Develop or direct software system testing or validation procedures, programming, or documentation.",
+          "type": "Core",
+          "importance": 3.9
+        },
+        {
+          "task_id": 21664,
+          "task": "Confer with systems analysts, engineers, programmers and others to design systems and to obtain information on project limitations and capabilities, performance requirements and interfaces.",
+          "type": "Core",
+          "importance": 3.75
+        },
+        {
+          "task_id": 21666,
+          "task": "Coordinate installation of software system.",
+          "type": "Supplemental",
+          "importance": 3.75
+        },
+        {
+          "task_id": 21670,
+          "task": "Modify existing software to correct errors, adapt it to new hardware, or upgrade interfaces and improve performance.",
+          "type": "Core",
+          "importance": 3.74
+        },
+        {
+          "task_id": 21673,
+          "task": "Prepare reports or correspondence concerning project specifications, activities, or status.",
+          "type": "Core",
+          "importance": 3.68
+        },
+        {
+          "task_id": 21661,
+          "task": "Analyze information to determine, recommend, and plan installation of a new system or modification of an existing system.",
+          "type": "Core",
+          "importance": 3.61
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.01,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 99.05,
+            "once_a_year_or_more": 0.71,
+            "once_a_month_or_more": 0.24,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.2,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 25.38,
+            "once_a_year_or_more": 25.04,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 3.05,
+            "every_day": 46.53
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never",
+            "every_day"
+          ],
+          "date": "08/2025",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.95,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 0.02,
+            "more_than_half_the_time": 4.53,
+            "continually_or_almost_continually": 95.46
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.06,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 1.71,
+            "40_hours": 90.35,
+            "more_than_40_hours": 7.94
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.02,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 98.43,
+            "irregular": 1.57,
+            "seasonal": 0
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2025",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 84.8
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 5.07
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 4.52
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 3.13
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 1.67
+          },
+          {
+            "category": 7,
+            "label": "Post-Baccalaureate Certificate",
+            "pct": 0.81
+          }
+        ],
+        "date": "08/2025",
+        "domain_source": "Incumbent"
+      }
+    },
+    "15-1255.00": {
+      "title": "Web and Digital Interface Designers",
+      "used_by": [
+        "product-designer"
+      ],
+      "riasec": {
+        "r": 2.59,
+        "i": 4.88,
+        "a": 4.48,
+        "s": 2.2,
+        "e": 3.13,
+        "c": 4.4
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "IAC",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 21702,
+          "task": "Identify problems uncovered by testing or customer feedback, and correct problems or refer problems to appropriate personnel for correction.",
+          "type": "Core",
+          "importance": 4.31
+        },
+        {
+          "task_id": 21692,
+          "task": "Design, build, or maintain Web sites, using authoring or scripting languages, content creation tools, management tools, and digital media.",
+          "type": "Core",
+          "importance": 4.13
+        },
+        {
+          "task_id": 21714,
+          "task": "Write supporting code for Web applications or Web sites.",
+          "type": "Core",
+          "importance": 4.1
+        },
+        {
+          "task_id": 21706,
+          "task": "Perform Web site tests according to planned schedules, or after any Web site or product revision.",
+          "type": "Core",
+          "importance": 4.06
+        },
+        {
+          "task_id": 21686,
+          "task": "Collaborate with web development professionals, such as front-end or back-end developers, to complete the full scope of Web development projects.",
+          "type": "Core",
+          "importance": 4.05
+        },
+        {
+          "task_id": 21685,
+          "task": "Collaborate with management or users to develop e-commerce strategies and to integrate these strategies with Web sites.",
+          "type": "Supplemental",
+          "importance": 4.04
+        },
+        {
+          "task_id": 21694,
+          "task": "Develop new visual design concepts and modify concepts based on stakeholder feedback.",
+          "type": "Core",
+          "importance": 4.01
+        },
+        {
+          "task_id": 21704,
+          "task": "Maintain understanding of current Web technologies or programming practices through continuing education, reading, or participation in professional conferences, workshops, or groups.",
+          "type": "Core",
+          "importance": 3.95
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.58,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 70.18,
+            "once_a_year_or_more": 1.48,
+            "once_a_month_or_more": 28.34,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never",
+            "once_a_month_or_more"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 2.89,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 50.46,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 9.39,
+            "every_day": 40.15
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.69,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 30.55,
+            "continually_or_almost_continually": 69.45
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 1.85,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 23.62,
+            "40_hours": 67.87,
+            "more_than_40_hours": 8.51
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "less_than_40_hours"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 99.97,
+            "irregular": 0.03,
+            "seasonal": 0
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": null
+    },
+    "15-2051.00": {
+      "title": "Data Scientists",
+      "used_by": [
+        "data-analyst"
+      ],
+      "riasec": {
+        "r": 2.17,
+        "i": 6.98,
+        "a": 2.61,
+        "s": 1.66,
+        "e": 1.71,
+        "c": 5.39
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "IC",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 21823,
+          "task": "Analyze, manipulate, or process large sets of data using statistical software.",
+          "type": "Core",
+          "importance": 4.33
+        },
+        {
+          "task_id": 21828,
+          "task": "Create graphs, charts, or other visualizations to convey the results of data analysis using specialized software.",
+          "type": "Core",
+          "importance": 4.33
+        },
+        {
+          "task_id": 21837,
+          "task": "Test, validate, and reformulate models to ensure accurate prediction of outcomes of interest.",
+          "type": "Core",
+          "importance": 4.25
+        },
+        {
+          "task_id": 21829,
+          "task": "Deliver oral or written presentations of the results of mathematical modeling and data analysis to management or other end users.",
+          "type": "Core",
+          "importance": 4.21
+        },
+        {
+          "task_id": 21836,
+          "task": "Recommend data-driven solutions to key stakeholders.",
+          "type": "Core",
+          "importance": 4.17
+        },
+        {
+          "task_id": 21831,
+          "task": "Identify business problems or management objectives that can be addressed through data analysis.",
+          "type": "Core",
+          "importance": 4.13
+        },
+        {
+          "task_id": 21826,
+          "task": "Clean and manipulate raw data using statistical software.",
+          "type": "Core",
+          "importance": 4.04
+        },
+        {
+          "task_id": 21827,
+          "task": "Compare models using statistical performance metrics, such as loss functions or proportion of explained variance.",
+          "type": "Core",
+          "importance": 4.04
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.09,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 95.65,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 4.35,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.65,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 8.7,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 91.3
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.76,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 24,
+            "continually_or_almost_continually": 76
+          },
+          "n": 25,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.38,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 62.5,
+            "more_than_40_hours": 37.5
+          },
+          "n": 24,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.16,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 84,
+            "irregular": 16,
+            "seasonal": 0
+          },
+          "n": 25,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": null
+    },
+    "15-2051.01": {
+      "title": "Business Intelligence Analysts",
+      "used_by": [
+        "data-analyst"
+      ],
+      "riasec": {
+        "r": 1.24,
+        "i": 5.41,
+        "a": 1.93,
+        "s": 1.85,
+        "e": 4.42,
+        "c": 5.79
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CIE",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2024",
+      "top_tasks": [
+        {
+          "task_id": 16150,
+          "task": "Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders.",
+          "type": "Core",
+          "importance": 4.64
+        },
+        {
+          "task_id": 16139,
+          "task": "Maintain or update business intelligence tools, databases, dashboards, systems, or methods.",
+          "type": "Core",
+          "importance": 4.36
+        },
+        {
+          "task_id": 16140,
+          "task": "Manage timely flow of business intelligence information to users.",
+          "type": "Core",
+          "importance": 4.19
+        },
+        {
+          "task_id": 16134,
+          "task": "Provide technical support for existing reports, dashboards, or other tools.",
+          "type": "Core",
+          "importance": 3.95
+        },
+        {
+          "task_id": 16141,
+          "task": "Identify and analyze industry or geographic trends with business strategy implications.",
+          "type": "Core",
+          "importance": 3.86
+        },
+        {
+          "task_id": 16142,
+          "task": "Document specifications for business intelligence or information technology reports, dashboards, or other outputs.",
+          "type": "Core",
+          "importance": 3.73
+        },
+        {
+          "task_id": 16144,
+          "task": "Create business intelligence tools or systems, including design of related databases, spreadsheets, or outputs.",
+          "type": "Core",
+          "importance": 3.7
+        },
+        {
+          "task_id": 16146,
+          "task": "Collect business intelligence data from available industry reports, public information, field reports, or purchased sources.",
+          "type": "Core",
+          "importance": 3.68
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.05,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 95.24,
+            "once_a_year_or_more": 4.76,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Occupational Expert"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.24,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 19.05,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 80.95
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Occupational Expert"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.77,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 22.73,
+            "continually_or_almost_continually": 77.27
+          },
+          "n": 22,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Occupational Expert"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.33,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 66.67,
+            "more_than_40_hours": 33.33
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Occupational Expert"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.09,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 90.91,
+            "irregular": 9.09,
+            "seasonal": 0
+          },
+          "n": 22,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Occupational Expert"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 68.18
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 22.73
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 4.55
+          },
+          {
+            "category": 7,
+            "label": "Post-Baccalaureate Certificate",
+            "pct": 4.55
+          }
+        ],
+        "date": "08/2024",
+        "domain_source": "Occupational Expert"
+      }
+    },
+    "19-4021.00": {
+      "title": "Biological Technicians",
+      "used_by": [
+        "biotech-lab-technician"
+      ],
+      "riasec": {
+        "r": 5.6,
+        "i": 5.36,
+        "a": 1.2,
+        "s": 1.97,
+        "e": 1.31,
+        "c": 5.62
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CRI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 3741,
+          "task": "Conduct research, or assist in the conduct of research, including the collection of information and samples, such as blood, water, soil, plants and animals.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 3749,
+          "task": "Monitor and observe experiments, recording production and test data for evaluation by research personnel.",
+          "type": "Core",
+          "importance": 4.42
+        },
+        {
+          "task_id": 3745,
+          "task": "Participate in the research, development, or manufacturing of medicinal and pharmaceutical preparations.",
+          "type": "Supplemental",
+          "importance": 4.4
+        },
+        {
+          "task_id": 3752,
+          "task": "Feed livestock or laboratory animals.",
+          "type": "Supplemental",
+          "importance": 4.4
+        },
+        {
+          "task_id": 3750,
+          "task": "Examine animals and specimens to detect the presence of disease or other problems.",
+          "type": "Core",
+          "importance": 4.37
+        },
+        {
+          "task_id": 20981,
+          "task": "Input data into databases.",
+          "type": "Core",
+          "importance": 4.27
+        },
+        {
+          "task_id": 3739,
+          "task": "Isolate, identify and prepare specimens for examination.",
+          "type": "Core",
+          "importance": 4.23
+        },
+        {
+          "task_id": 3738,
+          "task": "Monitor laboratory work to ensure compliance with set standards.",
+          "type": "Core",
+          "importance": 4.18
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.17,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 67.62,
+            "once_a_year_or_more": 0.17,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 12.1,
+            "every_day": 20.1
+          },
+          "n": 16,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.24,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 10.56,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 33.37,
+            "every_day": 56.07
+          },
+          "n": 16,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 3.15,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 36.61,
+            "about_half_the_time": 24,
+            "more_than_half_the_time": 27.66,
+            "continually_or_almost_continually": 11.73
+          },
+          "n": 16,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "less_than_half_the_time"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.34,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 1.58,
+            "40_hours": 63.19,
+            "more_than_40_hours": 35.23
+          },
+          "n": 16,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.54,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 67.14,
+            "irregular": 11.73,
+            "seasonal": 21.13
+          },
+          "n": 16,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "seasonal"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 62.82
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 14.46
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 14.46
+          },
+          {
+            "category": 12,
+            "label": "Post-Doctoral Training",
+            "pct": 5.59
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 2.45
+          },
+          {
+            "category": 11,
+            "label": "Doctoral Degree",
+            "pct": 0.21
+          }
+        ],
+        "date": "08/2026",
+        "domain_source": "Incumbent"
+      }
+    },
+    "25-2021.00": {
+      "title": "Elementary School Teachers, Except Special Education",
+      "used_by": [
+        "elementary-teacher"
+      ],
+      "riasec": {
+        "r": 2.64,
+        "i": 3.35,
+        "a": 3.87,
+        "s": 7,
+        "e": 2.57,
+        "c": 3.78
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "S",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2024",
+      "top_tasks": [
+        {
+          "task_id": 6540,
+          "task": "Instruct students individually and in groups, using teaching methods such as lectures, discussions, and demonstrations.",
+          "type": "Core",
+          "importance": 4.95
+        },
+        {
+          "task_id": 6535,
+          "task": "Establish and enforce rules for behavior and procedures for maintaining order among the students.",
+          "type": "Core",
+          "importance": 4.79
+        },
+        {
+          "task_id": 6549,
+          "task": "Guide and counsel students with adjustment or academic problems or with special academic interests.",
+          "type": "Core",
+          "importance": 4.75
+        },
+        {
+          "task_id": 6538,
+          "task": "Adapt teaching methods and instructional materials to meet students' varying needs and interests.",
+          "type": "Core",
+          "importance": 4.67
+        },
+        {
+          "task_id": 6539,
+          "task": "Plan and conduct activities for a balanced program of instruction, demonstration, and work time that provides students with opportunities to observe, question, and investigate.",
+          "type": "Core",
+          "importance": 4.63
+        },
+        {
+          "task_id": 6537,
+          "task": "Prepare materials and classrooms for class activities.",
+          "type": "Core",
+          "importance": 4.6
+        },
+        {
+          "task_id": 6536,
+          "task": "Observe and evaluate students' performance, behavior, social development, and physical health.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 6543,
+          "task": "Read books to entire classes or small groups.",
+          "type": "Core",
+          "importance": 4.52
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.52,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 44.54,
+            "once_a_year_or_more": 4.91,
+            "once_a_month_or_more": 25.55,
+            "once_a_week_or_more": 3.75,
+            "every_day": 21.25
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.42,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 6.16,
+            "once_a_year_or_more": 11.2,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 82.64
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 2.32,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 79.1,
+            "about_half_the_time": 9.7,
+            "more_than_half_the_time": 11.2,
+            "continually_or_almost_continually": 0
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.94,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 2.77,
+            "40_hours": 0,
+            "more_than_40_hours": 97.23
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.02,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 98.75,
+            "irregular": 0,
+            "seasonal": 1.25
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 78.17
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 21.83
+          }
+        ],
+        "date": "08/2024",
+        "domain_source": "Incumbent"
+      }
+    },
+    "27-1021.00": {
+      "title": "Commercial and Industrial Designers",
+      "used_by": [],
+      "alternate_for": [
+        "product-designer"
+      ],
+      "riasec": {
+        "r": 4.62,
+        "i": 4.06,
+        "a": 5.54,
+        "s": 1.84,
+        "e": 3.7,
+        "c": 3.47
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "ARI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2019",
+      "top_tasks": [
+        {
+          "task_id": 6896,
+          "task": "Prepare sketches of ideas, detailed drawings, illustrations, artwork, or blueprints, using drafting instruments, paints and brushes, or computer-aided design equipment.",
+          "type": "Core",
+          "importance": 4.38
+        },
+        {
+          "task_id": 6898,
+          "task": "Modify and refine designs, using working models, to conform with customer specifications, production limitations, or changes in design trends.",
+          "type": "Core",
+          "importance": 4.34
+        },
+        {
+          "task_id": 6902,
+          "task": "Evaluate feasibility of design ideas, based on factors such as appearance, safety, function, serviceability, budget, production costs/methods, and market characteristics.",
+          "type": "Core",
+          "importance": 4.08
+        },
+        {
+          "task_id": 6900,
+          "task": "Confer with engineering, marketing, production, or sales departments, or with customers, to establish and evaluate design concepts for manufactured products.",
+          "type": "Core",
+          "importance": 3.97
+        },
+        {
+          "task_id": 6901,
+          "task": "Present designs and reports to customers or design committees for approval and discuss need for modification.",
+          "type": "Core",
+          "importance": 3.96
+        },
+        {
+          "task_id": 6910,
+          "task": "Develop industrial standards and regulatory guidelines.",
+          "type": "Supplemental",
+          "importance": 3.75
+        },
+        {
+          "task_id": 6904,
+          "task": "Research production specifications, costs, production materials, and manufacturing methods and provide cost estimates and itemized production requirements.",
+          "type": "Core",
+          "importance": 3.68
+        },
+        {
+          "task_id": 6899,
+          "task": "Coordinate the look and function of product lines.",
+          "type": "Supplemental",
+          "importance": 3.61
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.46,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 69.2,
+            "once_a_year_or_more": 15.38,
+            "once_a_month_or_more": 15.41,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.94,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 5.89,
+            "every_day": 94.11
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.38,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 5.89,
+            "about_half_the_time": 0.24,
+            "more_than_half_the_time": 43.97,
+            "continually_or_almost_continually": 49.9
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.75,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 24.71,
+            "more_than_40_hours": 75.29
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.57,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 43.42,
+            "irregular": 56.58,
+            "seasonal": 0
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2019",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 67.92
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 15.23
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 12.26
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 4.3
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 0.29
+          }
+        ],
+        "date": "08/2019",
+        "domain_source": "Incumbent"
+      }
+    },
+    "29-1141.00": {
+      "title": "Registered Nurses",
+      "used_by": [
+        "registered-nurse"
+      ],
+      "riasec": {
+        "r": 3.46,
+        "i": 4.71,
+        "a": 1.34,
+        "s": 5.57,
+        "e": 2.38,
+        "c": 4.75
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "SCI",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2021",
+      "top_tasks": [
+        {
+          "task_id": 1841,
+          "task": "Record patients' medical information and vital signs.",
+          "type": "Core",
+          "importance": 4.74
+        },
+        {
+          "task_id": 20413,
+          "task": "Administer medications to patients and monitor patients for reactions or side effects.",
+          "type": "Core",
+          "importance": 4.7
+        },
+        {
+          "task_id": 1839,
+          "task": "Maintain accurate, detailed reports and records.",
+          "type": "Core",
+          "importance": 4.69
+        },
+        {
+          "task_id": 1840,
+          "task": "Monitor, record, and report symptoms or changes in patients' conditions.",
+          "type": "Core",
+          "importance": 4.61
+        },
+        {
+          "task_id": 1855,
+          "task": "Provide health care, first aid, immunizations, or assistance in convalescence or rehabilitation in locations such as schools, hospitals, or industry.",
+          "type": "Core",
+          "importance": 4.56
+        },
+        {
+          "task_id": 1843,
+          "task": "Consult and coordinate with healthcare team members to assess, plan, implement, or evaluate patient care plans.",
+          "type": "Core",
+          "importance": 4.48
+        },
+        {
+          "task_id": 1846,
+          "task": "Direct or supervise less-skilled nursing or healthcare personnel or supervise a particular unit.",
+          "type": "Core",
+          "importance": 4.46
+        },
+        {
+          "task_id": 1845,
+          "task": "Monitor all aspects of patient care, including diet and physical activity.",
+          "type": "Core",
+          "importance": 4.44
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.05,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 96.3,
+            "once_a_year_or_more": 2.83,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0.87,
+            "every_day": 0
+          },
+          "n": 34,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.56,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 8.48,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0.89,
+            "once_a_week_or_more": 8.07,
+            "every_day": 82.57
+          },
+          "n": 34,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 2.93,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 44.69,
+            "about_half_the_time": 19.87,
+            "more_than_half_the_time": 33.32,
+            "continually_or_almost_continually": 2.11
+          },
+          "n": 34,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.16,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 9.22,
+            "40_hours": 65.3,
+            "more_than_40_hours": 25.48
+          },
+          "n": 34,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.13,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 87.26,
+            "irregular": 12.74,
+            "seasonal": 0
+          },
+          "n": 34,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 55.92
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 22.5
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 19.39
+          },
+          {
+            "category": 8,
+            "label": "Master's Degree",
+            "pct": 1.43
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 0.76
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Incumbent"
+      }
+    },
+    "31-9092.00": {
+      "title": "Medical Assistants",
+      "used_by": [
+        "medical-assistant"
+      ],
+      "riasec": {
+        "r": 4.06,
+        "i": 3.8,
+        "a": 1,
+        "s": 4.8,
+        "e": 1.98,
+        "c": 5.75
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CSR",
+      "job_zone": 3,
+      "job_zone_name": "Job Zone Three: Medium Preparation Needed",
+      "job_zone_date": "08/2021",
+      "top_tasks": [
+        {
+          "task_id": 2024,
+          "task": "Interview patients to obtain medical information and measure their vital signs, weight, and height.",
+          "type": "Core",
+          "importance": 4.76
+        },
+        {
+          "task_id": 2033,
+          "task": "Clean and sterilize instruments and dispose of contaminated supplies.",
+          "type": "Core",
+          "importance": 4.76
+        },
+        {
+          "task_id": 2026,
+          "task": "Record patients' medical history, vital statistics, or information such as test results in medical records.",
+          "type": "Core",
+          "importance": 4.73
+        },
+        {
+          "task_id": 2029,
+          "task": "Explain treatment procedures, medications, diets, or physicians' instructions to patients.",
+          "type": "Core",
+          "importance": 4.73
+        },
+        {
+          "task_id": 2032,
+          "task": "Prepare treatment rooms for patient examinations, keeping the rooms neat and clean.",
+          "type": "Core",
+          "importance": 4.68
+        },
+        {
+          "task_id": 2028,
+          "task": "Collect blood, tissue, or other laboratory specimens, log the specimens, and prepare them for testing.",
+          "type": "Core",
+          "importance": 4.67
+        },
+        {
+          "task_id": 2025,
+          "task": "Show patients to examination rooms and prepare them for the physician.",
+          "type": "Core",
+          "importance": 4.63
+        },
+        {
+          "task_id": 2030,
+          "task": "Help physicians examine and treat patients, handing them instruments or materials or performing such tasks as giving injections or removing sutures.",
+          "type": "Core",
+          "importance": 4.62
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 100,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.64,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 8.96,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 91.04
+          },
+          "n": 19,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 3.1,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 5.11,
+            "less_than_half_the_time": 1.72,
+            "about_half_the_time": 73.5,
+            "more_than_half_the_time": 16.95,
+            "continually_or_almost_continually": 2.72
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.11,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 6.31,
+            "40_hours": 76.46,
+            "more_than_40_hours": 17.23
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 100,
+            "irregular": 0,
+            "seasonal": 0
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 44.74
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 20.54
+          },
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 17.47
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 17.2
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 0.05
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Incumbent"
+      }
+    },
+    "41-3091.00": {
+      "title": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+      "used_by": [],
+      "alternate_for": [
+        "sales-representative"
+      ],
+      "riasec": {
+        "r": 1.07,
+        "i": 1.94,
+        "a": 1.45,
+        "s": 3.75,
+        "e": 6.73,
+        "c": 5.07
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "ECS",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 23225,
+          "task": "Consult with clients after sales or contract signings to resolve problems and provide ongoing support.",
+          "type": "Core",
+          "importance": 4.4
+        },
+        {
+          "task_id": 23222,
+          "task": "Answer customers' questions about services, prices, availability, or credit terms.",
+          "type": "Core",
+          "importance": 4.37
+        },
+        {
+          "task_id": 23228,
+          "task": "Develop sales presentations or proposals to explain service specifications.",
+          "type": "Core",
+          "importance": 4.35
+        },
+        {
+          "task_id": 23227,
+          "task": "Create forms or agreements to complete sales.",
+          "type": "Core",
+          "importance": 4.25
+        },
+        {
+          "task_id": 23226,
+          "task": "Contact prospective or existing customers to discuss how services can meet their needs.",
+          "type": "Core",
+          "importance": 4.22
+        },
+        {
+          "task_id": 23235,
+          "task": "Negotiate prices or terms of sales or service agreements.",
+          "type": "Core",
+          "importance": 4.19
+        },
+        {
+          "task_id": 23236,
+          "task": "Quote prices, credit terms, contract terms, or fulfillment dates for services.",
+          "type": "Core",
+          "importance": 4.05
+        },
+        {
+          "task_id": 23233,
+          "task": "Maintain customer records using automated systems.",
+          "type": "Core",
+          "importance": 4.02
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.39,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 28.95,
+            "once_a_year_or_more": 41.15,
+            "once_a_month_or_more": 10.03,
+            "once_a_week_or_more": 1.33,
+            "every_day": 18.55
+          },
+          "n": 30,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.44,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 9.96,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 7.94,
+            "once_a_week_or_more": 0,
+            "every_day": 82.1
+          },
+          "n": 30,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.21,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 1.83,
+            "less_than_half_the_time": 0.26,
+            "about_half_the_time": 33.25,
+            "more_than_half_the_time": 4.33,
+            "continually_or_almost_continually": 60.34
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.14,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 1.58,
+            "40_hours": 82.47,
+            "more_than_40_hours": 15.95
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.02,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 97.55,
+            "irregular": 2.45,
+            "seasonal": 0
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": null
+    },
+    "41-4012.00": {
+      "title": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "used_by": [
+        "sales-representative",
+        "account-manager"
+      ],
+      "riasec": {
+        "r": 2.63,
+        "i": 2.24,
+        "a": 1.65,
+        "s": 2.69,
+        "e": 6.12,
+        "c": 4.92
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "EC",
+      "job_zone": 4,
+      "job_zone_name": "Job Zone Four: Considerable Preparation Needed",
+      "job_zone_date": "08/2020",
+      "top_tasks": [
+        {
+          "task_id": 8129,
+          "task": "Negotiate with retail merchants to improve product exposure, such as shelf positioning and advertising.",
+          "type": "Supplemental",
+          "importance": 4.41
+        },
+        {
+          "task_id": 8127,
+          "task": "Check stock levels and reorder merchandise as necessary.",
+          "type": "Supplemental",
+          "importance": 4.4
+        },
+        {
+          "task_id": 8128,
+          "task": "Plan, assemble, and stock product displays in retail stores, or make recommendations to retailers regarding product displays, promotional programs, and advertising.",
+          "type": "Supplemental",
+          "importance": 4.38
+        },
+        {
+          "task_id": 8113,
+          "task": "Answer customers' questions about products, prices, availability, product uses, and credit terms.",
+          "type": "Core",
+          "importance": 4.37
+        },
+        {
+          "task_id": 8114,
+          "task": "Recommend products to customers, based on customers' needs and interests.",
+          "type": "Core",
+          "importance": 4.29
+        },
+        {
+          "task_id": 8116,
+          "task": "Estimate or quote prices, credit or contract terms, warranties, and delivery dates.",
+          "type": "Core",
+          "importance": 4.27
+        },
+        {
+          "task_id": 8117,
+          "task": "Consult with clients after sales or contract signings to resolve problems and to provide ongoing support.",
+          "type": "Core",
+          "importance": 4.23
+        },
+        {
+          "task_id": 20268,
+          "task": "Negotiate details of contracts and payments.",
+          "type": "Supplemental",
+          "importance": 4.19
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.74,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 50.16,
+            "once_a_year_or_more": 6.72,
+            "once_a_month_or_more": 0.5,
+            "once_a_week_or_more": 4.03,
+            "every_day": 38.6
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.63,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 2.65,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0.5,
+            "once_a_week_or_more": 25.22,
+            "every_day": 71.64
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 3.35,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 38.84,
+            "about_half_the_time": 11.41,
+            "more_than_half_the_time": 25.25,
+            "continually_or_almost_continually": 24.5
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.65,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 1.21,
+            "40_hours": 32.74,
+            "more_than_40_hours": 66.05
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.13,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 87.51,
+            "irregular": 11.58,
+            "seasonal": 0.91
+          },
+          "n": 23,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 47.98
+          },
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 33.89
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 14.18
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 3.96
+          }
+        ],
+        "date": "08/2020",
+        "domain_source": "Incumbent"
+      }
+    },
+    "43-4051.00": {
+      "title": "Customer Service Representatives",
+      "used_by": [
+        "customer-support-specialist"
+      ],
+      "riasec": {
+        "r": 1.97,
+        "i": 1.63,
+        "a": 1,
+        "s": 3.77,
+        "e": 5.08,
+        "c": 6.32
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CES",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 18565,
+          "task": "Confer with customers by telephone or in person to provide information about products or services, take or enter orders, cancel accounts, or obtain details of complaints.",
+          "type": "Core",
+          "importance": 4.67
+        },
+        {
+          "task_id": 2578,
+          "task": "Keep records of customer interactions or transactions, recording details of inquiries, complaints, or comments, as well as actions taken.",
+          "type": "Core",
+          "importance": 4.53
+        },
+        {
+          "task_id": 2580,
+          "task": "Check to ensure that appropriate changes were made to resolve customers' problems.",
+          "type": "Core",
+          "importance": 4.39
+        },
+        {
+          "task_id": 2581,
+          "task": "Contact customers to respond to inquiries or to notify them of claim investigation results or any planned adjustments.",
+          "type": "Core",
+          "importance": 4.22
+        },
+        {
+          "task_id": 2579,
+          "task": "Resolve customers' service or billing complaints by performing activities such as exchanging merchandise, refunding money, or adjusting bills.",
+          "type": "Supplemental",
+          "importance": 4.19
+        },
+        {
+          "task_id": 2583,
+          "task": "Determine charges for services requested, collect deposits or payments, or arrange for billing.",
+          "type": "Core",
+          "importance": 4.18
+        },
+        {
+          "task_id": 2584,
+          "task": "Complete contract forms, prepare change of address records, or issue service discontinuance orders, using computers.",
+          "type": "Core",
+          "importance": 4.1
+        },
+        {
+          "task_id": 2582,
+          "task": "Refer unresolved customer grievances to designated departments for further investigation.",
+          "type": "Core",
+          "importance": 4.07
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.29,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 85.57,
+            "once_a_year_or_more": 9.7,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 4.73
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.83,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 3.34,
+            "once_a_year_or_more": 0.35,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 2.22,
+            "every_day": 94.09
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 16.68,
+            "less_than_half_the_time": 5.74,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 16.43,
+            "continually_or_almost_continually": 61.15
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 16.68,
+            "40_hours": 66.76,
+            "more_than_40_hours": 16.57
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.12,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 87.75,
+            "irregular": 12.25,
+            "seasonal": 0
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 54.76
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 17.36
+          },
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 14.22
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 13.67
+          }
+        ],
+        "date": "08/2022",
+        "domain_source": "Incumbent"
+      }
+    },
+    "43-5011.00": {
+      "title": "Cargo and Freight Agents",
+      "used_by": [],
+      "alternate_for": [
+        "logistics-coordinator"
+      ],
+      "riasec": {
+        "r": 3.15,
+        "i": 1.52,
+        "a": 1,
+        "s": 2.14,
+        "e": 4.83,
+        "c": 6.32
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CE",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 8188,
+          "task": "Negotiate and arrange transport of goods with shipping or freight companies.",
+          "type": "Core",
+          "importance": 3.86
+        },
+        {
+          "task_id": 8192,
+          "task": "Determine method of shipment and prepare bills of lading, invoices, and other shipping documents.",
+          "type": "Core",
+          "importance": 3.72
+        },
+        {
+          "task_id": 20271,
+          "task": "Track delivery progress of shipments.",
+          "type": "Core",
+          "importance": 3.57
+        },
+        {
+          "task_id": 20274,
+          "task": "Prepare manifests showing numbers of airplane passengers and baggage, mail, and freight weights, transmitting data to destinations.",
+          "type": "Supplemental",
+          "importance": 3.51
+        },
+        {
+          "task_id": 8190,
+          "task": "Advise clients on transportation and payment methods.",
+          "type": "Core",
+          "importance": 3.47
+        },
+        {
+          "task_id": 8203,
+          "task": "Arrange insurance coverage for goods.",
+          "type": "Supplemental",
+          "importance": 3.45
+        },
+        {
+          "task_id": 8194,
+          "task": "Estimate freight or postal rates and record shipment costs and weights.",
+          "type": "Core",
+          "importance": 3.41
+        },
+        {
+          "task_id": 8200,
+          "task": "Install straps, braces, and padding to loads to prevent shifting or damage during shipment.",
+          "type": "Supplemental",
+          "importance": 3.41
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.13,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 46.56,
+            "once_a_year_or_more": 24.73,
+            "once_a_month_or_more": 12.36,
+            "once_a_week_or_more": 1.99,
+            "every_day": 14.35
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never",
+            "once_a_year_or_more"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.48,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 16.35,
+            "once_a_year_or_more": 24.73,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 12.36,
+            "every_day": 46.56
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "once_a_year_or_more",
+            "every_day"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.24,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 0,
+            "about_half_the_time": 27.68,
+            "more_than_half_the_time": 20.27,
+            "continually_or_almost_continually": 52.05
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "continually_or_almost_continually"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.41,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 12.36,
+            "40_hours": 34.19,
+            "more_than_40_hours": 53.45
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "more_than_40_hours"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.53,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 59.13,
+            "irregular": 28.51,
+            "seasonal": 12.36
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 30.75
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 19.15
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 18.08
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 18.08
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 12.2
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 1.74
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Incumbent"
+      }
+    },
+    "43-5021.00": {
+      "title": "Couriers and Messengers",
+      "used_by": [
+        "delivery-driver"
+      ],
+      "riasec": {
+        "r": 4.47,
+        "i": 1.07,
+        "a": 1,
+        "s": 2.96,
+        "e": 2.86,
+        "c": 5.07
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CR",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 20903,
+          "task": "Deliver and pick up medical records, lab specimens, and medications to and from hospitals and other medical facilities.",
+          "type": "Core",
+          "importance": 4.38
+        },
+        {
+          "task_id": 7010,
+          "task": "Walk, ride bicycles, drive vehicles, or use public conveyances to reach destinations to deliver messages or materials.",
+          "type": "Core",
+          "importance": 4.18
+        },
+        {
+          "task_id": 7011,
+          "task": "Load vehicles with listed goods, ensuring goods are loaded correctly and taking precautions with hazardous goods.",
+          "type": "Core",
+          "importance": 4.13
+        },
+        {
+          "task_id": 7013,
+          "task": "Receive messages or materials to be delivered, and information on recipients, such as names, addresses, telephone numbers, and delivery instructions, communicated via telephone, two-way radio, or in person.",
+          "type": "Core",
+          "importance": 4.08
+        },
+        {
+          "task_id": 7015,
+          "task": "Deliver messages and items, such as newspapers, documents, and packages, between establishment departments and to other establishments and private homes.",
+          "type": "Core",
+          "importance": 4.05
+        },
+        {
+          "task_id": 7017,
+          "task": "Obtain signatures and payments, or arrange for recipients to make payments.",
+          "type": "Supplemental",
+          "importance": 4.05
+        },
+        {
+          "task_id": 7018,
+          "task": "Record information, such as items received and delivered and recipients' responses to messages.",
+          "type": "Core",
+          "importance": 4.01
+        },
+        {
+          "task_id": 7012,
+          "task": "Unload and sort items collected along delivery routes.",
+          "type": "Core",
+          "importance": 3.93
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 3.65,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 8.88,
+            "once_a_year_or_more": 19.9,
+            "once_a_month_or_more": 19.9,
+            "once_a_week_or_more": 0,
+            "every_day": 51.32
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "every_day"
+          ],
+          "date": "07/2016",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.93,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 23.07,
+            "once_a_year_or_more": 0.24,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 14.34,
+            "every_day": 62.35
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "every_day"
+          ],
+          "date": "07/2016",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.23,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 2.87,
+            "about_half_the_time": 1.62,
+            "more_than_half_the_time": 65.39,
+            "continually_or_almost_continually": 30.12
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 1.96,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 4.82,
+            "40_hours": 94.59,
+            "more_than_40_hours": 0.59
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.09,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 90.56,
+            "irregular": 9.44,
+            "seasonal": 0
+          },
+          "n": 21,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "07/2016",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": null
+    },
+    "43-5032.00": {
+      "title": "Dispatchers, Except Police, Fire, and Ambulance",
+      "used_by": [
+        "dispatcher"
+      ],
+      "riasec": {
+        "r": 5.27,
+        "i": 1.42,
+        "a": 1,
+        "s": 2.69,
+        "e": 2.92,
+        "c": 5.4
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CR",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 2723,
+          "task": "Schedule or dispatch workers, work crews, equipment, or service vehicles to appropriate locations, according to customer requests, specifications, or needs, using radios or telephones.",
+          "type": "Core",
+          "importance": 4.79
+        },
+        {
+          "task_id": 2727,
+          "task": "Prepare daily work and run schedules.",
+          "type": "Core",
+          "importance": 4.66
+        },
+        {
+          "task_id": 2726,
+          "task": "Confer with customers or supervising personnel to address questions, problems, or requests for service or equipment.",
+          "type": "Core",
+          "importance": 4.65
+        },
+        {
+          "task_id": 2725,
+          "task": "Relay work orders, messages, or information to or from work crews, supervisors, or field inspectors, using telephones or two-way radios.",
+          "type": "Core",
+          "importance": 4.62
+        },
+        {
+          "task_id": 2729,
+          "task": "Oversee all communications within specifically assigned territories.",
+          "type": "Supplemental",
+          "importance": 4.53
+        },
+        {
+          "task_id": 2728,
+          "task": "Receive or prepare work orders.",
+          "type": "Core",
+          "importance": 4.46
+        },
+        {
+          "task_id": 2731,
+          "task": "Record and maintain files or records of customer requests, work or services performed, charges, expenses, inventory, or other dispatch information.",
+          "type": "Core",
+          "importance": 4.39
+        },
+        {
+          "task_id": 2724,
+          "task": "Arrange for necessary repairs to restore service and schedules.",
+          "type": "Core",
+          "importance": 4.38
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 2.12,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 45.26,
+            "once_a_year_or_more": 28.27,
+            "once_a_month_or_more": 3.37,
+            "once_a_week_or_more": 15.03,
+            "every_day": 8.07
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "once_a_year_or_more"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.72,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 28.07,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 15.69,
+            "every_day": 56.24
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.18,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 7.62,
+            "about_half_the_time": 25.41,
+            "more_than_half_the_time": 8.07,
+            "continually_or_almost_continually": 58.9
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "about_half_the_time"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.62,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 13.61,
+            "40_hours": 10.93,
+            "more_than_40_hours": 75.46
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.46,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 61.3,
+            "irregular": 31.29,
+            "seasonal": 7.41
+          },
+          "n": 20,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "irregular"
+          ],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 47.36
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 25.63
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 7.9
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 7.05
+          },
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 7.01
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 5.04
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Incumbent"
+      }
+    },
+    "47-2111.00": {
+      "title": "Electricians",
+      "used_by": [
+        "electrician"
+      ],
+      "riasec": {
+        "r": 7,
+        "i": 2.7,
+        "a": 1.24,
+        "s": 1.32,
+        "e": 1.81,
+        "c": 4.09
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 3,
+      "job_zone_name": "Job Zone Three: Medium Preparation Needed",
+      "job_zone_date": "08/2022",
+      "top_tasks": [
+        {
+          "task_id": 2882,
+          "task": "Prepare sketches or follow blueprints to determine the location of wiring or equipment and to ensure conformance to building and safety codes.",
+          "type": "Core",
+          "importance": 4.63
+        },
+        {
+          "task_id": 2888,
+          "task": "Place conduit, pipes, or tubing, inside designated partitions, walls, or other concealed areas, and pull insulated wires or cables through the conduit to complete circuits between boxes.",
+          "type": "Core",
+          "importance": 4.62
+        },
+        {
+          "task_id": 2887,
+          "task": "Work from ladders, scaffolds, or roofs to install, maintain, or repair electrical wiring, equipment, or fixtures.",
+          "type": "Core",
+          "importance": 4.55
+        },
+        {
+          "task_id": 2883,
+          "task": "Use a variety of tools or equipment, such as power construction equipment, measuring devices, power tools, and testing equipment, such as oscilloscopes, ammeters, or test lamps.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 2873,
+          "task": "Assemble, install, test, or maintain electrical or electronic wiring, equipment, appliances, apparatus, or fixtures, using hand tools or power tools.",
+          "type": "Core",
+          "importance": 4.45
+        },
+        {
+          "task_id": 2875,
+          "task": "Connect wires to circuit breakers, transformers, or other components.",
+          "type": "Core",
+          "importance": 4.31
+        },
+        {
+          "task_id": 2879,
+          "task": "Maintain current electrician's license or identification card to meet governmental regulations.",
+          "type": "Core",
+          "importance": 4.31
+        },
+        {
+          "task_id": 2880,
+          "task": "Plan layout and installation of electrical wiring, equipment, or fixtures, based on job specifications and local codes.",
+          "type": "Core",
+          "importance": 4.21
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 4.13,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 5.91,
+            "once_a_year_or_more": 5.91,
+            "once_a_month_or_more": 1.86,
+            "once_a_week_or_more": 41.71,
+            "every_day": 44.6
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "once_a_week_or_more",
+            "every_day"
+          ],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.27,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 13.2,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 58.84,
+            "once_a_week_or_more": 2.59,
+            "every_day": 25.37
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "once_a_month_or_more"
+          ],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 1.81,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 25.41,
+            "less_than_half_the_time": 71.24,
+            "about_half_the_time": 0,
+            "more_than_half_the_time": 3.35,
+            "continually_or_almost_continually": 0
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.35,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 64.65,
+            "more_than_40_hours": 35.35
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "40_hours",
+            "more_than_40_hours"
+          ],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.33,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 67.49,
+            "irregular": 32.51,
+            "seasonal": 0
+          },
+          "n": 18,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "regular",
+            "irregular"
+          ],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 61.71
+          },
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 30.58
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 2.31
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 2.31
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 1.79
+          },
+          {
+            "category": 10,
+            "label": "First Professional Degree",
+            "pct": 1.31
+          }
+        ],
+        "date": "08/2022",
+        "domain_source": "Incumbent"
+      }
+    },
+    "51-4041.00": {
+      "title": "Machinists",
+      "used_by": [
+        "cnc-machinist"
+      ],
+      "riasec": {
+        "r": 7,
+        "i": 3.7,
+        "a": 1.95,
+        "s": 1.16,
+        "e": 1.21,
+        "c": 4.4
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RCI",
+      "job_zone": 3,
+      "job_zone_name": "Job Zone Three: Medium Preparation Needed",
+      "job_zone_date": "08/2020",
+      "top_tasks": [
+        {
+          "task_id": 20292,
+          "task": "Calculate dimensions or tolerances, using instruments, such as micrometers or vernier calipers.",
+          "type": "Core",
+          "importance": 4.79
+        },
+        {
+          "task_id": 3094,
+          "task": "Machine parts to specifications, using machine tools, such as lathes, milling machines, shapers, or grinders.",
+          "type": "Core",
+          "importance": 4.77
+        },
+        {
+          "task_id": 3095,
+          "task": "Measure, examine, or test completed units to check for defects and ensure conformance to specifications, using precision instruments, such as micrometers.",
+          "type": "Core",
+          "importance": 4.62
+        },
+        {
+          "task_id": 20293,
+          "task": "Set up, adjust, or operate basic or specialized machine tools used to perform precision machining operations.",
+          "type": "Core",
+          "importance": 4.56
+        },
+        {
+          "task_id": 3110,
+          "task": "Program computers or electronic instruments, such as numerically controlled machine tools.",
+          "type": "Core",
+          "importance": 4.54
+        },
+        {
+          "task_id": 20295,
+          "task": "Study sample parts, blueprints, drawings, or engineering information to determine methods or sequences of operations needed to fabricate products.",
+          "type": "Core",
+          "importance": 4.48
+        },
+        {
+          "task_id": 3098,
+          "task": "Monitor the feed and speed of machines during the machining process.",
+          "type": "Core",
+          "importance": 4.46
+        },
+        {
+          "task_id": 20294,
+          "task": "Maintain machine tools in proper operational condition.",
+          "type": "Core",
+          "importance": 4.45
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.34,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 82.55,
+            "once_a_year_or_more": 7.17,
+            "once_a_month_or_more": 3.97,
+            "once_a_week_or_more": 6.3,
+            "every_day": 0
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.06,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 18.89,
+            "once_a_year_or_more": 6.3,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0,
+            "every_day": 74.81
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 1.88,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 30.22,
+            "less_than_half_the_time": 52,
+            "about_half_the_time": 17.78,
+            "more_than_half_the_time": 0,
+            "continually_or_almost_continually": 0
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.44,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 55.81,
+            "more_than_40_hours": 44.19
+          },
+          "n": 30,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.05,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 95.42,
+            "irregular": 4.58,
+            "seasonal": 0
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2020",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 35.91
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 33.12
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 17.34
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 13.63
+          }
+        ],
+        "date": "08/2020",
+        "domain_source": "Incumbent"
+      }
+    },
+    "51-9161.00": {
+      "title": "Computer Numerically Controlled Tool Operators",
+      "used_by": [
+        "cnc-machinist"
+      ],
+      "riasec": {
+        "r": 6.44,
+        "i": 2.88,
+        "a": 1.19,
+        "s": 1,
+        "e": 1.37,
+        "c": 5.39
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 11932,
+          "task": "Measure dimensions of finished workpieces to ensure conformance to specifications, using precision measuring instruments, templates, and fixtures.",
+          "type": "Core",
+          "importance": 4.76
+        },
+        {
+          "task_id": 11944,
+          "task": "Set up and operate computer-controlled machines or robots to perform one or more machine functions on metal or plastic workpieces.",
+          "type": "Core",
+          "importance": 4.68
+        },
+        {
+          "task_id": 11934,
+          "task": "Mount, install, align, and secure tools, attachments, fixtures, and workpieces on machines, using hand tools and precision measuring instruments.",
+          "type": "Core",
+          "importance": 4.63
+        },
+        {
+          "task_id": 11946,
+          "task": "Review program specifications or blueprints to determine and set machine operations and sequencing, finished workpiece dimensions, or numerical control sequences.",
+          "type": "Core",
+          "importance": 4.61
+        },
+        {
+          "task_id": 11937,
+          "task": "Stop machines to remove finished workpieces or to change tooling, setup, or workpiece placement, according to required machining sequences.",
+          "type": "Core",
+          "importance": 4.56
+        },
+        {
+          "task_id": 11935,
+          "task": "Listen to machines during operation to detect sounds such as those made by dull cutting tools or excessive vibration, and adjust machines to compensate for problems.",
+          "type": "Core",
+          "importance": 4.55
+        },
+        {
+          "task_id": 11955,
+          "task": "Implement changes to machine programs, and enter new specifications, using computers.",
+          "type": "Core",
+          "importance": 4.55
+        },
+        {
+          "task_id": 11940,
+          "task": "Calculate machine speed and feed ratios and the size and position of cuts.",
+          "type": "Core",
+          "importance": 4.54
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.27,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 80.9,
+            "once_a_year_or_more": 10.89,
+            "once_a_month_or_more": 8.21,
+            "once_a_week_or_more": 0,
+            "every_day": 0
+          },
+          "n": 32,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 3.8,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 29.83,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 0.64,
+            "every_day": 69.53
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 1.6,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 56.46,
+            "less_than_half_the_time": 29.84,
+            "about_half_the_time": 11.18,
+            "more_than_half_the_time": 2.51,
+            "continually_or_almost_continually": 0
+          },
+          "n": 32,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.49,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 1.32,
+            "40_hours": 48.55,
+            "more_than_40_hours": 50.13
+          },
+          "n": 32,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.13,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 86.92,
+            "irregular": 13.08,
+            "seasonal": 0
+          },
+          "n": 32,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 48.24
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 21.16
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 16.8
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 7.08
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 3.5
+          },
+          {
+            "category": 6,
+            "label": "Bachelor's Degree",
+            "pct": 3.22
+          }
+        ],
+        "date": "08/2023",
+        "domain_source": "Incumbent"
+      }
+    },
+    "53-3032.00": {
+      "title": "Heavy and Tractor-Trailer Truck Drivers",
+      "used_by": [
+        "truck-driver-cdl"
+      ],
+      "riasec": {
+        "r": 7,
+        "i": 1.92,
+        "a": 1,
+        "s": 1.33,
+        "e": 1.3,
+        "c": 4.1
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 10635,
+          "task": "Follow appropriate safety procedures for transporting dangerous goods.",
+          "type": "Supplemental",
+          "importance": 4.66
+        },
+        {
+          "task_id": 10642,
+          "task": "Secure cargo for transport, using ropes, blocks, chain, binders, or covers.",
+          "type": "Supplemental",
+          "importance": 4.66
+        },
+        {
+          "task_id": 20693,
+          "task": "Check all load-related documentation for completeness and accuracy.",
+          "type": "Core",
+          "importance": 4.63
+        },
+        {
+          "task_id": 20692,
+          "task": "Inspect loads to ensure that cargo is secure.",
+          "type": "Core",
+          "importance": 4.62
+        },
+        {
+          "task_id": 10636,
+          "task": "Check vehicles to ensure that mechanical, safety, and emergency equipment is in good working order.",
+          "type": "Core",
+          "importance": 4.61
+        },
+        {
+          "task_id": 10638,
+          "task": "Obtain receipts or signatures for delivered goods and collect payment for services when required.",
+          "type": "Core",
+          "importance": 4.6
+        },
+        {
+          "task_id": 10651,
+          "task": "Crank trailer landing gear up or down to safely secure vehicles.",
+          "type": "Core",
+          "importance": 4.6
+        },
+        {
+          "task_id": 10637,
+          "task": "Maintain logs of working hours or of vehicle service or repair status, following applicable state and federal regulations.",
+          "type": "Core",
+          "importance": 4.57
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 4.76,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 23.54,
+            "every_day": 76.46
+          },
+          "n": 41,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 1.96,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 57.15,
+            "once_a_year_or_more": 18.33,
+            "once_a_month_or_more": 8.75,
+            "once_a_week_or_more": 3.13,
+            "every_day": 12.64
+          },
+          "n": 42,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 4.16,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 0,
+            "less_than_half_the_time": 10.84,
+            "about_half_the_time": 18.81,
+            "more_than_half_the_time": 13.99,
+            "continually_or_almost_continually": 56.36
+          },
+          "n": 41,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.76,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 4.53,
+            "40_hours": 15.3,
+            "more_than_40_hours": 80.17
+          },
+          "n": 42,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.63,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 37.86,
+            "irregular": 60.89,
+            "seasonal": 1.26
+          },
+          "n": 42,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2022",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 54.34
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 25.9
+          },
+          {
+            "category": 3,
+            "label": "Post-Secondary Certificate",
+            "pct": 18.51
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 1.24
+          }
+        ],
+        "date": "08/2022",
+        "domain_source": "Incumbent"
+      }
+    },
+    "53-3033.00": {
+      "title": "Light Truck Drivers",
+      "used_by": [
+        "delivery-driver"
+      ],
+      "riasec": {
+        "r": 6.88,
+        "i": 1.54,
+        "a": 1.02,
+        "s": 1.36,
+        "e": 2.1,
+        "c": 4.42
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 8615,
+          "task": "Obey traffic laws and follow established traffic and transportation procedures.",
+          "type": "Core",
+          "importance": 4.83
+        },
+        {
+          "task_id": 8617,
+          "task": "Report any mechanical problems encountered with vehicles.",
+          "type": "Core",
+          "importance": 4.79
+        },
+        {
+          "task_id": 8620,
+          "task": "Verify the contents of inventory loads against shipping papers.",
+          "type": "Core",
+          "importance": 4.76
+        },
+        {
+          "task_id": 8616,
+          "task": "Inspect and maintain vehicle supplies and equipment, such as gas, oil, water, tires, lights, or brakes, to ensure that vehicles are in proper working condition.",
+          "type": "Core",
+          "importance": 4.72
+        },
+        {
+          "task_id": 8623,
+          "task": "Read maps and follow written or verbal geographic directions.",
+          "type": "Core",
+          "importance": 4.7
+        },
+        {
+          "task_id": 8621,
+          "task": "Turn in receipts and money received from deliveries.",
+          "type": "Supplemental",
+          "importance": 4.67
+        },
+        {
+          "task_id": 8619,
+          "task": "Load and unload trucks, vans, or automobiles.",
+          "type": "Core",
+          "importance": 4.59
+        },
+        {
+          "task_id": 8618,
+          "task": "Present bills and receipts and collect payments for goods delivered or loaded.",
+          "type": "Core",
+          "importance": 4.5
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 4.15,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 18.64,
+            "once_a_year_or_more": 0.21,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 9.74,
+            "every_day": 71.41
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 2.43,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 58.88,
+            "once_a_year_or_more": 1.88,
+            "once_a_month_or_more": 4.17,
+            "once_a_week_or_more": 7.19,
+            "every_day": 27.87
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 3.56,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 8.84,
+            "less_than_half_the_time": 18.54,
+            "about_half_the_time": 3.03,
+            "more_than_half_the_time": 47.39,
+            "continually_or_almost_continually": 22.2
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.71,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0.67,
+            "40_hours": 27.75,
+            "more_than_40_hours": 71.58
+          },
+          "n": 28,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.29,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 75.43,
+            "irregular": 20.57,
+            "seasonal": 4
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2023",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 73.97
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 24.59
+          },
+          {
+            "category": 5,
+            "label": "Associate's Degree or other 2-year degree",
+            "pct": 1.17
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 0.27
+          }
+        ],
+        "date": "08/2023",
+        "domain_source": "Incumbent"
+      }
+    },
+    "53-7051.00": {
+      "title": "Industrial Truck and Tractor Operators",
+      "used_by": [
+        "warehouse-operations"
+      ],
+      "riasec": {
+        "r": 7,
+        "i": 1.78,
+        "a": 1,
+        "s": 1.11,
+        "e": 1.23,
+        "c": 3.71
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 3202,
+          "task": "Move levers or controls that operate lifting devices, such as forklifts, lift beams with swivel-hooks, hoists, or elevating platforms, to load, unload, transport, or stack material.",
+          "type": "Core",
+          "importance": 4.61
+        },
+        {
+          "task_id": 3201,
+          "task": "Move controls to drive gasoline- or electric-powered trucks, cars, or tractors and transport materials between loading, processing, and storage areas.",
+          "type": "Core",
+          "importance": 4.52
+        },
+        {
+          "task_id": 15266,
+          "task": "Manually or mechanically load or unload materials from pallets, skids, platforms, cars, lifting devices, or other transport vehicles.",
+          "type": "Core",
+          "importance": 4.51
+        },
+        {
+          "task_id": 3203,
+          "task": "Position lifting devices under, over, or around loaded pallets, skids, or boxes and secure material or products for transport to designated areas.",
+          "type": "Core",
+          "importance": 4.49
+        },
+        {
+          "task_id": 15265,
+          "task": "Inspect product load for accuracy and safely move it around the warehouse or facility to ensure timely and complete delivery.",
+          "type": "Core",
+          "importance": 4.34
+        },
+        {
+          "task_id": 3206,
+          "task": "Weigh materials or products and record weight or other production data on tags or labels.",
+          "type": "Supplemental",
+          "importance": 4.26
+        },
+        {
+          "task_id": 3205,
+          "task": "Perform routine maintenance on vehicles or auxiliary equipment, such as cleaning, lubricating, recharging batteries, fueling, or replacing liquefied-gas tank.",
+          "type": "Supplemental",
+          "importance": 4.11
+        },
+        {
+          "task_id": 3207,
+          "task": "Operate or tend automatic stacking, loading, packaging, or cutting machines.",
+          "type": "Supplemental",
+          "importance": 4.06
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 3.55,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 21.57,
+            "once_a_year_or_more": 18.34,
+            "once_a_month_or_more": 0,
+            "once_a_week_or_more": 3.48,
+            "every_day": 56.61
+          },
+          "n": 17,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 2.07,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 72.47,
+            "once_a_year_or_more": 0,
+            "once_a_month_or_more": 1.33,
+            "once_a_week_or_more": 0,
+            "every_day": 26.2
+          },
+          "n": 17,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 2.45,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 36.57,
+            "less_than_half_the_time": 15.87,
+            "about_half_the_time": 13.06,
+            "more_than_half_the_time": 34.5,
+            "continually_or_almost_continually": 0
+          },
+          "n": 17,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.74,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 0,
+            "40_hours": 25.77,
+            "more_than_40_hours": 74.23
+          },
+          "n": 17,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.41,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 59.36,
+            "irregular": 40.64,
+            "seasonal": 0
+          },
+          "n": 17,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2021",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 73.41
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 22.54
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 4.05
+          }
+        ],
+        "date": "08/2021",
+        "domain_source": "Incumbent"
+      }
+    },
+    "53-7062.00": {
+      "title": "Laborers and Freight, Stock, and Material Movers, Hand",
+      "used_by": [
+        "warehouse-operations"
+      ],
+      "riasec": {
+        "r": 6.04,
+        "i": 1.12,
+        "a": 1,
+        "s": 1.47,
+        "e": 2.04,
+        "c": 4.94
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "RC",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "02/2026",
+      "top_tasks": [
+        {
+          "task_id": 10788,
+          "task": "Install protective devices, such as bracing, padding, or strapping, to prevent shifting or damage to items being transported.",
+          "type": "Supplemental",
+          "importance": 4.52
+        },
+        {
+          "task_id": 10789,
+          "task": "Maintain equipment storage areas to ensure that inventory is protected.",
+          "type": "Core",
+          "importance": 4.48
+        },
+        {
+          "task_id": 10782,
+          "task": "Sort cargo before loading and unloading.",
+          "type": "Supplemental",
+          "importance": 4.26
+        },
+        {
+          "task_id": 10778,
+          "task": "Attach identifying tags to containers or mark them with identifying information.",
+          "type": "Supplemental",
+          "importance": 4.14
+        },
+        {
+          "task_id": 10779,
+          "task": "Read work orders or receive oral instructions to determine work assignments or material or equipment needs.",
+          "type": "Core",
+          "importance": 4.13
+        },
+        {
+          "task_id": 10781,
+          "task": "Move freight, stock, or other materials to and from storage or production areas, loading docks, delivery vehicles, ships, or containers, by hand or using trucks, tractors, or other equipment.",
+          "type": "Core",
+          "importance": 4.05
+        },
+        {
+          "task_id": 10780,
+          "task": "Record numbers of units handled or moved, using daily production sheets or work tickets.",
+          "type": "Supplemental",
+          "importance": 4.02
+        },
+        {
+          "task_id": 10790,
+          "task": "Attach slings, hooks, or other devices to lift cargo and guide loads.",
+          "type": "Supplemental",
+          "importance": 3.97
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 4.3,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 5.64,
+            "once_a_year_or_more": 12.07,
+            "once_a_month_or_more": 4.56,
+            "once_a_week_or_more": 2.17,
+            "every_day": 75.56
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 1.76,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 70.33,
+            "once_a_year_or_more": 7.18,
+            "once_a_month_or_more": 9.19,
+            "once_a_week_or_more": 2.68,
+            "every_day": 10.62
+          },
+          "n": 26,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 2.66,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 2.46,
+            "less_than_half_the_time": 68.68,
+            "about_half_the_time": 6.36,
+            "more_than_half_the_time": 5.49,
+            "continually_or_almost_continually": 17
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.57,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 5.68,
+            "40_hours": 32.03,
+            "more_than_40_hours": 62.29
+          },
+          "n": 27,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.22,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 80.07,
+            "irregular": 17.55,
+            "seasonal": 2.38
+          },
+          "n": 26,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2024",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": {
+        "element": "Required Level of Education",
+        "scale": "RL (percent of respondents by category)",
+        "distribution": [
+          {
+            "category": 2,
+            "label": "High School Diploma or the equivalent (such as a GED)",
+            "pct": 88.86
+          },
+          {
+            "category": 1,
+            "label": "Less than a High School Diploma",
+            "pct": 10.56
+          },
+          {
+            "category": 4,
+            "label": "Some College Courses",
+            "pct": 0.58
+          }
+        ],
+        "date": "08/2024",
+        "domain_source": "Incumbent"
+      }
+    },
+    "53-7065.00": {
+      "title": "Stockers and Order Fillers",
+      "used_by": [
+        "warehouse-operations"
+      ],
+      "riasec": {
+        "r": 4.79,
+        "i": 1,
+        "a": 1,
+        "s": 1.88,
+        "e": 3.29,
+        "c": 6.25
+      },
+      "riasec_date": "02/2026",
+      "riasec_domain_source": "Machine Learning/Expert",
+      "high_point_codes": "CRE",
+      "job_zone": 2,
+      "job_zone_name": "Job Zone 1-2: Very Little to Some Preparation Needed",
+      "job_zone_date": "08/2026",
+      "top_tasks": [
+        {
+          "task_id": 23885,
+          "task": "Take inventory or examine merchandise to identify items to be reordered or replenished.",
+          "type": "Core",
+          "importance": 4.23
+        },
+        {
+          "task_id": 23877,
+          "task": "Answer customers' questions about merchandise and advise customers on merchandise selection.",
+          "type": "Core",
+          "importance": 4.22
+        },
+        {
+          "task_id": 23878,
+          "task": "Receive and count stock items, and record data manually or on computer.",
+          "type": "Core",
+          "importance": 4.21
+        },
+        {
+          "task_id": 23880,
+          "task": "Stock shelves, racks, cases, bins, and tables with new or transferred merchandise.",
+          "type": "Core",
+          "importance": 4.03
+        },
+        {
+          "task_id": 23900,
+          "task": "Receive, unload, open, unpack, or issue sales floor merchandise.",
+          "type": "Core",
+          "importance": 4.03
+        },
+        {
+          "task_id": 23874,
+          "task": "Pack and unpack items to be stocked on shelves in stockrooms, warehouses, or storage yards.",
+          "type": "Core",
+          "importance": 4.02
+        },
+        {
+          "task_id": 23896,
+          "task": "Compute prices of items or groups of items.",
+          "type": "Supplemental",
+          "importance": 4.02
+        },
+        {
+          "task_id": 23899,
+          "task": "Operate equipment such as forklifts.",
+          "type": "Supplemental",
+          "importance": 3.98
+        }
+      ],
+      "work_context": {
+        "outdoors_exposed_to_weather": {
+          "element": "Outdoors, Exposed to All Weather Conditions",
+          "element_id": "4.C.2.a.1.c",
+          "mean": 1.99,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 49.76,
+            "once_a_year_or_more": 15.63,
+            "once_a_month_or_more": 24.95,
+            "once_a_week_or_more": 4.83,
+            "every_day": 4.84
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "indoors_environmentally_controlled": {
+          "element": "Indoors, Environmentally Controlled",
+          "element_id": "4.C.2.a.1.a",
+          "mean": 4.38,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 12.9,
+            "once_a_year_or_more": 0.54,
+            "once_a_month_or_more": 4.19,
+            "once_a_week_or_more": 0,
+            "every_day": 82.37
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "spend_time_sitting": {
+          "element": "Spend Time Sitting",
+          "element_id": "4.C.2.d.1.a",
+          "mean": 1.97,
+          "mean_scale": "CX 1 to 5",
+          "pct": {
+            "never": 30.31,
+            "less_than_half_the_time": 58.05,
+            "about_half_the_time": 2.86,
+            "more_than_half_the_time": 2.31,
+            "continually_or_almost_continually": 6.47
+          },
+          "n": 30,
+          "mean_low_precision": false,
+          "low_precision_categories": [
+            "never"
+          ],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "duration_of_typical_work_week": {
+          "element": "Duration of Typical Work Week",
+          "element_id": "4.C.3.d.8",
+          "mean": 2.06,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "less_than_40_hours": 29.08,
+            "40_hours": 35.4,
+            "more_than_40_hours": 35.52
+          },
+          "n": 29,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        },
+        "work_schedules": {
+          "element": "Work Schedules",
+          "element_id": "4.C.3.d.4",
+          "mean": 1.36,
+          "mean_scale": "CT 1 to 3",
+          "pct": {
+            "regular": 75.86,
+            "irregular": 12.31,
+            "seasonal": 11.84
+          },
+          "n": 31,
+          "mean_low_precision": false,
+          "low_precision_categories": [],
+          "date": "08/2026",
+          "domain_source": "Incumbent"
+        }
+      },
+      "education": null
+    }
+  }
+}

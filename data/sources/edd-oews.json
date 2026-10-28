@@ -1,0 +1,486 @@
+{
+  "dataset": "Occupational Employment and Wage Statistics (OEWS), Oxnard-Thousand Oaks-Ventura MSA (Ventura County)",
+  "publisher": "California Employment Development Department, Labor Market Information Division",
+  "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html",
+  "file_url": "https://labormarketinfo.edd.ca.gov/file/occup$/oeswages/CA-OEWS-Oxnard-Thousand%20Oaks-Ventura%20MSA-2026.xlsx",
+  "tool_url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+  "release": "OEWS Employment and Wages, 2026 1st Quarter (published June 2026): May 2025 employment estimates, wages updated to 2026 Q1",
+  "as_of": "2026-03-31",
+  "employment_period": "May 2025",
+  "accessed": "2026-10-27",
+  "pay_source_text": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment); entry pay is the 25th percentile",
+  "notes": "Source is EDD, not BLS: EDD surveys the same OEWS sample, then ages the wages to 2026 Q1 with the U.S. Employment Cost Index. EDD says these aged wages are not official BLS series. Employment, mean hourly, mean annual, 25th, median and 75th percentile hourly, and both relative standard errors come from the xlsx file. The xlsx has no annual percentile columns, so pct25_annual and median_annual come from the EDD Wages Data Search Tool (2026, 1st Qtr, Oxnard-Thousand Oaks-Ventura MSA, Total All Industries), cached in .cache/sources/edd/raw/wage-tool. The tool and the xlsx agree on every field both publish (checked by the build script). All wages are USD. Hourly values carry cents as published; annual values are whole dollars as published. RSE values are percents. Flags are copied from the source and never filled: (2) hourly wage not feasible because workers may not work full-time all year (annual only); (3) employment estimate could not be provided; (4) wage estimate could not be provided. A value like *115.00 marks a starred source value whose meaning the file does not state; no plan occupation has one. EDD rounds applicable wages up to the state minimum ($16.50 an hour, $34,320 a year as of 2025-01-01). No plan occupation has a 25th percentile at or below $16.50. The tool prints an asterisk after the title \"Market Research Analysts and Marketing Specialists*\" (13-1161) with no footnote; the xlsx title has none. OEWS covers wage and salary workers, not the self-employed.",
+  "rows": {
+    "00-0000": {
+      "title": "Total all occupations",
+      "plan_slugs": [],
+      "published": true,
+      "employment": 323890,
+      "employment_rse": null,
+      "mean_hourly": 35.29,
+      "mean_annual": 73421,
+      "mean_rse": 0.4,
+      "pct25_hourly": 19.35,
+      "pct25_annual": 40264,
+      "median_hourly": 25.81,
+      "median_annual": 53688,
+      "pct75_hourly": 40.41,
+      "flags": [
+        "N/A not_applicable (source prints N/A)"
+      ]
+    },
+    "53-3032": {
+      "title": "Heavy and Tractor-Trailer Truck Drivers",
+      "plan_slugs": [
+        "truck-driver-cdl"
+      ],
+      "published": true,
+      "employment": 3020,
+      "employment_rse": 3.3,
+      "mean_hourly": 29.09,
+      "mean_annual": 60506,
+      "mean_rse": 1.2,
+      "pct25_hourly": 23.18,
+      "pct25_annual": 48203,
+      "median_hourly": 29.04,
+      "median_annual": 60414,
+      "pct75_hourly": 33.32,
+      "flags": []
+    },
+    "53-3033": {
+      "title": "Light Truck Drivers",
+      "plan_slugs": [
+        "delivery-driver"
+      ],
+      "published": true,
+      "employment": 2230,
+      "employment_rse": 3.1,
+      "mean_hourly": 24.03,
+      "mean_annual": 50001,
+      "mean_rse": 1.2,
+      "pct25_hourly": 19.61,
+      "pct25_annual": 40784,
+      "median_hourly": 21.92,
+      "median_annual": 45597,
+      "pct75_hourly": 23.58,
+      "flags": []
+    },
+    "43-5021": {
+      "title": "Couriers and Messengers",
+      "plan_slugs": [
+        "delivery-driver"
+      ],
+      "published": true,
+      "employment": 170,
+      "employment_rse": 12.1,
+      "mean_hourly": 20.99,
+      "mean_annual": 43639,
+      "mean_rse": 1.2,
+      "pct25_hourly": 19,
+      "pct25_annual": 39513,
+      "median_hourly": 20.14,
+      "median_annual": 41878,
+      "pct75_hourly": 22.6,
+      "flags": []
+    },
+    "53-7065": {
+      "title": "Stockers and Order Fillers",
+      "plan_slugs": [
+        "warehouse-operations"
+      ],
+      "published": true,
+      "employment": 4640,
+      "employment_rse": 3.3,
+      "mean_hourly": 20.32,
+      "mean_annual": 42265,
+      "mean_rse": 0.6,
+      "pct25_hourly": 17.58,
+      "pct25_annual": 36563,
+      "median_hourly": 18.35,
+      "median_annual": 38168,
+      "pct75_hourly": 22.3,
+      "flags": []
+    },
+    "53-7062": {
+      "title": "Laborers and Freight, Stock, and Material Movers, Hand",
+      "plan_slugs": [
+        "warehouse-operations"
+      ],
+      "published": true,
+      "employment": 5600,
+      "employment_rse": 3,
+      "mean_hourly": 21.48,
+      "mean_annual": 44677,
+      "mean_rse": 0.5,
+      "pct25_hourly": 17.67,
+      "pct25_annual": 36757,
+      "median_hourly": 20.6,
+      "median_annual": 42838,
+      "pct75_hourly": 23.54,
+      "flags": []
+    },
+    "53-7051": {
+      "title": "Industrial Truck and Tractor Operators",
+      "plan_slugs": [
+        "warehouse-operations"
+      ],
+      "published": true,
+      "employment": 1200,
+      "employment_rse": 4.7,
+      "mean_hourly": 22.71,
+      "mean_annual": 47222,
+      "mean_rse": 0.6,
+      "pct25_hourly": 19.29,
+      "pct25_annual": 40140,
+      "median_hourly": 21.88,
+      "median_annual": 45515,
+      "pct75_hourly": 23.58,
+      "flags": []
+    },
+    "43-5032": {
+      "title": "Dispatchers, Except Police, Fire, and Ambulance",
+      "plan_slugs": [
+        "dispatcher"
+      ],
+      "published": true,
+      "employment": 500,
+      "employment_rse": 6.4,
+      "mean_hourly": 28.1,
+      "mean_annual": 58451,
+      "mean_rse": 2,
+      "pct25_hourly": 22.11,
+      "pct25_annual": 46003,
+      "median_hourly": 24.84,
+      "median_annual": 51685,
+      "pct75_hourly": 32.65,
+      "flags": []
+    },
+    "13-1081": {
+      "title": "Logisticians",
+      "plan_slugs": [
+        "logistics-coordinator"
+      ],
+      "published": true,
+      "employment": 1030,
+      "employment_rse": 3.2,
+      "mean_hourly": 52.69,
+      "mean_annual": 109588,
+      "mean_rse": 0.8,
+      "pct25_hourly": 38.19,
+      "pct25_annual": 79431,
+      "median_hourly": 52.96,
+      "median_annual": 110158,
+      "pct75_hourly": 61.86,
+      "flags": []
+    },
+    "43-4051": {
+      "title": "Customer Service Representatives",
+      "plan_slugs": [
+        "customer-support-specialist"
+      ],
+      "published": true,
+      "employment": 2860,
+      "employment_rse": 3.1,
+      "mean_hourly": 25.97,
+      "mean_annual": 54019,
+      "mean_rse": 0.8,
+      "pct25_hourly": 21.62,
+      "pct25_annual": 44969,
+      "median_hourly": 24.21,
+      "median_annual": 50354,
+      "pct75_hourly": 29.79,
+      "flags": []
+    },
+    "41-4012": {
+      "title": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "plan_slugs": [
+        "sales-representative",
+        "account-manager"
+      ],
+      "published": true,
+      "employment": 2630,
+      "employment_rse": 2.9,
+      "mean_hourly": 42.33,
+      "mean_annual": 88045,
+      "mean_rse": 1.4,
+      "pct25_hourly": 28.35,
+      "pct25_annual": 58962,
+      "median_hourly": 37.5,
+      "median_annual": 78004,
+      "pct75_hourly": 50.44,
+      "flags": []
+    },
+    "11-2022": {
+      "title": "Sales Managers",
+      "plan_slugs": [
+        "account-manager"
+      ],
+      "published": true,
+      "employment": 2050,
+      "employment_rse": 4,
+      "mean_hourly": 65.35,
+      "mean_annual": 135913,
+      "mean_rse": 2.4,
+      "pct25_hourly": 36.6,
+      "pct25_annual": 76136,
+      "median_hourly": 52.66,
+      "median_annual": 109527,
+      "pct75_hourly": 82.75,
+      "flags": []
+    },
+    "13-1161": {
+      "title": "Market Research Analysts and Marketing Specialists",
+      "plan_slugs": [
+        "digital-marketing-specialist"
+      ],
+      "published": true,
+      "employment": 1570,
+      "employment_rse": 3.2,
+      "mean_hourly": 45.02,
+      "mean_annual": 93645,
+      "mean_rse": 2.7,
+      "pct25_hourly": 30.51,
+      "pct25_annual": 63457,
+      "median_hourly": 39.16,
+      "median_annual": 81444,
+      "pct75_hourly": 53.65,
+      "flags": []
+    },
+    "13-1071": {
+      "title": "Human Resources Specialists",
+      "plan_slugs": [
+        "recruiter"
+      ],
+      "published": true,
+      "employment": 1710,
+      "employment_rse": 2.5,
+      "mean_hourly": 44.28,
+      "mean_annual": 92089,
+      "mean_rse": 1.5,
+      "pct25_hourly": 31.62,
+      "pct25_annual": 65765,
+      "median_hourly": 39.38,
+      "median_annual": 81912,
+      "pct75_hourly": 52.74,
+      "flags": []
+    },
+    "13-2011": {
+      "title": "Accountants and Auditors",
+      "plan_slugs": [
+        "accountant"
+      ],
+      "published": true,
+      "employment": 2530,
+      "employment_rse": 3.6,
+      "mean_hourly": 47.51,
+      "mean_annual": 98821,
+      "mean_rse": 1.8,
+      "pct25_hourly": 35.96,
+      "pct25_annual": 74794,
+      "median_hourly": 44.17,
+      "median_annual": 91856,
+      "pct75_hourly": 56.43,
+      "flags": []
+    },
+    "15-1252": {
+      "title": "Software Developers",
+      "plan_slugs": [
+        "software-developer"
+      ],
+      "published": true,
+      "employment": 2170,
+      "employment_rse": 5.3,
+      "mean_hourly": 86,
+      "mean_annual": 178891,
+      "mean_rse": 1.3,
+      "pct25_hourly": 62.85,
+      "pct25_annual": 130730,
+      "median_hourly": 78.8,
+      "median_annual": 163893,
+      "pct75_hourly": 85.66,
+      "flags": []
+    },
+    "15-2051": {
+      "title": "Data Scientists",
+      "plan_slugs": [
+        "data-analyst"
+      ],
+      "published": true,
+      "employment": 460,
+      "employment_rse": 6.5,
+      "mean_hourly": 68.52,
+      "mean_annual": 142511,
+      "mean_rse": 2,
+      "pct25_hourly": 46.76,
+      "pct25_annual": 97269,
+      "median_hourly": 62.45,
+      "median_annual": 129897,
+      "pct75_hourly": 77.18,
+      "flags": []
+    },
+    "15-1255": {
+      "title": null,
+      "plan_slugs": [
+        "product-designer"
+      ],
+      "published": false,
+      "employment": null,
+      "employment_rse": null,
+      "mean_hourly": null,
+      "mean_annual": null,
+      "mean_rse": null,
+      "pct25_hourly": null,
+      "pct25_annual": null,
+      "median_hourly": null,
+      "median_annual": null,
+      "pct75_hourly": null,
+      "flags": [
+        "not_published_in_release"
+      ],
+      "note": "Not in the 2026 1st Quarter Oxnard-Thousand Oaks-Ventura MSA file or the EDD Wages Data Search Tool for 2026.",
+      "prior_release": {
+        "release": "OEWS 2025 1st Quarter (May 2024 employment, wages updated to 2025 Q1)",
+        "as_of": "2025-03-31",
+        "title": "Web and Digital Interface Designers",
+        "employment": 250,
+        "mean_hourly": 62.69,
+        "mean_annual": 130390,
+        "pct25_hourly": 34.49,
+        "pct25_annual": 71738,
+        "median_hourly": 51.16,
+        "median_annual": 106426,
+        "mean_rse": 8.1,
+        "url": "https://labormarketinfo.edd.ca.gov/file/occup$/oeswages/CA-OEWS-Oxnard-Thousand%20Oaks-Ventura%20MSA-2025.xlsx",
+        "note": "Older release; the 2026 release does not publish this occupation for the MSA. Use only with the older as_of date."
+      }
+    },
+    "29-1141": {
+      "title": "Registered Nurses",
+      "plan_slugs": [
+        "registered-nurse"
+      ],
+      "published": true,
+      "employment": 5710,
+      "employment_rse": 2.1,
+      "mean_hourly": 66.08,
+      "mean_annual": 137453,
+      "mean_rse": 0.7,
+      "pct25_hourly": 52.81,
+      "pct25_annual": 109831,
+      "median_hourly": 64.83,
+      "median_annual": 134832,
+      "pct75_hourly": 80.34,
+      "flags": []
+    },
+    "31-9092": {
+      "title": "Medical Assistants",
+      "plan_slugs": [
+        "medical-assistant"
+      ],
+      "published": true,
+      "employment": 2020,
+      "employment_rse": 11.4,
+      "mean_hourly": 26.88,
+      "mean_annual": 55911,
+      "mean_rse": 1.2,
+      "pct25_hourly": 23.43,
+      "pct25_annual": 48724,
+      "median_hourly": 24.98,
+      "median_annual": 51964,
+      "pct75_hourly": 29.55,
+      "flags": []
+    },
+    "47-2111": {
+      "title": "Electricians",
+      "plan_slugs": [
+        "electrician"
+      ],
+      "published": true,
+      "employment": 1160,
+      "employment_rse": 9.1,
+      "mean_hourly": 38.39,
+      "mean_annual": 79846,
+      "mean_rse": 3.6,
+      "pct25_hourly": 28.97,
+      "pct25_annual": 60259,
+      "median_hourly": 32.01,
+      "median_annual": 66597,
+      "pct75_hourly": 42.17,
+      "flags": []
+    },
+    "51-4041": {
+      "title": "Machinists",
+      "plan_slugs": [
+        "cnc-machinist"
+      ],
+      "published": true,
+      "employment": 540,
+      "employment_rse": 5.6,
+      "mean_hourly": 29.12,
+      "mean_annual": 60561,
+      "mean_rse": 1.1,
+      "pct25_hourly": 23.34,
+      "pct25_annual": 48543,
+      "median_hourly": 27.8,
+      "median_annual": 57820,
+      "pct75_hourly": 36.45,
+      "flags": []
+    },
+    "51-9161": {
+      "title": "Computer Numerically Controlled Tool Operators",
+      "plan_slugs": [
+        "cnc-machinist"
+      ],
+      "published": true,
+      "employment": 620,
+      "employment_rse": 6.8,
+      "mean_hourly": 27.76,
+      "mean_annual": 57748,
+      "mean_rse": 1.7,
+      "pct25_hourly": 23.47,
+      "pct25_annual": 48829,
+      "median_hourly": 28.19,
+      "median_annual": 58618,
+      "pct75_hourly": 31.03,
+      "flags": []
+    },
+    "19-4021": {
+      "title": "Biological Technicians",
+      "plan_slugs": [
+        "biotech-lab-technician"
+      ],
+      "published": true,
+      "employment": 80,
+      "employment_rse": 19.9,
+      "mean_hourly": 30.59,
+      "mean_annual": 63633,
+      "mean_rse": 5.7,
+      "pct25_hourly": 23.1,
+      "pct25_annual": 48038,
+      "median_hourly": 28.78,
+      "median_annual": 59870,
+      "pct75_hourly": 36.73,
+      "flags": []
+    },
+    "25-2021": {
+      "title": "Elementary School Teachers, Except Special Education",
+      "plan_slugs": [
+        "elementary-teacher"
+      ],
+      "published": true,
+      "employment": 3060,
+      "employment_rse": 10.3,
+      "mean_hourly": null,
+      "mean_annual": 95377,
+      "mean_rse": 3.9,
+      "pct25_hourly": null,
+      "pct25_annual": 68094,
+      "median_hourly": null,
+      "median_annual": 102203,
+      "pct75_hourly": null,
+      "flags": [
+        "(2) hourly_not_feasible"
+      ]
+    }
+  }
+}

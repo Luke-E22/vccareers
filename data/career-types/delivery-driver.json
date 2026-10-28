@@ -1,0 +1,108 @@
+{
+  "slug": "delivery-driver",
+  "title": "Delivery and courier driver",
+  "industry": "transportation-logistics",
+  "summary": "Drive a van or small truck to pick up and drop off packages and supplies. You can start with a high school diploma and a regular license.",
+  "description": "Delivery drivers and couriers pick up goods and bring them to homes, stores, offices and job sites. They load the vehicle, check that the items match the paperwork, follow a route and collect a signature or payment at each stop. Some couriers carry medical records, lab samples and medicine between clinics and hospitals.\n\nMost of the day is spent driving and getting in and out of the vehicle, outside in all kinds of weather. Most drivers work a regular schedule.\n\nYou can start with a high school diploma and a regular California driver's license. Light trucks and vans weigh less than the limit that calls for a commercial license. A commercial license later lets you move up to bigger trucks. In Ventura County, heavy truck drivers earn a higher median wage than light truck drivers.",
+  "day_in_life": [
+    "Load boxes and supplies into a van or pickup in the order of your stops",
+    "Check each item against the delivery list before you head out",
+    "Follow a map to each stop and find the right door or loading dock",
+    "Collect a signature or payment at drop-off and report any problems with the vehicle"
+  ],
+  "skills": [
+    "Driving carefully and obeying traffic laws",
+    "Finding addresses and following directions",
+    "Lifting, loading and unloading safely",
+    "Keeping track of items, receipts and paperwork",
+    "Being polite and clear with customers"
+  ],
+  "onet_codes": ["53-3033.00", "43-5021.00"],
+  "riasec": { "r": 5.68, "i": 1.31, "a": 1.01, "s": 2.16, "e": 2.48, "c": 4.75 },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 53-3033.00 and 43-5021.00",
+  "education_level": "high_school",
+  "training_years_min": 0,
+  "training_years_max": 0.1,
+  "paid_training": false,
+  "setting": "field",
+  "schedule": "regular",
+  "median_pay_annual": 45597,
+  "entry_pay_annual": 40784,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 53-3033 Light Truck Drivers (first code; 43-5021 couriers and messengers: median $41,878, 25th percentile $39,513); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 306,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 53-3033 Light Truck Drivers (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033, SOC 53-3033 Light Truck Drivers (first code): +11.72% growth vs +5.96% for all jobs (meets); 306 openings a year (3,060 over 10 years, meets the 50 minimum). Other code: 43-5021 Couriers and Messengers +7.69%, 74 openings a year (also meets).",
+  "related_slugs": ["truck-driver-cdl", "warehouse-operations", "dispatcher", "customer-support-specialist"],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Finish high school, or earn a free diploma at Ventura Adult and Career Education",
+      "body": "Most delivery jobs ask for a high school diploma. VACE offers day, evening and hybrid diploma classes, and you can enroll any time during the school year.",
+      "duration_text": null,
+      "cost_text": "Free",
+      "institution": "ventura-adult-and-career-education",
+      "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency",
+      "source_url": null
+    },
+    {
+      "position": 2,
+      "title": "Get a California Class C driver's license at the DMV",
+      "body": "You do not need a commercial license for a van or light truck under 26,001 pounds. If you are under 18 you start with a provisional permit, and federal child labor rules mostly keep 16- and 17-year-olds from driving for work.",
+      "duration_text": "Under 18: hold a provisional permit at least 6 months before the drive test",
+      "cost_text": "$46 DMV application fee for an original Class C license",
+      "institution": null,
+      "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/driver-licenses-dl/",
+      "source_url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/"
+    },
+    {
+      "position": 3,
+      "title": "Train for a Class B or Class A license at Sergio School of Trucking",
+      "body": "A commercial license lets you drive trucks of 26,001 pounds or more. The school is on the federal Training Provider Registry, which new CDL drivers must train through.",
+      "duration_text": "3 to 5 weeks, the school's home page says (checked October 28, 2026)",
+      "cost_text": "The school's home page advertises Class A training for $1,900 (checked October 28, 2026) and shows no Class B price; DMV fees are extra",
+      "institution": "sergio-school-of-trucking",
+      "url": "https://www.sergioschooloftrucking.com/programs/",
+      "source_url": "https://www.sergioschooloftrucking.com/"
+    },
+    {
+      "position": 4,
+      "title": "Take the Logistics certificate at Oxnard College to move toward dispatch or planning",
+      "body": "The certificate covers supply chains, transportation systems and imports and exports. Oxnard College built the program with the Navy and the Port of Hueneme.",
+      "duration_text": "18 units; the catalog plan fits it in one semester",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/logistics",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    { "field": "riasec, onet_codes", "label": "O*NET 31.0 Database, Career Interest Types (OI), unweighted mean of 53-3033.00 and 43-5021.00 (data/sources/onet.json career_type_map)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, day_in_life, skills", "label": "O*NET 31.0 Task Ratings for 53-3033.00 (obey traffic laws, report vehicle problems, check loads against shipping papers, read maps, load and unload, collect payment) and 43-5021.00 (deliver medical records, lab specimens and medicine; obtain signatures; record deliveries), summarized in our words", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, pathway_steps[2]", "label": "O*NET 31.0 Occupation Data: 53-3033.00 Light Truck Drivers drive a truck or van with a capacity of less than 26,001 pounds GVW; 53-3032.00 heavy trucks are at least 26,001 pounds and require a CDL", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "setting", "label": "O*NET 31.0 Work Context: Outdoors, Exposed to All Weather Conditions 71.41% every day (53-3033.00) and 51.32% every day (43-5021.00, low precision); Spend Time Sitting 47.39% more than half the time (53-3033.00). Judged field.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "schedule", "label": "O*NET 31.0 Work Context, Work Schedules: 75.43% regular (53-3033.00), 90.56% regular (43-5021.00). Judged regular.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "median_pay_annual, entry_pay_annual, description", "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA: 53-3033 median $45,597, 25th percentile $40,784; 43-5021 median $41,878, 25th percentile $39,513; 53-3032 heavy truck median $60,414 (data/sources/edd-oews.json)", "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html", "accessed": "2026-10-27" },
+    { "field": "openings_annual, in_demand, education_level, paid_training", "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County: 53-3033 3,060 total openings, +11.72%, High school diploma, Short-term on-the-job training; 43-5021 740 total openings, +7.69% (data/sources/edd-projections.json, first-code rule)", "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html", "accessed": "2026-10-27" },
+    { "field": "training_years_min, training_years_max", "label": "0 = no training required beyond high school and a Class C license (EDD: high school diploma, no work experience). 0.1 = up to 1 month of short-term on-the-job training (BLS defines short-term as 1 month or less), rounded to one decimal.", "url": "https://www.bls.gov/emp/documentation/education/tech.htm", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1]", "label": "Ventura Adult and Career Education, High School Diploma and Equivalency: diploma for free, day and evening classes, hybrid options, enroll any time, 160 credits", "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "California DMV, Driver's Licenses: under 18, hold a provisional instruction permit at least six months and be 16 to 18 to take the drive test (page modified 2026-08-07)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/driver-licenses-dl/", "accessed": "2026-10-27" },
+    { "field": "description, pathway_steps[2].body", "label": "California DMV, Commercial Driver's Licenses: a CDL is needed to drive a commercial motor vehicle, which includes a single vehicle with a gross vehicle weight rating of 26,001 pounds or more (page modified 2026-08-07)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2].cost_text", "label": "California DMV licensing fees: Class C application, original, $46 (page modified 2026-08-07)", "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2].body", "label": "U.S. Department of Labor Fact Sheet #43 (revised December 2016): Hazardous Occupations Order 2 bans 16- and 17-year-olds from operating motor vehicles on public roads, with narrow daylight exceptions for 17-year-olds", "url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3].duration_text, pathway_steps[3].cost_text", "label": "Sergio School of Trucking home page, checked 2026-10-28: 'CLASS A FOR ONLY $1,900' and 'Complete training in 3-5 weeks' (no Class B price shown; elsewhere the same page says the CDL program can take as little as four weeks). Its newest catalog, for 01/01/2025 - 12/31/2025 and still the latest on its Annual Reports page, listed 168 hours over 6-8 weeks and $4,925 for Class A; those expired figures are no longer used.", "url": "https://www.sergioschooloftrucking.com/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[3]", "label": "FMCSA Training Provider Registry public search: Sergio School of Trucking, inc., Simi Valley, listed for Class A and Class B theory and behind-the-wheel training; California DMV says Entry Level Driver Training from a registered provider is required for an original Class A or B CDL", "url": "https://tpr.fmcsa.dot.gov/Search", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4]", "label": "Oxnard College Logistics program page and VCCCD 2026-2027 catalog: Logistics, Certificate of Achievement, 18 units, plan of study in one fall semester; created with the Navy and the Port of Hueneme", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4].cost_text", "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)", "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees", "accessed": "2026-10-27" }
+  ],
+  "confirm": [
+    "[CONFIRM: delivery-driver averages O*NET 53-3033.00 (Light Truck Drivers) and 43-5021.00 (Couriers and Messengers) for riasec. Curri-style drivers in their own pickup or van may be 53-3033.00 alone.]",
+    "[CONFIRM: Pay, openings, in_demand and education use the first code, 53-3033 Light Truck Drivers, under the multi_soc rule in data/sources/edd-projections.json. Luke OK with the first-code rule?]",
+    "[CONFIRM: OEWS pay covers wage and salary workers only, not the self-employed. If Curri and similar apps use independent contractor drivers, the page should say the pay shown does not describe them.]",
+    "[CONFIRM: Sergio School of Trucking's home page advertises Class A training for $1,900 in 3 to 5 weeks, but its newest catalog (for 2025, now expired) listed $4,925 and 6 to 8 weeks. The pathway step quotes the home page. Ask the school for its 2026 catalog and what the $1,900 covers.]"
+  ]
+}

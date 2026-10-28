@@ -1,0 +1,106 @@
+{
+  "slug": "warehouse-operations",
+  "title": "Warehouse operations",
+  "industry": "transportation-logistics",
+  "summary": "Receive, store, pick and ship the goods that move through warehouses. You can start after high school and learn the basics on the job in a month or less.",
+  "description": "Warehouse workers keep goods moving. They unload trucks, count and check what arrived, put items on shelves and racks, pick and pack orders, and load them back onto trucks. Some drive forklifts to lift and move pallets.\n\nYou spend most of the day on your feet, moving around a large building, its loading docks and sometimes the yard outside. Most jobs have a set schedule, though some get busier at certain times of year.\n\nYou can start with a high school diploma, and most training happens on the job. You must be 18 to drive a forklift for work, and your employer has to train and test you first. Later, a logistics certificate can help you move toward planning and coordinating shipments.",
+  "day_in_life": [
+    "Unload a truck and count the boxes against the packing list",
+    "Scan items and put them on the right shelf or rack",
+    "Pick and pack orders so they ship on time",
+    "Strap and label loads so they do not shift on the truck",
+    "Drive a forklift to move pallets, once you are 18 and trained"
+  ],
+  "skills": [
+    "Counting and keeping accurate records",
+    "Lifting and moving heavy items safely",
+    "Running a forklift and other lifting equipment",
+    "Using a scanner or computer to track stock",
+    "Following safety rules"
+  ],
+  "onet_codes": ["53-7065.00", "53-7062.00", "53-7051.00"],
+  "riasec": { "r": 5.94, "i": 1.3, "a": 1, "s": 1.49, "e": 2.19, "c": 4.97 },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 53-7065.00 and 53-7062.00 and 53-7051.00",
+  "education_level": "high_school",
+  "training_years_min": 0,
+  "training_years_max": 0.1,
+  "paid_training": false,
+  "setting": "mixed",
+  "schedule": "regular",
+  "median_pay_annual": 38168,
+  "entry_pay_annual": 36563,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 53-7065 Stockers and Order Fillers (first code; 53-7062 hand material movers: median $42,838, 25th percentile $36,757; 53-7051 industrial truck operators: median $45,515, 25th percentile $40,140); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 874,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 53-7065 Stockers and Order Fillers (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033, SOC 53-7065 Stockers and Order Fillers (first code): +14.14% growth vs +5.96% for all jobs (meets); 874 openings a year (8,740 over 10 years, meets the 50 minimum). Other codes: 53-7062 Laborers and Freight, Stock, and Material Movers, Hand +2.94%, 729 openings a year (below on growth); 53-7051 Industrial Truck and Tractor Operators +1.95%, 154 openings a year (below on growth).",
+  "related_slugs": ["delivery-driver", "truck-driver-cdl", "logistics-coordinator", "dispatcher"],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Finish high school, or earn a free diploma at Ventura Adult and Career Education",
+      "body": "Most warehouse jobs ask for a high school diploma. VACE offers day, evening and hybrid diploma classes, and you can enroll any time during the school year.",
+      "duration_text": null,
+      "cost_text": "Free",
+      "institution": "ventura-adult-and-career-education",
+      "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency",
+      "source_url": null
+    },
+    {
+      "position": 2,
+      "title": "Ask about no-cost job training at America's Job Center of California in Oxnard or Simi Valley",
+      "body": "The county's job centers help with resumes, interviews and job listings, and offer on-the-job training and skill certifications at no cost. If you qualify, staff can help you pick a program on the state's approved training list and pay for it with federal job training funds.",
+      "duration_text": null,
+      "cost_text": "No cost to job seekers",
+      "institution": null,
+      "url": "https://workforce.venturacounty.gov/job-seekers/employment-services/",
+      "source_url": "https://workforce.venturacounty.gov/resources/eligible-training-provider-list/"
+    },
+    {
+      "position": 3,
+      "title": "Get forklift training from your employer, as Cal/OSHA requires",
+      "body": "California rules say your employer must train you and test your driving before you run a forklift on your own, and check you again at least every three years. Federal child labor rules bar workers under 18 from running forklifts.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.dir.ca.gov/title8/3668.html",
+      "source_url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture"
+    },
+    {
+      "position": 4,
+      "title": "Take the Logistics certificate at Oxnard College to move toward planning roles",
+      "body": "The first course covers inventory and warehouse management, and later ones cover supply chains and transportation. Oxnard College built the program with the Navy and the Port of Hueneme.",
+      "duration_text": "18 units; the catalog plan fits it in one semester",
+      "cost_text": "$46 per unit enrollment fee for California residents; the California College Promise Grant waives it for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/logistics",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/logistics-coa/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    { "field": "riasec, onet_codes", "label": "O*NET 31.0 Database, Career Interest Types (OI), unweighted mean of 53-7065.00, 53-7062.00 and 53-7051.00 (data/sources/onet.json career_type_map)", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "description, day_in_life, skills", "label": "O*NET 31.0 Task Ratings for 53-7065.00 (take inventory, receive and count stock and record it on computer, stock shelves, pack and unpack, operate forklifts), 53-7062.00 (brace and strap loads, sort cargo, tag containers, move freight to and from docks) and 53-7051.00 (run forklifts and lifting devices, inspect loads, weigh and record), summarized in our words", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "setting", "label": "O*NET 31.0 Work Context: Indoors, Environmentally Controlled 82.37% every day for 53-7065.00, while Outdoors, Exposed to All Weather Conditions is 75.56% every day for 53-7062.00 and 56.61% for 53-7051.00; Spend Time Sitting 58.05% less than half the time (53-7065.00). Judged mixed: on your feet indoors and on docks and yards.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "schedule", "label": "O*NET 31.0 Work Context, Work Schedules: regular 75.86% (53-7065.00, seasonal 11.84%), 80.07% (53-7062.00), 59.36% (53-7051.00, irregular 40.64%). Judged regular.", "url": "https://www.onetcenter.org/database.html", "accessed": "2026-10-27" },
+    { "field": "median_pay_annual, entry_pay_annual", "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA: 53-7065 median $38,168, 25th percentile $36,563; 53-7062 median $42,838, 25th $36,757; 53-7051 median $45,515, 25th $40,140 (data/sources/edd-oews.json)", "url": "https://labormarketinfo.edd.ca.gov/data/oes-employment-and-wages.html", "accessed": "2026-10-27" },
+    { "field": "openings_annual, in_demand, education_level, paid_training", "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County: 53-7065 8,740 total openings, +14.14%, High school diploma, Short-term on-the-job training; 53-7062 7,290 openings, +2.94%; 53-7051 1,540 openings, +1.95% (data/sources/edd-projections.json, first-code rule)", "url": "https://labormarketinfo.edd.ca.gov/data/employment-projections.html", "accessed": "2026-10-27" },
+    { "field": "training_years_min, training_years_max, summary", "label": "0 = no training required beyond high school (EDD: high school diploma for 53-7065, no work experience). 0.1 = up to 1 month of short-term on-the-job training for all three codes (BLS defines short-term as 1 month or less), rounded to one decimal.", "url": "https://www.bls.gov/emp/documentation/education/tech.htm", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[1]", "label": "Ventura Adult and Career Education, High School Diploma and Equivalency: diploma for free, day and evening classes, hybrid options, enroll any time, 160 credits", "url": "https://www.adultedventura.edu/programs/hs-diplomacy-and-equivalency", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[2]", "label": "Workforce Development Board of Ventura County, Employment Services: services at no cost regardless of income or background, including help with resumes and interviewing, job listings, on-the-job training and skill certifications, online training and career workshops; America's Job Center of California locations at 2901 N. Ventura Road, Oxnard and 2900 N. Madera Road, Simi Valley, open Monday to Friday", "url": "https://workforce.venturacounty.gov/job-seekers/employment-services/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[2].body", "label": "Workforce Development Board of Ventura County, Eligible Training Provider List: a statewide list of programs qualified to receive WIOA worker training funds; with America's Job Center of California staff, participants found eligible for training assistance choose ETPL programs", "url": "https://workforce.venturacounty.gov/resources/eligible-training-provider-list/", "accessed": "2026-10-28" },
+    { "field": "pathway_steps[3]", "label": "California Code of Regulations, Title 8, Section 3668, Powered Industrial Truck Operator Training: employer must train and evaluate each operator before they operate alone, evaluate at least once every three years, and certify the training", "url": "https://www.dir.ca.gov/title8/3668.html", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[3], description", "label": "U.S. Department of Labor Fact Sheet #43 (revised December 2016): Hazardous Occupations Order 7 bans 16- and 17-year-olds from operating most power-driven hoisting apparatus such as forklifts", "url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4]", "label": "VCCCD 2026-2027 catalog: LOGI R100 Introduction to Logistics covers order, demand, inventory and warehouse management; Logistics, Certificate of Achievement, 18 units, plan of study in one fall semester. Oxnard College program page: created with the Navy and the Port of Hueneme.", "url": "https://catalog.vcccd.edu/oxnard/programs-courses/logistics/", "accessed": "2026-10-27" },
+    { "field": "pathway_steps[4].cost_text", "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)", "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees", "accessed": "2026-10-27" }
+  ],
+  "confirm": [
+    "[CONFIRM: Pay, openings and in_demand use the first code, 53-7065 Stockers and Order Fillers, under the multi_soc rule. That makes the type in demand and puts median pay at $38,168, though hand material movers (53-7062) and forklift operators (53-7051) are not in demand and earn more. Keep the first-code rule here?]",
+    "[CONFIRM: No public forklift class turned up at the VCCCD colleges or the five adult schools in institutions.json, and the workforce board's pages do not name a forklift course, so step 3 points to employer training under Cal/OSHA rules. Is there a local forklift course to add?]",
+    "[CONFIRM: Step 2 names America's Job Center of California (run with the Workforce Development Board of Ventura County) with institution null, because institutions.json has no type for a public job center. Add a type, or keep it as a step without an institution?]",
+    "[CONFIRM: setting is mixed because one code is mostly indoors (stockers) and two are mostly outdoors every day (hand movers, forklift operators). OK?]"
+  ]
+}
