@@ -29,6 +29,8 @@ const schema = z.object({
   ADMIN_NOTIFY_EMAIL: z.string().email().optional(),
   ADMIN_EMAILS: z.string().optional(),
   FEATURED_IN_SCHOOL_SESSIONS: boolish,
+  NEWSLETTER_SECRET: z.string().min(16).optional(),
+  CRON_SECRET: z.string().min(16).optional(),
 });
 
 function blankToUndefined(source: Record<string, string | undefined>) {
@@ -55,6 +57,8 @@ export const env = schema.parse(
     ADMIN_NOTIFY_EMAIL: process.env.ADMIN_NOTIFY_EMAIL,
     ADMIN_EMAILS: process.env.ADMIN_EMAILS,
     FEATURED_IN_SCHOOL_SESSIONS: process.env.FEATURED_IN_SCHOOL_SESSIONS,
+    NEWSLETTER_SECRET: process.env.NEWSLETTER_SECRET,
+    CRON_SECRET: process.env.CRON_SECRET,
   }),
 );
 
