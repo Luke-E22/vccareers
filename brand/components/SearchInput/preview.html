@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=260 subtitle="Explorer search bar plus a standard field in default and error states" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+<style>body{margin:0}.wrap{max-width:640px;padding:24px;display:flex;flex-direction:column;gap:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}</style></head>
+<body class="vcc-root">
+<div class="wrap">
+  <label class="vcc-search" aria-label="Search careers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" placeholder="Search 120 careers, like nurse, welder, or UX designer">
+    <button class="vcc-btn vcc-btn--primary vcc-btn--sm" type="button">Search</button>
+  </label>
+  <div class="two">
+    <div class="vcc-field"><label class="vcc-field__label" for="e1">Email</label><input class="vcc-field__input" id="e1" type="email" placeholder="you@school.edu"></div>
+    <div class="vcc-field vcc-field--invalid"><label class="vcc-field__label" for="e2">ZIP code</label><input class="vcc-field__input" id="e2" value="9300" aria-invalid="true" aria-describedby="e2err"><span class="vcc-field__error" id="e2err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Enter a 5-digit ZIP code</span></div>
+  </div>
+</div>
+</body></html>

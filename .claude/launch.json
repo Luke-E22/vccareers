@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vccareer-dev",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "PATH=\"$HOME/.local/node/bin:$PATH\" npm run dev"],
+      "port": 3400
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "../styles/vcc-components.css" layer(components);
+
+/*
+ * VC Careers design tokens (SPEC section 4, brand/tokens.json).
+ * This file is the only place hex values may appear (scripts/check-raw-colors.mjs).
+ * Light ships; the dark block is kept so a theme toggle can be added later.
+ */
+:root,
+[data-theme="light"] {
+  --surface: #ffffff; --surface-warm: #fff7ed; --surface-raised: #ffffff; --surface-ink: #0b1c3f;
+  --ink: #0b1c3f; --ink-muted: #4b5670; --ink-on-dark: #f6f3ec; --ink-muted-on-dark: #b9c2d6;
+  --line: #d9dde8; --line-strong: #0b1c3f;
+  --brand: #2454f0; --brand-deep: #1a3fc2; --brand-tint: #e5ebff; --on-brand: #ffffff;
+  --accent: #f55f1f; --accent-deep: #ad3d0c; --accent-tint: #ffeadf; --on-accent: #0b1c3f;
+  --highlight: #ffd54a; --highlight-tint: #fff3c4; --on-highlight: #0b1c3f;
+  --success: #0b6b53; --success-tint: #d6f3e8; --danger: #b92f23; --danger-tint: #ffe8e5;
+  --focus: #2454f0; --focus-on-dark: #ffd54a; --link: #1a3fc2; --overlay: #0b1c3f99;
+  --shadow-sm: 0 1px 2px #0b1c3f14; --shadow-md: 0 12px 32px #0b1c3f1f; --shadow-pop: 4px 4px 0 #0b1c3f;
+}
+[data-theme="dark"] {
+  --surface: #0b1529; --surface-warm: #121f38; --surface-raised: #172543; --surface-ink: #060d1c;
+  --ink: #f6f3ec; --ink-muted: #b9c2d6; --ink-on-dark: #f6f3ec; --ink-muted-on-dark: #b9c2d6;
+  --line: #2b3a5c; --line-strong: #f6f3ec;
+  --brand: #7a98ff; --brand-deep: #a3b8ff; --brand-tint: #1b2c5e; --on-brand: #0b1529;
+  --accent: #ff8a57; --accent-deep: #ffa985; --accent-tint: #3a2318; --on-accent: #0b1529;
+  --highlight: #ffd54a; --highlight-tint: #3d3414; --on-highlight: #0b1529;
+  --success: #4fd3a8; --success-tint: #123a30; --danger: #ff8a80; --danger-tint: #4a1f1b;
+  --focus: #ffd54a; --focus-on-dark: #ffd54a; --link: #a3b8ff; --overlay: #00000099;
+  --shadow-sm: 0 1px 2px #00000066; --shadow-md: 0 12px 32px #00000099; --shadow-pop: 4px 4px 0 #7a98ff;
+}
+
+/* Non-color tokens, referenced by name from styles/vcc-components.css. */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+  --border-thin: 1px; --border-bold: 2px;
+  --container: 1200px; --measure: 65ch;
+}
+
+/* Tailwind theme. The default palette is removed so only token colors exist as utilities. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --shadow-*: initial;
+  --breakpoint-xs: 480px;
+  --container-content: 1200px;
+  --container-measure: 65ch;
+  --container-quiz: 640px;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-ink: var(--surface-ink);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-dark: var(--ink-on-dark);
+  --color-ink-muted-on-dark: var(--ink-muted-on-dark);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
+  --color-on-accent: var(--on-accent);
+  --color-highlight: var(--highlight);
+  --color-highlight-tint: var(--highlight-tint);
+  --color-on-highlight: var(--on-highlight);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-focus: var(--focus);
+  --color-focus-on-dark: var(--focus-on-dark);
+  --color-link: var(--link);
+  --color-overlay: var(--overlay);
+}
+
+/* Shadows: the three brand shadows only. shadow-pop is the sticker lift. */
+@utility shadow-sm { box-shadow: var(--shadow-sm); }
+@utility shadow-md { box-shadow: var(--shadow-md); }
+@utility shadow-pop { box-shadow: var(--shadow-pop); }
+@utility border-thin { border-width: var(--border-thin); }
+@utility border-bold { border-width: var(--border-bold); }
+
+/*
+ * Type scale (SPEC section 4). Mobile values first, desktop from 768px.
+ * Components use these utilities and never set font sizes directly.
+ */
+@utility type-display-xl {
+  font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.02;
+  letter-spacing: -0.02em; font-variation-settings: "opsz" 96;
+  @media (min-width: 768px) { font-size: 72px; line-height: 1; }
+}
+@utility type-display-lg {
+  font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.08;
+  letter-spacing: -0.02em; font-variation-settings: "opsz" 96;
+  @media (min-width: 768px) { font-size: 56px; line-height: 1.02; }
+}
+@utility type-h1 {
+  font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.08;
+  letter-spacing: -0.015em; font-variation-settings: "opsz" 96;
+  @media (min-width: 768px) { font-size: 44px; }
+}
+@utility type-h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.15;
+  letter-spacing: -0.01em; font-variation-settings: "opsz" 48;
+  @media (min-width: 768px) { font-size: 32px; }
+}
+@utility type-h3 {
+  font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25;
+  font-variation-settings: "opsz" 24;
+}
+@utility type-h4 {
+  font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3;
+  font-variation-settings: "opsz" 24;
+}
+@utility type-stat {
+  font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1;
+  letter-spacing: -0.02em; font-variation-settings: "opsz" 96;
+}
+@utility type-body-lg { font-family: var(--font-sans); font-weight: 400; font-size: 19px; line-height: 1.55; }
+@utility type-body { font-family: var(--font-sans); font-weight: 400; font-size: 16px; line-height: 1.55; }
+@utility type-body-sm { font-family: var(--font-sans); font-weight: 400; font-size: 14px; line-height: 1.5; }
+@utility type-caption { font-family: var(--font-sans); font-weight: 500; font-size: 12px; line-height: 1.4; }
+@utility type-eyebrow {
+  font-family: var(--font-sans); font-weight: 700; font-size: 13px; line-height: 1.2;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+@utility type-button { font-family: var(--font-sans); font-weight: 700; font-size: 16px; line-height: 1.25; }
+@utility type-button-sm { font-family: var(--font-sans); font-weight: 700; font-size: 14px; line-height: 1.25; }
+@utility type-label { font-family: var(--font-sans); font-weight: 600; font-size: 14px; line-height: 1.3; }
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Two-ring focus everywhere (SPEC section 4); on navy bands the ring switches to focus-on-dark. */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+  }
+  .vcc-on-ink :focus-visible {
+    box-shadow: 0 0 0 2px var(--surface-ink), 0 0 0 4px var(--focus-on-dark);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+}
