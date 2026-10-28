@@ -12,5 +12,7 @@ export default defineConfig({
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules/**", ".next/**", "e2e/**", "brand/**"],
     setupFiles: ["./vitest.setup.ts"],
+    // PGlite and real-PDF tests run slower when several builds share the machine.
+    testTimeout: 30_000,
   },
 });

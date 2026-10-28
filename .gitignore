@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-*/
 out/
 coverage/
 playwright-report/
@@ -12,3 +13,7 @@ next-env.d.ts
 .env.*.local
 .DS_Store
 .vercel
+
+# Public careers: pay schedules downloaded by hand (only the README is tracked)
+data/public/inbox/*
+!data/public/inbox/README.md

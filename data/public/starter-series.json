@@ -1,0 +1,1045 @@
+{
+  "derived_by": "title-pattern v1",
+  "min_agencies": 3,
+  "sources": [
+    {
+      "agency": "city-of-fillmore",
+      "classes_generated_at": "2026-10-28T11:17:47.806Z"
+    },
+    {
+      "agency": "city-of-moorpark",
+      "classes_generated_at": "2026-10-28T11:12:17.165Z"
+    },
+    {
+      "agency": "city-of-ojai",
+      "classes_generated_at": "2026-10-28T11:12:17.724Z"
+    },
+    {
+      "agency": "city-of-port-hueneme",
+      "classes_generated_at": "2026-10-28T11:09:35.042Z"
+    },
+    {
+      "agency": "city-of-santa-paula",
+      "classes_generated_at": "2026-10-28T11:09:35.508Z"
+    },
+    {
+      "agency": "county-of-ventura",
+      "classes_generated_at": "2026-10-28T11:09:33.708Z"
+    }
+  ],
+  "starter_series": [
+    {
+      "slug": "maintenance-worker",
+      "name": "Maintenance worker",
+      "scope": "Maintenance Worker titles in public works, streets, parks, landscape, facilities and airports, up to Senior and Lead.",
+      "agency_count": 6,
+      "ladder_agency_count": 6,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "facilities-maintenance-worker",
+            "maintenance-worker-1",
+            "maintenance-worker-2",
+            "maintenance-worker-3",
+            "lead-maintenance-worker"
+          ],
+          "series_slugs": [
+            "maintenance-worker"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "maintenance-worker-1",
+            "maintenance-worker-2",
+            "maintenance-worker-3",
+            "senior-maintenance-worker"
+          ],
+          "series_slugs": [
+            "maintenance-worker"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "maintenance-worker-1",
+            "maintenance-worker-2",
+            "senior-maintenance-worker"
+          ],
+          "series_slugs": [
+            "maintenance-worker"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "landscape-maintenance-worker-1",
+            "streets-maintenance-worker-1",
+            "facilities-maintenance-worker-1",
+            "streets-maintenance-worker-2",
+            "landscape-maintenance-worker-2",
+            "facilities-maintenance-worker-2",
+            "wastewater-maintenance-worker-1",
+            "wastewater-maintenance-worker-2",
+            "landscape-maintenance-worker-lead",
+            "facilities-maintenance-worker-lead",
+            "streets-maintenance-worker-lead",
+            "wastewater-maintenance-worker-lead"
+          ],
+          "series_slugs": [
+            "facilities-maintenance-worker",
+            "landscape-maintenance-worker",
+            "streets-maintenance-worker",
+            "wastewater-maintenance-worker"
+          ],
+          "edges": 8
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "334",
+            "332",
+            "335",
+            "333",
+            "339",
+            "331"
+          ],
+          "series_slugs": [
+            "facilities-maintenance-worker",
+            "maintenance-worker",
+            "street-maintenance-worker"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00374",
+            "00853",
+            "00601",
+            "01372",
+            "00377",
+            "00600",
+            "00378",
+            "01373",
+            "00599",
+            "01374",
+            "00860",
+            "00598",
+            "00379",
+            "01090"
+          ],
+          "series_slugs": [
+            "airport-maintenance-worker",
+            "maintenance-worker",
+            "public-works-maintenance-worker"
+          ],
+          "edges": 8
+        }
+      ]
+    },
+    {
+      "slug": "office-assistant",
+      "name": "Office assistant",
+      "scope": "Office Assistant, Office Specialist, Office Aide, Clerical Trainee and Secretary titles.",
+      "agency_count": 5,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "office-aide"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "office-assistant-1",
+            "office-assistant-2",
+            "office-assistant-3"
+          ],
+          "series_slugs": [
+            "office-assistant"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "office-specialist-1",
+            "office-specialist-2"
+          ],
+          "series_slugs": [
+            "office-specialist"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "809"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "01273",
+            "09195",
+            "01339",
+            "01182",
+            "01344",
+            "01345",
+            "01350",
+            "01347",
+            "01354"
+          ],
+          "series_slugs": [
+            "apcd-office-assistant",
+            "office-assistant"
+          ],
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "slug": "accounting-assistant",
+      "name": "Accounting assistant",
+      "scope": "Account Clerk, Accounting Assistant/Specialist/Technician and Fiscal Assistant/Technician titles.",
+      "agency_count": 6,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "fiscal-assistant-1",
+            "fiscal-assistant",
+            "fiscal-technician"
+          ],
+          "series_slugs": [
+            "fiscal-assistant"
+          ],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "account-clerk-1",
+            "account-clerk-2",
+            "account-technician-1",
+            "account-technician-2",
+            "senior-account-technician"
+          ],
+          "series_slugs": [
+            "account-clerk",
+            "account-technician"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "account-clerk",
+            "accounting-specialist-1",
+            "accounting-specialist-2",
+            "senior-accounting-specialist"
+          ],
+          "series_slugs": [
+            "accounting-specialist"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "fiscal-assistant",
+            "accounting-specialist"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "329",
+            "349"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "09190",
+            "09191",
+            "09192",
+            "01184",
+            "00403",
+            "01293",
+            "01186",
+            "01295",
+            "00404",
+            "01187",
+            "00405",
+            "00647",
+            "00796",
+            "00648",
+            "00797"
+          ],
+          "series_slugs": [
+            "accounting-assistant",
+            "accounting-technician",
+            "apcd-fiscal-assistant",
+            "apcd-fiscal-technician"
+          ],
+          "edges": 7
+        }
+      ]
+    },
+    {
+      "slug": "engineering-technician",
+      "name": "Engineering technician",
+      "scope": "Engineering Technician and Engineering Aide titles.",
+      "agency_count": 3,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "engineering-technician-1",
+            "engineering-technician-2"
+          ],
+          "series_slugs": [
+            "engineering-technician"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "346",
+            "328",
+            "347",
+            "259"
+          ],
+          "series_slugs": [
+            "engineering-technician"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00690",
+            "00699",
+            "00700",
+            "00701",
+            "00702"
+          ],
+          "series_slugs": [
+            "engineering-technician"
+          ],
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "slug": "recreation",
+      "name": "Recreation leader",
+      "scope": "Recreation Leader, Assistant, Attendant, Specialist and Coordinator titles.",
+      "agency_count": 4,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "recreation-assistant-1",
+            "recreation-assistant-2",
+            "recreation-leader-4",
+            "recreation-program-specialist",
+            "recreation-coordinator",
+            "recreation-specialist"
+          ],
+          "series_slugs": [
+            "recreation-assistant"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "recreation-leader-1",
+            "recreation-leader-2",
+            "recreation-leader-3",
+            "recreation-specialist-2",
+            "recreation-coordinator"
+          ],
+          "series_slugs": [
+            "recreation-leader"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "recreation-attendant-p-t",
+            "recreation-assistant-p-t",
+            "recreation-coordinator"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "822",
+            "801",
+            "802",
+            "344"
+          ],
+          "series_slugs": [
+            "recreation-leader"
+          ],
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "slug": "police-officer-or-deputy",
+      "name": "Police officer or deputy sheriff",
+      "scope": "Sworn ranks from recruit or trainee to commander or captain (series.ts police-officer and deputy-sheriff rank tables).",
+      "agency_count": 3,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "police-officer-trainee",
+            "police-officer",
+            "senior-police-officer",
+            "police-sergeant",
+            "police-commander"
+          ],
+          "series_slugs": [
+            "police-officer"
+          ],
+          "edges": 4
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "407",
+            "403",
+            "405",
+            "406",
+            "205"
+          ],
+          "series_slugs": [
+            "police-officer"
+          ],
+          "edges": 4
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00995",
+            "00550",
+            "01057",
+            "01780",
+            "01698",
+            "00043"
+          ],
+          "series_slugs": [
+            "deputy-sheriff"
+          ],
+          "edges": 5
+        }
+      ]
+    },
+    {
+      "slug": "water-wastewater-operator",
+      "name": "Water or wastewater operator",
+      "scope": "Water and wastewater operator and worker titles, including Dual Operator and Water Utility Operator.",
+      "agency_count": 3,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "water-utility-operator-trainee",
+            "water-utility-operator-1",
+            "wastewater-maintenance-worker-1",
+            "wastewater-maintenance-worker-2",
+            "water-utility-operator-2",
+            "wastewater-maintenance-worker-lead",
+            "water-utility-operator-lead"
+          ],
+          "series_slugs": [
+            "wastewater-maintenance-worker",
+            "water-utility-operator"
+          ],
+          "edges": 5
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "304",
+            "314",
+            "350",
+            "351",
+            "352",
+            "353",
+            "354"
+          ],
+          "series_slugs": [
+            "dual-operator",
+            "water-distribution-operator"
+          ],
+          "edges": 5
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00460",
+            "00461",
+            "00462",
+            "00463"
+          ],
+          "series_slugs": [
+            "water-wastewater-services-worker"
+          ],
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "slug": "planner",
+      "name": "Planner",
+      "scope": "Planner titles (Assistant to Principal, I to IV) and Planning Technician or Aide.",
+      "agency_count": 6,
+      "ladder_agency_count": 4,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "planning-technician",
+            "senior-planner"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "planning-technician",
+            "assistant-planner",
+            "associate-planner",
+            "senior-planner",
+            "principal-planner"
+          ],
+          "series_slugs": [
+            "planner"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "planning-aide",
+            "assistant-planner",
+            "associate-planner",
+            "senior-planner",
+            "principal-planner"
+          ],
+          "series_slugs": [
+            "planner"
+          ],
+          "edges": 3
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "planner-assistant",
+            "planner-associate",
+            "senior-planner"
+          ],
+          "series_slugs": [
+            "planner"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "258",
+            "263"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00803",
+            "00804",
+            "00805",
+            "01189"
+          ],
+          "series_slugs": [
+            "planner"
+          ],
+          "edges": 3
+        }
+      ]
+    },
+    {
+      "slug": "it-support",
+      "name": "IT support technician",
+      "scope": "IT and Information Systems Technician/Specialist/Support Analyst, Service Desk Technician, Desktop Support Analyst.",
+      "agency_count": 6,
+      "ladder_agency_count": 2,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "information-technology-technician"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "information-systems-technician-1",
+            "information-systems-technician-2"
+          ],
+          "series_slugs": [
+            "information-systems-technician"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "it-specialist"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "information-technology-technician",
+            "information-technology-applications-specialist"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "703"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00335",
+            "01553",
+            "01861",
+            "01937",
+            "01865"
+          ],
+          "series_slugs": [
+            "desktop-support-analyst",
+            "information-systems-support-analyst"
+          ],
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "slug": "lifeguard-aquatics",
+      "name": "Lifeguard and aquatics",
+      "scope": "Lifeguard, Aquatics and Swim Instructor titles, including part-time and seasonal ones.",
+      "agency_count": 4,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "pool-lifeguard-1",
+            "pool-lifeguard-2",
+            "lifeguard-instructor-trainer"
+          ],
+          "series_slugs": [
+            "pool-lifeguard"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "aquatics-specialist",
+            "lifeguard"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "water-safety-swim-instructor-aide-p-t",
+            "lifeguard-pool-p-t",
+            "lifeguard-ocean-junior-program-instr-and-ocean-tower",
+            "water-safety-swim-instructor-p-t",
+            "lifeguard-assistant-junior-coordinator-and-assistant-lead",
+            "lifeguard-pool-supervisor",
+            "lifeguard-junior-program-coordinator-and-senior-lead"
+          ],
+          "series_slugs": [
+            "lifeguard-pool"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "01071",
+            "01072",
+            "01660"
+          ],
+          "series_slugs": [
+            "lifeguard"
+          ],
+          "edges": 2
+        }
+      ]
+    },
+    {
+      "slug": "student-intern",
+      "name": "Student worker or intern",
+      "scope": "Student Worker and Intern titles.",
+      "agency_count": 3,
+      "ladder_agency_count": 1,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "intern-temporary"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "811"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "01821",
+            "01822",
+            "00237",
+            "01763"
+          ],
+          "series_slugs": [
+            "student-worker"
+          ],
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "slug": "public-safety-dispatcher",
+      "name": "Public safety dispatcher",
+      "scope": "Public Safety Dispatcher titles (police and fire dispatch; not the freight `dispatcher` career type).",
+      "agency_count": 3,
+      "ladder_agency_count": 1,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "public-safety-dispatcher"
+          ],
+          "series_slugs": [
+            "public-safety-dispatcher"
+          ],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "401"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "01958",
+            "01957"
+          ],
+          "series_slugs": [
+            "public-safety-dispatcher"
+          ],
+          "edges": 1
+        }
+      ]
+    },
+    {
+      "slug": "mechanic",
+      "name": "Mechanic",
+      "scope": "Mechanic titles: auto, heavy equipment, fire equipment, body/paint, Mechanic Helper.",
+      "agency_count": 3,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "mechanic-1",
+            "mechanic-2",
+            "senior-mechanic"
+          ],
+          "series_slugs": [
+            "mechanic"
+          ],
+          "edges": 2
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "821",
+            "315",
+            "324"
+          ],
+          "series_slugs": [
+            "mechanic"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00868",
+            "01806",
+            "00245",
+            "00042",
+            "00251",
+            "00091",
+            "00551",
+            "00865",
+            "00179",
+            "01807",
+            "01633",
+            "01808"
+          ],
+          "series_slugs": [
+            "auto-mechanic",
+            "body-paint-mechanic",
+            "fire-equipment-mechanic",
+            "heavy-equipment-mechanic"
+          ],
+          "edges": 7
+        }
+      ]
+    },
+    {
+      "slug": "accountant",
+      "name": "Accountant",
+      "scope": "Accountant titles (I, II, Senior, Principal).",
+      "agency_count": 6,
+      "ladder_agency_count": 4,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "accountant"
+          ],
+          "series_slugs": [
+            "accountant"
+          ],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "accountant-1",
+            "accountant-2"
+          ],
+          "series_slugs": [
+            "accountant"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-ojai",
+          "class_keys": [
+            "accountant-1",
+            "accountant-2"
+          ],
+          "series_slugs": [
+            "accountant"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "accountant-p-t",
+            "accountant",
+            "senior-accountant"
+          ],
+          "series_slugs": [
+            "accountant"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "268"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "09200",
+            "09201",
+            "00810",
+            "00811",
+            "00911",
+            "00812",
+            "00912",
+            "00348",
+            "00813",
+            "00913"
+          ],
+          "series_slugs": [
+            "accountant",
+            "accountant-mb",
+            "apcd-accountant"
+          ],
+          "edges": 6
+        }
+      ]
+    },
+    {
+      "slug": "civil-engineer",
+      "name": "Civil engineer",
+      "scope": "Engineer and Civil Engineer titles: Assistant, Associate, Senior, Principal, I to IV.",
+      "agency_count": 5,
+      "ladder_agency_count": 3,
+      "agencies": [
+        {
+          "agency": "city-of-fillmore",
+          "class_keys": [
+            "engineer"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "city-of-moorpark",
+          "class_keys": [
+            "assistant-engineer",
+            "associate-civil-engineer",
+            "senior-civil-engineer"
+          ],
+          "series_slugs": [
+            "civil-engineer"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-port-hueneme",
+          "class_keys": [
+            "associate-civil-engineer",
+            "senior-engineer",
+            "engineer-principal"
+          ],
+          "series_slugs": [
+            "engineer"
+          ],
+          "edges": 1
+        },
+        {
+          "agency": "city-of-santa-paula",
+          "class_keys": [
+            "281"
+          ],
+          "series_slugs": [],
+          "edges": 0
+        },
+        {
+          "agency": "county-of-ventura",
+          "class_keys": [
+            "00693",
+            "00694",
+            "00695",
+            "00696",
+            "00417"
+          ],
+          "series_slugs": [
+            "engineer"
+          ],
+          "edges": 4
+        }
+      ]
+    }
+  ],
+  "not_selected": [
+    {
+      "slug": "firefighter",
+      "name": "Firefighter",
+      "agency_count": 2,
+      "reason": "in 2 of 6 agencies; needs 3"
+    },
+    {
+      "slug": "librarian",
+      "name": "Library",
+      "agency_count": 1,
+      "reason": "in 1 of 6 agencies; needs 3"
+    },
+    {
+      "slug": "custodian",
+      "name": "Custodian",
+      "agency_count": 4,
+      "reason": "qualifies; beyond the first 15 in priority order"
+    },
+    {
+      "slug": "management-analyst",
+      "name": "Management analyst",
+      "agency_count": 6,
+      "reason": "qualifies; beyond the first 15 in priority order"
+    },
+    {
+      "slug": "code-compliance",
+      "name": "Code compliance",
+      "agency_count": 5,
+      "reason": "qualifies; beyond the first 15 in priority order"
+    },
+    {
+      "slug": "customer-service-representative",
+      "name": "Customer service representative",
+      "agency_count": 3,
+      "reason": "qualifies; beyond the first 15 in priority order"
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "agency": "city-of-fillmore",
+  "derived_by": "title-pattern v1",
+  "source": {
+    "classes_file": "data/public/city-of-fillmore/classes.json",
+    "classes_generated_at": "2026-10-28T11:17:47.806Z",
+    "parser": {
+      "name": "city-of-fillmore-pay-schedule",
+      "version": "1.1.0"
+    }
+  },
+  "counts": {
+    "classes": 66,
+    "series": 6,
+    "classes_in_series": 17,
+    "edges": 10,
+    "class_career_types": 1
+  },
+  "series": [
+    {
+      "slug": "accountant",
+      "name": "Accountant",
+      "kind": "title",
+      "key": "accountant",
+      "class_keys": [
+        "accountant",
+        "accounting-supervisor"
+      ],
+      "members": [
+        {
+          "key": "accountant",
+          "title": "Accountant",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 82269.06,
+            "annual_max": 110248.4,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accounting-supervisor",
+          "title": "Accounting Supervisor",
+          "level": "Supervisor",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 122128.35,
+            "annual_max": 163663.67,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": "stem"
+        }
+      ],
+      "career_types": [
+        {
+          "career_type": "accountant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "accountant",
+          "class_keys": [
+            "accountant"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "firefighter",
+      "name": "Firefighter",
+      "kind": "rank_family",
+      "key": "firefighter",
+      "class_keys": [
+        "firefighter",
+        "fire-engineer",
+        "fire-captain"
+      ],
+      "members": [
+        {
+          "key": "firefighter",
+          "title": "Firefighter",
+          "level": "Firefighter",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74531.81,
+            "annual_max": 99879.75,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "fire-engineer",
+          "title": "Fire Engineer",
+          "level": "Engineer",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 78303.84,
+            "annual_max": 104934.64,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "fire-captain",
+          "title": "Fire Captain",
+          "level": "Captain",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 95405.63,
+            "annual_max": 127852.67,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "fiscal-assistant",
+      "name": "Fiscal Assistant",
+      "kind": "title",
+      "key": "fiscal assistant",
+      "class_keys": [
+        "fiscal-assistant-1",
+        "fiscal-assistant"
+      ],
+      "members": [
+        {
+          "key": "fiscal-assistant-1",
+          "title": "Fiscal Assistant I",
+          "level": "I",
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 37960,
+            "annual_max": 37960,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "fiscal-assistant",
+          "title": "Fiscal Assistant",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 46622.08,
+            "annual_max": 62478.14,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "maintenance-worker",
+      "name": "Maintenance Worker",
+      "kind": "title",
+      "key": "maintenance worker",
+      "class_keys": [
+        "maintenance-worker-1",
+        "maintenance-worker-2",
+        "maintenance-worker-3",
+        "lead-maintenance-worker"
+      ],
+      "members": [
+        {
+          "key": "maintenance-worker-1",
+          "title": "Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 51461.9,
+            "annual_max": 68964.06,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "maintenance-worker-2",
+          "title": "Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 52748.59,
+            "annual_max": 70687.97,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "maintenance-worker-3",
+          "title": "Maintenance Worker III",
+          "level": "III",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 58224.4,
+            "annual_max": 78026.21,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "lead-maintenance-worker",
+          "title": "Lead Maintenance Worker",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 64268.67,
+            "annual_max": 86126.14,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "management-analyst",
+      "name": "Management Analyst",
+      "kind": "title",
+      "key": "management analyst",
+      "class_keys": [
+        "management-analyst",
+        "senior-management-analyst"
+      ],
+      "members": [
+        {
+          "key": "management-analyst",
+          "title": "Management Analyst",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 80262.52,
+            "annual_max": 107559.45,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-management-analyst",
+          "title": "Senior Management Analyst",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 93079.74,
+            "annual_max": 124735.76,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "pool-lifeguard",
+      "name": "Pool Lifeguard",
+      "kind": "title",
+      "key": "pool lifeguard",
+      "class_keys": [
+        "pool-lifeguard-1",
+        "pool-lifeguard-2",
+        "assistant-pool-manager",
+        "pool-manager"
+      ],
+      "members": [
+        {
+          "key": "pool-lifeguard-1",
+          "title": "Pool Lifeguard I",
+          "level": "I",
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 35360,
+            "annual_max": 35360,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "pool-lifeguard-2",
+          "title": "Pool Lifeguard II",
+          "level": "II",
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 39520,
+            "annual_max": 39520,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "assistant-pool-manager",
+          "title": "Assistant Pool Manager",
+          "level": "Assistant Manager",
+          "track": "part_time",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 45760,
+            "annual_max": 45760,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": "plus_one"
+        },
+        {
+          "key": "pool-manager",
+          "title": "Pool Manager",
+          "level": "Manager",
+          "track": "part_time",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 52000,
+            "annual_max": 54080,
+            "basis": "current",
+            "effective_from": "2026-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": "plus_one"
+        }
+      ],
+      "career_types": []
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "accountant",
+      "to_key": "accounting-supervisor",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.5,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accountant",
+      "reason": "base title to supervisory Supervisor",
+      "pay_check": {
+        "from": {
+          "annual_min": 82269.06,
+          "annual_max": 110248.4,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 122128.35,
+          "annual_max": 163663.67,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "firefighter",
+      "to_key": "fire-engineer",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "firefighter",
+      "reason": "firefighter rank Firefighter to Engineer",
+      "pay_check": {
+        "from": {
+          "annual_min": 74531.81,
+          "annual_max": 99879.75,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 78303.84,
+          "annual_max": 104934.64,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "fire-engineer",
+      "to_key": "fire-captain",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "firefighter",
+      "reason": "firefighter rank Engineer to Captain",
+      "pay_check": {
+        "from": {
+          "annual_min": 78303.84,
+          "annual_max": 104934.64,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 95405.63,
+          "annual_max": 127852.67,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "maintenance-worker-1",
+      "to_key": "maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 51461.9,
+          "annual_max": 68964.06,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 52748.59,
+          "annual_max": 70687.97,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "maintenance-worker-2",
+      "to_key": "maintenance-worker-3",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "maintenance-worker",
+      "reason": "level II to III",
+      "pay_check": {
+        "from": {
+          "annual_min": 52748.59,
+          "annual_max": 70687.97,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 58224.4,
+          "annual_max": 78026.21,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "maintenance-worker-3",
+      "to_key": "lead-maintenance-worker",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "maintenance-worker",
+      "reason": "top numbered level III to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 58224.4,
+          "annual_max": 78026.21,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 64268.67,
+          "annual_max": 86126.14,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "management-analyst",
+      "to_key": "senior-management-analyst",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "management-analyst",
+      "reason": "rank base title to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 80262.52,
+          "annual_max": 107559.45,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 93079.74,
+          "annual_max": 124735.76,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "pool-lifeguard-1",
+      "to_key": "pool-lifeguard-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "pool-lifeguard",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 35360,
+          "annual_max": 35360,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 39520,
+          "annual_max": 39520,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "pool-lifeguard-2",
+      "to_key": "assistant-pool-manager",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.5,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "pool-lifeguard",
+      "reason": "II to supervisory Assistant Manager",
+      "pay_check": {
+        "from": {
+          "annual_min": 39520,
+          "annual_max": 39520,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 45760,
+          "annual_max": 45760,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "assistant-pool-manager",
+      "to_key": "pool-manager",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.5,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "pool-lifeguard",
+      "reason": "supervisory Assistant Manager to Manager",
+      "pay_check": {
+        "from": {
+          "annual_min": 45760,
+          "annual_max": 45760,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        },
+        "to": {
+          "annual_min": 52000,
+          "annual_max": 54080,
+          "basis": "current",
+          "effective_from": "2026-07-01"
+        }
+      }
+    }
+  ],
+  "class_career_types": [
+    {
+      "class_key": "accountant",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    }
+  ],
+  "unmapped_top": [
+    {
+      "slug": "maintenance-worker",
+      "name": "Maintenance Worker",
+      "class_count": 4
+    },
+    {
+      "slug": "pool-lifeguard",
+      "name": "Pool Lifeguard",
+      "class_count": 4
+    },
+    {
+      "slug": "firefighter",
+      "name": "Firefighter",
+      "class_count": 3
+    },
+    {
+      "slug": "fiscal-assistant",
+      "name": "Fiscal Assistant",
+      "class_count": 2
+    },
+    {
+      "slug": "management-analyst",
+      "name": "Management Analyst",
+      "class_count": 2
+    }
+  ],
+  "review": {
+    "level_order_conflicts": [],
+    "equal_pay": [],
+    "ambiguous_supervisory": [],
+    "edges_to_review": []
+  }
+}

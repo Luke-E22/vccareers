@@ -10,7 +10,111 @@ Build log for vccareer.com against SPEC.md (v2.0). Newest phase first.
 | 1 Components | Done, committed | Acceptance review findings fixed. Playwright, axe and `visual:compare` pass. |
 | 2 Data | Done, committed | Migrations and RLS tested on PGlite (98 tests); seed and import idempotent; 20 career types and 20 sample employers sourced and audited. `npm run check` (900 tests) and Playwright pass. No Supabase project yet. |
 | 3 Quiz, 4 Directory, 5 Join and news | Next, in parallel | One commit per phase. |
-| Public careers (City and County) | In progress | Design and survey in `docs/public-careers/`; pay catalog being built in `ingest/gov/`. |
+| Public careers (City and County) | Phase A done, committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages next. |
+
+## Public careers, Phase A: City and County pay catalog
+
+Updated 2026-10-28, after the verification pass. Code: `ingest/gov/`. Output: `data/public/`. Docs: `data/public/README.md`, `docs/public-careers/ingest.md`, `docs/public-careers/requests.md`. Nothing committed.
+
+### Status
+
+Phase A is done for the six auto-fetch agencies. The four manual-download cities and Simi Valley (records request) are waiting on files. Every verification finding is fixed or declined with a reason, except finding 1 (outside Phase A; see below).
+
+- `npx vitest run ingest`: 17 files, 312 tests pass.
+- `npx tsc --noEmit`: no errors in `ingest/`. The 2 errors it reports are in other workflows' files (`app/join/page.tsx`, `e2e/quiz-results.spec.ts`).
+- `npx eslint ingest --max-warnings=0`: clean.
+- `npm run lint:colors`: clean.
+- `npx tsx ingest/gov/run.ts all` (from `.cache/gov/`, no network) and `npx tsx ingest/gov/series-run.ts`: all files valid and current. `next build` was not run, per instructions.
+
+### Counts (2026-10-28)
+
+| Agency | Classes | With pay | Skipped | Confirm | Series | Edges | Career type links | Source status |
+|---|---|---|---|---|---|---|---|---|
+| County of Ventura | 1,134 | 1,132 | 2 | 19 | 237 | 485 | 50 | hr_report, effective 2026-09-13 |
+| Port Hueneme | 114 | 75 | 0 | 13 | 22 | 35 | 4 | hr_report, dates per section |
+| Moorpark | 102 | 102 | 2 | 11 | 19 | 26 | 2 | adopted, Reso 2026-4422, 2026-07-01 |
+| Santa Paula | 97 | 95 | 0 | 19 | 13 | 22 | 2 | pay from FY 26/27 (proposed); FY 25/26 is the prior-year variant |
+| Fillmore | 66 | 60 | 0 | 10 | 6 | 10 | 1 | adopted, effective 2026-07-01 |
+| Ojai | 66 | 64 | 0 | 5 | 12 | 20 | 2 | adopted, Reso 2026-26, effective 2026-07-06 |
+| **Total** | **1,579** | **1,528** | **4** | **77** | **309** | **598** | **61** | |
+
+### Compliance cleanup (orchestrator, 2026-10-28)
+
+The verifier found 31 cached page bodies under `.cache/audit/` from hosts our rules forbid (governmentjobs.com, schooljobs.com, oxnard.gov, a Camarillo redirect), fetched by the Phase 2 link audit. They were deleted along with 65 entries in `.cache/audit/links.json`; `npx tsx ingest/gov/blocked-report.ts` now reports 0. The Phase 2 data files still cite some governmentjobs.com URLs as evidence links (citations only, nothing copied).
+
+### Verification findings
+
+1. **MUST, not fixed here: blocked hosts in `.cache/audit/`.** These files belong to another workflow's link audit (`.cache/audit/03-links.mjs`). That is outside the paths this task owns, and deleting them can't be undone, so I did not delete or edit anything there. New read-only check: `npx tsx ingest/gov/blocked-report.ts` (exit 1). It lists **31** cached entries from blocked hosts in `.cache/audit/links.json`:
+   - 21 governmentjobs.com
+   - 7 schooljobs.com
+   - 2 oxnard.gov
+   - 1 cityofcamarillo.org redirect
+
+   The toaks.gov home page is not blocked; only `/corecode/` is. Each entry names its body file under `.cache/audit/pages/`. **Owner action:** delete those 31 bodies and their `links.json` entries. Then make `03-links.mjs` call `blockedReason()` and send `USER_AGENT` from `ingest/gov/fetch.ts`, and never run it with `--refetch` against those hosts. `docs/public-careers/ingest.md` now states this rule for every tool that touches the web.
+2. **MUST, fixed: Santa Paula order.** Each class's `pay`, `raw_row` and `source_document_id` now come from FY 26/27 (View/6174, status `proposed`). FY 25/26 is a "FY 25/26 (prior year)" variant. Parser 2.0.0.
+3. **Fixed: minimum wage.** New caveat `below_state_minimum_wage` ($16.90 from 2026-01-01; table in `ingest/gov/caveats.ts`). It flags Santa Paula 801, 803, 804, 811, 818, 819, 821 and 822 and Port Hueneme Intern (Temporary). The numbers are kept, with one [CONFIRM] per file.
+4. **Fixed: County confidential.** `confidential` is now true when the legend's unit name says Confidential: MCC, 13 classes, including 09156.
+5. **Fixed: County employment type.** Added `per_diem` and `volunteer` to `EMPLOYMENT_TYPES`. "Per Diem" and "-PDP" titles are `per_diem` (50 classes), and Extra Help is `temporary`, with a [CONFIRM] on PDP. `series.ts` tracks agree.
+6. **Fixed: County `adoption_ref`** is null. `adoption_url` and the notes are kept.
+7. **Fixed (flagged, decision open):** new caveats `single_incumbent` (16 classes) and `court_position` (3 County classes), each with a [CONFIRM] for Luke. Pay is kept; pages should hide the amount until he decides.
+8. **Fixed: Port Hueneme PHPOA hours.** Monthly rows keep the monthly unit, and `hours_per_year` is now the hours both Base and Top imply: 2,184 for Police Officer, Senior Police Officer and Sergeant. The value is derived, not printed, and has a [CONFIRM].
+9. **Fixed in part: Port Hueneme.** Intern (Temporary) is `temporary`. The 38 management classes still have null pay. Fetching View/10401 needs Luke's approval and a robots.txt check; I did not fetch it.
+10. **Fixed: Moorpark confirm text.** It now cites Exhibit A's own row labels: PUBLIC WORKS TECHNICIAN II starts at $5,276.27 a month, which is range 49 step A / 12. The by-range table is reported to HR as a typo. "Deputy City Clerk 51" is read as Deputy City Clerk I.
+11. **Fixed in part: Moorpark coverage.** The parser now reads a hand transcription, `data/public/inbox/city-of-moorpark/hourly-plan-2026-4384.csv`, and refuses any row it cannot read exactly. It is tested, but no transcription exists yet: the plan is image-only and I did not transcribe numbers myself. Competitive / Non-Competitive gets a [CONFIRM] but is **not** mapped to `at_will` (declined: that would be a guess).
+12. **Fixed: effective dates.** Fillmore and Ojai pay rows carry `effective_from` 2026-07-01 and 2026-07-06.
+13. **Fixed: full-time equivalents.** New caveat `annual_is_full_time_equivalent` covers:
+    - hourly part-time, seasonal, temporary, per diem and volunteer classes
+    - Ojai's HOURLY RATED POSITIONS (`employment_type` stays unknown, with a [CONFIRM])
+    - Santa Paula's hourly-only rows
+    - the Moorpark hourly CSV
+
+    Fillmore's PAID FIRE VOLUNTEER rows are `volunteer`; the two hourly ones keep their pay, with a stipend [CONFIRM]. 116 classes carry the caveat.
+14. **Fixed: confirm format.** Santa Paula confirm lines are wrapped, and `runner.ts` now wraps any bare line from any parser, so all 77 lines use the [CONFIRM: ...] form.
+15. **Fixed in part: `normalize.ts`.**
+    - Pub, Cust, Fac, Wrk and Disp are expanded.
+    - Tech before Sr, Lead, Trainee or PDP is the noun ("senior engineering technician").
+    - No class key changed.
+    - Declined: rewriting 405 "Police Senior" to "senior police officer" would invent the word "officer". It gets a [CONFIRM] instead, and series.ts already ranks it as Senior Officer.
+16. **Fixed:** County Account Executive I to III is dropped and listed in the new `review.edges_to_review`.
+17. **Fixed:** Resource Mgmt Agy Tech I to III loses 0.2 confidence (now 0.5) and goes to review.
+18. **Fixed:** an edge whose upper class starts below the lower class's minimum loses 0.1 and goes to review. There are 3 County cases.
+19. **Fixed:** a Supervisor to Manager edge that skips a "<base> Superintendent" title loses 0.1 and goes to review (Moorpark).
+20. **Fixed in part:** added Sheriff's Captain to Commander (the County's bare "Commander", Sheriff units only) and Fire Battalion Chief to Fire Division Chief. Declined: Santa Paula Maintenance Wrk II to Street Maint Leadworker, which comes from the official qualification text and waits for Phase C.
+21. **Fixed: career types.** GIS titles are excluded from software-developer, and every rule now excludes supervisors as well as managers. County links went from 53 to 50.
+
+### Pending
+
+- **Manual downloads:** Luke saves the City of Ventura, Oxnard, Camarillo and Thousand Oaks schedules into `data/public/inbox/<slug>/` (links in `data/public/inbox/README.md`). Each then needs a parser written against the real file; none exists yet.
+- **Records requests:** the drafts in `docs/public-careers/requests.md` are ready, updated with the Phase A asks. Luke said he will send them himself; nothing has been sent. Simi Valley has no data until its files arrive.
+- **Moorpark hourly plan:** hand-transcribe it into the inbox CSV, or wait for HR's text or Excel copy.
+- **Port Hueneme:** Luke to approve View/10401 for auto-fetch, after a robots.txt check, to get the current management rates.
+
+### Deviations
+
+- Contract change: `GovClass.caveats` (sorted, unique enum), plus `per_diem` and `volunteer` in `EMPLOYMENT_TYPES`. Nothing outside `ingest/` imports the contract.
+- `series.json` `review` gained `edges_to_review`.
+- Santa Paula now uses the proposed FY 26/27 schedule as `pay`, per README rule 1 and the finding. Reverse it if Luke prefers.
+- Parser versions: County, Port Hueneme, Moorpark, Fillmore and Ojai are 1.1.0; Santa Paula is 2.0.0.
+- No new dependency. `csv-parse` was already in package.json.
+
+### Open [CONFIRM] items (new or changed in this pass)
+
+- [CONFIRM: single_incumbent classes (County elected offices, County Executive Officer, County Counsel; City Managers of Moorpark, Santa Paula, Fillmore, Ojai; Ojai Mayor & Council, City Clerk, Treasurer): keep, exclude, or show without the amount? (README rule 6)]
+- [CONFIRM: County 01820, 01845, 01509 are Superior Court (state) positions: keep them in the County catalog?]
+- [CONFIRM: Santa Paula FY 26/27 adoption (resolution, date). It is the pay now, labeled proposed.]
+- [CONFIRM: below-minimum-wage rows: Santa Paula 801, 803, 804, 811, 818, 819, 821, 822 ($16.50); Port Hueneme Intern (Temporary) ($16.64). What is paid now?]
+- [CONFIRM: the California minimum wage table in ingest/gov/caveats.ts ($16.00 / $16.50 / $16.90 for 2024 to 2026) was entered from the DIR FAQ, not re-read on this run; add 2027 when announced.]
+- [CONFIRM: County "PDP" = per diem pool; "Extra Help" = temporary.]
+- [CONFIRM: Port Hueneme PHPOA sworn hours_per_year 2,184 is derived from printed annual / hourly, not printed.]
+- [CONFIRM: Port Hueneme: approve View/10401 for the current management rates?]
+- [CONFIRM: Port Hueneme "Intern (Temporary)" is printed in Part Time Unrep; typed temporary from its title.]
+- [CONFIRM: Moorpark: does Non-Competitive mean at-will? Is "Senior Account Technician I" the same class as "Senior Account Technician"? Hand-enter the hourly plan or wait for HR?]
+- [CONFIRM: Santa Paula 405 "Police Senior": is it Senior Police Officer?]
+- [CONFIRM: Fillmore paid fire volunteer hourly rates (CERT Program Instructor $45.75, Safety Movie Officer $60.00): stipends?]
+- [CONFIRM: Ojai HOURLY RATED POSITIONS: part-time?]
+- [CONFIRM: series: review `edges_to_review` first (County Resource Mgmt Agy Tech I to III, Attorney III to Senior Attorney, Senior Deputy Sheriff to Sheriff's Sergeant, Plan Check Engineer III to Senior Plan Check Engineer; Moorpark Public Works Supervisor to Manager).]
+- [CONFIRM: requests.md: Gov. Code 7922.535 response periods were cited from memory; check before relying on a deadline.]
+- Every earlier item in `docs/public-careers/ingest.md` "Open items" still stands, except the two Moorpark range questions, which the source now settles.
 
 ## Phase 2: Data
 

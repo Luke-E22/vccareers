@@ -1,0 +1,1329 @@
+{
+  "agency": "city-of-ojai",
+  "derived_by": "title-pattern v1",
+  "source": {
+    "classes_file": "data/public/city-of-ojai/classes.json",
+    "classes_generated_at": "2026-10-28T11:12:17.724Z",
+    "parser": {
+      "name": "city-of-ojai-salary-schedule",
+      "version": "1.1.0"
+    }
+  },
+  "counts": {
+    "classes": 66,
+    "series": 12,
+    "classes_in_series": 32,
+    "edges": 20,
+    "class_career_types": 2
+  },
+  "series": [
+    {
+      "slug": "accountant",
+      "name": "Accountant",
+      "kind": "title",
+      "key": "accountant",
+      "class_keys": [
+        "accountant-1",
+        "accountant-2",
+        "accounting-manager"
+      ],
+      "members": [
+        {
+          "key": "accountant-1",
+          "title": "Accountant I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 86736,
+            "annual_max": 105435.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accountant-2",
+          "title": "Accountant II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 95742.4,
+            "annual_max": 116376,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accounting-manager",
+          "title": "Accounting Manager",
+          "level": "Manager",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121700.8,
+            "annual_max": 147950.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": "stem"
+        }
+      ],
+      "career_types": [
+        {
+          "career_type": "accountant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "accountant",
+          "class_keys": [
+            "accountant-1",
+            "accountant-2"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "accounting-specialist",
+      "name": "Accounting Specialist",
+      "kind": "title",
+      "key": "accounting specialist",
+      "class_keys": [
+        "accounting-specialist-1",
+        "accounting-specialist-2",
+        "senior-accounting-specialist"
+      ],
+      "members": [
+        {
+          "key": "accounting-specialist-1",
+          "title": "Accounting Specialist I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 61380.8,
+            "annual_max": 74630.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accounting-specialist-2",
+          "title": "Accounting Specialist II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 67766.4,
+            "annual_max": 82388.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-accounting-specialist",
+          "title": "Senior Accounting Specialist",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74796.8,
+            "annual_max": 90916.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "administrative-analyst",
+      "name": "Administrative Analyst",
+      "kind": "title",
+      "key": "administrative analyst",
+      "class_keys": [
+        "administrative-analyst-1",
+        "administrative-analyst-2",
+        "senior-administrative-analyst"
+      ],
+      "members": [
+        {
+          "key": "administrative-analyst-1",
+          "title": "Administrative Analyst I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 86736,
+            "annual_max": 105435.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "administrative-analyst-2",
+          "title": "Administrative Analyst II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 95742.4,
+            "annual_max": 116376,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-administrative-analyst",
+          "title": "Senior Administrative Analyst",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 105684.8,
+            "annual_max": 128460.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "administrative-assistant",
+      "name": "Administrative Assistant",
+      "kind": "title",
+      "key": "administrative assistant",
+      "class_keys": [
+        "administrative-assistant-1",
+        "administrative-assistant-2"
+      ],
+      "members": [
+        {
+          "key": "administrative-assistant-1",
+          "title": "Administrative Assistant I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 67766.4,
+            "annual_max": 82388.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "administrative-assistant-2",
+          "title": "Administrative Assistant II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74796.8,
+            "annual_max": 90916.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "deputy-city-clerk",
+      "name": "Deputy City Clerk",
+      "kind": "title",
+      "key": "deputy city clerk",
+      "class_keys": [
+        "deputy-city-clerk",
+        "chief-deputy-city-clerk"
+      ],
+      "members": [
+        {
+          "key": "deputy-city-clerk",
+          "title": "Deputy City Clerk",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 91124.8,
+            "annual_max": 110780.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "chief-deputy-city-clerk",
+          "title": "Chief Deputy City Clerk",
+          "level": "Chief",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121700.8,
+            "annual_max": 147950.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "maintenance-worker",
+      "name": "Maintenance Worker",
+      "kind": "title",
+      "key": "maintenance worker",
+      "class_keys": [
+        "maintenance-worker-1",
+        "maintenance-worker-2",
+        "senior-maintenance-worker"
+      ],
+      "members": [
+        {
+          "key": "maintenance-worker-1",
+          "title": "Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 58427.2,
+            "annual_max": 71011.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "maintenance-worker-2",
+          "title": "Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 64500.8,
+            "annual_max": 78416,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-maintenance-worker",
+          "title": "Senior Maintenance Worker",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 71177.6,
+            "annual_max": 86528,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "office-specialist",
+      "name": "Office Specialist",
+      "kind": "title",
+      "key": "office specialist",
+      "class_keys": [
+        "office-specialist-1",
+        "office-specialist-2"
+      ],
+      "members": [
+        {
+          "key": "office-specialist-1",
+          "title": "Office Specialist I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 49129.6,
+            "annual_max": 59716.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "office-specialist-2",
+          "title": "Office Specialist II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 52915.2,
+            "annual_max": 64313.6,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "planner",
+      "name": "Planner",
+      "kind": "title",
+      "key": "planner",
+      "class_keys": [
+        "assistant-planner",
+        "associate-planner",
+        "senior-planner",
+        "principal-planner"
+      ],
+      "members": [
+        {
+          "key": "assistant-planner",
+          "title": "Assistant Planner",
+          "level": "Assistant",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 82555.2,
+            "annual_max": 100339.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "associate-planner",
+          "title": "Associate Planner",
+          "level": "Associate",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 91124.8,
+            "annual_max": 110780.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-planner",
+          "title": "Senior Planner",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 100588.8,
+            "annual_max": 122283.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "principal-planner",
+          "title": "Principal Planner",
+          "level": "Principal",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121700.8,
+            "annual_max": 147950.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "planning-and-building-technician",
+      "name": "Planning and Building Technician",
+      "kind": "title",
+      "key": "planning and building technician",
+      "class_keys": [
+        "planning-and-building-technician",
+        "senior-planning-and-building-technician",
+        "principal-planning-and-building-technician"
+      ],
+      "members": [
+        {
+          "key": "planning-and-building-technician",
+          "title": "Planning & Building Technician",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 71177.6,
+            "annual_max": 86528,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-planning-and-building-technician",
+          "title": "Senior Planning & Building Technician",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 78582.4,
+            "annual_max": 95513.6,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "principal-planning-and-building-technician",
+          "title": "Principal Planning & Building Technician",
+          "level": "Principal",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 91124.8,
+            "annual_max": 110780.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "public-works-supervisory",
+      "name": "Public Works (supervisory)",
+      "kind": "supervisory",
+      "key": "public work",
+      "class_keys": [
+        "public-works-supervisor",
+        "public-works-superintendent"
+      ],
+      "members": [
+        {
+          "key": "public-works-supervisor",
+          "title": "Public Works Supervisor",
+          "level": "Supervisor",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 100588.8,
+            "annual_max": 122283.2,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "public-works-superintendent",
+          "title": "Public Works Superintendent",
+          "level": "Superintendent",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121700.8,
+            "annual_max": 147950.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "recreation-leader",
+      "name": "Recreation Leader",
+      "kind": "title",
+      "key": "recreation leader",
+      "class_keys": [
+        "recreation-leader-1",
+        "recreation-leader-2",
+        "recreation-leader-3"
+      ],
+      "members": [
+        {
+          "key": "recreation-leader-1",
+          "title": "Recreation Leader I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 36524.8,
+            "annual_max": 44408,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "recreation-leader-2",
+          "title": "Recreation Leader II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 40310.4,
+            "annual_max": 49004.8,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "recreation-leader-3",
+          "title": "Recreation Leader III",
+          "level": "III",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 43409.6,
+            "annual_max": 52769.6,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "recreation-supervisory",
+      "name": "Recreation (supervisory)",
+      "kind": "supervisory",
+      "key": "recreation",
+      "class_keys": [
+        "recreation-supervisor",
+        "recreation-manager"
+      ],
+      "members": [
+        {
+          "key": "recreation-supervisor",
+          "title": "Recreation Supervisor",
+          "level": "Supervisor",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 93412.8,
+            "annual_max": 113568,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "recreation-manager",
+          "title": "Recreation Manager",
+          "level": "Manager",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121700.8,
+            "annual_max": 147950.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "accountant-1",
+      "to_key": "accountant-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accountant",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 86736,
+          "annual_max": 105435.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 95742.4,
+          "annual_max": 116376,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "accountant-2",
+      "to_key": "accounting-manager",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.5,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accountant",
+      "reason": "II to supervisory Manager",
+      "pay_check": {
+        "from": {
+          "annual_min": 95742.4,
+          "annual_max": 116376,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121700.8,
+          "annual_max": 147950.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "accounting-specialist-1",
+      "to_key": "accounting-specialist-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accounting-specialist",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 61380.8,
+          "annual_max": 74630.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 67766.4,
+          "annual_max": 82388.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "accounting-specialist-2",
+      "to_key": "senior-accounting-specialist",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accounting-specialist",
+      "reason": "top numbered level II to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 67766.4,
+          "annual_max": 82388.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 74796.8,
+          "annual_max": 90916.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "administrative-analyst-1",
+      "to_key": "administrative-analyst-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "administrative-analyst",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 86736,
+          "annual_max": 105435.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 95742.4,
+          "annual_max": 116376,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "administrative-analyst-2",
+      "to_key": "senior-administrative-analyst",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "administrative-analyst",
+      "reason": "top numbered level II to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 95742.4,
+          "annual_max": 116376,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 105684.8,
+          "annual_max": 128460.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "administrative-assistant-1",
+      "to_key": "administrative-assistant-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "administrative-assistant",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 67766.4,
+          "annual_max": 82388.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 74796.8,
+          "annual_max": 90916.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "deputy-city-clerk",
+      "to_key": "chief-deputy-city-clerk",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "deputy-city-clerk",
+      "reason": "rank base title to Chief",
+      "pay_check": {
+        "from": {
+          "annual_min": 91124.8,
+          "annual_max": 110780.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121700.8,
+          "annual_max": 147950.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "maintenance-worker-1",
+      "to_key": "maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 58427.2,
+          "annual_max": 71011.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 64500.8,
+          "annual_max": 78416,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "maintenance-worker-2",
+      "to_key": "senior-maintenance-worker",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "maintenance-worker",
+      "reason": "top numbered level II to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 64500.8,
+          "annual_max": 78416,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 71177.6,
+          "annual_max": 86528,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "office-specialist-1",
+      "to_key": "office-specialist-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "office-specialist",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 49129.6,
+          "annual_max": 59716.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 52915.2,
+          "annual_max": 64313.6,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "assistant-planner",
+      "to_key": "associate-planner",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planner",
+      "reason": "rank Assistant to Associate",
+      "pay_check": {
+        "from": {
+          "annual_min": 82555.2,
+          "annual_max": 100339.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 91124.8,
+          "annual_max": 110780.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "associate-planner",
+      "to_key": "senior-planner",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planner",
+      "reason": "rank Associate to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 91124.8,
+          "annual_max": 110780.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 100588.8,
+          "annual_max": 122283.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "senior-planner",
+      "to_key": "principal-planner",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planner",
+      "reason": "rank Senior to Principal",
+      "pay_check": {
+        "from": {
+          "annual_min": 100588.8,
+          "annual_max": 122283.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121700.8,
+          "annual_max": 147950.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "planning-and-building-technician",
+      "to_key": "senior-planning-and-building-technician",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planning-and-building-technician",
+      "reason": "rank base title to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 71177.6,
+          "annual_max": 86528,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 78582.4,
+          "annual_max": 95513.6,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "senior-planning-and-building-technician",
+      "to_key": "principal-planning-and-building-technician",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planning-and-building-technician",
+      "reason": "rank Senior to Principal",
+      "pay_check": {
+        "from": {
+          "annual_min": 78582.4,
+          "annual_max": 95513.6,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 91124.8,
+          "annual_max": 110780.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "public-works-supervisor",
+      "to_key": "public-works-superintendent",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.45,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "public-works-supervisory",
+      "reason": "supervisory Supervisor to Superintendent",
+      "pay_check": {
+        "from": {
+          "annual_min": 100588.8,
+          "annual_max": 122283.2,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121700.8,
+          "annual_max": 147950.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "recreation-leader-1",
+      "to_key": "recreation-leader-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "recreation-leader",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 36524.8,
+          "annual_max": 44408,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 40310.4,
+          "annual_max": 49004.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "recreation-leader-2",
+      "to_key": "recreation-leader-3",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "recreation-leader",
+      "reason": "level II to III",
+      "pay_check": {
+        "from": {
+          "annual_min": 40310.4,
+          "annual_max": 49004.8,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 43409.6,
+          "annual_max": 52769.6,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "recreation-supervisor",
+      "to_key": "recreation-manager",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.45,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "recreation-supervisory",
+      "reason": "supervisory Supervisor to Manager",
+      "pay_check": {
+        "from": {
+          "annual_min": 93412.8,
+          "annual_max": 113568,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121700.8,
+          "annual_max": 147950.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    }
+  ],
+  "class_career_types": [
+    {
+      "class_key": "accountant-1",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    },
+    {
+      "class_key": "accountant-2",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    }
+  ],
+  "unmapped_top": [
+    {
+      "slug": "planner",
+      "name": "Planner",
+      "class_count": 4
+    },
+    {
+      "slug": "accounting-specialist",
+      "name": "Accounting Specialist",
+      "class_count": 3
+    },
+    {
+      "slug": "administrative-analyst",
+      "name": "Administrative Analyst",
+      "class_count": 3
+    },
+    {
+      "slug": "maintenance-worker",
+      "name": "Maintenance Worker",
+      "class_count": 3
+    },
+    {
+      "slug": "planning-and-building-technician",
+      "name": "Planning and Building Technician",
+      "class_count": 3
+    },
+    {
+      "slug": "recreation-leader",
+      "name": "Recreation Leader",
+      "class_count": 3
+    },
+    {
+      "slug": "administrative-assistant",
+      "name": "Administrative Assistant",
+      "class_count": 2
+    },
+    {
+      "slug": "deputy-city-clerk",
+      "name": "Deputy City Clerk",
+      "class_count": 2
+    },
+    {
+      "slug": "office-specialist",
+      "name": "Office Specialist",
+      "class_count": 2
+    },
+    {
+      "slug": "public-works-supervisory",
+      "name": "Public Works (supervisory)",
+      "class_count": 2
+    },
+    {
+      "slug": "recreation-supervisory",
+      "name": "Recreation (supervisory)",
+      "class_count": 2
+    }
+  ],
+  "review": {
+    "level_order_conflicts": [],
+    "equal_pay": [],
+    "ambiguous_supervisory": [],
+    "edges_to_review": []
+  }
+}

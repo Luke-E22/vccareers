@@ -1,0 +1,5627 @@
+{
+  "agency": {
+    "slug": "city-of-santa-paula",
+    "name": "City of Santa Paula",
+    "kind": "city",
+    "employer_slug": null,
+    "hr_url": "https://www.spcity.org/292/Human-Resources",
+    "jobs_url": "https://www.governmentjobs.com/careers/santapaulaca",
+    "platform": "neogov",
+    "neogov_slug": "santapaulaca",
+    "class_specs_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs",
+    "pay_schedule_page_url": "https://www.spcity.org/295/Labor-Relations",
+    "access": "auto",
+    "reuse_status": "own_docs_ok"
+  },
+  "source_documents": [
+    {
+      "id": "salary-fy25-26",
+      "kind": "pay_schedule",
+      "url": "https://www.spcity.org/DocumentCenter/View/6175",
+      "access_method": "auto",
+      "retrieved_at": "2026-10-28T09:44:43.420Z",
+      "sha256": "e814eb37501bc3ad7043125a6acff22b0b738cfec5b2e5e8307057b0291c6102",
+      "bytes": 617468,
+      "effective_date": null,
+      "adopted_date": null,
+      "adoption_ref": null,
+      "adoption_url": null,
+      "status": "hr_report",
+      "notes": "Heading \"FY 25/26 Salary Schedule\". The document states no adoption, so status is hr_report (a published HR listing), not adopted. No resolution number, adoption date or effective date is printed. 97 rows: class code, title, 5 steps each as hourly, biweekly and annual. Pay uses the hourly steps at 2,080 hours; printed annual figures are copied as published. The row above the column header begins \"0 3%\" without explanation."
+    },
+    {
+      "id": "salary-fy26-27",
+      "kind": "pay_schedule",
+      "url": "https://www.spcity.org/DocumentCenter/View/6174",
+      "access_method": "auto",
+      "retrieved_at": "2026-10-28T09:44:23.468Z",
+      "sha256": "e7d46bd6e99a7cde49e7dcea8a48596ef89d61f4b273e4ab345ed49509e16f11",
+      "bytes": 622799,
+      "effective_date": null,
+      "adopted_date": null,
+      "adoption_ref": null,
+      "adoption_url": null,
+      "status": "proposed",
+      "notes": "Heading \"Proposed 10.1.25 FY 26/27 Salary Schedule\". The heading says Proposed. No resolution number, adoption date or effective date is printed. 97 rows: class code, title, 5 steps each as hourly, biweekly and annual. Pay uses the hourly steps at 2,080 hours; printed annual figures are copied as published. The row above the column header begins \"0.025 3%\" without explanation."
+    }
+  ],
+  "classes": [
+    {
+      "key": "100",
+      "title": "City Manager",
+      "title_normalized": "city manager",
+      "confidential": false,
+      "class_code": "100",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 113.58,
+        "max": 113.58,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 236246.4,
+        "annual_max": 236246.4,
+        "annual_basis": "published",
+        "steps": null,
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 110.27,
+          "max": 110.27,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 229361.6,
+          "annual_max": 229361.6,
+          "annual_basis": "published",
+          "steps": null,
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "100 CITY MANAGER 110.27 8,821.60 - - - - 229,361.60 - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "100 CITY MANAGER 113.58 9,086.40 - - - - 236,246.40 - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=City%20Manager",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=City%20Manager",
+      "caveats": [
+        "single_incumbent"
+      ]
+    },
+    {
+      "key": "102",
+      "title": "Human Resources Administrator",
+      "title_normalized": "human resources administrator",
+      "confidential": false,
+      "class_code": "102",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 67.89,
+        "max": 82.55,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 141211.2,
+        "annual_max": 171704,
+        "annual_basis": "published",
+        "steps": [
+          67.89,
+          71.29,
+          74.86,
+          78.61,
+          82.55
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 64.17,
+          "max": 78.01,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 133473.6,
+          "annual_max": 162260.8,
+          "annual_basis": "published",
+          "steps": [
+            64.17,
+            67.38,
+            70.75,
+            74.29,
+            78.01
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "102 HUMAN RESOURCES ADMINISTRATOR 64.17 67.38 70.75 74.29 78.01 5,133.60 5,390.40 5,660.00 5,943.20 6,240.80 133,473.60 140,150.40 147,160.00 154,523.20 162,260.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "102 HUMAN RESOURCES ADMINISTRATOR 67.89 71.29 74.86 78.61 82.55 5,431.20 5,703.20 5,988.80 6,288.80 6,604.00 141,211.20 148,283.20 155,708.80 163,508.80 171,704.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Human%20Resources%20Administrator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Human%20Resources%20Administrator",
+      "caveats": []
+    },
+    {
+      "key": "103",
+      "title": "Parks & Recreation Director",
+      "title_normalized": "parks and recreation director",
+      "confidential": false,
+      "class_code": "103",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 74.89,
+        "max": 91.05,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 155771.2,
+        "annual_max": 189384,
+        "annual_basis": "published",
+        "steps": [
+          74.89,
+          78.64,
+          82.58,
+          86.71,
+          91.05
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 68.96,
+          "max": 83.85,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 143436.8,
+          "annual_max": 174408,
+          "annual_basis": "published",
+          "steps": [
+            68.96,
+            72.41,
+            76.04,
+            79.85,
+            83.85
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "103 PARKS & RECREATION DIRECTOR 68.96 72.41 76.04 79.85 83.85 5,516.80 5,792.80 6,083.20 6,388.00 6,708.00 143,436.80 150,612.80 158,163.20 166,088.00 174,408.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "103 PARKS & RECREATION DIRECTOR 74.89 78.64 82.58 86.71 91.05 5,991.20 6,291.20 6,606.40 6,936.80 7,284.00 155,771.20 163,571.20 171,766.40 180,356.80 189,384.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Parks%20%26%20Recreation%20Director",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Parks%20%26%20Recreation%20Director",
+      "caveats": []
+    },
+    {
+      "key": "106",
+      "title": "Community & Economic Development Director",
+      "title_normalized": "community and economic development director",
+      "confidential": false,
+      "class_code": "106",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 76.14,
+        "max": 92.56,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 158371.2,
+        "annual_max": 192524.8,
+        "annual_basis": "published",
+        "steps": [
+          76.14,
+          79.95,
+          83.95,
+          88.15,
+          92.56
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 70.69,
+          "max": 85.95,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 147035.2,
+          "annual_max": 178776,
+          "annual_basis": "published",
+          "steps": [
+            70.69,
+            74.23,
+            77.95,
+            81.85,
+            85.95
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "106 COMMUNITY & ECONOMIC DEVELOPMENT DIRECTOR 70.69 74.23 77.95 81.85 85.95 5,655.20 5,938.40 6,236.00 6,548.00 6,876.00 147,035.20 154,398.40 162,136.00 170,248.00 178,776.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "106 COMMUNITY & ECONOMIC DEVELOPMENT DIRECTOR 76.14 79.95 83.95 88.15 92.56 6,091.20 6,396.00 6,716.00 7,052.00 7,404.80 158,371.20 166,296.00 174,616.00 183,352.00 192,524.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Community%20%26%20Economic%20Development%20Director",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Community%20%26%20Economic%20Development%20Director",
+      "caveats": []
+    },
+    {
+      "key": "107",
+      "title": "Finance Director/City Treasurer",
+      "title_normalized": "finance director/city treasurer",
+      "confidential": false,
+      "class_code": "107",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 75.65,
+        "max": 91.98,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 157352,
+        "annual_max": 191318.4,
+        "annual_basis": "published",
+        "steps": [
+          75.65,
+          79.44,
+          83.42,
+          87.6,
+          91.98
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 70.01,
+          "max": 85.12,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 145620.8,
+          "annual_max": 177049.6,
+          "annual_basis": "published",
+          "steps": [
+            70.01,
+            73.52,
+            77.2,
+            81.06,
+            85.12
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "107 FINANCE DIRECTOR/CITY TREASURER 70.01 73.52 77.20 81.06 85.12 5,600.80 5,881.60 6,176.00 6,484.80 6,809.60 145,620.80 152,921.60 160,576.00 168,604.80 177,049.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "107 FINANCE DIRECTOR/CITY TREASURER 75.65 79.44 83.42 87.60 91.98 6,052.00 6,355.20 6,673.60 7,008.00 7,358.40 157,352.00 165,235.20 173,513.60 182,208.00 191,318.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Finance%20Director%2FCity%20Treasurer",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Finance%20Director%2FCity%20Treasurer",
+      "caveats": []
+    },
+    {
+      "key": "108",
+      "title": "Pub Works Dir/City Engine",
+      "title_normalized": "public works director/city engine",
+      "confidential": false,
+      "class_code": "108",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 79.64,
+        "max": 96.84,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 165651.2,
+        "annual_max": 201427.2,
+        "annual_basis": "published",
+        "steps": [
+          79.64,
+          83.63,
+          87.82,
+          92.22,
+          96.84
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 75.63,
+          "max": 91.95,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 157310.4,
+          "annual_max": 191256,
+          "annual_basis": "published",
+          "steps": [
+            75.63,
+            79.42,
+            83.4,
+            87.57,
+            91.95
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "108 PUB WORKS DIR/CITY ENGINE 75.63 79.42 83.40 87.57 91.95 6,050.40 6,353.60 6,672.00 7,005.60 7,356.00 157,310.40 165,193.60 173,472.00 182,145.60 191,256.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "108 PUB WORKS DIR/CITY ENGINE 79.64 83.63 87.82 92.22 96.84 6,371.20 6,690.40 7,025.60 7,377.60 7,747.20 165,651.20 173,950.40 182,665.60 191,817.60 201,427.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Pub%20Works%20Dir%2FCity%20Engine",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Pub%20Works%20Dir%2FCity%20Engine",
+      "caveats": []
+    },
+    {
+      "key": "109",
+      "title": "Police Chief",
+      "title_normalized": "police chief",
+      "confidential": false,
+      "class_code": "109",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 82.72,
+        "max": 100.57,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 172057.6,
+        "annual_max": 209185.6,
+        "annual_basis": "published",
+        "steps": [
+          82.72,
+          86.86,
+          91.21,
+          95.78,
+          100.57
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 78.08,
+          "max": 94.92,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 162406.4,
+          "annual_max": 197433.6,
+          "annual_basis": "published",
+          "steps": [
+            78.08,
+            81.99,
+            86.09,
+            90.4,
+            94.92
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "109 POLICE CHIEF 78.08 81.99 86.09 90.40 94.92 6,246.40 6,559.20 6,887.20 7,232.00 7,593.60 162,406.40 170,539.20 179,067.20 188,032.00 197,433.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "109 POLICE CHIEF 82.72 86.86 91.21 95.78 100.57 6,617.60 6,948.80 7,296.80 7,662.40 8,045.60 172,057.60 180,668.80 189,716.80 199,222.40 209,185.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Chief",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Chief",
+      "caveats": []
+    },
+    {
+      "key": "111",
+      "title": "Chief Technology Officer",
+      "title_normalized": "chief technology officer",
+      "confidential": false,
+      "class_code": "111",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 73.59,
+        "max": 89.46,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 153067.2,
+        "annual_max": 186076.8,
+        "annual_basis": "published",
+        "steps": [
+          73.59,
+          77.27,
+          81.14,
+          85.2,
+          89.46
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 67.18,
+          "max": 81.67,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 139734.4,
+          "annual_max": 169873.6,
+          "annual_basis": "published",
+          "steps": [
+            67.18,
+            70.54,
+            74.07,
+            77.78,
+            81.67
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "111 CHIEF TECHNOLOGY OFFICER 67.18 70.54 74.07 77.78 81.67 5,374.40 5,643.20 5,925.60 6,222.40 6,533.60 139,734.40 146,723.20 154,065.60 161,782.40 169,873.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "111 CHIEF TECHNOLOGY OFFICER 73.59 77.27 81.14 85.20 89.46 5,887.20 6,181.60 6,491.20 6,816.00 7,156.80 153,067.20 160,721.60 168,771.20 177,216.00 186,076.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Chief%20Technology%20Officer",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Chief%20Technology%20Officer",
+      "caveats": []
+    },
+    {
+      "key": "113",
+      "title": "Deputy City Manager",
+      "title_normalized": "deputy city manager",
+      "confidential": false,
+      "class_code": "113",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 66.7,
+        "max": 81.1,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 138736,
+        "annual_max": 168688,
+        "annual_basis": "published",
+        "steps": [
+          66.7,
+          70.04,
+          73.55,
+          77.23,
+          81.1
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 62.48,
+          "max": 75.97,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 129958.4,
+          "annual_max": 158017.6,
+          "annual_basis": "published",
+          "steps": [
+            62.48,
+            65.61,
+            68.9,
+            72.35,
+            75.97
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "113 DEPUTY CITY MANAGER 62.48 65.61 68.90 72.35 75.97 4,998.40 5,248.80 5,512.00 5,788.00 6,077.60 129,958.40 136,468.80 143,312.00 150,488.00 158,017.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "113 DEPUTY CITY MANAGER 66.70 70.04 73.55 77.23 81.10 5,336.00 5,603.20 5,884.00 6,178.40 6,488.00 138,736.00 145,683.20 152,984.00 160,638.40 168,688.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Deputy%20City%20Manager",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Deputy%20City%20Manager",
+      "caveats": []
+    },
+    {
+      "key": "202",
+      "title": "Assistant Finance Director",
+      "title_normalized": "assistant finance director",
+      "confidential": false,
+      "class_code": "202",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 58.87,
+        "max": 71.58,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 122449.6,
+        "annual_max": 148886.4,
+        "annual_basis": "published",
+        "steps": [
+          58.87,
+          61.82,
+          64.92,
+          68.17,
+          71.58
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 53.12,
+          "max": 64.58,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 110489.6,
+          "annual_max": 134326.4,
+          "annual_basis": "published",
+          "steps": [
+            53.12,
+            55.78,
+            58.57,
+            61.5,
+            64.58
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "202 ASSISTANT FINANCE DIRECTOR 53.12 55.78 58.57 61.50 64.58 4,249.60 4,462.40 4,685.60 4,920.00 5,166.40 110,489.60 116,022.40 121,825.60 127,920.00 134,326.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "202 ASSISTANT FINANCE DIRECTOR 58.87 61.82 64.92 68.17 71.58 4,709.60 4,945.60 5,193.60 5,453.60 5,726.40 122,449.60 128,585.60 135,033.60 141,793.60 148,886.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Assistant%20Finance%20Director",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Assistant%20Finance%20Director",
+      "caveats": []
+    },
+    {
+      "key": "205",
+      "title": "Police Commander",
+      "title_normalized": "police commander",
+      "confidential": false,
+      "class_code": "205",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 68.32,
+        "max": 83.06,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 142105.6,
+        "annual_max": 172764.8,
+        "annual_basis": "published",
+        "steps": [
+          68.32,
+          71.74,
+          75.33,
+          79.1,
+          83.06
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 64.78,
+          "max": 78.77,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 134742.4,
+          "annual_max": 163841.6,
+          "annual_basis": "published",
+          "steps": [
+            64.78,
+            68.02,
+            71.43,
+            75.01,
+            78.77
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "205 POLICE COMMANDER 64.78 68.02 71.43 75.01 78.77 5,182.40 5,441.60 5,714.40 6,000.80 6,301.60 134,742.40 141,481.60 148,574.40 156,020.80 163,841.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "205 POLICE COMMANDER 68.32 71.74 75.33 79.10 83.06 5,465.60 5,739.20 6,026.40 6,328.00 6,644.80 142,105.60 149,219.20 156,686.40 164,528.00 172,764.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Commander",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Commander",
+      "caveats": []
+    },
+    {
+      "key": "207",
+      "title": "Assistant Pub Works Director",
+      "title_normalized": "assistant public works director",
+      "confidential": false,
+      "class_code": "207",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 69.43,
+        "max": 84.41,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 144414.4,
+        "annual_max": 175572.8,
+        "annual_basis": "published",
+        "steps": [
+          69.43,
+          72.91,
+          76.56,
+          80.39,
+          84.41
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 63.75,
+          "max": 77.51,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 132600,
+          "annual_max": 161220.8,
+          "annual_basis": "published",
+          "steps": [
+            63.75,
+            66.94,
+            70.29,
+            73.81,
+            77.51
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "207 ASSISTANT PUB WORKS DIRECTOR 63.75 66.94 70.29 73.81 77.51 5,100.00 5,355.20 5,623.20 5,904.80 6,200.80 132,600.00 139,235.20 146,203.20 153,524.80 161,220.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "207 ASSISTANT PUB WORKS DIRECTOR 69.43 72.91 76.56 80.39 84.41 5,554.40 5,832.80 6,124.80 6,431.20 6,752.80 144,414.40 151,652.80 159,244.80 167,211.20 175,572.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Assistant%20Pub%20Works%20Director",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Assistant%20Pub%20Works%20Director",
+      "caveats": []
+    },
+    {
+      "key": "208",
+      "title": "Chief Building Official",
+      "title_normalized": "chief building official",
+      "confidential": false,
+      "class_code": "208",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 57.1,
+        "max": 69.42,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 118768,
+        "annual_max": 144393.6,
+        "annual_basis": "published",
+        "steps": [
+          57.1,
+          59.96,
+          62.96,
+          66.11,
+          69.42
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 50.75,
+          "max": 61.7,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 105560,
+          "annual_max": 128336,
+          "annual_basis": "published",
+          "steps": [
+            50.75,
+            53.29,
+            55.96,
+            58.76,
+            61.7
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "208 CHIEF BUILDING OFFICIAL 50.75 53.29 55.96 58.76 61.70 4,060.00 4,263.20 4,476.80 4,700.80 4,936.00 105,560.00 110,843.20 116,396.80 122,220.80 128,336.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "208 CHIEF BUILDING OFFICIAL 57.10 59.96 62.96 66.11 69.42 4,568.00 4,796.80 5,036.80 5,288.80 5,553.60 118,768.00 124,716.80 130,956.80 137,508.80 144,393.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Chief%20Building%20Official",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Chief%20Building%20Official",
+      "caveats": []
+    },
+    {
+      "key": "209",
+      "title": "Assistant Police Chief",
+      "title_normalized": "assistant police chief",
+      "confidential": false,
+      "class_code": "209",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 74.93,
+        "max": 91.1,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 155854.4,
+        "annual_max": 189488,
+        "annual_basis": "published",
+        "steps": [
+          74.93,
+          78.68,
+          82.62,
+          86.76,
+          91.1
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 70.76,
+          "max": 86.03,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 147180.8,
+          "annual_max": 178942.4,
+          "annual_basis": "published",
+          "steps": [
+            70.76,
+            74.3,
+            78.02,
+            81.93,
+            86.03
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "209 ASSISTANT POLICE CHIEF 70.76 74.30 78.02 81.93 86.03 5,660.80 5,944.00 6,241.60 6,554.40 6,882.40 147,180.80 154,544.00 162,281.60 170,414.40 178,942.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "209 ASSISTANT POLICE CHIEF 74.93 78.68 82.62 86.76 91.10 5,994.40 6,294.40 6,609.60 6,940.80 7,288.00 155,854.40 163,654.40 171,849.60 180,460.80 189,488.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Assistant%20Police%20Chief",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Assistant%20Police%20Chief",
+      "caveats": []
+    },
+    {
+      "key": "213",
+      "title": "Planning Commissioner",
+      "title_normalized": "planning commissioner",
+      "confidential": false,
+      "class_code": "213",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": null,
+      "pay_variants": [],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "213 PLANNING COMMISSIONER 50.00 - - - - - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Planning%20Commissioner",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Planning%20Commissioner",
+      "caveats": []
+    },
+    {
+      "key": "214",
+      "title": "Planning & Economic Development Manager",
+      "title_normalized": "planning and economic development manager",
+      "confidential": false,
+      "class_code": "214",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 60.3,
+        "max": 73.32,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 125424,
+        "annual_max": 152505.6,
+        "annual_basis": "published",
+        "steps": [
+          60.3,
+          63.32,
+          66.49,
+          69.82,
+          73.32
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 55.08,
+          "max": 66.97,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 114566.4,
+          "annual_max": 139297.6,
+          "annual_basis": "published",
+          "steps": [
+            55.08,
+            57.84,
+            60.74,
+            63.78,
+            66.97
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "214 PLANNING & ECONOMIC DEVELOPMENT MANAGER 55.08 57.84 60.74 63.78 66.97 4,406.40 4,627.20 4,859.20 5,102.40 5,357.60 114,566.40 120,307.20 126,339.20 132,662.40 139,297.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "214 PLANNING & ECONOMIC DEVELOPMENT MANAGER 60.30 63.32 66.49 69.82 73.32 4,824.00 5,065.60 5,319.20 5,585.60 5,865.60 125,424.00 131,705.60 138,299.20 145,225.60 152,505.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Planning%20%26%20Economic%20Development%20Manager",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Planning%20%26%20Economic%20Development%20Manager",
+      "caveats": []
+    },
+    {
+      "key": "215",
+      "title": "Water Operations Superintendent",
+      "title_normalized": "water operations superintendent",
+      "confidential": false,
+      "class_code": "215",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 62.86,
+        "max": 76.43,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 130748.8,
+        "annual_max": 158974.4,
+        "annual_basis": "published",
+        "steps": [
+          62.86,
+          66.01,
+          69.32,
+          72.79,
+          76.43
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 58.61,
+          "max": 71.27,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 121908.8,
+          "annual_max": 148241.6,
+          "annual_basis": "published",
+          "steps": [
+            58.61,
+            61.55,
+            64.63,
+            67.87,
+            71.27
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "215 WATER OPERATIONS SUPERINTENDENT 58.61 61.55 64.63 67.87 71.27 4,688.80 4,924.00 5,170.40 5,429.60 5,701.60 121,908.80 128,024.00 134,430.40 141,169.60 148,241.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "215 WATER OPERATIONS SUPERINTENDENT 62.86 66.01 69.32 72.79 76.43 5,028.80 5,280.80 5,545.60 5,823.20 6,114.40 130,748.80 137,300.80 144,185.60 151,403.20 158,974.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Water%20Operations%20Superintendent",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Water%20Operations%20Superintendent",
+      "caveats": []
+    },
+    {
+      "key": "258",
+      "title": "Planner, Assistant/GIS Analyst",
+      "title_normalized": "planner assistant/gis analyst",
+      "confidential": false,
+      "class_code": "258",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 36.55,
+        "max": 44.44,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 76024,
+        "annual_max": 92435.2,
+        "annual_basis": "published",
+        "steps": [
+          36.55,
+          38.38,
+          40.3,
+          42.32,
+          44.44
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 34.78,
+          "max": 42.29,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 72342.4,
+          "annual_max": 87963.2,
+          "annual_basis": "published",
+          "steps": [
+            34.78,
+            36.52,
+            38.35,
+            40.27,
+            42.29
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "258 PLANNER, ASSISTANT/GIS ANALYST 34.78 36.52 38.35 40.27 42.29 2,782.40 2,921.60 3,068.00 3,221.60 3,383.20 72,342.40 75,961.60 79,768.00 83,761.60 87,963.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "258 PLANNER, ASSISTANT/GIS ANALYST 36.55 38.38 40.30 42.32 44.44 2,924.00 3,070.40 3,224.00 3,385.60 3,555.20 76,024.00 79,830.40 83,824.00 88,025.60 92,435.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Planner%2C%20Assistant%2FGIS%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Planner%2C%20Assistant%2FGIS%20Analyst",
+      "caveats": []
+    },
+    {
+      "key": "259",
+      "title": "Engineering Tech. Sr.",
+      "title_normalized": "senior engineering technician",
+      "confidential": false,
+      "class_code": "259",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 37.76,
+        "max": 45.92,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 78540.8,
+        "annual_max": 95513.6,
+        "annual_basis": "published",
+        "steps": [
+          37.76,
+          39.65,
+          41.64,
+          43.73,
+          45.92
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.79,
+          "max": 43.52,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74443.2,
+          "annual_max": 90521.6,
+          "annual_basis": "published",
+          "steps": [
+            35.79,
+            37.58,
+            39.46,
+            41.44,
+            43.52
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "259 ENGINEERING TECH. SR. 35.79 37.58 39.46 41.44 43.52 2,863.20 3,006.40 3,156.80 3,315.20 3,481.60 74,443.20 78,166.40 82,076.80 86,195.20 90,521.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "259 ENGINEERING TECH. SR. 37.76 39.65 41.64 43.73 45.92 3,020.80 3,172.00 3,331.20 3,498.40 3,673.60 78,540.80 82,472.00 86,611.20 90,958.40 95,513.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Engineering%20Tech.%20Sr.",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Engineering%20Tech.%20Sr.",
+      "caveats": []
+    },
+    {
+      "key": "263",
+      "title": "Planner, Associate",
+      "title_normalized": "associate planner",
+      "confidential": false,
+      "class_code": "263",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 41.96,
+        "max": 51.02,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 87276.8,
+        "annual_max": 106121.6,
+        "annual_basis": "published",
+        "steps": [
+          41.96,
+          44.06,
+          46.27,
+          48.59,
+          51.02
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 39.66,
+          "max": 48.23,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 82492.8,
+          "annual_max": 100318.4,
+          "annual_basis": "published",
+          "steps": [
+            39.66,
+            41.65,
+            43.74,
+            45.93,
+            48.23
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "263 PLANNER, ASSOCIATE 39.66 41.65 43.74 45.93 48.23 3,172.80 3,332.00 3,499.20 3,674.40 3,858.40 82,492.80 86,632.00 90,979.20 95,534.40 100,318.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "263 PLANNER, ASSOCIATE 41.96 44.06 46.27 48.59 51.02 3,356.80 3,524.80 3,701.60 3,887.20 4,081.60 87,276.80 91,644.80 96,241.60 101,067.20 106,121.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Planner%2C%20Associate",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Planner%2C%20Associate",
+      "caveats": []
+    },
+    {
+      "key": "265",
+      "title": "Management Analyst",
+      "title_normalized": "management analyst",
+      "confidential": false,
+      "class_code": "265",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 45,
+        "max": 54.72,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 93600,
+        "annual_max": 113817.6,
+        "annual_basis": "published",
+        "steps": [
+          45,
+          47.25,
+          49.62,
+          52.11,
+          54.72
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 42.1,
+          "max": 51.2,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 87568,
+          "annual_max": 106496,
+          "annual_basis": "published",
+          "steps": [
+            42.1,
+            44.21,
+            46.43,
+            48.76,
+            51.2
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "265 MANAGEMENT ANALYST 42.10 44.21 46.43 48.76 51.20 3,368.00 3,536.80 3,714.40 3,900.80 4,096.00 87,568.00 91,956.80 96,574.40 101,420.80 106,496.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "265 MANAGEMENT ANALYST 45.00 47.25 49.62 52.11 54.72 3,600.00 3,780.00 3,969.60 4,168.80 4,377.60 93,600.00 98,280.00 103,209.60 108,388.80 113,817.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Management%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Management%20Analyst",
+      "caveats": []
+    },
+    {
+      "key": "268",
+      "title": "Accountant",
+      "title_normalized": "accountant",
+      "confidential": false,
+      "class_code": "268",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.71,
+        "max": 48.28,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 82596.8,
+        "annual_max": 100422.4,
+        "annual_basis": "published",
+        "steps": [
+          39.71,
+          41.7,
+          43.79,
+          45.98,
+          48.28
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 37.08,
+          "max": 45.09,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 77126.4,
+          "annual_max": 93787.2,
+          "annual_basis": "published",
+          "steps": [
+            37.08,
+            38.94,
+            40.89,
+            42.94,
+            45.09
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "268 ACCOUNTANT 37.08 38.94 40.89 42.94 45.09 2,966.40 3,115.20 3,271.20 3,435.20 3,607.20 77,126.40 80,995.20 85,051.20 89,315.20 93,787.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "268 ACCOUNTANT 39.71 41.70 43.79 45.98 48.28 3,176.80 3,336.00 3,503.20 3,678.40 3,862.40 82,596.80 86,736.00 91,083.20 95,638.40 100,422.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Accountant",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Accountant",
+      "caveats": []
+    },
+    {
+      "key": "273",
+      "title": "Purchasing Agent",
+      "title_normalized": "purchasing agent",
+      "confidential": false,
+      "class_code": "273",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 45.69,
+        "max": 55.55,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 95035.2,
+        "annual_max": 115544,
+        "annual_basis": "published",
+        "steps": [
+          45.69,
+          47.98,
+          50.38,
+          52.9,
+          55.55
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 42.42,
+          "max": 51.58,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 88233.6,
+          "annual_max": 107286.4,
+          "annual_basis": "published",
+          "steps": [
+            42.42,
+            44.55,
+            46.78,
+            49.12,
+            51.58
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "273 PURCHASING AGENT 42.42 44.55 46.78 49.12 51.58 3,393.60 3,564.00 3,742.40 3,929.60 4,126.40 88,233.60 92,664.00 97,302.40 102,169.60 107,286.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "273 PURCHASING AGENT 45.69 47.98 50.38 52.90 55.55 3,655.20 3,838.40 4,030.40 4,232.00 4,444.00 95,035.20 99,798.40 104,790.40 110,032.00 115,544.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Purchasing%20Agent",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Purchasing%20Agent",
+      "caveats": []
+    },
+    {
+      "key": "274",
+      "title": "Records Supervisor",
+      "title_normalized": "records supervisor",
+      "confidential": false,
+      "class_code": "274",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.08,
+        "max": 47.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 81286.4,
+        "annual_max": 98862.4,
+        "annual_basis": "published",
+        "steps": [
+          39.08,
+          41.04,
+          43.1,
+          45.26,
+          47.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.65,
+          "max": 43.36,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74152,
+          "annual_max": 90188.8,
+          "annual_basis": "published",
+          "steps": [
+            35.65,
+            37.44,
+            39.32,
+            41.29,
+            43.36
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "274 RECORDS SUPERVISOR 35.65 37.44 39.32 41.29 43.36 2,852.00 2,995.20 3,145.60 3,303.20 3,468.80 74,152.00 77,875.20 81,785.60 85,883.20 90,188.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "274 RECORDS SUPERVISOR 39.08 41.04 43.10 45.26 47.53 3,126.40 3,283.20 3,448.00 3,620.80 3,802.40 81,286.40 85,363.20 89,648.00 94,140.80 98,862.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Records%20Supervisor",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Records%20Supervisor",
+      "caveats": []
+    },
+    {
+      "key": "275",
+      "title": "Administrative Analyst I",
+      "title_normalized": "administrative analyst 1",
+      "confidential": false,
+      "class_code": "275",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 29.96,
+        "max": 36.44,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 62316.8,
+        "annual_max": 75795.2,
+        "annual_basis": "published",
+        "steps": [
+          29.96,
+          31.46,
+          33.04,
+          34.7,
+          36.44
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 27.29,
+          "max": 33.2,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 56763.2,
+          "annual_max": 69056,
+          "annual_basis": "published",
+          "steps": [
+            27.29,
+            28.66,
+            30.1,
+            31.61,
+            33.2
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "275 ADMINISTRATIVE ANALYST I 27.29 28.66 30.10 31.61 33.20 2,183.20 2,292.80 2,408.00 2,528.80 2,656.00 56,763.20 59,612.80 62,608.00 65,748.80 69,056.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "275 ADMINISTRATIVE ANALYST I 29.96 31.46 33.04 34.70 36.44 2,396.80 2,516.80 2,643.20 2,776.00 2,915.20 62,316.80 65,436.80 68,723.20 72,176.00 75,795.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Administrative%20Analyst%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Administrative%20Analyst%20I",
+      "caveats": []
+    },
+    {
+      "key": "276",
+      "title": "Recreation Supervisor",
+      "title_normalized": "recreation supervisor",
+      "confidential": false,
+      "class_code": "276",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.08,
+        "max": 47.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 81286.4,
+        "annual_max": 98862.4,
+        "annual_basis": "published",
+        "steps": [
+          39.08,
+          41.04,
+          43.1,
+          45.26,
+          47.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.65,
+          "max": 43.36,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74152,
+          "annual_max": 90188.8,
+          "annual_basis": "published",
+          "steps": [
+            35.65,
+            37.44,
+            39.32,
+            41.29,
+            43.36
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "276 RECREATION SUPERVISOR 35.65 37.44 39.32 41.29 43.36 2,852.00 2,995.20 3,145.60 3,303.20 3,468.80 74,152.00 77,875.20 81,785.60 85,883.20 90,188.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "276 RECREATION SUPERVISOR 39.08 41.04 43.10 45.26 47.53 3,126.40 3,283.20 3,448.00 3,620.80 3,802.40 81,286.40 85,363.20 89,648.00 94,140.80 98,862.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Recreation%20Supervisor",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Recreation%20Supervisor",
+      "caveats": []
+    },
+    {
+      "key": "277",
+      "title": "Parks & Facilities Supervisor",
+      "title_normalized": "parks and facilities supervisor",
+      "confidential": false,
+      "class_code": "277",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.08,
+        "max": 47.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 81286.4,
+        "annual_max": 98862.4,
+        "annual_basis": "published",
+        "steps": [
+          39.08,
+          41.04,
+          43.1,
+          45.26,
+          47.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.65,
+          "max": 43.36,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74152,
+          "annual_max": 90188.8,
+          "annual_basis": "published",
+          "steps": [
+            35.65,
+            37.44,
+            39.32,
+            41.29,
+            43.36
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "277 PARKS & FACILITIES SUPERVISOR 35.65 37.44 39.32 41.29 43.36 2,852.00 2,995.20 3,145.60 3,303.20 3,468.80 74,152.00 77,875.20 81,785.60 85,883.20 90,188.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "277 PARKS & FACILITIES SUPERVISOR 39.08 41.04 43.10 45.26 47.53 3,126.40 3,283.20 3,448.00 3,620.80 3,802.40 81,286.40 85,363.20 89,648.00 94,140.80 98,862.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Parks%20%26%20Facilities%20Supervisor",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Parks%20%26%20Facilities%20Supervisor",
+      "caveats": []
+    },
+    {
+      "key": "278",
+      "title": "Fleet Supervisor",
+      "title_normalized": "fleet supervisor",
+      "confidential": false,
+      "class_code": "278",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.08,
+        "max": 47.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 81286.4,
+        "annual_max": 98862.4,
+        "annual_basis": "published",
+        "steps": [
+          39.08,
+          41.04,
+          43.1,
+          45.26,
+          47.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.65,
+          "max": 43.36,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74152,
+          "annual_max": 90188.8,
+          "annual_basis": "published",
+          "steps": [
+            35.65,
+            37.44,
+            39.32,
+            41.29,
+            43.36
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "278 FLEET SUPERVISOR 35.65 37.44 39.32 41.29 43.36 2,852.00 2,995.20 3,145.60 3,303.20 3,468.80 74,152.00 77,875.20 81,785.60 85,883.20 90,188.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "278 FLEET SUPERVISOR 39.08 41.04 43.10 45.26 47.53 3,126.40 3,283.20 3,448.00 3,620.80 3,802.40 81,286.40 85,363.20 89,648.00 94,140.80 98,862.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Fleet%20Supervisor",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Fleet%20Supervisor",
+      "caveats": []
+    },
+    {
+      "key": "279",
+      "title": "Streets Maintenance Supervisor",
+      "title_normalized": "streets maintenance supervisor",
+      "confidential": false,
+      "class_code": "279",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.08,
+        "max": 47.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 81286.4,
+        "annual_max": 98862.4,
+        "annual_basis": "published",
+        "steps": [
+          39.08,
+          41.04,
+          43.1,
+          45.26,
+          47.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.65,
+          "max": 43.36,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74152,
+          "annual_max": 90188.8,
+          "annual_basis": "published",
+          "steps": [
+            35.65,
+            37.44,
+            39.32,
+            41.29,
+            43.36
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "279 STREETS MAINTENANCE SUPERVISOR 35.65 37.44 39.32 41.29 43.36 2,852.00 2,995.20 3,145.60 3,303.20 3,468.80 74,152.00 77,875.20 81,785.60 85,883.20 90,188.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "279 STREETS MAINTENANCE SUPERVISOR 39.08 41.04 43.10 45.26 47.53 3,126.40 3,283.20 3,448.00 3,620.80 3,802.40 81,286.40 85,363.20 89,648.00 94,140.80 98,862.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Streets%20Maintenance%20Supervisor",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Streets%20Maintenance%20Supervisor",
+      "caveats": []
+    },
+    {
+      "key": "280",
+      "title": "Administrative Analyst II",
+      "title_normalized": "administrative analyst 2",
+      "confidential": false,
+      "class_code": "280",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 36.15,
+        "max": 43.96,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 75192,
+        "annual_max": 91436.8,
+        "annual_basis": "published",
+        "steps": [
+          36.15,
+          37.96,
+          39.86,
+          41.86,
+          43.96
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 33.52,
+          "max": 40.76,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 69721.6,
+          "annual_max": 84780.8,
+          "annual_basis": "published",
+          "steps": [
+            33.52,
+            35.2,
+            36.96,
+            38.81,
+            40.76
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "280 ADMINISTRATIVE ANALYST II 33.52 35.20 36.96 38.81 40.76 2,681.60 2,816.00 2,956.80 3,104.80 3,260.80 69,721.60 73,216.00 76,876.80 80,724.80 84,780.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "280 ADMINISTRATIVE ANALYST II 36.15 37.96 39.86 41.86 43.96 2,892.00 3,036.80 3,188.80 3,348.80 3,516.80 75,192.00 78,956.80 82,908.80 87,068.80 91,436.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Administrative%20Analyst%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Administrative%20Analyst%20II",
+      "caveats": []
+    },
+    {
+      "key": "281",
+      "title": "Associate Engineer",
+      "title_normalized": "associate engineer",
+      "confidential": false,
+      "class_code": "281",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 49.87,
+        "max": 60.63,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 103729.6,
+        "annual_max": 126110.4,
+        "annual_basis": "published",
+        "steps": [
+          49.87,
+          52.37,
+          54.99,
+          57.74,
+          60.63
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 46.95,
+          "max": 57.08,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 97656,
+          "annual_max": 118726.4,
+          "annual_basis": "published",
+          "steps": [
+            46.95,
+            49.3,
+            51.77,
+            54.36,
+            57.08
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "281 ASSOCIATE ENGINEER 46.95 49.30 51.77 54.36 57.08 3,756.00 3,944.00 4,141.60 4,348.80 4,566.40 97,656.00 102,544.00 107,681.60 113,068.80 118,726.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "281 ASSOCIATE ENGINEER 49.87 52.37 54.99 57.74 60.63 3,989.60 4,189.60 4,399.20 4,619.20 4,850.40 103,729.60 108,929.60 114,379.20 120,099.20 126,110.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Associate%20Engineer",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Associate%20Engineer",
+      "caveats": []
+    },
+    {
+      "key": "282",
+      "title": "Emergency Services Coordinator",
+      "title_normalized": "emergency services coordinator",
+      "confidential": false,
+      "class_code": "282",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 42.4,
+        "max": 51.55,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 88192,
+        "annual_max": 107224,
+        "annual_basis": "published",
+        "steps": [
+          42.4,
+          44.52,
+          46.75,
+          49.09,
+          51.55
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 38.32,
+          "max": 46.6,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 79705.6,
+          "annual_max": 96928,
+          "annual_basis": "published",
+          "steps": [
+            38.32,
+            40.24,
+            42.26,
+            44.38,
+            46.6
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "282 EMERGENCY SERVICES COORDINATOR 38.32 40.24 42.26 44.38 46.60 3,065.60 3,219.20 3,380.80 3,550.40 3,728.00 79,705.60 83,699.20 87,900.80 92,310.40 96,928.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "282 EMERGENCY SERVICES COORDINATOR 42.40 44.52 46.75 49.09 51.55 3,392.00 3,561.60 3,740.00 3,927.20 4,124.00 88,192.00 92,601.60 97,240.00 102,107.20 107,224.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Emergency%20Services%20Coordinator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Emergency%20Services%20Coordinator",
+      "caveats": []
+    },
+    {
+      "key": "283",
+      "title": "City Clerk",
+      "title_normalized": "city clerk",
+      "confidential": false,
+      "class_code": "283",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 43.64,
+        "max": 53.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 90771.2,
+        "annual_max": 110385.6,
+        "annual_basis": "published",
+        "steps": [
+          43.64,
+          45.83,
+          48.13,
+          50.54,
+          53.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 37.67,
+          "max": 45.81,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 78353.6,
+          "annual_max": 95284.8,
+          "annual_basis": "published",
+          "steps": [
+            37.67,
+            39.56,
+            41.54,
+            43.62,
+            45.81
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "283 CITY CLERK 37.67 39.56 41.54 43.62 45.81 3,013.60 3,164.80 3,323.20 3,489.60 3,664.80 78,353.60 82,284.80 86,403.20 90,729.60 95,284.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "283 CITY CLERK 43.64 45.83 48.13 50.54 53.07 3,491.20 3,666.40 3,850.40 4,043.20 4,245.60 90,771.20 95,326.40 100,110.40 105,123.20 110,385.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=City%20Clerk",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=City%20Clerk",
+      "caveats": []
+    },
+    {
+      "key": "301",
+      "title": "Custodian",
+      "title_normalized": "custodian",
+      "confidential": false,
+      "class_code": "301",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 22.58,
+        "max": 27.46,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 46966.4,
+        "annual_max": 57116.8,
+        "annual_basis": "published",
+        "steps": [
+          22.58,
+          23.71,
+          24.9,
+          26.15,
+          27.46
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 21.65,
+          "max": 26.34,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 45032,
+          "annual_max": 54787.2,
+          "annual_basis": "published",
+          "steps": [
+            21.65,
+            22.74,
+            23.88,
+            25.08,
+            26.34
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "301 CUSTODIAN 21.65 22.74 23.88 25.08 26.34 1,732.00 1,819.20 1,910.40 2,006.40 2,107.20 45,032.00 47,299.20 49,670.40 52,166.40 54,787.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "301 CUSTODIAN 22.58 23.71 24.90 26.15 27.46 1,806.40 1,896.80 1,992.00 2,092.00 2,196.80 46,966.40 49,316.80 51,792.00 54,392.00 57,116.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Custodian",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Custodian",
+      "caveats": []
+    },
+    {
+      "key": "302",
+      "title": "Cust Services Rep",
+      "title_normalized": "customer services representative",
+      "confidential": false,
+      "class_code": "302",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 23.06,
+        "max": 28.06,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 47964.8,
+        "annual_max": 58364.8,
+        "annual_basis": "published",
+        "steps": [
+          23.06,
+          24.22,
+          25.44,
+          26.72,
+          28.06
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 21.87,
+          "max": 26.6,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 45489.6,
+          "annual_max": 55328,
+          "annual_basis": "published",
+          "steps": [
+            21.87,
+            22.97,
+            24.12,
+            25.33,
+            26.6
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "302 CUST SERVICES REP 21.87 22.97 24.12 25.33 26.60 1,749.60 1,837.60 1,929.60 2,026.40 2,128.00 45,489.60 47,777.60 50,169.60 52,686.40 55,328.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "302 CUST SERVICES REP 23.06 24.22 25.44 26.72 28.06 1,844.80 1,937.60 2,035.20 2,137.60 2,244.80 47,964.80 50,377.60 52,915.20 55,577.60 58,364.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Cust%20Services%20Rep",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Cust%20Services%20Rep",
+      "caveats": []
+    },
+    {
+      "key": "304",
+      "title": "Water Distribution Operator I",
+      "title_normalized": "water distribution operator 1",
+      "confidential": false,
+      "class_code": "304",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.98,
+        "max": 32.81,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 56118.4,
+        "annual_max": 68244.8,
+        "annual_basis": "published",
+        "steps": [
+          26.98,
+          28.33,
+          29.75,
+          31.24,
+          32.81
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 25.94,
+          "max": 31.56,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 53955.2,
+          "annual_max": 65644.8,
+          "annual_basis": "published",
+          "steps": [
+            25.94,
+            27.24,
+            28.61,
+            30.05,
+            31.56
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "304 WATER DISTRIBUTION OPERATOR I 25.94 27.24 28.61 30.05 31.56 2,075.20 2,179.20 2,288.80 2,404.00 2,524.80 53,955.20 56,659.20 59,508.80 62,504.00 65,644.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "304 WATER DISTRIBUTION OPERATOR I 26.98 28.33 29.75 31.24 32.81 2,158.40 2,266.40 2,380.00 2,499.20 2,624.80 56,118.40 58,926.40 61,880.00 64,979.20 68,244.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Water%20Distribution%20Operator%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Water%20Distribution%20Operator%20I",
+      "caveats": []
+    },
+    {
+      "key": "309",
+      "title": "Administrative Assistant",
+      "title_normalized": "administrative assistant",
+      "confidential": false,
+      "class_code": "309",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 24.08,
+        "max": 29.29,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 50086.4,
+        "annual_max": 60923.2,
+        "annual_basis": "published",
+        "steps": [
+          24.08,
+          25.29,
+          26.56,
+          27.89,
+          29.29
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 22.41,
+          "max": 27.26,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 46612.8,
+          "annual_max": 56700.8,
+          "annual_basis": "published",
+          "steps": [
+            22.41,
+            23.54,
+            24.72,
+            25.96,
+            27.26
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "309 ADMINISTRATIVE ASSISTANT 22.41 23.54 24.72 25.96 27.26 1,792.80 1,883.20 1,977.60 2,076.80 2,180.80 46,612.80 48,963.20 51,417.60 53,996.80 56,700.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "309 ADMINISTRATIVE ASSISTANT 24.08 25.29 26.56 27.89 29.29 1,926.40 2,023.20 2,124.80 2,231.20 2,343.20 50,086.40 52,603.20 55,244.80 58,011.20 60,923.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Administrative%20Assistant",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Administrative%20Assistant",
+      "caveats": []
+    },
+    {
+      "key": "311",
+      "title": "Animal Services Coordinat",
+      "title_normalized": "animal services coordinat",
+      "confidential": false,
+      "class_code": "311",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.93,
+        "max": 35.18,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 60174.4,
+        "annual_max": 73174.4,
+        "annual_basis": "published",
+        "steps": [
+          28.93,
+          30.38,
+          31.9,
+          33.5,
+          35.18
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 25.11,
+          "max": 30.54,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 52228.8,
+          "annual_max": 63523.2,
+          "annual_basis": "published",
+          "steps": [
+            25.11,
+            26.37,
+            27.69,
+            29.08,
+            30.54
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "311 ANIMAL SERVICES COORDINAT 25.11 26.37 27.69 29.08 30.54 2,008.80 2,109.60 2,215.20 2,326.40 2,443.20 52,228.80 54,849.60 57,595.20 60,486.40 63,523.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "311 ANIMAL SERVICES COORDINAT 28.93 30.38 31.90 33.50 35.18 2,314.40 2,430.40 2,552.00 2,680.00 2,814.40 60,174.40 63,190.40 66,352.00 69,680.00 73,174.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Animal%20Services%20Coordinat",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Animal%20Services%20Coordinat",
+      "caveats": []
+    },
+    {
+      "key": "313",
+      "title": "Sr. Administrative Asst.",
+      "title_normalized": "senior administrative assistant",
+      "confidential": false,
+      "class_code": "313",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 25.95,
+        "max": 31.57,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 53976,
+        "annual_max": 65665.6,
+        "annual_basis": "published",
+        "steps": [
+          25.95,
+          27.25,
+          28.62,
+          30.06,
+          31.57
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 23.84,
+          "max": 29.01,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 49587.2,
+          "annual_max": 60340.8,
+          "annual_basis": "published",
+          "steps": [
+            23.84,
+            25.04,
+            26.3,
+            27.62,
+            29.01
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "313 SR. ADMINISTRATIVE ASST. 23.84 25.04 26.30 27.62 29.01 1,907.20 2,003.20 2,104.00 2,209.60 2,320.80 49,587.20 52,083.20 54,704.00 57,449.60 60,340.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "313 SR. ADMINISTRATIVE ASST. 25.95 27.25 28.62 30.06 31.57 2,076.00 2,180.00 2,289.60 2,404.80 2,525.60 53,976.00 56,680.00 59,529.60 62,524.80 65,665.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Sr.%20Administrative%20Asst.",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Sr.%20Administrative%20Asst.",
+      "caveats": []
+    },
+    {
+      "key": "314",
+      "title": "Water Distribution Operator II",
+      "title_normalized": "water distribution operator 2",
+      "confidential": false,
+      "class_code": "314",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.36,
+        "max": 34.49,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 58988.8,
+        "annual_max": 71739.2,
+        "annual_basis": "published",
+        "steps": [
+          28.36,
+          29.78,
+          31.27,
+          32.84,
+          34.49
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 27.25,
+          "max": 33.15,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 56680,
+          "annual_max": 68952,
+          "annual_basis": "published",
+          "steps": [
+            27.25,
+            28.62,
+            30.06,
+            31.57,
+            33.15
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "314 WATER DISTRIBUTION OPERATOR II 27.25 28.62 30.06 31.57 33.15 2,180.00 2,289.60 2,404.80 2,525.60 2,652.00 56,680.00 59,529.60 62,524.80 65,665.60 68,952.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "314 WATER DISTRIBUTION OPERATOR II 28.36 29.78 31.27 32.84 34.49 2,268.80 2,382.40 2,501.60 2,627.20 2,759.20 58,988.80 61,942.40 65,041.60 68,307.20 71,739.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Water%20Distribution%20Operator%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Water%20Distribution%20Operator%20II",
+      "caveats": []
+    },
+    {
+      "key": "315",
+      "title": "Mechanic I",
+      "title_normalized": "mechanic 1",
+      "confidential": false,
+      "class_code": "315",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.22,
+        "max": 31.89,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 54537.6,
+        "annual_max": 66331.2,
+        "annual_basis": "published",
+        "steps": [
+          26.22,
+          27.54,
+          28.92,
+          30.37,
+          31.89
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 24.09,
+          "max": 29.3,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 50107.2,
+          "annual_max": 60944,
+          "annual_basis": "published",
+          "steps": [
+            24.09,
+            25.3,
+            26.57,
+            27.9,
+            29.3
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "315 MECHANIC I 24.09 25.30 26.57 27.90 29.30 1,927.20 2,024.00 2,125.60 2,232.00 2,344.00 50,107.20 52,624.00 55,265.60 58,032.00 60,944.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "315 MECHANIC I 26.22 27.54 28.92 30.37 31.89 2,097.60 2,203.20 2,313.60 2,429.60 2,551.20 54,537.60 57,283.20 60,153.60 63,169.60 66,331.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Mechanic%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Mechanic%20I",
+      "caveats": []
+    },
+    {
+      "key": "323",
+      "title": "Building Inspector I",
+      "title_normalized": "building inspector 1",
+      "confidential": false,
+      "class_code": "323",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 29.85,
+        "max": 36.3,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 62088,
+        "annual_max": 75504,
+        "annual_basis": "published",
+        "steps": [
+          29.85,
+          31.35,
+          32.92,
+          34.57,
+          36.3
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 27.83,
+          "max": 33.86,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 57886.4,
+          "annual_max": 70428.8,
+          "annual_basis": "published",
+          "steps": [
+            27.83,
+            29.23,
+            30.7,
+            32.24,
+            33.86
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "323 BUILDING INSPECTOR I 27.83 29.23 30.70 32.24 33.86 2,226.40 2,338.40 2,456.00 2,579.20 2,708.80 57,886.40 60,798.40 63,856.00 67,059.20 70,428.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "323 BUILDING INSPECTOR I 29.85 31.35 32.92 34.57 36.30 2,388.00 2,508.00 2,633.60 2,765.60 2,904.00 62,088.00 65,208.00 68,473.60 71,905.60 75,504.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Building%20Inspector%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Building%20Inspector%20I",
+      "caveats": []
+    },
+    {
+      "key": "324",
+      "title": "Mechanic II",
+      "title_normalized": "mechanic 2",
+      "confidential": false,
+      "class_code": "324",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 32.45,
+        "max": 39.46,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 67496,
+        "annual_max": 82076.8,
+        "annual_basis": "published",
+        "steps": [
+          32.45,
+          34.08,
+          35.79,
+          37.58,
+          39.46
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 29.98,
+          "max": 36.46,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 62358.4,
+          "annual_max": 75836.8,
+          "annual_basis": "published",
+          "steps": [
+            29.98,
+            31.48,
+            33.06,
+            34.72,
+            36.46
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "324 MECHANIC II 29.98 31.48 33.06 34.72 36.46 2,398.40 2,518.40 2,644.80 2,777.60 2,916.80 62,358.40 65,478.40 68,764.80 72,217.60 75,836.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "324 MECHANIC II 32.45 34.08 35.79 37.58 39.46 2,596.00 2,726.40 2,863.20 3,006.40 3,156.80 67,496.00 70,886.40 74,443.20 78,166.40 82,076.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Mechanic%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Mechanic%20II",
+      "caveats": []
+    },
+    {
+      "key": "326",
+      "title": "Building Inspector II",
+      "title_normalized": "building inspector 2",
+      "confidential": false,
+      "class_code": "326",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 36.39,
+        "max": 44.25,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 75691.2,
+        "annual_max": 92040,
+        "annual_basis": "published",
+        "steps": [
+          36.39,
+          38.21,
+          40.13,
+          42.14,
+          44.25
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 33.87,
+          "max": 41.19,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 70449.6,
+          "annual_max": 85675.2,
+          "annual_basis": "published",
+          "steps": [
+            33.87,
+            35.57,
+            37.35,
+            39.22,
+            41.19
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "326 BUILDING INSPECTOR II 33.87 35.57 37.35 39.22 41.19 2,709.60 2,845.60 2,988.00 3,137.60 3,295.20 70,449.60 73,985.60 77,688.00 81,577.60 85,675.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "326 BUILDING INSPECTOR II 36.39 38.21 40.13 42.14 44.25 2,911.20 3,056.80 3,210.40 3,371.20 3,540.00 75,691.20 79,476.80 83,470.40 87,651.20 92,040.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Building%20Inspector%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Building%20Inspector%20II",
+      "caveats": []
+    },
+    {
+      "key": "328",
+      "title": "Engineering Tech/Inspecto",
+      "title_normalized": "engineering technician/inspecto",
+      "confidential": false,
+      "class_code": "328",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 29.63,
+        "max": 36.04,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 61630.4,
+        "annual_max": 74963.2,
+        "annual_basis": "published",
+        "steps": [
+          29.63,
+          31.12,
+          32.68,
+          34.32,
+          36.04
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 27.52,
+          "max": 33.47,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 57241.6,
+          "annual_max": 69617.6,
+          "annual_basis": "published",
+          "steps": [
+            27.52,
+            28.9,
+            30.35,
+            31.87,
+            33.47
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "328 ENGINEERING TECH/INSPECTO 27.52 28.90 30.35 31.87 33.47 2,201.60 2,312.00 2,428.00 2,549.60 2,677.60 57,241.60 60,112.00 63,128.00 66,289.60 69,617.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "328 ENGINEERING TECH/INSPECTO 29.63 31.12 32.68 34.32 36.04 2,370.40 2,489.60 2,614.40 2,745.60 2,883.20 61,630.40 64,729.60 67,974.40 71,385.60 74,963.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Engineering%20Tech%2FInspecto",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Engineering%20Tech%2FInspecto",
+      "caveats": []
+    },
+    {
+      "key": "329",
+      "title": "Senior Accounting Technic",
+      "title_normalized": "senior accounting technic",
+      "confidential": false,
+      "class_code": "329",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.26,
+        "max": 31.94,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 54620.8,
+        "annual_max": 66435.2,
+        "annual_basis": "published",
+        "steps": [
+          26.26,
+          27.58,
+          28.96,
+          30.41,
+          31.94
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 24.65,
+          "max": 29.98,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 51272,
+          "annual_max": 62358.4,
+          "annual_basis": "published",
+          "steps": [
+            24.65,
+            25.89,
+            27.19,
+            28.55,
+            29.98
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "329 SENIOR ACCOUNTING TECHNIC 24.65 25.89 27.19 28.55 29.98 1,972.00 2,071.20 2,175.20 2,284.00 2,398.40 51,272.00 53,851.20 56,555.20 59,384.00 62,358.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "329 SENIOR ACCOUNTING TECHNIC 26.26 27.58 28.96 30.41 31.94 2,100.80 2,206.40 2,316.80 2,432.80 2,555.20 54,620.80 57,366.40 60,236.80 63,252.80 66,435.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Senior%20Accounting%20Technic",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Senior%20Accounting%20Technic",
+      "caveats": []
+    },
+    {
+      "key": "330",
+      "title": "Equipment Maint Leadwork",
+      "title_normalized": "equipment maintenance leadwork",
+      "confidential": false,
+      "class_code": "330",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 35.42,
+        "max": 43.08,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 73673.6,
+        "annual_max": 89606.4,
+        "annual_basis": "published",
+        "steps": [
+          35.42,
+          37.2,
+          39.06,
+          41.02,
+          43.08
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 32.52,
+          "max": 39.55,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 67641.6,
+          "annual_max": 82264,
+          "annual_basis": "published",
+          "steps": [
+            32.52,
+            34.15,
+            35.86,
+            37.66,
+            39.55
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "330 EQUIPMENT MAINT LEADWORK 32.52 34.15 35.86 37.66 39.55 2,601.60 2,732.00 2,868.80 3,012.80 3,164.00 67,641.60 71,032.00 74,588.80 78,332.80 82,264.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "330 EQUIPMENT MAINT LEADWORK 35.42 37.20 39.06 41.02 43.08 2,833.60 2,976.00 3,124.80 3,281.60 3,446.40 73,673.60 77,376.00 81,244.80 85,321.60 89,606.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Equipment%20Maint%20Leadwork",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Equipment%20Maint%20Leadwork",
+      "caveats": []
+    },
+    {
+      "key": "331",
+      "title": "Facilities Maint Leadwork",
+      "title_normalized": "facilities maintenance leadwork",
+      "confidential": false,
+      "class_code": "331",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 29.34,
+        "max": 35.68,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 61027.2,
+        "annual_max": 74214.4,
+        "annual_basis": "published",
+        "steps": [
+          29.34,
+          30.81,
+          32.36,
+          33.98,
+          35.68
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.85,
+          "max": 32.66,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 55848,
+          "annual_max": 67932.8,
+          "annual_basis": "published",
+          "steps": [
+            26.85,
+            28.2,
+            29.61,
+            31.1,
+            32.66
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "331 FACILITIES MAINT LEADWORK 26.85 28.20 29.61 31.10 32.66 2,148.00 2,256.00 2,368.80 2,488.00 2,612.80 55,848.00 58,656.00 61,588.80 64,688.00 67,932.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "331 FACILITIES MAINT LEADWORK 29.34 30.81 32.36 33.98 35.68 2,347.20 2,464.80 2,588.80 2,718.40 2,854.40 61,027.20 64,084.80 67,308.80 70,678.40 74,214.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Facilities%20Maint%20Leadwork",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Facilities%20Maint%20Leadwork",
+      "caveats": []
+    },
+    {
+      "key": "332",
+      "title": "Fac Maint Wrk I",
+      "title_normalized": "facilities maintenance worker 1",
+      "confidential": false,
+      "class_code": "332",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 24.37,
+        "max": 29.64,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 50689.6,
+        "annual_max": 61651.2,
+        "annual_basis": "published",
+        "steps": [
+          24.37,
+          25.59,
+          26.87,
+          28.22,
+          29.64
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 22.49,
+          "max": 27.37,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 46779.2,
+          "annual_max": 56929.6,
+          "annual_basis": "published",
+          "steps": [
+            22.49,
+            23.62,
+            24.81,
+            26.06,
+            27.37
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "332 FAC MAINT WRK I 22.49 23.62 24.81 26.06 27.37 1,799.20 1,889.60 1,984.80 2,084.80 2,189.60 46,779.20 49,129.60 51,604.80 54,204.80 56,929.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "332 FAC MAINT WRK I 24.37 25.59 26.87 28.22 29.64 1,949.60 2,047.20 2,149.60 2,257.60 2,371.20 50,689.60 53,227.20 55,889.60 58,697.60 61,651.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Fac%20Maint%20Wrk%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Fac%20Maint%20Wrk%20I",
+      "caveats": []
+    },
+    {
+      "key": "333",
+      "title": "Fac Maint Wrk II",
+      "title_normalized": "facilities maintenance worker 2",
+      "confidential": false,
+      "class_code": "333",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.87,
+        "max": 32.69,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 55889.6,
+        "annual_max": 67995.2,
+        "annual_basis": "published",
+        "steps": [
+          26.87,
+          28.22,
+          29.64,
+          31.13,
+          32.69
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 24.74,
+          "max": 30.09,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 51459.2,
+          "annual_max": 62587.2,
+          "annual_basis": "published",
+          "steps": [
+            24.74,
+            25.98,
+            27.28,
+            28.65,
+            30.09
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "333 FAC MAINT WRK II 24.74 25.98 27.28 28.65 30.09 1,979.20 2,078.40 2,182.40 2,292.00 2,407.20 51,459.20 54,038.40 56,742.40 59,592.00 62,587.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "333 FAC MAINT WRK II 26.87 28.22 29.64 31.13 32.69 2,149.60 2,257.60 2,371.20 2,490.40 2,615.20 55,889.60 58,697.60 61,651.20 64,750.40 67,995.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Fac%20Maint%20Wrk%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Fac%20Maint%20Wrk%20II",
+      "caveats": []
+    },
+    {
+      "key": "334",
+      "title": "Maintenance Wrk I",
+      "title_normalized": "maintenance worker 1",
+      "confidential": false,
+      "class_code": "334",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 23.41,
+        "max": 28.48,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 48692.8,
+        "annual_max": 59238.4,
+        "annual_basis": "published",
+        "steps": [
+          23.41,
+          24.59,
+          25.82,
+          27.12,
+          28.48
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 22.04,
+          "max": 26.81,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 45843.2,
+          "annual_max": 55764.8,
+          "annual_basis": "published",
+          "steps": [
+            22.04,
+            23.15,
+            24.31,
+            25.53,
+            26.81
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "334 MAINTENANCE WRK I 22.04 23.15 24.31 25.53 26.81 1,763.20 1,852.00 1,944.80 2,042.40 2,144.80 45,843.20 48,152.00 50,564.80 53,102.40 55,764.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "334 MAINTENANCE WRK I 23.41 24.59 25.82 27.12 28.48 1,872.80 1,967.20 2,065.60 2,169.60 2,278.40 48,692.80 51,147.20 53,705.60 56,409.60 59,238.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Maintenance%20Wrk%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Maintenance%20Wrk%20I",
+      "caveats": []
+    },
+    {
+      "key": "335",
+      "title": "Maintanence Wrk II",
+      "title_normalized": "maintanence worker 2",
+      "confidential": false,
+      "class_code": "335",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 25.8,
+        "max": 31.38,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 53664,
+        "annual_max": 65270.4,
+        "annual_basis": "published",
+        "steps": [
+          25.8,
+          27.09,
+          28.45,
+          29.88,
+          31.38
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 24.24,
+          "max": 29.49,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 50419.2,
+          "annual_max": 61339.2,
+          "annual_basis": "published",
+          "steps": [
+            24.24,
+            25.46,
+            26.74,
+            28.08,
+            29.49
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "335 MAINTANENCE WRK II 24.24 25.46 26.74 28.08 29.49 1,939.20 2,036.80 2,139.20 2,246.40 2,359.20 50,419.20 52,956.80 55,619.20 58,406.40 61,339.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "335 MAINTANENCE WRK II 25.80 27.09 28.45 29.88 31.38 2,064.00 2,167.20 2,276.00 2,390.40 2,510.40 53,664.00 56,347.20 59,176.00 62,150.40 65,270.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Maintanence%20Wrk%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Maintanence%20Wrk%20II",
+      "caveats": []
+    },
+    {
+      "key": "339",
+      "title": "Street Maint Leadworker",
+      "title_normalized": "street maintenance leadworker",
+      "confidential": false,
+      "class_code": "339",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.18,
+        "max": 34.27,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 58614.4,
+        "annual_max": 71281.6,
+        "annual_basis": "published",
+        "steps": [
+          28.18,
+          29.59,
+          31.07,
+          32.63,
+          34.27
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.31,
+          "max": 32.01,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 54724.8,
+          "annual_max": 66580.8,
+          "annual_basis": "published",
+          "steps": [
+            26.31,
+            27.63,
+            29.02,
+            30.48,
+            32.01
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "339 STREET MAINT LEADWORKER 26.31 27.63 29.02 30.48 32.01 2,104.80 2,210.40 2,321.60 2,438.40 2,560.80 54,724.80 57,470.40 60,361.60 63,398.40 66,580.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "339 STREET MAINT LEADWORKER 28.18 29.59 31.07 32.63 34.27 2,254.40 2,367.20 2,485.60 2,610.40 2,741.60 58,614.40 61,547.20 64,625.60 67,870.40 71,281.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Street%20Maint%20Leadworker",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Street%20Maint%20Leadworker",
+      "caveats": []
+    },
+    {
+      "key": "343",
+      "title": "Community Development Technician",
+      "title_normalized": "community development technician",
+      "confidential": false,
+      "class_code": "343",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 29.03,
+        "max": 35.32,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 60382.4,
+        "annual_max": 73465.6,
+        "annual_basis": "published",
+        "steps": [
+          29.03,
+          30.49,
+          32.02,
+          33.63,
+          35.32
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 27.24,
+          "max": 33.14,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 56659.2,
+          "annual_max": 68931.2,
+          "annual_basis": "published",
+          "steps": [
+            27.24,
+            28.61,
+            30.05,
+            31.56,
+            33.14
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "343 COMMUNITY DEVELOPMENT TECHNICIAN 27.24 28.61 30.05 31.56 33.14 2,179.20 2,288.80 2,404.00 2,524.80 2,651.20 56,659.20 59,508.80 62,504.00 65,644.80 68,931.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "343 COMMUNITY DEVELOPMENT TECHNICIAN 29.03 30.49 32.02 33.63 35.32 2,322.40 2,439.20 2,561.60 2,690.40 2,825.60 60,382.40 63,419.20 66,601.60 69,950.40 73,465.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Community%20Development%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Community%20Development%20Technician",
+      "caveats": []
+    },
+    {
+      "key": "344",
+      "title": "Recreation Program Coordinator",
+      "title_normalized": "recreation program coordinator",
+      "confidential": false,
+      "class_code": "344",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.75,
+        "max": 32.53,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 55640,
+        "annual_max": 67662.4,
+        "annual_basis": "published",
+        "steps": [
+          26.75,
+          28.09,
+          29.5,
+          30.98,
+          32.53
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 23.73,
+          "max": 28.86,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 49358.4,
+          "annual_max": 60028.8,
+          "annual_basis": "published",
+          "steps": [
+            23.73,
+            24.92,
+            26.17,
+            27.48,
+            28.86
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "344 RECREATION PROGRAM COORDINATOR 23.73 24.92 26.17 27.48 28.86 1,898.40 1,993.60 2,093.60 2,198.40 2,308.80 49,358.40 51,833.60 54,433.60 57,158.40 60,028.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "344 RECREATION PROGRAM COORDINATOR 26.75 28.09 29.50 30.98 32.53 2,140.00 2,247.20 2,360.00 2,478.40 2,602.40 55,640.00 58,427.20 61,360.00 64,438.40 67,662.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Recreation%20Program%20Coordinator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Recreation%20Program%20Coordinator",
+      "caveats": []
+    },
+    {
+      "key": "345",
+      "title": "Permit Technician",
+      "title_normalized": "permit technician",
+      "confidential": false,
+      "class_code": "345",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 31.9,
+        "max": 38.79,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 66352,
+        "annual_max": 80683.2,
+        "annual_basis": "published",
+        "steps": [
+          31.9,
+          33.5,
+          35.18,
+          36.94,
+          38.79
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 30.45,
+          "max": 37.03,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 63336,
+          "annual_max": 77022.4,
+          "annual_basis": "published",
+          "steps": [
+            30.45,
+            31.98,
+            33.58,
+            35.26,
+            37.03
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "345 PERMIT TECHNICIAN 30.45 31.98 33.58 35.26 37.03 2,436.00 2,558.40 2,686.40 2,820.80 2,962.40 63,336.00 66,518.40 69,846.40 73,340.80 77,022.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "345 PERMIT TECHNICIAN 31.90 33.50 35.18 36.94 38.79 2,552.00 2,680.00 2,814.40 2,955.20 3,103.20 66,352.00 69,680.00 73,174.40 76,835.20 80,683.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Permit%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Permit%20Technician",
+      "caveats": []
+    },
+    {
+      "key": "346",
+      "title": "Engineering Tech I",
+      "title_normalized": "engineering technician 1",
+      "confidential": false,
+      "class_code": "346",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.71,
+        "max": 34.92,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 59716.8,
+        "annual_max": 72633.6,
+        "annual_basis": "published",
+        "steps": [
+          28.71,
+          30.15,
+          31.66,
+          33.25,
+          34.92
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.92,
+          "max": 32.74,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 55993.6,
+          "annual_max": 68099.2,
+          "annual_basis": "published",
+          "steps": [
+            26.92,
+            28.27,
+            29.69,
+            31.18,
+            32.74
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "346 ENGINEERING TECH I 26.92 28.27 29.69 31.18 32.74 2,153.60 2,261.60 2,375.20 2,494.40 2,619.20 55,993.60 58,801.60 61,755.20 64,854.40 68,099.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "346 ENGINEERING TECH I 28.71 30.15 31.66 33.25 34.92 2,296.80 2,412.00 2,532.80 2,660.00 2,793.60 59,716.80 62,712.00 65,852.80 69,160.00 72,633.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Engineering%20Tech%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Engineering%20Tech%20I",
+      "caveats": []
+    },
+    {
+      "key": "347",
+      "title": "Engineering Tech II",
+      "title_normalized": "engineering technician 2",
+      "confidential": false,
+      "class_code": "347",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 33.3,
+        "max": 40.49,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 69264,
+        "annual_max": 84219.2,
+        "annual_basis": "published",
+        "steps": [
+          33.3,
+          34.97,
+          36.72,
+          38.56,
+          40.49
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 31.19,
+          "max": 37.92,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 64875.2,
+          "annual_max": 78873.6,
+          "annual_basis": "published",
+          "steps": [
+            31.19,
+            32.75,
+            34.39,
+            36.11,
+            37.92
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "347 ENGINEERING TECH II 31.19 32.75 34.39 36.11 37.92 2,495.20 2,620.00 2,751.20 2,888.80 3,033.60 64,875.20 68,120.00 71,531.20 75,108.80 78,873.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "347 ENGINEERING TECH II 33.30 34.97 36.72 38.56 40.49 2,664.00 2,797.60 2,937.60 3,084.80 3,239.20 69,264.00 72,737.60 76,377.60 80,204.80 84,219.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Engineering%20Tech%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Engineering%20Tech%20II",
+      "caveats": []
+    },
+    {
+      "key": "348",
+      "title": "Lead Park and Abatement Specialist",
+      "title_normalized": "lead park and abatement specialist",
+      "confidential": false,
+      "class_code": "348",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 24.55,
+        "max": 29.86,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 51064,
+        "annual_max": 62108.8,
+        "annual_basis": "published",
+        "steps": [
+          24.55,
+          25.78,
+          27.07,
+          28.43,
+          29.86
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 22.73,
+          "max": 27.65,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 47278.4,
+          "annual_max": 57512,
+          "annual_basis": "published",
+          "steps": [
+            22.73,
+            23.87,
+            25.07,
+            26.33,
+            27.65
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "348 LEAD PARK AND ABATEMENT SPECIALIST 22.73 23.87 25.07 26.33 27.65 1,818.40 1,909.60 2,005.60 2,106.40 2,212.00 47,278.40 49,649.60 52,145.60 54,766.40 57,512.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "348 LEAD PARK AND ABATEMENT SPECIALIST 24.55 25.78 27.07 28.43 29.86 1,964.00 2,062.40 2,165.60 2,274.40 2,388.80 51,064.00 53,622.40 56,305.60 59,134.40 62,108.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Lead%20Park%20and%20Abatement%20Specialist",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Lead%20Park%20and%20Abatement%20Specialist",
+      "caveats": []
+    },
+    {
+      "key": "349",
+      "title": "Accounting Specialist",
+      "title_normalized": "accounting specialist",
+      "confidential": false,
+      "class_code": "349",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.71,
+        "max": 34.92,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 59716.8,
+        "annual_max": 72633.6,
+        "annual_basis": "published",
+        "steps": [
+          28.71,
+          30.15,
+          31.66,
+          33.25,
+          34.92
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.8,
+          "max": 32.59,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 55744,
+          "annual_max": 67787.2,
+          "annual_basis": "published",
+          "steps": [
+            26.8,
+            28.14,
+            29.55,
+            31.03,
+            32.59
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "349 ACCOUNTING SPECIALIST 26.80 28.14 29.55 31.03 32.59 2,144.00 2,251.20 2,364.00 2,482.40 2,607.20 55,744.00 58,531.20 61,464.00 64,542.40 67,787.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "349 ACCOUNTING SPECIALIST 28.71 30.15 31.66 33.25 34.92 2,296.80 2,412.00 2,532.80 2,660.00 2,793.60 59,716.80 62,712.00 65,852.80 69,160.00 72,633.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Accounting%20Specialist",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Accounting%20Specialist",
+      "caveats": []
+    },
+    {
+      "key": "350",
+      "title": "Dual Operator I",
+      "title_normalized": "dual operator 1",
+      "confidential": false,
+      "class_code": "350",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 31.32,
+        "max": 38.09,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 65145.6,
+        "annual_max": 79227.2,
+        "annual_basis": "published",
+        "steps": [
+          31.32,
+          32.89,
+          34.54,
+          36.27,
+          38.09
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 30.06,
+          "max": 36.56,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 62524.8,
+          "annual_max": 76044.8,
+          "annual_basis": "published",
+          "steps": [
+            30.06,
+            31.57,
+            33.15,
+            34.81,
+            36.56
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "350 DUAL OPERATOR I 30.06 31.57 33.15 34.81 36.56 2,404.80 2,525.60 2,652.00 2,784.80 2,924.80 62,524.80 65,665.60 68,952.00 72,404.80 76,044.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "350 DUAL OPERATOR I 31.32 32.89 34.54 36.27 38.09 2,505.60 2,631.20 2,763.20 2,901.60 3,047.20 65,145.60 68,411.20 71,843.20 75,441.60 79,227.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Dual%20Operator%20I",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Dual%20Operator%20I",
+      "caveats": []
+    },
+    {
+      "key": "351",
+      "title": "Dual Operator II",
+      "title_normalized": "dual operator 2",
+      "confidential": false,
+      "class_code": "351",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 32.91,
+        "max": 40.02,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 68452.8,
+        "annual_max": 83241.6,
+        "annual_basis": "published",
+        "steps": [
+          32.91,
+          34.56,
+          36.29,
+          38.11,
+          40.02
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 31.58,
+          "max": 38.4,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 65686.4,
+          "annual_max": 79872,
+          "annual_basis": "published",
+          "steps": [
+            31.58,
+            33.16,
+            34.82,
+            36.57,
+            38.4
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "351 DUAL OPERATOR II 31.58 33.16 34.82 36.57 38.40 2,526.40 2,652.80 2,785.60 2,925.60 3,072.00 65,686.40 68,972.80 72,425.60 76,065.60 79,872.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "351 DUAL OPERATOR II 32.91 34.56 36.29 38.11 40.02 2,632.80 2,764.80 2,903.20 3,048.80 3,201.60 68,452.80 71,884.80 75,483.20 79,268.80 83,241.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Dual%20Operator%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Dual%20Operator%20II",
+      "caveats": []
+    },
+    {
+      "key": "352",
+      "title": "Dual Operator III",
+      "title_normalized": "dual operator 3",
+      "confidential": false,
+      "class_code": "352",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 36.77,
+        "max": 44.71,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 76481.6,
+        "annual_max": 92996.8,
+        "annual_basis": "published",
+        "steps": [
+          36.77,
+          38.61,
+          40.55,
+          42.58,
+          44.71
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 34.21,
+          "max": 41.61,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 71156.8,
+          "annual_max": 86548.8,
+          "annual_basis": "published",
+          "steps": [
+            34.21,
+            35.93,
+            37.73,
+            39.62,
+            41.61
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "352 DUAL OPERATOR III 34.21 35.93 37.73 39.62 41.61 2,736.80 2,874.40 3,018.40 3,169.60 3,328.80 71,156.80 74,734.40 78,478.40 82,409.60 86,548.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "352 DUAL OPERATOR III 36.77 38.61 40.55 42.58 44.71 2,941.60 3,088.80 3,244.00 3,406.40 3,576.80 76,481.60 80,308.80 84,344.00 88,566.40 92,996.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Dual%20Operator%20III",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Dual%20Operator%20III",
+      "caveats": []
+    },
+    {
+      "key": "353",
+      "title": "Dual Operator IV",
+      "title_normalized": "dual operator 4",
+      "confidential": false,
+      "class_code": "353",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.62,
+        "max": 48.19,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 82409.6,
+        "annual_max": 100235.2,
+        "annual_basis": "published",
+        "steps": [
+          39.62,
+          41.61,
+          43.7,
+          45.89,
+          48.19
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 36.39,
+          "max": 44.25,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 75691.2,
+          "annual_max": 92040,
+          "annual_basis": "published",
+          "steps": [
+            36.39,
+            38.21,
+            40.13,
+            42.14,
+            44.25
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "353 DUAL OPERATOR IV 36.39 38.21 40.13 42.14 44.25 2,911.20 3,056.80 3,210.40 3,371.20 3,540.00 75,691.20 79,476.80 83,470.40 87,651.20 92,040.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "353 DUAL OPERATOR IV 39.62 41.61 43.70 45.89 48.19 3,169.60 3,328.80 3,496.00 3,671.20 3,855.20 82,409.60 86,548.80 90,896.00 95,451.20 100,235.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Dual%20Operator%20IV",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Dual%20Operator%20IV",
+      "caveats": []
+    },
+    {
+      "key": "354",
+      "title": "Lead Dual Operator",
+      "title_normalized": "lead dual operator",
+      "confidential": false,
+      "class_code": "354",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 41.64,
+        "max": 50.64,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 86611.2,
+        "annual_max": 105331.2,
+        "annual_basis": "published",
+        "steps": [
+          41.64,
+          43.73,
+          45.92,
+          48.22,
+          50.64
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 38.24,
+          "max": 46.5,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 79539.2,
+          "annual_max": 96720,
+          "annual_basis": "published",
+          "steps": [
+            38.24,
+            40.16,
+            42.17,
+            44.28,
+            46.5
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "354 LEAD DUAL OPERATOR 38.24 40.16 42.17 44.28 46.50 3,059.20 3,212.80 3,373.60 3,542.40 3,720.00 79,539.20 83,532.80 87,713.60 92,102.40 96,720.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "354 LEAD DUAL OPERATOR 41.64 43.73 45.92 48.22 50.64 3,331.20 3,498.40 3,673.60 3,857.60 4,051.20 86,611.20 90,958.40 95,513.60 100,297.60 105,331.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Lead%20Dual%20Operator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Lead%20Dual%20Operator",
+      "caveats": []
+    },
+    {
+      "key": "355",
+      "title": "Sr. Administrative Analyst",
+      "title_normalized": "senior administrative analyst",
+      "confidential": false,
+      "class_code": "355",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 39.76,
+        "max": 48.35,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 82700.8,
+        "annual_max": 100568,
+        "annual_basis": "published",
+        "steps": [
+          39.76,
+          41.75,
+          43.84,
+          46.04,
+          48.35
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 36.88,
+          "max": 44.85,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 76710.4,
+          "annual_max": 93288,
+          "annual_basis": "published",
+          "steps": [
+            36.88,
+            38.73,
+            40.67,
+            42.71,
+            44.85
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "355 SR. ADMINISTRATIVE ANALYST 36.88 38.73 40.67 42.71 44.85 2,950.40 3,098.40 3,253.60 3,416.80 3,588.00 76,710.40 80,558.40 84,593.60 88,836.80 93,288.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "355 SR. ADMINISTRATIVE ANALYST 39.76 41.75 43.84 46.04 48.35 3,180.80 3,340.00 3,507.20 3,683.20 3,868.00 82,700.80 86,840.00 91,187.20 95,763.20 100,568.00",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Sr.%20Administrative%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Sr.%20Administrative%20Analyst",
+      "caveats": []
+    },
+    {
+      "key": "401",
+      "title": "Public Safety Disp Clerk",
+      "title_normalized": "public safety dispatcher clerk",
+      "confidential": false,
+      "class_code": "401",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 31.31,
+        "max": 38.08,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 65124.8,
+        "annual_max": 79206.4,
+        "annual_basis": "published",
+        "steps": [
+          31.31,
+          32.88,
+          34.53,
+          36.26,
+          38.08
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 28.46,
+          "max": 34.61,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 59196.8,
+          "annual_max": 71988.8,
+          "annual_basis": "published",
+          "steps": [
+            28.46,
+            29.89,
+            31.39,
+            32.96,
+            34.61
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "401 PUBLIC SAFETY DISP CLERK 28.46 29.89 31.39 32.96 34.61 2,276.80 2,391.20 2,511.20 2,636.80 2,768.80 59,196.80 62,171.20 65,291.20 68,556.80 71,988.80"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "401 PUBLIC SAFETY DISP CLERK 31.31 32.88 34.53 36.26 38.08 2,504.80 2,630.40 2,762.40 2,900.80 3,046.40 65,124.80 68,390.40 71,822.40 75,420.80 79,206.40",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Public%20Safety%20Disp%20Clerk",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Public%20Safety%20Disp%20Clerk",
+      "caveats": []
+    },
+    {
+      "key": "402",
+      "title": "Pub Safety Dispatch Super",
+      "title_normalized": "public safety dispatch super",
+      "confidential": false,
+      "class_code": "402",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 38.31,
+        "max": 46.59,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 79684.8,
+        "annual_max": 96907.2,
+        "annual_basis": "published",
+        "steps": [
+          38.31,
+          40.23,
+          42.25,
+          44.37,
+          46.59
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 35.8,
+          "max": 43.53,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 74464,
+          "annual_max": 90542.4,
+          "annual_basis": "published",
+          "steps": [
+            35.8,
+            37.59,
+            39.47,
+            41.45,
+            43.53
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "402 PUB SAFETY DISPATCH SUPER 35.80 37.59 39.47 41.45 43.53 2,864.00 3,007.20 3,157.60 3,316.00 3,482.40 74,464.00 78,187.20 82,097.60 86,216.00 90,542.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "402 PUB SAFETY DISPATCH SUPER 38.31 40.23 42.25 44.37 46.59 3,064.80 3,218.40 3,380.00 3,549.60 3,727.20 79,684.80 83,678.40 87,880.00 92,289.60 96,907.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Pub%20Safety%20Dispatch%20Super",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Pub%20Safety%20Dispatch%20Super",
+      "caveats": []
+    },
+    {
+      "key": "403",
+      "title": "Police Officer",
+      "title_normalized": "police officer",
+      "confidential": false,
+      "class_code": "403",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 44.21,
+        "max": 53.76,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 91956.8,
+        "annual_max": 111820.8,
+        "annual_basis": "published",
+        "steps": [
+          44.21,
+          46.43,
+          48.76,
+          51.2,
+          53.76
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 41.31,
+          "max": 50.23,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 85924.8,
+          "annual_max": 104478.4,
+          "annual_basis": "published",
+          "steps": [
+            41.31,
+            43.38,
+            45.55,
+            47.83,
+            50.23
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "403 POLICE OFFICER 41.31 43.38 45.55 47.83 50.23 3,304.80 3,470.40 3,644.00 3,826.40 4,018.40 85,924.80 90,230.40 94,744.00 99,486.40 104,478.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "403 POLICE OFFICER 44.21 46.43 48.76 51.20 53.76 3,536.80 3,714.40 3,900.80 4,096.00 4,300.80 91,956.80 96,574.40 101,420.80 106,496.00 111,820.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Officer",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Officer",
+      "caveats": []
+    },
+    {
+      "key": "405",
+      "title": "Police Senior",
+      "title_normalized": "senior police",
+      "confidential": false,
+      "class_code": "405",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 49.49,
+        "max": 60.17,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 102939.2,
+        "annual_max": 125153.6,
+        "annual_basis": "published",
+        "steps": [
+          49.49,
+          51.97,
+          54.57,
+          57.3,
+          60.17
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 46.25,
+          "max": 56.23,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 96200,
+          "annual_max": 116958.4,
+          "annual_basis": "published",
+          "steps": [
+            46.25,
+            48.57,
+            51,
+            53.55,
+            56.23
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "405 POLICE SENIOR 46.25 48.57 51.00 53.55 56.23 3,700.00 3,885.60 4,080.00 4,284.00 4,498.40 96,200.00 101,025.60 106,080.00 111,384.00 116,958.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "405 POLICE SENIOR 49.49 51.97 54.57 57.30 60.17 3,959.20 4,157.60 4,365.60 4,584.00 4,813.60 102,939.20 108,097.60 113,505.60 119,184.00 125,153.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Senior",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Senior",
+      "caveats": []
+    },
+    {
+      "key": "406",
+      "title": "Police Sergeant",
+      "title_normalized": "police sergeant",
+      "confidential": false,
+      "class_code": "406",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 57.62,
+        "max": 70.06,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 119849.6,
+        "annual_max": 145724.8,
+        "annual_basis": "published",
+        "steps": [
+          57.62,
+          60.51,
+          63.54,
+          66.72,
+          70.06
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 53.85,
+          "max": 65.47,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 112008,
+          "annual_max": 136177.6,
+          "annual_basis": "published",
+          "steps": [
+            53.85,
+            56.55,
+            59.38,
+            62.35,
+            65.47
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "406 POLICE SERGEANT 53.85 56.55 59.38 62.35 65.47 4,308.00 4,524.00 4,750.40 4,988.00 5,237.60 112,008.00 117,624.00 123,510.40 129,688.00 136,177.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "406 POLICE SERGEANT 57.62 60.51 63.54 66.72 70.06 4,609.60 4,840.80 5,083.20 5,337.60 5,604.80 119,849.60 125,860.80 132,163.20 138,777.60 145,724.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Sergeant",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Sergeant",
+      "caveats": []
+    },
+    {
+      "key": "407",
+      "title": "Police Recruit",
+      "title_normalized": "police recruit",
+      "confidential": false,
+      "class_code": "407",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.42,
+        "max": 26.42,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 54953.6,
+        "annual_max": 54953.6,
+        "annual_basis": "computed",
+        "steps": null,
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.42,
+          "max": 26.42,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 54953.6,
+          "annual_max": 54953.6,
+          "annual_basis": "computed",
+          "steps": null,
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "407 POLICE RECRUIT 26.42 - - - - - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "407 POLICE RECRUIT 26.42 - - - - - - - - - - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Recruit",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Recruit",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "501",
+      "title": "Community Services Office",
+      "title_normalized": "community services office",
+      "confidential": false,
+      "class_code": "501",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.45,
+        "max": 32.17,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 55016,
+        "annual_max": 66913.6,
+        "annual_basis": "published",
+        "steps": [
+          26.45,
+          27.78,
+          29.17,
+          30.63,
+          32.17
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 23.55,
+          "max": 28.64,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 48984,
+          "annual_max": 59571.2,
+          "annual_basis": "published",
+          "steps": [
+            23.55,
+            24.73,
+            25.97,
+            27.27,
+            28.64
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "501 COMMUNITY SERVICES OFFICE 23.55 24.73 25.97 27.27 28.64 1,884.00 1,978.40 2,077.60 2,181.60 2,291.20 48,984.00 51,438.40 54,017.60 56,721.60 59,571.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "501 COMMUNITY SERVICES OFFICE 26.45 27.78 29.17 30.63 32.17 2,116.00 2,222.40 2,333.60 2,450.40 2,573.60 55,016.00 57,782.40 60,673.60 63,710.40 66,913.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Community%20Services%20Office",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Community%20Services%20Office",
+      "caveats": []
+    },
+    {
+      "key": "502",
+      "title": "Evidence & Property Technician",
+      "title_normalized": "evidence and property technician",
+      "confidential": false,
+      "class_code": "502",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 27.84,
+        "max": 33.87,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 57907.2,
+        "annual_max": 70449.6,
+        "annual_basis": "published",
+        "steps": [
+          27.84,
+          29.24,
+          30.71,
+          32.25,
+          33.87
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 25.43,
+          "max": 30.94,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 52894.4,
+          "annual_max": 64355.2,
+          "annual_basis": "published",
+          "steps": [
+            25.43,
+            26.71,
+            28.05,
+            29.46,
+            30.94
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "502 EVIDENCE & PROPERTY TECHNICIAN 25.43 26.71 28.05 29.46 30.94 2,034.40 2,136.80 2,244.00 2,356.80 2,475.20 52,894.40 55,556.80 58,344.00 61,276.80 64,355.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "502 EVIDENCE & PROPERTY TECHNICIAN 27.84 29.24 30.71 32.25 33.87 2,227.20 2,339.20 2,456.80 2,580.00 2,709.60 57,907.20 60,819.20 63,876.80 67,080.00 70,449.60",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Evidence%20%26%20Property%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Evidence%20%26%20Property%20Technician",
+      "caveats": []
+    },
+    {
+      "key": "503",
+      "title": "Records Technician",
+      "title_normalized": "records technician",
+      "confidential": false,
+      "class_code": "503",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 24.37,
+        "max": 29.64,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 50689.6,
+        "annual_max": 61651.2,
+        "annual_basis": "published",
+        "steps": [
+          24.37,
+          25.59,
+          26.87,
+          28.22,
+          29.64
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 22.49,
+          "max": 27.37,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 46779.2,
+          "annual_max": 56929.6,
+          "annual_basis": "published",
+          "steps": [
+            22.49,
+            23.62,
+            24.81,
+            26.06,
+            27.37
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "503 RECORDS TECHNICIAN 22.49 23.62 24.81 26.06 27.37 1,799.20 1,889.60 1,984.80 2,084.80 2,189.60 46,779.20 49,129.60 51,604.80 54,204.80 56,929.60"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "503 RECORDS TECHNICIAN 24.37 25.59 26.87 28.22 29.64 1,949.60 2,047.20 2,149.60 2,257.60 2,371.20 50,689.60 53,227.20 55,889.60 58,697.60 61,651.20",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Records%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Records%20Technician",
+      "caveats": []
+    },
+    {
+      "key": "703",
+      "title": "IT Support Analyst",
+      "title_normalized": "it support analyst",
+      "confidential": false,
+      "class_code": "703",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 42.85,
+        "max": 52.11,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 89128,
+        "annual_max": 108388.8,
+        "annual_basis": "published",
+        "steps": [
+          42.85,
+          45,
+          47.25,
+          49.62,
+          52.11
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 39.13,
+          "max": 47.58,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 81390.4,
+          "annual_max": 98966.4,
+          "annual_basis": "published",
+          "steps": [
+            39.13,
+            41.09,
+            43.15,
+            45.31,
+            47.58
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "703 IT SUPPORT ANALYST 39.13 41.09 43.15 45.31 47.58 3,130.40 3,287.20 3,452.00 3,624.80 3,806.40 81,390.40 85,467.20 89,752.00 94,244.80 98,966.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "703 IT SUPPORT ANALYST 42.85 45.00 47.25 49.62 52.11 3,428.00 3,600.00 3,780.00 3,969.60 4,168.80 89,128.00 93,600.00 98,280.00 103,209.60 108,388.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=IT%20Support%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=IT%20Support%20Analyst",
+      "caveats": []
+    },
+    {
+      "key": "704",
+      "title": "Payroll Specialist",
+      "title_normalized": "payroll specialist",
+      "confidential": false,
+      "class_code": "704",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 33.76,
+        "max": 41.06,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 70220.8,
+        "annual_max": 85404.8,
+        "annual_basis": "published",
+        "steps": [
+          33.76,
+          35.45,
+          37.23,
+          39.1,
+          41.06
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 29.06,
+          "max": 35.35,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 60444.8,
+          "annual_max": 73528,
+          "annual_basis": "published",
+          "steps": [
+            29.06,
+            30.52,
+            32.05,
+            33.66,
+            35.35
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "704 PAYROLL SPECIALIST 29.06 30.52 32.05 33.66 35.35 2,324.80 2,441.60 2,564.00 2,692.80 2,828.00 60,444.80 63,481.60 66,664.00 70,012.80 73,528.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "704 PAYROLL SPECIALIST 33.76 35.45 37.23 39.10 41.06 2,700.80 2,836.00 2,978.40 3,128.00 3,284.80 70,220.80 73,736.00 77,438.40 81,328.00 85,404.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Payroll%20Specialist",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Payroll%20Specialist",
+      "caveats": []
+    },
+    {
+      "key": "705",
+      "title": "Executive Assistant",
+      "title_normalized": "executive assistant",
+      "confidential": false,
+      "class_code": "705",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 28.38,
+        "max": 34.51,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 59030.4,
+        "annual_max": 71780.8,
+        "annual_basis": "published",
+        "steps": [
+          28.38,
+          29.8,
+          31.29,
+          32.86,
+          34.51
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 25.93,
+          "max": 31.54,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 53934.4,
+          "annual_max": 65603.2,
+          "annual_basis": "published",
+          "steps": [
+            25.93,
+            27.23,
+            28.6,
+            30.03,
+            31.54
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "705 EXECUTIVE ASSISTANT 25.93 27.23 28.60 30.03 31.54 2,074.40 2,178.40 2,288.00 2,402.40 2,523.20 53,934.40 56,638.40 59,488.00 62,462.40 65,603.20"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "705 EXECUTIVE ASSISTANT 28.38 29.80 31.29 32.86 34.51 2,270.40 2,384.00 2,503.20 2,628.80 2,760.80 59,030.40 61,984.00 65,083.20 68,348.80 71,780.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Executive%20Assistant",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Executive%20Assistant",
+      "caveats": []
+    },
+    {
+      "key": "706",
+      "title": "Human Resources Analyst",
+      "title_normalized": "human resources analyst",
+      "confidential": false,
+      "class_code": "706",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 42.85,
+        "max": 52.11,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 89128,
+        "annual_max": 108388.8,
+        "annual_basis": "published",
+        "steps": [
+          42.85,
+          45,
+          47.25,
+          49.62,
+          52.11
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 39.13,
+          "max": 47.58,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 81390.4,
+          "annual_max": 98966.4,
+          "annual_basis": "published",
+          "steps": [
+            39.13,
+            41.09,
+            43.15,
+            45.31,
+            47.58
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "706 HUMAN RESOURCES ANALYST 39.13 41.09 43.15 45.31 47.58 3,130.40 3,287.20 3,452.00 3,624.80 3,806.40 81,390.40 85,467.20 89,752.00 94,244.80 98,966.40"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "706 HUMAN RESOURCES ANALYST 42.85 45.00 47.25 49.62 52.11 3,428.00 3,600.00 3,780.00 3,969.60 4,168.80 89,128.00 93,600.00 98,280.00 103,209.60 108,388.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Human%20Resources%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Human%20Resources%20Analyst",
+      "caveats": []
+    },
+    {
+      "key": "707",
+      "title": "Human Resource Technician",
+      "title_normalized": "human resource technician",
+      "confidential": false,
+      "class_code": "707",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 27.7,
+        "max": 33.69,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 57616,
+        "annual_max": 70075.2,
+        "annual_basis": "computed",
+        "steps": [
+          27.7,
+          29.09,
+          30.55,
+          32.08,
+          33.69
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.32,
+          "max": 32.02,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 54745.6,
+          "annual_max": 66601.6,
+          "annual_basis": "computed",
+          "steps": [
+            26.32,
+            27.64,
+            29.03,
+            30.49,
+            32.02
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "707 HUMAN RESOURCE TECHNICIAN 26.32 27.64 29.03 30.49 32.02 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "707 HUMAN RESOURCE TECHNICIAN 27.70 29.09 30.55 32.08 33.69 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Human%20Resource%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Human%20Resource%20Technician",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "801",
+      "title": "Recreation Leader II",
+      "title_normalized": "recreation leader 2",
+      "confidential": false,
+      "class_code": "801",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "801 RECREATION LEADER II 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "801 RECREATION LEADER II 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Recreation%20Leader%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Recreation%20Leader%20II",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "802",
+      "title": "Recreation Leader III",
+      "title_normalized": "recreation leader 3",
+      "confidential": false,
+      "class_code": "802",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 17.33,
+        "max": 21.08,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 36046.4,
+        "annual_max": 43846.4,
+        "annual_basis": "computed",
+        "steps": [
+          17.33,
+          18.2,
+          19.11,
+          20.07,
+          21.08
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 17.33,
+          "max": 21.08,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 36046.4,
+          "annual_max": 43846.4,
+          "annual_basis": "computed",
+          "steps": [
+            17.33,
+            18.2,
+            19.11,
+            20.07,
+            21.08
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "802 RECREATION LEADER III 17.33 18.20 19.11 20.07 21.08 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "802 RECREATION LEADER III 17.33 18.20 19.11 20.07 21.08 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Recreation%20Leader%20III",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Recreation%20Leader%20III",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "803",
+      "title": "Comm Service Officer",
+      "title_normalized": "comm service officer",
+      "confidential": false,
+      "class_code": "803",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "803 COMM SERVICE OFFICER 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "803 COMM SERVICE OFFICER 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Comm%20Service%20Officer",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Comm%20Service%20Officer",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "804",
+      "title": "Nutrition Coordinator",
+      "title_normalized": "nutrition coordinator",
+      "confidential": false,
+      "class_code": "804",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "804 NUTRITION COORDINATOR 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "804 NUTRITION COORDINATOR 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Nutrition%20Coordinator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Nutrition%20Coordinator",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "806",
+      "title": "Facility Attendant",
+      "title_normalized": "facility attendant",
+      "confidential": false,
+      "class_code": "806",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 18.95,
+        "max": 23.05,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 39416,
+        "annual_max": 47944,
+        "annual_basis": "computed",
+        "steps": [
+          18.95,
+          19.9,
+          20.9,
+          21.95,
+          23.05
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 18.39,
+          "max": 22.37,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 38251.2,
+          "annual_max": 46529.6,
+          "annual_basis": "computed",
+          "steps": [
+            18.39,
+            19.31,
+            20.28,
+            21.3,
+            22.37
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "806 FACILITY ATTENDANT 18.39 19.31 20.28 21.30 22.37 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "806 FACILITY ATTENDANT 18.95 19.90 20.90 21.95 23.05 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Facility%20Attendant",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Facility%20Attendant",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "808",
+      "title": "Senior Coordinator",
+      "title_normalized": "senior coordinator",
+      "confidential": false,
+      "class_code": "808",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 22.34,
+        "max": 27.18,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 46467.2,
+        "annual_max": 56534.4,
+        "annual_basis": "computed",
+        "steps": [
+          22.34,
+          23.46,
+          24.64,
+          25.88,
+          27.18
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 21.68,
+          "max": 26.37,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 45094.4,
+          "annual_max": 54849.6,
+          "annual_basis": "computed",
+          "steps": [
+            21.68,
+            22.77,
+            23.91,
+            25.11,
+            26.37
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "808 SENIOR COORDINATOR 21.68 22.77 23.91 25.11 26.37 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "808 SENIOR COORDINATOR 22.34 23.46 24.64 25.88 27.18 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Senior%20Coordinator",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Senior%20Coordinator",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "809",
+      "title": "Secretary II",
+      "title_normalized": "secretary 2",
+      "confidential": false,
+      "class_code": "809",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 23.91,
+        "max": 29.08,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 49732.8,
+        "annual_max": 60486.4,
+        "annual_basis": "computed",
+        "steps": [
+          23.91,
+          25.11,
+          26.37,
+          27.69,
+          29.08
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 23.21,
+          "max": 28.23,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 48276.8,
+          "annual_max": 58718.4,
+          "annual_basis": "computed",
+          "steps": [
+            23.21,
+            24.38,
+            25.6,
+            26.88,
+            28.23
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "809 SECRETARY II 23.21 24.38 25.60 26.88 28.23 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "809 SECRETARY II 23.91 25.11 26.37 27.69 29.08 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Secretary%20II",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Secretary%20II",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "810",
+      "title": "Police Reserve",
+      "title_normalized": "police reserve",
+      "confidential": false,
+      "class_code": "810",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 26.7,
+        "max": 26.7,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 55536,
+        "annual_max": 55536,
+        "annual_basis": "computed",
+        "steps": null,
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 26.7,
+          "max": 26.7,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 55536,
+          "annual_max": 55536,
+          "annual_basis": "computed",
+          "steps": null,
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "810 POLICE RESERVE 26.70 - - - - - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "810 POLICE RESERVE 26.70 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Reserve",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Reserve",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "811",
+      "title": "City Intern",
+      "title_normalized": "city intern",
+      "confidential": false,
+      "class_code": "811",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "811 CITY INTERN 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "811 CITY INTERN 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=City%20Intern",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=City%20Intern",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "816",
+      "title": "Park Abatement Specialist",
+      "title_normalized": "park abatement specialist",
+      "confidential": false,
+      "class_code": "816",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 21.05,
+        "max": 25.61,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 43784,
+        "annual_max": 53268.8,
+        "annual_basis": "computed",
+        "steps": [
+          21.05,
+          22.11,
+          23.22,
+          24.39,
+          25.61
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 20.43,
+          "max": 24.86,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 42494.4,
+          "annual_max": 51708.8,
+          "annual_basis": "computed",
+          "steps": [
+            20.43,
+            21.46,
+            22.54,
+            23.67,
+            24.86
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "816 PARK ABATEMENT SPECIALIST 20.43 21.46 22.54 23.67 24.86 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "816 PARK ABATEMENT SPECIALIST 21.05 22.11 23.22 24.39 25.61 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Park%20Abatement%20Specialist",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Park%20Abatement%20Specialist",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "818",
+      "title": "Police Cadet",
+      "title_normalized": "police cadet",
+      "confidential": false,
+      "class_code": "818",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "818 POLICE CADET 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "818 POLICE CADET 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Police%20Cadet",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Police%20Cadet",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "819",
+      "title": "PW Field Technician",
+      "title_normalized": "pw field technician",
+      "confidential": false,
+      "class_code": "819",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "819 PW FIELD TECHNICIAN 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "819 PW FIELD TECHNICIAN 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=PW%20Field%20Technician",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=PW%20Field%20Technician",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "820",
+      "title": "Criminal Investigative Analyst",
+      "title_normalized": "criminal investigative analyst",
+      "confidential": false,
+      "class_code": "820",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 40.66,
+        "max": 49.45,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 84572.8,
+        "annual_max": 102856,
+        "annual_basis": "computed",
+        "steps": [
+          40.66,
+          42.7,
+          44.84,
+          47.09,
+          49.45
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 39.47,
+          "max": 48,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 82097.6,
+          "annual_max": 99840,
+          "annual_basis": "computed",
+          "steps": [
+            39.47,
+            41.45,
+            43.53,
+            45.71,
+            48
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "820 CRIMINAL INVESTIGATIVE ANALYST 39.47 41.45 43.53 45.71 48.00 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "820 CRIMINAL INVESTIGATIVE ANALYST 40.66 42.70 44.84 47.09 49.45 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Criminal%20Investigative%20Analyst",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Criminal%20Investigative%20Analyst",
+      "caveats": [
+        "annual_is_full_time_equivalent"
+      ]
+    },
+    {
+      "key": "821",
+      "title": "Mechanic Helper",
+      "title_normalized": "mechanic helper",
+      "confidential": false,
+      "class_code": "821",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 20.07,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 41745.6,
+        "annual_basis": "computed",
+        "steps": [
+          16.5,
+          17.33,
+          18.2,
+          19.11,
+          20.07
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 20.07,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 41745.6,
+          "annual_basis": "computed",
+          "steps": [
+            16.5,
+            17.33,
+            18.2,
+            19.11,
+            20.07
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "821 MECHANIC HELPER 16.50 17.33 18.20 19.11 20.07 - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "821 MECHANIC HELPER 16.50 17.33 18.20 19.11 20.07 - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Mechanic%20Helper",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Mechanic%20Helper",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "822",
+      "title": "Recreation Leader I / City Corp Trainee",
+      "title_normalized": "recreation leader 1/city corp trainee",
+      "confidential": false,
+      "class_code": "822",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 16.5,
+        "max": 16.5,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 34320,
+        "annual_max": 34320,
+        "annual_basis": "computed",
+        "steps": null,
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 16.5,
+          "max": 16.5,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 34320,
+          "annual_max": 34320,
+          "annual_basis": "computed",
+          "steps": null,
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "822 RECREATION LEADER I / CITY CORP TRAINEE 16.50 - - - - - - - - - - - - - -"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "822 RECREATION LEADER I / CITY CORP TRAINEE 16.50 - - - - - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Recreation%20Leader%20I%20%2F%20City%20Corp%20Trainee",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Recreation%20Leader%20I%20%2F%20City%20Corp%20Trainee",
+      "caveats": [
+        "annual_is_full_time_equivalent",
+        "below_state_minimum_wage"
+      ]
+    },
+    {
+      "key": "823",
+      "title": "Code Enforcement Inspector",
+      "title_normalized": "code enforcement inspector",
+      "confidential": false,
+      "class_code": "823",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": {
+        "min": 33.22,
+        "max": 40.41,
+        "unit": "hourly",
+        "hours_per_year": 2080,
+        "annual_min": 69097.6,
+        "annual_max": 84052.8,
+        "annual_basis": "published",
+        "steps": [
+          33.22,
+          34.89,
+          36.64,
+          38.48,
+          40.41
+        ],
+        "effective_from": null
+      },
+      "pay_variants": [
+        {
+          "min": 31.08,
+          "max": 37.8,
+          "unit": "hourly",
+          "hours_per_year": 2080,
+          "annual_min": 64646.4,
+          "annual_max": 78624,
+          "annual_basis": "published",
+          "steps": [
+            31.08,
+            32.64,
+            34.28,
+            36,
+            37.8
+          ],
+          "effective_from": null,
+          "bargaining_unit": null,
+          "label": "FY 25/26 (prior year)",
+          "source_document_id": "salary-fy25-26",
+          "raw_row": "823 CODE ENFORCEMENT INSPECTOR 31.08 32.64 34.28 36.00 37.80 2,486.40 2,611.20 2,742.40 2,880.00 3,024.00 64,646.40 67,891.20 71,302.40 74,880.00 78,624.00"
+        }
+      ],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "823 CODE ENFORCEMENT INSPECTOR 33.22 34.89 36.64 38.48 40.41 2,657.60 2,791.20 2,931.20 3,078.40 3,232.80 69,097.60 72,571.20 76,211.20 80,038.40 84,052.80",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Code%20Enforcement%20Inspector",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Code%20Enforcement%20Inspector",
+      "caveats": []
+    },
+    {
+      "key": "900",
+      "title": "Councilmember",
+      "title_normalized": "councilmember",
+      "confidential": false,
+      "class_code": "900",
+      "range_code": null,
+      "bargaining_unit": null,
+      "union_code": null,
+      "flsa_status": null,
+      "at_will": null,
+      "employment_type": "unknown",
+      "pay": null,
+      "pay_variants": [],
+      "source_document_id": "salary-fy26-27",
+      "raw_row": "900 COUNCILMEMBER 600.00 - - - - - - - - -",
+      "class_spec_url": "https://www.governmentjobs.com/careers/santapaulaca/classspecs?keywords=Councilmember",
+      "openings_url": "https://www.governmentjobs.com/careers/santapaulaca?keywords=Councilmember",
+      "caveats": []
+    }
+  ],
+  "generated_at": "2026-10-28T11:09:35.508Z",
+  "parser": {
+    "name": "city-of-santa-paula-salary-schedules",
+    "version": "2.0.0"
+  },
+  "counts": {
+    "classes": 97,
+    "with_pay": 95,
+    "skipped": 0
+  },
+  "confirm": [
+    "[CONFIRM: FY 26/27 (View/6174) is headed \"Proposed 10.1.25 FY 26/27 Salary Schedule\". Was it adopted, by which resolution, and from what date? Its rows are each class's pay, shown with the \"proposed\" status of their source document until confirmed (README rule 1); FY 25/26 is kept as the \"FY 25/26 (prior year)\" variant.]",
+    "[CONFIRM: FY 25/26 (View/6175) prints no adoption, resolution or effective date, so its status is hr_report. Which council action adopted it?]",
+    "[CONFIRM: employment type is unknown for 97 classes: the schedules have no full-time or part-time headings. Codes 407, 707, 801, 802, 803, 804, 806, 808, 809, 810, 811, 816, 818, 819, 820, 821, 822 print hourly rates only (no biweekly or annual figures), so their annual pay is a 2,080-hour equivalent (flagged annual_is_full_time_equivalent). Are they part-time?]",
+    "[CONFIRM: 405 \"Police Senior\" is published as printed; is it Senior Police Officer? Its normalized title is \"senior police\", so it will not match \"senior police officer\" elsewhere until the full title is known.]",
+    "[CONFIRM: 108 \"PUB WORKS DIR/CITY ENGINE\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 213 PLANNING COMMISSIONER (FY 26/27 (proposed)): elected or appointed office: the schedule prints 50.00 in the Hourly-1 column and nothing else, and its unit (per meeting? per month?) is not stated; pay left null.]",
+    "[CONFIRM: 213 PLANNING COMMISSIONER (FY 25/26): elected or appointed office: the schedule prints 50.00 in the Hourly-1 column and nothing else, and its unit (per meeting? per month?) is not stated; no prior-year variant recorded.]",
+    "[CONFIRM: 311 \"ANIMAL SERVICES COORDINAT\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 328 \"ENGINEERING TECH/INSPECTO\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 329 \"SENIOR ACCOUNTING TECHNIC\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 330 \"EQUIPMENT MAINT LEADWORK\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 331 \"FACILITIES MAINT LEADWORK\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 335 \"MAINTANENCE WRK II\": spelled as printed (MAINTENANCE?); its normalized title will not match its siblings until the source is fixed.]",
+    "[CONFIRM: 402 \"PUB SAFETY DISPATCH SUPER\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 501 \"COMMUNITY SERVICES OFFICE\": the title looks cut off in the source and is published as printed. What is the full title?]",
+    "[CONFIRM: 900 COUNCILMEMBER (FY 26/27 (proposed)): elected or appointed office: the schedule prints 600.00 in the Hourly-1 column and nothing else, and its unit (per meeting? per month?) is not stated; pay left null.]",
+    "[CONFIRM: 900 COUNCILMEMBER (FY 25/26): elected or appointed office: the schedule prints 600.00 in the Hourly-1 column and nothing else, and its unit (per meeting? per month?) is not stated; no prior-year variant recorded.]",
+    "[CONFIRM: step 1 is below the California minimum wage ($16.90 an hour from 2026-01-01, https://www.dir.ca.gov/dlse/faq_minimumwage.htm) on 2026-10-28 for: 801 Recreation Leader II ($16.50/hr); 803 Comm Service Officer ($16.50/hr); 804 Nutrition Coordinator ($16.50/hr); 811 City Intern ($16.50/hr); 818 Police Cadet ($16.50/hr); 819 PW Field Technician ($16.50/hr); 821 Mechanic Helper ($16.50/hr); 822 Recreation Leader I / City Corp Trainee ($16.50/hr). The printed numbers are kept and flagged below_state_minimum_wage. Is the schedule out of date for these rows, and what is paid?]",
+    "[CONFIRM: these are elected offices or heads of the agency at one flat rate, so the amount is effectively one person's pay (README rule 6): 100 City Manager. Keep them, exclude them, or show them without the amount? They are flagged single_incumbent; pages should not show the amount until Luke decides.]"
+  ]
+}

@@ -1,0 +1,2397 @@
+{
+  "agency": "city-of-port-hueneme",
+  "derived_by": "title-pattern v1",
+  "source": {
+    "classes_file": "data/public/city-of-port-hueneme/classes.json",
+    "classes_generated_at": "2026-10-28T11:09:35.042Z",
+    "parser": {
+      "name": "city-of-port-hueneme-salary-table",
+      "version": "1.1.0"
+    }
+  },
+  "counts": {
+    "classes": 114,
+    "series": 22,
+    "classes_in_series": 61,
+    "edges": 35,
+    "class_career_types": 4
+  },
+  "series": [
+    {
+      "slug": "accountant",
+      "name": "Accountant",
+      "kind": "title",
+      "key": "accountant",
+      "class_keys": [
+        "accountant-p-t",
+        "accountant",
+        "senior-accountant",
+        "accounting-manager"
+      ],
+      "members": [
+        {
+          "key": "accountant-p-t",
+          "title": "Accountant P/T",
+          "level": null,
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 76876.8,
+            "annual_max": 99964.8,
+            "basis": "current",
+            "effective_from": "2024-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accountant",
+          "title": "Accountant",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 79986.47,
+            "annual_max": 104002.5,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-accountant",
+          "title": "Accountant- Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 87459.2,
+            "annual_max": 113728.41,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "accounting-manager",
+          "title": "Accounting Manager",
+          "level": "Manager",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 117162.99,
+            "annual_max": 152311.87,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": "stem"
+        }
+      ],
+      "career_types": [
+        {
+          "career_type": "accountant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "accountant",
+          "class_keys": [
+            "accountant",
+            "accountant-p-t",
+            "senior-accountant"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "administrative-specialist",
+      "name": "Administrative Specialist",
+      "kind": "title",
+      "key": "administrative specialist",
+      "class_keys": [
+        "administrative-specialist-1",
+        "administrative-specialist-2",
+        "administrative-specialist-3"
+      ],
+      "members": [
+        {
+          "key": "administrative-specialist-1",
+          "title": "Administrative Specialist I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 53125.15,
+            "annual_max": 69097.23,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "administrative-specialist-2",
+          "title": "Administrative Specialist II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 57240.48,
+            "annual_max": 74421.26,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "administrative-specialist-3",
+          "title": "Administrative Specialist III",
+          "level": "III",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 61355.81,
+            "annual_max": 79745.29,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "code-compliance-officer",
+      "name": "Code Compliance Officer",
+      "kind": "title",
+      "key": "code compliance officer",
+      "class_keys": [
+        "code-compliance-officer-p-t",
+        "code-compliance-officer",
+        "senior-code-compliance-officer"
+      ],
+      "members": [
+        {
+          "key": "code-compliance-officer-p-t",
+          "title": "Code Compliance Officer P/T",
+          "level": null,
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 68889.6,
+            "annual_max": 89564.8,
+            "basis": "current",
+            "effective_from": "2024-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "code-compliance-officer",
+          "title": "Code Compliance Officer",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 70614.53,
+            "annual_max": 91794.06,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-code-compliance-officer",
+          "title": "Code Compliance Officer Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 76854.41,
+            "annual_max": 99979.61,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "community-development-technician",
+      "name": "Community Development Technician",
+      "kind": "title",
+      "key": "community development technician",
+      "class_keys": [
+        "community-development-technician",
+        "senior-community-development-technician"
+      ],
+      "members": [
+        {
+          "key": "community-development-technician",
+          "title": "Community Development Technician",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 62020.5,
+            "annual_max": 80609.19,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-community-development-technician",
+          "title": "Community Development Technician Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 68377.6,
+            "annual_max": 88871.63,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "construction-inspector",
+      "name": "Construction Inspector",
+      "kind": "title",
+      "key": "construction inspector",
+      "class_keys": [
+        "construction-inspector-1",
+        "construction-inspector-2"
+      ],
+      "members": [
+        {
+          "key": "construction-inspector-1",
+          "title": "Construction Inspector I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 67250.47,
+            "annual_max": 87364.42,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "construction-inspector-2",
+          "title": "Construction Inspector II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74541.46,
+            "annual_max": 96898.8,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "custodian",
+      "name": "Custodian",
+      "kind": "title",
+      "key": "custodian",
+      "class_keys": [
+        "custodian-p-t",
+        "custodian"
+      ],
+      "members": [
+        {
+          "key": "custodian-p-t",
+          "title": "Custodian P/T",
+          "level": null,
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 41974.4,
+            "annual_max": 49920,
+            "basis": "current",
+            "effective_from": "2024-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "custodian",
+          "title": "Custodian",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 39360,
+            "annual_max": 51168,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "electrical-instrumentation-technician",
+      "name": "Electrical/Instrumentation Technician",
+      "kind": "title",
+      "key": "electrical/instrumentation technician",
+      "class_keys": [
+        "electrical-instrumentation-technician-1",
+        "electrical-instrumentation-technician-2"
+      ],
+      "members": [
+        {
+          "key": "electrical-instrumentation-technician-1",
+          "title": "Electrical/Instrumentation Technician I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 78757.23,
+            "annual_max": 102379.59,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "electrical-instrumentation-technician-2",
+          "title": "Electrical/Instrumentation Technician II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 81539.14,
+            "annual_max": 106000.89,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "engineer",
+      "name": "Engineer",
+      "kind": "title",
+      "key": "engineer",
+      "class_keys": [
+        "senior-engineer",
+        "engineer-principal"
+      ],
+      "members": [
+        {
+          "key": "senior-engineer",
+          "title": "Engineer - Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 132984.8,
+            "annual_max": 158812.11,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "engineer-principal",
+          "title": "Engineer - Principal",
+          "level": "Principal",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 142550.16,
+            "annual_max": 185315.2,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "engineering-technician",
+      "name": "Engineering Technician",
+      "kind": "title",
+      "key": "engineering technician",
+      "class_keys": [
+        "engineering-technician-1",
+        "engineering-technician-2"
+      ],
+      "members": [
+        {
+          "key": "engineering-technician-1",
+          "title": "Engineering Technician I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 53744.94,
+            "annual_max": 69903.37,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "engineering-technician-2",
+          "title": "Engineering Technician II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 75488.12,
+            "annual_max": 98129.4,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "facilities-maintenance-worker",
+      "name": "Facilities Maintenance Worker",
+      "kind": "title",
+      "key": "facility maintenance worker",
+      "class_keys": [
+        "facilities-maintenance-worker-1",
+        "facilities-maintenance-worker-2",
+        "facilities-maintenance-worker-lead"
+      ],
+      "members": [
+        {
+          "key": "facilities-maintenance-worker-1",
+          "title": "Facilities Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 51129.84,
+            "annual_max": 66454.4,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "facilities-maintenance-worker-2",
+          "title": "Facilities Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 54583.27,
+            "annual_max": 70958.24,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "facilities-maintenance-worker-lead",
+          "title": "Facilities Maintenance Worker Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 70123.67,
+            "annual_max": 91155.97,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "landscape-maintenance-worker",
+      "name": "Landscape Maintenance Worker",
+      "kind": "title",
+      "key": "landscape maintenance worker",
+      "class_keys": [
+        "landscape-maintenance-worker-1",
+        "landscape-maintenance-worker-2",
+        "landscape-maintenance-worker-lead"
+      ],
+      "members": [
+        {
+          "key": "landscape-maintenance-worker-1",
+          "title": "Landscape Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 42556.87,
+            "annual_max": 55301.43,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "landscape-maintenance-worker-2",
+          "title": "Landscape Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 53277.3,
+            "annual_max": 69245.49,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "landscape-maintenance-worker-lead",
+          "title": "Landscape Maintenance Worker Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 65921.9,
+            "annual_max": 85638.5,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "lifeguard-pool",
+      "name": "Lifeguard Pool",
+      "kind": "title",
+      "key": "lifeguard pool",
+      "class_keys": [
+        "lifeguard-pool-p-t",
+        "lifeguard-pool-supervisor"
+      ],
+      "members": [
+        {
+          "key": "lifeguard-pool-p-t",
+          "title": "Lifeguard - Pool P/T",
+          "level": null,
+          "track": "seasonal",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 36400,
+            "annual_max": 47486.4,
+            "basis": "current",
+            "effective_from": "2024-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "lifeguard-pool-supervisor",
+          "title": "Lifeguard- Pool Supervisor",
+          "level": "Supervisor",
+          "track": "seasonal",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 46800,
+            "annual_max": 61068.8,
+            "basis": "current",
+            "effective_from": "2024-07-01"
+          },
+          "collapsed_into": null,
+          "attached_by": "exact"
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "mechanic",
+      "name": "Mechanic",
+      "kind": "title",
+      "key": "mechanic",
+      "class_keys": [
+        "mechanic-1",
+        "mechanic-2",
+        "senior-mechanic"
+      ],
+      "members": [
+        {
+          "key": "mechanic-1",
+          "title": "Mechanic I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 57421.6,
+            "annual_max": 74648.08,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "mechanic-2",
+          "title": "Mechanic II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 66554.55,
+            "annual_max": 86460.37,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-mechanic",
+          "title": "Mechanic Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74541.46,
+            "annual_max": 96898.8,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "parking-enforcement-officer",
+      "name": "Parking Enforcement Officer",
+      "kind": "title",
+      "key": "parking enforcement officer",
+      "class_keys": [
+        "parking-enforcement-officer",
+        "parking-enforcement-officer-senior",
+        "parking-enforcement-officer-p-t"
+      ],
+      "members": [
+        {
+          "key": "parking-enforcement-officer",
+          "title": "Parking Enforcement Officer",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 54583.27,
+            "annual_max": 70958.24,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "parking-enforcement-officer-senior",
+          "title": "Parking Enforcement Officer-Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 70123.67,
+            "annual_max": 91155.97,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "parking-enforcement-officer-p-t",
+          "title": "Parking Enforcement Officer P/T",
+          "level": null,
+          "track": "part_time",
+          "lane": "staff",
+          "confidential": false,
+          "pay": null,
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "planner",
+      "name": "Planner",
+      "kind": "title",
+      "key": "planner",
+      "class_keys": [
+        "planner-assistant",
+        "planner-associate",
+        "senior-planner"
+      ],
+      "members": [
+        {
+          "key": "planner-assistant",
+          "title": "Planner - Assistant",
+          "level": "Assistant",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 79986.46,
+            "annual_max": 104002.5,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "planner-associate",
+          "title": "Planner - Associate",
+          "level": "Associate",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 84095.38,
+            "annual_max": 109354.25,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-planner",
+          "title": "Planner - Senior",
+          "level": "Senior",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 99135.85,
+            "annual_max": 128876.6,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "police-officer",
+      "name": "Police Officer",
+      "kind": "rank_family",
+      "key": "police officer",
+      "class_keys": [
+        "police-officer-trainee",
+        "police-officer",
+        "senior-police-officer",
+        "police-sergeant",
+        "police-commander"
+      ],
+      "members": [
+        {
+          "key": "police-officer-trainee",
+          "title": "Police Officer Trainee",
+          "level": "Recruit/Trainee",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 71510.4,
+            "annual_max": 71510.4,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "police-officer",
+          "title": "Police Officer",
+          "level": "Officer",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 103410.96,
+            "annual_max": 134451.27,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "senior-police-officer",
+          "title": "Police Officer - Senior",
+          "level": "Senior Officer",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 121777.29,
+            "annual_max": 158315.34,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "police-sergeant",
+          "title": "Police Sergeant",
+          "level": "Sergeant",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 141140.99,
+            "annual_max": 183566,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "police-commander",
+          "title": "Police Commander",
+          "level": "Commander",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 151487.45,
+            "annual_max": 206845.67,
+            "basis": "future_variant",
+            "effective_from": "2027-01-02"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "public-safety-dispatcher",
+      "name": "Public Safety Dispatcher",
+      "kind": "title",
+      "key": "public safety dispatcher",
+      "class_keys": [
+        "public-safety-dispatcher",
+        "public-safety-dispatch-supervisor"
+      ],
+      "members": [
+        {
+          "key": "public-safety-dispatcher",
+          "title": "Public Safety Dispatcher",
+          "level": null,
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 74007.07,
+            "annual_max": 96175.47,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "public-safety-dispatch-supervisor",
+          "title": "Public Safety Dispatch Supervisor",
+          "level": "Supervisor",
+          "track": "regular",
+          "lane": "supervisory",
+          "confidential": false,
+          "pay": {
+            "annual_min": 87088.96,
+            "annual_max": 113215.64,
+            "basis": "current",
+            "effective_from": "2026-07-06"
+          },
+          "collapsed_into": null,
+          "attached_by": "stem"
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "solid-waste-equipment-operator",
+      "name": "Solid Waste Equipment Operator",
+      "kind": "title",
+      "key": "solid waste equipment operator",
+      "class_keys": [
+        "solid-waste-equipment-operator-1",
+        "solid-waste-equipment-operator-2",
+        "solid-waste-equipment-operator-lead"
+      ],
+      "members": [
+        {
+          "key": "solid-waste-equipment-operator-1",
+          "title": "Solid Waste Equipment Operator I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 43965.9,
+            "annual_max": 57132.43,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "solid-waste-equipment-operator-2",
+          "title": "Solid Waste Equipment Operator II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 51349.48,
+            "annual_max": 66762.07,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "solid-waste-equipment-operator-lead",
+          "title": "Solid Waste Equipment Operator Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 68104.54,
+            "annual_max": 88473.94,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "streets-maintenance-worker",
+      "name": "Streets Maintenance Worker",
+      "kind": "title",
+      "key": "street maintenance worker",
+      "class_keys": [
+        "streets-maintenance-worker-1",
+        "streets-maintenance-worker-2",
+        "streets-maintenance-worker-lead"
+      ],
+      "members": [
+        {
+          "key": "streets-maintenance-worker-1",
+          "title": "Streets Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 44270.96,
+            "annual_max": 57581.03,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "streets-maintenance-worker-2",
+          "title": "Streets Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 51129.84,
+            "annual_max": 66454.4,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "streets-maintenance-worker-lead",
+          "title": "Streets Maintenance Worker Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 79520.24,
+            "annual_max": 103370.87,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "wastewater-maintenance-worker",
+      "name": "Wastewater Maintenance Worker",
+      "kind": "title",
+      "key": "wastewater maintenance worker",
+      "class_keys": [
+        "wastewater-maintenance-worker-1",
+        "wastewater-maintenance-worker-2",
+        "wastewater-maintenance-worker-lead"
+      ],
+      "members": [
+        {
+          "key": "wastewater-maintenance-worker-1",
+          "title": "Wastewater Maintenance Worker I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 57981.24,
+            "annual_max": 75365.35,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "wastewater-maintenance-worker-2",
+          "title": "Wastewater Maintenance Worker II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 62697.86,
+            "annual_max": 81507.22,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "wastewater-maintenance-worker-lead",
+          "title": "Wastewater Maintenance Worker Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 79520.24,
+            "annual_max": 103370.87,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "water-resource-inspector",
+      "name": "Water Resource Inspector",
+      "kind": "title",
+      "key": "water resource inspector",
+      "class_keys": [
+        "water-resource-inspector-1",
+        "water-resource-inspector-2"
+      ],
+      "members": [
+        {
+          "key": "water-resource-inspector-1",
+          "title": "Water Resource Inspector I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 54583.27,
+            "annual_max": 70958.24,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "water-resource-inspector-2",
+          "title": "Water Resource Inspector II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 63264.78,
+            "annual_max": 82186.66,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    },
+    {
+      "slug": "water-utility-operator",
+      "name": "Water Utility Operator",
+      "kind": "title",
+      "key": "water utility operator",
+      "class_keys": [
+        "water-utility-operator-trainee",
+        "water-utility-operator-1",
+        "water-utility-operator-2",
+        "water-utility-operator-lead"
+      ],
+      "members": [
+        {
+          "key": "water-utility-operator-trainee",
+          "title": "Water Utility Operator Trainee",
+          "level": "Trainee",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 51726.23,
+            "annual_max": 67244.1,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "water-utility-operator-1",
+          "title": "Water Utility Operator I",
+          "level": "I",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 57981.24,
+            "annual_max": 75359.3,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "water-utility-operator-2",
+          "title": "Water Utility Operator II",
+          "level": "II",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 62697.86,
+            "annual_max": 81507.22,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        },
+        {
+          "key": "water-utility-operator-lead",
+          "title": "Water Utility Operator Lead",
+          "level": "Lead",
+          "track": "regular",
+          "lane": "staff",
+          "confidential": false,
+          "pay": {
+            "annual_min": 79520.24,
+            "annual_max": 103370.87,
+            "basis": "current",
+            "effective_from": "2026-10-12"
+          },
+          "collapsed_into": null,
+          "attached_by": null
+        }
+      ],
+      "career_types": []
+    }
+  ],
+  "edges": [
+    {
+      "from_key": "accountant",
+      "to_key": "senior-accountant",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.65,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accountant",
+      "reason": "rank base title to Senior; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 79986.47,
+          "annual_max": 104002.5,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        },
+        "to": {
+          "annual_min": 87459.2,
+          "annual_max": 113728.41,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "senior-accountant",
+      "to_key": "accounting-manager",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.4,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "accountant",
+      "reason": "Senior to supervisory Manager; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 87459.2,
+          "annual_max": 113728.41,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        },
+        "to": {
+          "annual_min": 117162.99,
+          "annual_max": 152311.87,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "administrative-specialist-1",
+      "to_key": "administrative-specialist-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "administrative-specialist",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 53125.15,
+          "annual_max": 69097.23,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 57240.48,
+          "annual_max": 74421.26,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "administrative-specialist-2",
+      "to_key": "administrative-specialist-3",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "administrative-specialist",
+      "reason": "level II to III",
+      "pay_check": {
+        "from": {
+          "annual_min": 57240.48,
+          "annual_max": 74421.26,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 61355.81,
+          "annual_max": 79745.29,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "code-compliance-officer",
+      "to_key": "senior-code-compliance-officer",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "code-compliance-officer",
+      "reason": "rank base title to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 70614.53,
+          "annual_max": 91794.06,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 76854.41,
+          "annual_max": 99979.61,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "community-development-technician",
+      "to_key": "senior-community-development-technician",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "community-development-technician",
+      "reason": "rank base title to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 62020.5,
+          "annual_max": 80609.19,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 68377.6,
+          "annual_max": 88871.63,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "construction-inspector-1",
+      "to_key": "construction-inspector-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "construction-inspector",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 67250.47,
+          "annual_max": 87364.42,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 74541.46,
+          "annual_max": 96898.8,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "electrical-instrumentation-technician-1",
+      "to_key": "electrical-instrumentation-technician-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "electrical-instrumentation-technician",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 78757.23,
+          "annual_max": 102379.59,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 81539.14,
+          "annual_max": 106000.89,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "senior-engineer",
+      "to_key": "engineer-principal",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.65,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "engineer",
+      "reason": "rank Senior to Principal; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 132984.8,
+          "annual_max": 158812.11,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        },
+        "to": {
+          "annual_min": 142550.16,
+          "annual_max": 185315.2,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "engineering-technician-1",
+      "to_key": "engineering-technician-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "engineering-technician",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 53744.94,
+          "annual_max": 69903.37,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 75488.12,
+          "annual_max": 98129.4,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "facilities-maintenance-worker-1",
+      "to_key": "facilities-maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "facilities-maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 51129.84,
+          "annual_max": 66454.4,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 54583.27,
+          "annual_max": 70958.24,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "facilities-maintenance-worker-2",
+      "to_key": "facilities-maintenance-worker-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "facilities-maintenance-worker",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 54583.27,
+          "annual_max": 70958.24,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 70123.67,
+          "annual_max": 91155.97,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "landscape-maintenance-worker-1",
+      "to_key": "landscape-maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "landscape-maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 42556.87,
+          "annual_max": 55301.43,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 53277.3,
+          "annual_max": 69245.49,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "landscape-maintenance-worker-2",
+      "to_key": "landscape-maintenance-worker-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "landscape-maintenance-worker",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 53277.3,
+          "annual_max": 69245.49,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 65921.9,
+          "annual_max": 85638.5,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "lifeguard-pool-p-t",
+      "to_key": "lifeguard-pool-supervisor",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.55,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "lifeguard-pool",
+      "reason": "base title to supervisory Supervisor",
+      "pay_check": {
+        "from": {
+          "annual_min": 36400,
+          "annual_max": 47486.4,
+          "basis": "current",
+          "effective_from": "2024-07-01"
+        },
+        "to": {
+          "annual_min": 46800,
+          "annual_max": 61068.8,
+          "basis": "current",
+          "effective_from": "2024-07-01"
+        }
+      }
+    },
+    {
+      "from_key": "mechanic-1",
+      "to_key": "mechanic-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "mechanic",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 57421.6,
+          "annual_max": 74648.08,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 66554.55,
+          "annual_max": 86460.37,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "mechanic-2",
+      "to_key": "senior-mechanic",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "mechanic",
+      "reason": "top numbered level II to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 66554.55,
+          "annual_max": 86460.37,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 74541.46,
+          "annual_max": 96898.8,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "parking-enforcement-officer",
+      "to_key": "parking-enforcement-officer-senior",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.75,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "parking-enforcement-officer",
+      "reason": "rank base title to Senior",
+      "pay_check": {
+        "from": {
+          "annual_min": 54583.27,
+          "annual_max": 70958.24,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 70123.67,
+          "annual_max": 91155.97,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "planner-assistant",
+      "to_key": "planner-associate",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.65,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planner",
+      "reason": "rank Assistant to Associate; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 79986.46,
+          "annual_max": 104002.5,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        },
+        "to": {
+          "annual_min": 84095.38,
+          "annual_max": 109354.25,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "planner-associate",
+      "to_key": "senior-planner",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.65,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "planner",
+      "reason": "rank Associate to Senior; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 84095.38,
+          "annual_max": 109354.25,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        },
+        "to": {
+          "annual_min": 99135.85,
+          "annual_max": 128876.6,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "police-officer-trainee",
+      "to_key": "police-officer",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.6,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "police-officer",
+      "reason": "police-officer rank Recruit/Trainee to Officer; large pay step (no range overlap)",
+      "pay_check": {
+        "from": {
+          "annual_min": 71510.4,
+          "annual_max": 71510.4,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 103410.96,
+          "annual_max": 134451.27,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "police-officer",
+      "to_key": "senior-police-officer",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "police-officer",
+      "reason": "police-officer rank Officer to Senior Officer",
+      "pay_check": {
+        "from": {
+          "annual_min": 103410.96,
+          "annual_max": 134451.27,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 121777.29,
+          "annual_max": 158315.34,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "senior-police-officer",
+      "to_key": "police-sergeant",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "police-officer",
+      "reason": "police-officer rank Senior Officer to Sergeant",
+      "pay_check": {
+        "from": {
+          "annual_min": 121777.29,
+          "annual_max": 158315.34,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 141140.99,
+          "annual_max": 183566,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "police-sergeant",
+      "to_key": "police-commander",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.6,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "police-officer",
+      "reason": "police-officer rank Sergeant to Commander; pay compared on a future-dated schedule row",
+      "pay_check": {
+        "from": {
+          "annual_min": 141140.99,
+          "annual_max": 183566,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 151487.45,
+          "annual_max": 206845.67,
+          "basis": "future_variant",
+          "effective_from": "2027-01-02"
+        }
+      }
+    },
+    {
+      "from_key": "public-safety-dispatcher",
+      "to_key": "public-safety-dispatch-supervisor",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.5,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "public-safety-dispatcher",
+      "reason": "base title to supervisory Supervisor",
+      "pay_check": {
+        "from": {
+          "annual_min": 74007.07,
+          "annual_max": 96175.47,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        },
+        "to": {
+          "annual_min": 87088.96,
+          "annual_max": 113215.64,
+          "basis": "current",
+          "effective_from": "2026-07-06"
+        }
+      }
+    },
+    {
+      "from_key": "solid-waste-equipment-operator-1",
+      "to_key": "solid-waste-equipment-operator-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "solid-waste-equipment-operator",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 43965.9,
+          "annual_max": 57132.43,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 51349.48,
+          "annual_max": 66762.07,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "solid-waste-equipment-operator-2",
+      "to_key": "solid-waste-equipment-operator-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "solid-waste-equipment-operator",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 51349.48,
+          "annual_max": 66762.07,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 68104.54,
+          "annual_max": 88473.94,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "streets-maintenance-worker-1",
+      "to_key": "streets-maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "streets-maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 44270.96,
+          "annual_max": 57581.03,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 51129.84,
+          "annual_max": 66454.4,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "streets-maintenance-worker-2",
+      "to_key": "streets-maintenance-worker-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "streets-maintenance-worker",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 51129.84,
+          "annual_max": 66454.4,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 79520.24,
+          "annual_max": 103370.87,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "wastewater-maintenance-worker-1",
+      "to_key": "wastewater-maintenance-worker-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "wastewater-maintenance-worker",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 57981.24,
+          "annual_max": 75365.35,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 62697.86,
+          "annual_max": 81507.22,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "wastewater-maintenance-worker-2",
+      "to_key": "wastewater-maintenance-worker-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "wastewater-maintenance-worker",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 62697.86,
+          "annual_max": 81507.22,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 79520.24,
+          "annual_max": 103370.87,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "water-resource-inspector-1",
+      "to_key": "water-resource-inspector-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "water-resource-inspector",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 54583.27,
+          "annual_max": 70958.24,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 63264.78,
+          "annual_max": 82186.66,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "water-utility-operator-trainee",
+      "to_key": "water-utility-operator-1",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.85,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "water-utility-operator",
+      "reason": "level Trainee to I",
+      "pay_check": {
+        "from": {
+          "annual_min": 51726.23,
+          "annual_max": 67244.1,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 57981.24,
+          "annual_max": 75359.3,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "water-utility-operator-1",
+      "to_key": "water-utility-operator-2",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.9,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "water-utility-operator",
+      "reason": "level I to II",
+      "pay_check": {
+        "from": {
+          "annual_min": 57981.24,
+          "annual_max": 75359.3,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 62697.86,
+          "annual_max": 81507.22,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    },
+    {
+      "from_key": "water-utility-operator-2",
+      "to_key": "water-utility-operator-lead",
+      "relation": "qualifies_for",
+      "basis_section": "title_pattern",
+      "basis_text": "Typical progression, inferred from job titles and pay (not from the official minimum qualifications)",
+      "derived_by": "title-pattern v1",
+      "confidence": 0.7,
+      "review_status": "proposed",
+      "required_years": null,
+      "series_slug": "water-utility-operator",
+      "reason": "top numbered level II to Lead",
+      "pay_check": {
+        "from": {
+          "annual_min": 62697.86,
+          "annual_max": 81507.22,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        },
+        "to": {
+          "annual_min": 79520.24,
+          "annual_max": 103370.87,
+          "basis": "current",
+          "effective_from": "2026-10-12"
+        }
+      }
+    }
+  ],
+  "class_career_types": [
+    {
+      "class_key": "accountant",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    },
+    {
+      "class_key": "accountant-p-t",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    },
+    {
+      "class_key": "customer-service-representative",
+      "career_type": "customer-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "customer-support-specialist"
+    },
+    {
+      "class_key": "senior-accountant",
+      "career_type": "accountant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "accountant"
+    }
+  ],
+  "unmapped_top": [
+    {
+      "slug": "police-officer",
+      "name": "Police Officer",
+      "class_count": 5
+    },
+    {
+      "slug": "water-utility-operator",
+      "name": "Water Utility Operator",
+      "class_count": 4
+    },
+    {
+      "slug": "administrative-specialist",
+      "name": "Administrative Specialist",
+      "class_count": 3
+    },
+    {
+      "slug": "code-compliance-officer",
+      "name": "Code Compliance Officer",
+      "class_count": 3
+    },
+    {
+      "slug": "facilities-maintenance-worker",
+      "name": "Facilities Maintenance Worker",
+      "class_count": 3
+    },
+    {
+      "slug": "landscape-maintenance-worker",
+      "name": "Landscape Maintenance Worker",
+      "class_count": 3
+    },
+    {
+      "slug": "mechanic",
+      "name": "Mechanic",
+      "class_count": 3
+    },
+    {
+      "slug": "parking-enforcement-officer",
+      "name": "Parking Enforcement Officer",
+      "class_count": 3
+    },
+    {
+      "slug": "planner",
+      "name": "Planner",
+      "class_count": 3
+    },
+    {
+      "slug": "solid-waste-equipment-operator",
+      "name": "Solid Waste Equipment Operator",
+      "class_count": 3
+    },
+    {
+      "slug": "streets-maintenance-worker",
+      "name": "Streets Maintenance Worker",
+      "class_count": 3
+    },
+    {
+      "slug": "wastewater-maintenance-worker",
+      "name": "Wastewater Maintenance Worker",
+      "class_count": 3
+    },
+    {
+      "slug": "community-development-technician",
+      "name": "Community Development Technician",
+      "class_count": 2
+    },
+    {
+      "slug": "construction-inspector",
+      "name": "Construction Inspector",
+      "class_count": 2
+    },
+    {
+      "slug": "custodian",
+      "name": "Custodian",
+      "class_count": 2
+    },
+    {
+      "slug": "electrical-instrumentation-technician",
+      "name": "Electrical/Instrumentation Technician",
+      "class_count": 2
+    },
+    {
+      "slug": "engineer",
+      "name": "Engineer",
+      "class_count": 2
+    },
+    {
+      "slug": "engineering-technician",
+      "name": "Engineering Technician",
+      "class_count": 2
+    },
+    {
+      "slug": "lifeguard-pool",
+      "name": "Lifeguard Pool",
+      "class_count": 2
+    },
+    {
+      "slug": "public-safety-dispatcher",
+      "name": "Public Safety Dispatcher",
+      "class_count": 2
+    },
+    {
+      "slug": "water-resource-inspector",
+      "name": "Water Resource Inspector",
+      "class_count": 2
+    }
+  ],
+  "review": {
+    "level_order_conflicts": [],
+    "equal_pay": [],
+    "ambiguous_supervisory": [],
+    "edges_to_review": []
+  }
+}
