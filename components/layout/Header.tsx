@@ -2,9 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { buttonClasses } from "@/components/ui/Button";
+import { DashboardLink } from "@/components/auth/DashboardLink";
 import { Container } from "./Container";
 import { MobileDrawer } from "./MobileDrawer";
 import { NavLinks } from "./NavLinks";
+import { HeaderQuizCta } from "./HeaderQuizCta";
 
 export type HeaderProps = {
   /**
@@ -49,18 +51,9 @@ export function Header({ signedIn = false }: HeaderProps) {
             >
               Dashboard
             </Link>
-          ) : null}
+          ) : <DashboardLink />}
           {/* With Dashboard in the bar, the CTA waits for 1024px so the row never overflows at 768px. */}
-          <Link
-            href="/quiz"
-            className={buttonClasses({
-              variant: "accent",
-              size: "sm",
-              className: `hidden min-h-11 ${signedIn ? "lg:inline-flex" : "md:inline-flex"}`,
-            })}
-          >
-            Take the quiz
-          </Link>
+          <HeaderQuizCta className={`hidden min-h-11 ${signedIn ? "lg:inline-flex" : "md:inline-flex"}`} />
           <MobileDrawer signedIn={signedIn} />
         </div>
       </Container>

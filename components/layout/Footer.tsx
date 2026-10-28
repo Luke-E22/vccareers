@@ -49,7 +49,7 @@ export function Footer() {
             Founding partner:{" "}
             <Link
               href={site.foundingPartner.href}
-              className="rounded-md text-ink-on-dark underline underline-offset-2 hover:no-underline"
+              className="inline-flex min-h-11 items-center rounded-md text-ink-on-dark underline underline-offset-2 hover:no-underline"
             >
               {site.foundingPartner.name}
             </Link>

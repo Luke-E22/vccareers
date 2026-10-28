@@ -9,8 +9,575 @@ Build log for vccareer.com against SPEC.md (v2.0). Newest phase first.
 | 0 Scaffold | Done locally | `npm run check` and `npm run test:e2e` pass. CI and Vercel preview not yet run (no GitHub remote or Vercel project). |
 | 1 Components | Done, committed | Acceptance review findings fixed. Playwright, axe and `visual:compare` pass. |
 | 2 Data | Done, committed | Migrations and RLS tested on PGlite (98 tests); seed and import idempotent; 20 career types and 20 sample employers sourced and audited. `npm run check` (900 tests) and Playwright pass. No Supabase project yet. |
-| 3 Quiz, 4 Directory, 5 Join and news | Next, in parallel | One commit per phase. |
-| Public careers (City and County) | Phase A done, committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages next. |
+| 3 Quiz | Done, committed | Flow, sessions, results with the labeled featured card, career pages, school links, newsletter double opt-in. |
+| 4 Directory | Done, committed | URL-driven search and filters, profiles, industry pages, claim path, OG images. Lighthouse mobile 97 to 98 on profiles. |
+| 5 Join, billing, dashboard, news | Done locally, committed | Proven with Stripe fixtures, PGlite and demo mode; needs real Stripe and Supabase keys for an end-to-end run. |
+| 6 Home, About, County pitch, admin | Next | |
+| Public careers (City and County) | Catalog and pages committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages: /directory/government, agency and class pages, Public jobs on career pages and quiz results. |
+
+## Integration of Phases 3, 4, 5 and the City and County pages (2026-10-28)
+
+The four builds ran in parallel in one checkout, each with its own reviewer and fix pass. The orchestrator then merged them and verified the whole:
+
+- `npm run check`: typecheck, eslint, no-raw-colors, 1,747 tests in 133 files, production build.
+- `npm run test:e2e` on the production build: 239 passed, 3 skipped by design (desktop-only PDF and copy-link checks), mobile and desktop.
+- Lighthouse mobile (production build, localhost): every page 96 to 99 performance, 100 accessibility, 100 SEO once metadata moved to the head; LCP 2.2 to 2.9 s, CLS 0. Pages checked: /directory/curri, /directory/haas-automation, /directory, /quiz, /quiz/careers/registered-nurse, a County class page, /join, /news. The LCP element is a body-lg intro paragraph (font load), not an image.
+
+Cross-phase fixes made during integration:
+
+- `lib/seo/JsonLd.tsx` renamed to `JsonLdScript.tsx`: on a case-insensitive disk webpack resolved `@/lib/seo/jsonld` to the component.
+- Middleware redirects uppercase slugs under /directory, /quiz/careers and /news before the page (matcher only matches paths with an uppercase letter, so lowercase public pages still skip middleware). A cached redirect for /directory/Haas-Automation had replaced the lowercase ISR page on the macOS disk.
+- `pageMetadata` adds the brand share images by default; routes with their own opengraph-image pass `image: false` (config images override route image files).
+- `htmlLimitedBots: /.*/`: metadata in <head> for every client (dynamic pages streamed it into <body>).
+- Header: the accent "Take the quiz" Button hides on /quiz and results (one accent per page).
+- `hashKeyPart` is an HMAC with `RATE_LIMIT_SECRET` (new, in .env.example).
+- next.config: Server Action body limit 2 MB for logo uploads; next/image limited to this project's employer-logos bucket; brand SVGs traced for next/og.
+- The directory links to City and County careers; the County's employer profile links to every job at the County.
+- Catalog caveats: flat rates within a cent, and the Public Defender, are single-incumbent (20 classes withheld).
+- Gov tables merged into `lib/data/database.types.ts` and the migration test list; `npm run seed:gov`.
+- e2e: the directory spec waits for hydration, not network idle (prefetches of the Phase 6 pages, which do not exist yet, never settle).
+
+Known until Phase 6: the header and footer link to /about, /contact, /privacy, /terms, /employer-terms and /about/featured, which 404 (their prefetches show as console errors). Home is still the Phase 0 placeholder.
+
+## Phase 5: Join, billing, dashboard, news
+
+Status (2026-10-28): built, reviewed, every review MUST fixed, verified with fixtures, fakes, PGlite and Playwright in demo mode. Not verified end to end: a real Stripe test-mode purchase and real Supabase (PostgREST, Auth, Storage). Nothing committed.
+
+### Routes
+
+| Route | What | Render |
+| --- | --- | --- |
+| `/join` | Hero, live stat tiles, four PricingTiers from Stripe Prices ("Price coming soon" without them), featured add-on and public agency Callouts, claim search, FAQ, `?employer=` preselect, `?checkout=unavailable/invalid/member/error` notices | dynamic (reads query) |
+| `/join/checkout` (GET) | Stripe Checkout, subscription mode, cards only, tier Price plus add-on for Quarterly and up, `client_reference_id` slug or `new`, org name custom field for new | route handler |
+| `/join/welcome` | Greeting from the Checkout session, onboarding form with Publish listing (owner), read-only in demo mode and while a claim is pending; noindex | dynamic |
+| `/dashboard` | Listing status (Finish and publish link when unpublished), Posts with the quota Callout, Stats (30 days), Billing (Manage billing, Add featured placement, Renew), Team (owner); `?saved=` and `?billing=` notes; noindex | dynamic, auth |
+| `/dashboard/listing` | Edit listing (read-only while a claim is pending) | dynamic, auth |
+| `/dashboard/posts/new`, `/dashboard/posts/[id]` | Composer | dynamic, auth |
+| `/dashboard/billing/portal` (POST) | Stripe Customer Portal, owner only, same-origin | route handler |
+| `/dashboard/billing/featured` (POST) | Adds the featured add-on item to the owner's existing subscription | route handler |
+| `/dashboard/team/accept` (GET) | Accepts an editor invitation | route handler |
+| `/news` | Feed: newest first, 24 per page (Load more works without JS), type and industry filters, past events and lapsed or claim-pending employers hidden | server, URL params |
+| `/news/[slug]` | Post page, Event JSON-LD, Report (honeypot, rate limits), past event notice | ISR 600 |
+| `/sign-in` | Magic link (`shouldCreateUser: false`), no account enumeration, "We are reviewing your purchase" for held purchases; noindex | dynamic |
+| `/auth/callback` (GET), `/auth/sign-out` (POST) | Code or token_hash exchange, editor invitations accepted, `vcc_employer` hint cookie | route handlers |
+| `/api/stripe/webhook` (POST) | Raw body, signature check, `stripe_events` idempotency, planned mutations | route handler |
+| `/api/cron/lapse` (GET) | Bearer `CRON_SECRET`; lapse after grace, 14-day reminder, lapse email; `vercel.json` daily 15:00 UTC | route handler |
+
+`middleware.ts` refreshes the session for `/dashboard`, `/admin`, `/auth`, `/join/welcome` only and redirects signed-out `/dashboard` and `/admin` to `/sign-in?next=` (skipped in demo mode). `components/layout/Header.tsx` has the one-line `DashboardLink` change.
+
+### Files
+
+- `lib/auth/`: config, types, context, supabase-source, demo, session, sign-in (+ tests)
+- `lib/billing/`: prices, checkout, claims, webhooks, featured (new in the fix pass) (+ tests), `__fixtures__/stripe.ts`, `__fixtures__/pglite-supabase.ts` (supabase-js lookalike over PGlite, now with set-returning RPCs)
+- `lib/data/`: memberships.ts, dashboard.ts, news.ts (extended; `getNewsPosts`/`getNewsPost` unchanged), news.test.ts
+- `lib/email/templates/`: billing.ts, news.ts (the single "post is live" template), listing.ts (new listing published, to admin)
+- `app/join/**`, `app/dashboard/**`, `app/news/**`, `app/sign-in/**`, `app/auth/**`, `app/api/stripe/webhook`, `app/api/cron/lapse`, `components/{join,dashboard,news,auth}/**`, `middleware.ts`, `vercel.json`
+- Migrations: `20261028000100_billing_claims.sql`, `20261028000200_claim_guard.sql`, `20261028000300_news_quota_guard.sql`, `20261028000400_private_reads.sql`, `20261028000500_logo_uploads.sql`
+- DB tests: `supabase/tests/phase5-billing.test.ts`, `phase5-guards.test.ts`, `phase5-news.test.ts`, `phase5-auth.test.ts`
+- E2E: `e2e/join.spec.ts`, `e2e/news.spec.ts`, `e2e/dashboard.spec.ts`, `e2e/auth.spec.ts`
+- Outside the Phase 5 list, changed because Phase 5 migrations change behavior: `supabase/tests/rls.test.ts` (the publish test moves the fixture's period key aside for the quota trigger; the storage tests now expect no direct employer-user writes), `lib/data/database.types.ts` (the four new functions under `Functions`; the gov work has also edited this file)
+
+### Schema and RLS changes (add to PROGRESS.md's RLS list)
+
+- `employer_has_active_membership(uuid)` also requires `not claim_pending` (same signature and grants): an unverified claimant's posts and `hiring_now` results stay off the public site. Index `memberships (status, grace_until)` for the lapse job.
+- `can_edit_listing(uuid)` (security definer, authenticated and service_role): `is_employer_user` and no claim pending. Used by `employers_update_own`, `employer_career_types_{insert,update,delete}_own` and `employer_logo_path_allowed`.
+- `employers_guard_urls` trigger: employer users may write only http(s) `website`/`careers_url` and a `logo_url` in their own folder of the employer-logos bucket.
+- `news_posts_quota_guard` trigger (anon and authenticated only): publishing needs an active, trialing or in-grace past_due membership; sets `period_key` from the tier in Pacific time and `published_at = now()` whatever was sent; edits keep both; published cannot go back to draft; drafts hold neither; `link_url` must be http(s). With `news_posts_one_per_period_idx` this enforces the quota in the database.
+- `employer_private_state(uuid)`, `employer_event_counts(uuid, timestamptz)` (own employer only, authenticated) and `quiz_session_count()` (anon): replace every service-role read in Server Components.
+- Storage: the `employer_logos_insert_own`, `_update_own`, `_delete_own` policies are dropped; uploads go through the service role inside the listing Server Actions after `checkLogo` and `can_edit_listing` asked as the user. Employer users keep `employer_logos_select_own`.
+
+### Acceptance criteria and the tests that prove them
+
+| SPEC 14 Phase 5 criterion | Proof |
+| --- | --- |
+| A test-mode purchase creates a member and a signed-in owner | `phase5-billing.test.ts` "checkout.session.completed for a new employer > creates the employer, member status, membership, owner and magic link email" (owner reads own membership through RLS; the email's link is `/auth/callback?token_hash=…&next=/join/welcome`); `lib/auth/routes.test.ts` "verifies a token_hash link"; Stripe test mode itself is not run (no keys) |
+| Matching domain attaches instantly; mismatch lands in the admin queue | `phase5-billing.test.ts` "a claim with a matching email domain > attaches at once…", "a claim with a different email domain > creates the membership, sets claim_pending… notifies admin", "keeps the claimant's posts off the public site until admin approves", "a pending claimant who pays again > stays pending after two checkouts from a free mail address (no self-approval)"; `webhooks.test.ts` "never lets a pending claimant approve their own claim by paying again"; `phase5-guards.test.ts` "a pending claim cannot change the public listing" (4 tests) |
+| Quota blocks a second Monthly post in the month and reopens next month (frozen time) | `lib/billing/quotas.test.ts` "blocks a second Monthly post in the same month and reopens next month"; `app/dashboard/_lib/post-rules.test.ts` same name; `app/dashboard/posts/actions.test.ts` "blocks a second Monthly post in the same month even when the form asks to publish, and reopens next month"; database: `phase5-guards.test.ts` "the database enforces the posting quota" (7 tests, including "blocks a second Monthly post in the same month, insert or draft -> published" and "matches lib/billing/quotas periodKey on boundary instants") |
+| A canceled subscription lapses to basic after grace and hides posts | `phase5-billing.test.ts` "the lapse job (frozen time)" (4 tests); `webhooks.test.ts` "planBillingCron" (4 tests) |
+| Webhooks are idempotent on replay | `phase5-billing.test.ts` "is a no-op on replay (stripe_events)", "the event ledger > takes over an abandoned claim and holds a recent one"; signature: "signature verification" (2 tests), `app/api/stripe/webhook/route.test.ts` |
+| Emails send in test | outbox assertions throughout `phase5-billing.test.ts` (welcome, admin claim review, payment failed, lapse, 14-day reminder once per period), `lib/email/templates/billing.test.ts`, `components/join/listing-actions.test.ts` (new listing admin notice), `app/dashboard/posts/actions.test.ts` (post is live) |
+| axe passes on the composer | `e2e/dashboard.spec.ts` "has no axe violations" on `/dashboard/posts/new`, "shows field errors from the server next to the fields" (axe after a failed submit), plus axe on `/dashboard`, `/dashboard/listing`, `/join` (three states), `/join/welcome`, `/news`, `/sign-in` |
+
+### Verification run (fix pass)
+
+- `npx vitest run lib/billing lib/auth lib/data/news.test.ts lib/email components/join components/dashboard components/news components/auth components/layout app/join app/dashboard app/news app/sign-in app/auth app/api/stripe app/api/cron supabase`: 54 files, 629 tests pass (supabase alone: 13 files, 182 tests).
+- `npx tsc --noEmit`: 0 errors in the repo.
+- `npx eslint <Phase 5 paths> --max-warnings=0`: clean. `npm run lint:colors`: clean.
+- `E2E_DEV=1 PORT=3451 NEXT_DIST_DIR=.next-p5 npx playwright test e2e/join.spec.ts e2e/news.spec.ts e2e/dashboard.spec.ts e2e/auth.spec.ts --workers=3`: 78 of 78 pass (mobile and desktop). Dev server stopped, `.next-p5` removed, `tsconfig.json` reverted to HEAD.
+
+### Needs real Stripe and Supabase keys to verify end to end
+
+1. A Checkout purchase in Stripe test mode for a new employer: webhook creates employer, membership, owner, magic link; the link signs in on another device and lands on `/join/welcome`; Publish listing works (service-role publish after the owner check).
+2. A claim with a matching domain and one with gmail; the admin email arrives at `ADMIN_NOTIFY_EMAIL`.
+3. Customer Portal: card change, cancel at period end (cancel_at set), cancel now (canceled, grace), tier change (membership tier follows).
+4. A failed renewal (`4000 0000 0000 0341` card): past_due, grace from the paid-through date, owner email.
+5. Lapse job on Vercel Cron with `CRON_SECRET`.
+6. Add featured placement from the dashboard on a Quarterly or higher membership; placement row appears through `customer.subscription.updated`.
+7. Real PostgREST for the supabase-js chains (feed query with `employers_public!inner`, report count update, RPCs returning tables) and Storage uploads with the service role.
+8. Supabase magic link email (custom SMTP) and the Redirect URLs allowlist.
+
+### Stripe dashboard setup
+
+- Products and Prices (test mode first, then live):
+  - One membership product per tier (or one product with four Prices): Annual, Quarterly, Monthly, Weekly. Each Price recurring, yearly, fixed amount, currency usd. Add Price metadata `tier=annual|quarterly|monthly|weekly` (the webhook falls back to it when a Price id is not in env).
+  - Featured placement product with a monthly and/or yearly recurring Price, Price metadata `kind=featured`.
+  - Env: `STRIPE_PRICE_ANNUAL`, `STRIPE_PRICE_QUARTERLY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_WEEKLY`, `STRIPE_PRICE_FEATURED_MONTHLY`, `STRIPE_PRICE_FEATURED_YEARLY`, plus `STRIPE_SECRET_KEY` (sk_test_ outside production; `getStripe` refuses live keys there), `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`.
+  - A monthly add-on Price on a yearly subscription needs Stripe's mixed-interval subscriptions; otherwise offer only the yearly add-on Price (leave `STRIPE_PRICE_FEATURED_MONTHLY` empty).
+- Webhook endpoint: `https://vccareer.com/api/stripe/webhook` (and one per preview or test host as needed), API version pinned to `2026-09-30.endive` (the stripe 23.0.1 package's version; the code also reads the pre-basil `invoice.subscription`). Events, exactly: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+- Customer Portal (Settings > Billing > Customer portal): allow updating payment methods, viewing invoices, canceling subscriptions (at period end), and switching between the four tier Prices (the webhook follows tier changes). Do not allow quantity changes. Return URL is set per session (`/dashboard`).
+- Emails: turn on Stripe's receipt emails for successful payments and refunds (the app never emails amounts).
+- Checkout: cards only (`allowed_payment_method_types: ["card"]`); promotion codes are not enabled.
+- Vercel: `CRON_SECRET` set (Vercel sends it as `Authorization: Bearer`), `RESEND_API_KEY`, `ADMIN_NOTIFY_EMAIL`, `ADMIN_EMAILS`, `NEXT_PUBLIC_SITE_URL`.
+- Supabase Auth: add `<origin>/auth/callback` for production, previews and localhost to Redirect URLs; custom SMTP; optionally switch the magic link template to the `token_hash` style; invite every `ADMIN_EMAILS` address (sign-in never creates accounts).
+
+### Review findings: fixed and declined
+
+Fixed (MUST 1 to 10): self-approving double claim (`alreadyManages` needs a settled claim; "verified" notice only on a domain match; a review purchase never downgrades or upgrades an existing row); held owner rows never accepted by `/auth/callback` or `/dashboard/team/accept` (editor rows only), and the hand-review welcome email carries no one-time link; a pending claimant cannot change the listing, career types, logo or team (database and app; forms read-only; copy changed); the database enforces the quota; React 19 form reset (composer and listing editor dispatch by hand; `SubmitButton` takes `pending`); welcome email goes to `/join/welcome`, dashboard has Finish and publish; renew links carry `employer=`; Add featured placement adds an item to the existing subscription; no service role in Server Components (three RPCs); tsconfig reverted, this file written.
+
+Fixed (SHOULD): 11 (Join and dashboard notes for every redirect reason), 13 (URL and logo checks in the database; direct Storage writes closed; uploads only after `checkLogo`), 14 (one set of listing limits and one logo check for both editors, description follows the post markdown rules in both; one "post is live" template), 15, 16 (cards only, unpaid completion grants nothing and tells admin), 18 (`listing_claimed`), 19, 20 (admin notified when a listing first publishes), 22, 23.
+
+Declined, for the orchestrator:
+- 12: `next.config.ts` is outside Phase 5's files. Add `experimental: { serverActions: { bodySizeLimit: "2mb" } }` (a 1 MB logo plus the form exceeds the 1 MB default) and narrow `images.remotePatterns` from `*.supabase.co` to the project's host once it exists. Until then the forms refuse files over 1 MB in the browser.
+- 17: `lib/data/employers.ts` `getEmployersForCareerTypes` (Phase 3 and 4 are editing it) filters `status in (member, basic)`; SPEC 10.2 says a lapsed listing shows as basic, so include `lapsed` there and render it as basic.
+- 21: demo mode stays gated on `VERCEL_ENV !== "production"`. CI runs Playwright against `npm run start` (production build, no `VERCEL_ENV`, no Supabase) and the dashboard e2e depends on demo mode; demo mode is read-only seed data, and deployment is Vercel.
+
+### Deviations from SPEC
+
+- `/join` is dynamic (reads `?employer`, `?q`, `?checkout` on the server so the claim flow works without JavaScript); SPEC 6 lists it as static.
+- grace_until runs from the paid-through date, not always the current period end (Stripe moves the period forward on a failed renewal).
+- Featured placement bought after joining is added to the existing subscription from the dashboard, not through Checkout.
+- A pending claimant may sign in and draft or publish news (hidden until approval) but cannot change the public listing, its logo, career types or team until admin approves.
+- "Schools reached" stat tile omitted (no data source); "Quizzes taken" hidden in seed mode.
+- One listing per user (no team switcher).
+- Report count uses compare-and-set with retries (no `report_news_post` function).
+
+### Next (Phase 6 admin needs these)
+
+- Claim-pending queue: approving sets `claim_pending = false`, `claim_requested_email = null`, `status = member`, `claimed_at`, unpauses placements whose notes are `Held until the listing claim is approved`, and accepts or removes held owner rows (`role = owner`, `accepted_at is null`).
+- Restoring a reported post must reset `reported_count` to 0.
+- Memberships view: membership rows with no Stripe ids (admin-made) never get renewal reminders.
+
+### Open [CONFIRM] items
+
+1. Prices for each tier and the featured add-on (SPEC 15 item 1); which tiers can buy the add-on; add-on cadence (monthly, yearly, both; mixed-interval billing for monthly).
+2. Free Annual-level listing for public agencies and schools.
+3. Refund policy for memberships and the add-on; attorney review of the Employer terms (lapse and posting rules).
+4. Subscribe the webhook endpoint to exactly the four events; pin its API version to `2026-09-30.endive`.
+5. Grace measured from the paid-through date (SPEC 7 says period end + 14 days).
+6. Cards only at launch, or add ACH for agencies and nonprofits (needs async payment handling).
+7. Charge the prorated add-on now (always_invoice) or on the next invoice.
+8. Promotion codes for the SPEC 11 / SPEC 15 item 10 launch offer (not enabled).
+9. Stripe sends receipts (enable in Stripe).
+10. SPEC 10.2 "can still complete onboarding" read as "can draft posts, cannot change the public listing until approved".
+11. Should new listings wait for admin review before they publish (today: publish at once, admin is emailed).
+12. Notification address for claims, new listings and reports (SPEC 15 item 5).
+13. Logo rules: 1 MB upload limit, "512px" read as a PNG at least 512 by 512, unsafe SVG refused rather than rasterized.
+14. Length caps: 5,000 characters for post bodies, 4,000 for listing descriptions (now shared by both editors).
+15. Whether a moderation-hidden post uses up its period; published posts cannot be edited after their period ends; may employers delete a published post (the database allows it and frees the period; the dashboard deletes drafts only).
+16. Show teammates' email addresses on Team (needs a service-role read).
+17. No team switcher in v1.
+18. Header Dashboard link is hidden between 768 and 1023px.
+19. Supabase: Redirect URLs for `/auth/callback`, custom SMTP, token_hash email template, invite each `ADMIN_EMAILS` address.
+
+## Phase 4: Directory
+
+Status: built and verified in seed mode on a dev server (port 3441, `.next-p4`). Not committed. The production build, Lighthouse (mobile 90+ on a profile) and the OG route prerender still need the orchestrator's `next build` run.
+
+### Routes
+
+| Route | Rendering | What it is |
+| --- | --- | --- |
+| `/directory` | server, URL params | Search, filter Tags (industry, city, size, Hiring now, Members only, career type chip), count line, grid, Load more, `Browse by industry` |
+| `/directory/[slug]` | ISR 600s, `generateStaticParams` from every public slug | Employer profile. Member: header, About, Hiring for, Latest news. Basic or lapsed: header, About, Hiring for, claim Callout |
+| `/directory/[slug]/opengraph-image`, `/twitter-image` | ISR 600s, `generateStaticParams` | 1200x630 employer card (next/og) |
+| `/directory/industries` | ISR 600s | New. Every industry with live employer and career type counts |
+| `/directory/industries/[slug]` | ISR 600s, `generateStaticParams` | Industry header, first 24 employers (members first) plus `See all {n} in the directory`, career types |
+
+Redirects: a page past the end (`/directory?page=999`) gets a 307 to the last page there is. Capitalized slugs (`/directory/Haas-Automation`, `/directory/industries/Healthcare`) get a 308 to the lowercase URL.
+
+### Files
+
+- Pages:
+  - `app/directory/page.tsx`
+  - `app/directory/[slug]/{page,opengraph-image,twitter-image}.tsx`
+  - `app/directory/industries/page.tsx` (new)
+  - `app/directory/industries/[slug]/page.tsx`
+- Client components in `components/directory/`: `DirectoryProvider`, `DirectoryLink`, `DirectoryFilters`, `DirectorySearch`, `DirectoryResults`, `DirectoryLoadMore`, `ProfileViewBeacon`, `ProfileOutboundLinks`.
+- Server and plain components in `components/directory/`:
+  - Index: `DirectoryGrid` (also exports `DirectoryEmployerCard`, the one directory card used by the index and industry pages), `DirectoryEmpty`, `DirectoryIds`.
+  - Shared: `directoryMetadata` (brand OG and X images), `employerLogo` (`storageLogoUrl`). JSON-LD comes straight from `@/lib/seo/jsonld` (`breadcrumbs`, `employerOrganization`) and renders through `@/lib/seo/JsonLdScript`; no directory-local copy.
+  - Profile: `ProfileHeader`, `ProfileAbout`, `ProfileDescription`, `ProfileHiringFor`, `ProfileNews` (with `loadProfileNews`), `ProfileClaimCallout`, `ProfileBreadcrumbs`, `ProfileOgImage`, `ProfileStaticParams`.
+  - Industry: `IndustryHeader`, `IndustryEmployers`, `IndustryCareerTypes`, `IndustryIndex` (new).
+- Data:
+  - `lib/data/directory.ts`: pure and client-safe. It holds the URL contract, the paths (`employerProfilePath`, `industryPagePath`, `industryDirectoryHref`, `DIRECTORY_INDUSTRIES_PATH`), the breadcrumb trails (`directoryTrail`, `industriesTrail`, `industryTrail`, `employerTrail`) and `directoryClaimHref`.
+  - `lib/data/employers.ts`: code added at the end only. It adds `getPublishedEmployerSlugs`, `getEmployersInIndustry` and `getEmployerCountsByIndustry`. Every existing export is unchanged.
+- Unit tests:
+  - `lib/data/directory.test.ts`, `lib/data/employers-directory.test.ts`
+  - In `components/directory/`: `DirectoryFilters`, `DirectoryGrid`, `DirectoryLoadMore`, `ProfileHeader`, `ProfileDescription`, `ProfileHiringFor`, `ProfileNews`, `ProfileViewBeacon`, `ProfileStaticParams`, `ProfileOgImage`, `IndustryCareerTypes`, `IndustryPages`, `directoryMetadata` and `employerLogo`, each in its own `.test.ts(x)` file.
+- E2E: `e2e/directory-index.spec.ts`, `e2e/directory-profile.spec.ts`.
+
+### URL contract (`/directory`)
+
+- **Params**, in this order: `q`, `industry`, `city`, `size`, `career_type`, `hiring=1`, `members=1`, `page`.
+- **Values:** cities are slugs (`port-hueneme`) and sizes use `1000-plus`. Parsing also accepts city names, `1000+` and `true`/`yes`/`on`, and drops unknown values. Each group is single-choice with an `All` Tag.
+- **Filters** are links with `role="button"` and `aria-pressed`, so they work without JavaScript, and Space activates them. With JavaScript the URL changes without a reload, and the pressed state updates at once.
+- **Search** is a GET form that keeps the active filters as hidden fields.
+- **Load more** is cumulative: `?page=3` shows the first 72.
+- **Metadata:** canonical is always `/directory`. Every view other than the plain one is `noindex, follow`, with a title that names the filters.
+
+### Acceptance criteria and their proof
+
+| SPEC 14 Phase 4 criterion | Proven by |
+| --- | --- |
+| Filters round-trip through the URL | e2e `directory index > filters round-trip through the URL: apply, reload, Back` (no full reload, Back and Forward); `filters work from the keyboard alone`; `directory index without JavaScript > filters are links and search keeps them, with aria-pressed from the server`; unit `lib/data/directory.test.ts > parse and serialize round trip`; `DirectoryFilters.test.tsx` |
+| `oxnard` and `haas` find Haas Automation | e2e `searching "oxnard" finds Haas Automation`, `searching "haas" finds Haas Automation` |
+| Basic listings show the claim Callout | e2e `basic listing profile > shows Basic listing and the claim Callout linking to Join with the employer` (`/join?employer=haas-automation`); `members come first, basic listings link to the claim flow, and nothing is featured`; unit `DirectoryGrid.test.tsx` |
+| Member profiles show description, hiring-for and news | e2e `member profile > shows the Member Tag, the description, hiring-for Tags and the news section` (seed news is empty, so the e2e sees the empty state); unit `ProfileNews.test.tsx` proves the posts path: 6 of 7 posts as NewsCards linking `/news/<slug>` with the employer and date, link labels as on /news (Apply, Register, Read more), excerpt fallback, the `All news` ghost Button, the empty state, and `loadProfileNews` reading only for members (basic and lapsed read nothing); `ProfileHiringFor.test.tsx`; `ProfileDescription.test.tsx` |
+| Lighthouse mobile 90+ on a profile | Not run here (needs the production build). Profile client JavaScript is `ProfileViewBeacon` and `ProfileOutboundLinks` only |
+
+Other checks covered:
+
+- **SPEC 9 (featured is quiz-results only):** the e2e asserts `Featured employer` is absent on the index, profiles and industry pages.
+- **SPEC 13.1:**
+  - unique titles and canonicals (`metadata: one canonical URL, filtered views are noindex`, `has unique metadata and Organization JSON-LD with an address`);
+  - BreadcrumbList from Home that matches the visible breadcrumb (`expectBreadcrumbs` in the profile spec);
+  - 404s for unknown slugs;
+  - every industry page reachable from `/directory` (`links to the industries index, and from there to every industry page`, `industries index > links every industry page with its live counts, and is indexable`).
+- **SPEC 13.2:**
+  - employer images are 1200x630 PNGs (`serves a 1200x630 PNG OG image`), and a profile's `og:image` points at its own route;
+  - `/directory`, `/directory/industries` and industry pages carry the brand `og:image` and `twitter:image`, which the e2e fetches as 200 PNGs.
+- **SPEC 13.5:**
+  - axe is clean on 4 index views, 2 profiles, an industry page and the industries index;
+  - 44px industry link (`the industry link in the header is a 44px target`);
+  - Load more focus (`DirectoryLoadMore.test.tsx > pushes ?page=2 without a reload, then focuses the first new card`).
+
+### Review findings: what changed
+
+| # | Finding | Outcome |
+| --- | --- | --- |
+| 1 | News with posts untested | Fixed. `loadProfileNews` added and tested; `ProfileNews.test.tsx` added. Cards now use Phase 5's `toNewsCardData`, so a profile card reads the same as on /news. This replaces the old `newsLinkLabel`, which used `link_label` |
+| 2 | No OG or X image on `/directory` and industry pages | Fixed for Phase 4 pages with `components/directory/directoryMetadata.ts`. The shared `pageMetadata` default is still needed for `/quiz/careers`, `/news` and `/join` (orchestrator) |
+| 3 | No internal links to industry pages | Fixed. New `/directory/industries` index, plus a ghost `Browse by industry` Button in the `/directory` header |
+| 4 | Basic profiles unreachable | Not changed: the brand rule says basic cards link to Join. Decision for Luke (see CONFIRM). Option (b), the sitemap, is already in SPEC 13.1 for Phase 6 |
+| 5 | PROGRESS and tsconfig | This file is the Phase 4 section. `tsconfig.json` is not mine to edit: revert it to HEAD (my dev server did not change it further) |
+| 6 | Logo URL not restricted | Fixed. `storageLogoUrl` keeps a URL only when it has this project's Supabase origin and a path in the `employer-logos` bucket, with no credentials, query or fragment. It applies to the header logo, JSON-LD `logo`, the OG fetch (also `redirect: "error"`), directory cards and profile news avatars. A database CHECK constraint is still optional (shared) |
+| 7 | OG fonts fetched per image | Fixed. The full TTFs are fetched once per process into a memoized promise; a partial or failed result is retried for the next image. The per-employer `alt` through `generateImageMetadata` was declined: it moves the image URL to `/opengraph-image/<id>` and adds a dynamic segment that `generateStaticParams` does not cover, and the generic alt is accurate |
+| 8 | Industry link 19px | Fixed (`inline-flex min-h-11 items-center`) |
+| 9 | Icon outside `dt`/`dd` | Fixed. The icon is inside the `<dd>` |
+| 10 | Empty state names an unlinked step | Fixed. `Browse the directory` is a link |
+| 11 | Placeholder cut off on mobile | Fixed. A body-sm hint under the bar below 640px reads `Try a name, a city like Oxnard, or a role like nurse.` (`?q=nurse` returns 4) |
+| 12 | Clear filters misaligned | Fixed. Wrapper `md:pl-28` and `-ml-4`, not `-ml-3`: the small ghost Button has 16px padding. The e2e checks the alignment to within 4px |
+| 13 | Duplicate helpers | Fixed: one claim href (`directoryClaimHref`), one card (`DirectoryEmployerCard`/`DirectoryGrid`), `industryDirectoryHref` built on `directoryHref`, and no JSON-LD workaround: after the orchestrator renamed `lib/seo/JsonLd.tsx` to `JsonLdScript.tsx`, all four directory pages import `breadcrumbs` and `employerOrganization` from `@/lib/seo/jsonld` and render with `JsonLdScript`. `DirectoryJsonLd.tsx`, `ProfileJsonLd.tsx`, the hand-built index version and the `@ts-expect-error` `.ts` import are gone |
+| 14 | Breadcrumb JSON-LD inconsistent | Fixed. Every directory page starts at Home, and the visible breadcrumb and the JSON-LD come from the same trail function |
+| 15 | No card limit on industry pages | Fixed. The page reads `searchEmployers({ industry, perPage: 24 })` and shows `See all {n} in the directory`; `getEmployersInIndustry` keeps its signature but no page uses it now |
+| 16 | Past-the-end pages and capitalized slugs | Fixed (307 and 308 redirects; see Routes) |
+| 17 | Test gaps | Fixed. The lib/data tests moved to `lib/data/employers-directory.test.ts`, and `DirectoryLoadMore.test.tsx` was added |
+
+### Deviations
+
+- **Hiring now:** always returns the empty state in seed mode, because there are no seed news posts. When Phase 5 adds seed posts, `seed-queries.ts` needs a real hiring-now implementation.
+- **Load more:** never appears with the 20-row sample. The e2e covers both branches but only runs "no Load more"; `DirectoryLoadMore.test.tsx` and `fetchDirectoryPages` unit tests cover paging.
+- **Count line:** it is the results `h2` with an `aria-live` status inside, not SearchInput's `resultsStatus` slot.
+- **Breadcrumb:** the visible breadcrumb now starts with Home on profiles, industry pages and the industries index. On mobile the current page wraps to its own line.
+- **Outbound links:** website and careers links carry `rel="nofollow"`.
+- **Event tracking:** `employer_view` is sent only with a known source (`?from=` or a same-site referrer). The `profile_view` beacon fires on every load.
+- **Logos:** they show for members only, as in EmployerCard. Basic profiles show a "Listing source" line.
+- **Training years:** `formatTrainingYears` in shared `lib/format.ts` prints "0.1 to 1 yr". The industry career cards show "Up to 1 yr" locally.
+- **Dev-server flakiness:** under machine load, while other phases' edits recompile the shared dev server, an e2e run can fail for reasons outside the app. Seen in this checkout:
+  - `ERR_ABORTED` on a goto, when the previous page's HMR client reloads itself. `open()` in `e2e/directory-index.spec.ts` now retries a goto once on `net::ERR_ABORTED` only.
+  - A 30s hydration timeout, when a JS chunk is served half-written (`SyntaxError: Invalid or unexpected token` in the trace).
+  - `Unexpected end of JSON input` 500s, a manifest race.
+  - Short-lived 404s on every route, including `/directory`, while `/_not-found` compiles.
+  
+  Each passed on re-run. None of these can happen against a production build.
+
+### Verification (2026-10-28, seed mode)
+
+- `npx tsc --noEmit`: 0 errors in Phase 4 paths (0 in the whole repo at the time of the run).
+- `npx eslint app/directory components/directory lib/data/directory.ts lib/data/directory.test.ts lib/data/employers.ts lib/data/employers-directory.test.ts e2e/directory-index.spec.ts e2e/directory-profile.spec.ts --max-warnings=0`: clean.
+- `npm run lint:colors`: `no-raw-colors: clean`.
+- `npx vitest run components/directory lib/data/directory.test.ts lib/data/employers-directory.test.ts lib/data/employers.test.ts`: 17 files, 131 tests pass. `npx vitest run components/directory lib/data`: 28 files, 443 tests pass.
+- `E2E_DEV=1 PORT=3441 NEXT_DIST_DIR=.next-p4 npx playwright test e2e/directory-index.spec.ts e2e/directory-profile.spec.ts --workers=4`: 68 of 68 pass (34 mobile, 34 desktop) in 1.1m. Earlier runs at load averages of 20 to 40 had the dev-server failures listed above. The dev server is stopped.
+
+### For the orchestrator (shared files)
+
+1. **`lib/seo/JsonLd.tsx` rename: done** (`JsonLdScript.tsx`), and Phase 4 now uses it. `components/careers/seo.ts` (Phase 3) and `components/gov/GovBreadcrumbs.tsx` (City and County) still import `@/lib/seo/jsonld.ts` with the extension workaround and can switch to `@/lib/seo/jsonld`; the GovBreadcrumbs comment also names `components/directory/ProfileJsonLd.tsx`, which no longer exists.
+2. **`pageMetadata` default images:** when `image` is not given, add `openGraph.images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "VC Careers" }]` and `twitter.images: ["/twitter-image.png"]`. After that, `directoryPageMetadata` can be replaced by `pageMetadata`.
+3. **Revert `tsconfig.json` to HEAD** (`.next-p3`, `.next-p4`, `.next-p4-index`, `.next-p5` and `.next-gov` include lines).
+4. **Optional:** a CHECK constraint on `employers.logo_url` (bucket path only); a `tagClasses()` helper in `components/ui/Tag.tsx`; `formatTrainingYears` returning "Up to 1 yr".
+5. **Phase 5:** `NewsGrid` on /news passes `post.employer.logo_url` straight to next/image. Consider `storageLogoUrl` there too.
+
+### [CONFIRM] items
+
+- [CONFIRM: Should basic EmployerCards keep linking to Join (the brand rule), so basic profiles are reached only through the Phase 6 sitemap (SPEC 13.1 lists every employer profile) and Join's listing form, or link to `/directory/<slug>`, where the claim Callout already is?]
+- [CONFIRM: Curri `claimed_at`, so the header can show "Member since"; the seed has none, so it shows the Member Tag alone.]
+- [CONFIRM: 10 of Curri's 14 Hiring-for Tags are SPEC 9.3 placeholder links shown publicly.]
+- [CONFIRM: Do the OG routes prerender in `next build` (`generateStaticParams` with `revalidate = 600`)? Not verified.]
+
+## Phase 3: Quiz
+
+Status: built, review findings fixed, and verified in seed mode on a dev server of its own (port 3431, `.next-p3`, stopped afterwards). Not committed. `next build` and `npm run check` were not run (parallel-build rule); the orchestrator runs them before the commit.
+
+### Routes
+
+| Route | Rendering | What it is |
+| --- | --- | --- |
+| `/quiz` | dynamic (reads the `vcc_school` cookie) | Intro (h1 `Find careers that fit you`, accent `Start`, school caption with a clear link), 40 questions in three blocks with two interstitials, progress bar, Back, number and letter keys, 250ms advance, `sessionStorage` progress. `?retake` clears progress. |
+| `/quiz/results/[sessionId]` | dynamic, `no-store`, noindex | Top three (Top match, `Why this fits`), 3 more to explore, employers (featured first when the gate passes, up to six members, then basic listings, nine in all), public jobs (only when `lib/data/gov` has rows), Share / Print / Retake, newsletter, disclosure. Prints on one Letter page. Unknown ids are 404. |
+| `/quiz/careers` | ISR 600s | Every career type grouped by industry, BreadcrumbList JSON-LD, O*NET credit. |
+| `/quiz/careers/[slug]` | ISR 600s, `generateStaticParams` | `How to become a … in Ventura County`: stats with sources, description, pathway on `surface-warm`, employers (member and basic only, never featured), public jobs when present, related types. Occupation and BreadcrumbList JSON-LD. |
+| `/quiz/careers/[slug]/opengraph-image`, `/twitter-image` | ISR 600s | next/og card: navy ground, reverse logo, title, median pay only when it exists. |
+| `/s/[schoolCode]` | route handler, `no-store` | Active code: sets `vcc_school` (path /, 90 days, SameSite=Lax, not HttpOnly, Secure on https) and 307s to `/quiz?school=<code>`. Unknown or malformed: 307 to `/quiz`, no cookie. |
+| `/newsletter/confirm` | dynamic, noindex, `referrer: no-referrer` | Opening the emailed link only checks the token and shows a `Confirm sign-up` button; the POST (server action) confirms. Bad, expired or unusable tokens redirect to `/newsletter/confirmed?status=…`. |
+| `/newsletter/confirmed` | noindex | Explains `confirmed`, `expired`, `invalid` or `unavailable`. |
+
+### Files
+
+- Quiz engine additions (`lib/quiz`, existing files unchanged from HEAD):
+  - `session-id.ts` (+ test): `encodeLocalSessionId`, `decodeLocalSessionId`, `isLocalSessionId`. Local ids are `l1-` plus 40 characters (digits 1 to 5 for Q1 to Q32, letters A to E for Q33 to Q40), validated with `parseAnswers`.
+  - `school-code.ts`: `SCHOOL_COOKIE`, `SCHOOL_COOKIE_MAX_AGE`, `normalizeSchoolCode` (client-safe).
+  - `result-employers.ts` (+ test): `orderResultEmployersCapped`, `RESULT_MEMBER_LIMIT` (6). Wraps `orderResultEmployers` to cap members at six (patterns.md) and refill with basic listings; `featured.ts` is untouched.
+- Data:
+  - `lib/data/quiz-sessions.ts` (+ `quiz-sessions.test.ts` seed mode, `quiz-sessions.supabase.test.ts` against a fake client): `createQuizSession`, `getQuizSession(id, { schoolCode? })`, `StoredQuizSession`.
+  - `lib/data/schools.ts` (+ test): `getActiveSchool` (Supabase anon select on `school_codes`; seed mode reads `data/school-codes.json`, which does not exist, so there are no codes).
+- Newsletter:
+  - `lib/newsletter-shared.ts`: zod-free constants and types the browser form needs.
+  - `lib/newsletter.ts` (+ test): the zod schema, HMAC confirm tokens, `confirmUrl`, `confirmationEmail`; re-exports the shared file.
+  - `app/newsletter/actions.ts` (+ test): `subscribeToNewsletter` (double opt-in, honeypot, rate limit).
+  - `app/newsletter/confirm/{page.tsx, actions.ts, confirm.ts}` (+ `page.test.tsx`, `confirm.test.ts`). The old GET `route.ts` is gone.
+  - `app/newsletter/confirmed/page.tsx`.
+  - `components/forms/NewsletterForm.tsx` (+ test).
+- Quiz flow: `app/quiz/page.tsx`, `app/quiz/actions.ts` (`saveQuizSession` → `{ id, topSlug }`), `components/quiz/{QuizFlow, QuizIntro, QuestionScreen, Interstitial}.tsx`, `progress.ts`, `progress-storage.ts` (the storage key and `clearQuizProgress`, import-free so Retake does not pull the question set), `school-cookie.ts`, tests `QuizFlow.test.tsx`, `progress.test.ts`.
+- School route: `app/s/[schoolCode]/{route.ts, handler.ts, route.test.ts}`. `handler.ts` holds the injectable factory, because a route file may only export route fields.
+- Results: `app/quiz/results/[sessionId]/page.tsx`; `components/quiz/results/{model, load, copy, print}.ts`, `results-print.css`, `FeaturedEmployerCard.tsx`, `ShareCallout.tsx`, `RetakeButton.tsx`, tests `model.test.ts`, `copy.test.ts`, `print.test.ts`.
+- Career pages: `app/quiz/careers/page.tsx`, `app/quiz/careers/[slug]/{page, opengraph-image, twitter-image}.tsx`; `components/careers/{format, career-card}.ts`, `CareerStats`, `CareerDescription`, `CareerPathway`, `CareerEmployers`, `PublicJobs`, `Breadcrumbs`, `OnetAttribution`, `CareerTypeView` (client island for `career_type_view`), `og-image.tsx`; tests `format.test.ts`, `career-card.test.ts`, `components.test.tsx`. JSON-LD now comes straight from `@/lib/seo/jsonld` and renders through `@/lib/seo/JsonLdScript`; the workaround files `components/careers/seo.ts` and `StructuredData.tsx` are deleted.
+- E2E: `e2e/quiz-flow.spec.ts`, `e2e/quiz-results.spec.ts`, `e2e/careers.spec.ts`.
+
+### How each acceptance criterion is proven (SPEC 14, Phase 3)
+
+| Criterion | Proof |
+| --- | --- |
+| Scoring and gating tests pass | `lib/quiz/scoring.test.ts` (all-R profile returns trades first; edu_max 0 never places a graduate type in the top 3 unless fit > 0.95; identical answers, identical results; exclusion rule; regression fixture), `lib/quiz/featured.test.ts` (`never shows a featured employer with no overlap`, `returns at most one employer`, rotation, school sessions), `lib/quiz/explain.test.ts`, `lib/quiz/result-employers.test.ts`, `lib/data/quiz-sessions.test.ts` › `featured employer in sessions (SPEC 9.2)`. |
+| Keyboard-only completion works | `e2e/quiz-flow.spec.ts` › `keyboard only: all 40 questions end on a results URL` (mobile and desktop; focus moves to each screen's heading), `arrow keys move the selection without moving on; Enter confirms`; `QuizFlow.test.tsx` › `a number key answers and moves on after 250ms`, `multiple-choice questions take letters and digits`. |
+| Refresh keeps progress | `e2e/quiz-flow.spec.ts` › `refresh mid-quiz keeps the question and the answers`; `progress.test.ts` › `saved progress`; `QuizFlow.test.tsx` › `resumes saved progress on load`. |
+| Results URL opens in a private window and is noindex | `e2e/quiz-results.spec.ts` › `a results URL renders in a fresh browser and is noindex` (new browser context; robots `noindex, nofollow, nocache`, googlebot noindex, Cache-Control no-store), `an unknown session id is a 404`. |
+| Featured card shows only when the gate passes and is labeled | `e2e/quiz-results.spec.ts` › `the featured card shows first, labeled, when one of the top five fits` (exact `Featured employer`, first, once, never in either career type list, click sends `featured_click`), `no featured card when none of the top five is a type Curri hires for`; `model.test.ts` › `featured employer` (including `when dropped, never comes back as an unlabeled card at the head of its group`); `e2e/careers.spec.ts` › every career page has no `Featured employer`. |
+| Appearances are logged on the session | `lib/data/quiz-sessions.supabase.test.ts` › `inserts one row with only the session fields: no IP, user agent or email`, `picks the featured employer keyed on the new UUID and stores its id`, `records a results appearance for every employer shown and a featured appearance`, `falls back to the local id with no events when the insert fails`. |
+| Print works on one page | `e2e/quiz-results.spec.ts` › `prints on one Letter page (with a featured card)` and `(with nine basic listings)`: pdfjs counts exactly 1 page, with no margins and with 0.5in margins (desktop project); `print.test.ts` › `hides the header, footer, Buttons, share band, public jobs band and newsletter`. |
+| Career pages: metadata and JSON-LD | `e2e/careers.spec.ts` › `every career type page renders its header, stats, pathway and Occupation JSON-LD`, `a career type without published pay says Not published and leaves estimatedSalary out`, `the career type OG image renders`; axe tests on the index and `registered-nurse`. |
+| School code attribution via /s/[code] | `app/s/[schoolCode]/route.test.ts` (cookie attributes, canonical code, unknown and malformed codes, lookup failure); `e2e/quiz-flow.spec.ts` › `school attribution`; `quiz-sessions.test.ts` › `school codes in sessions`. |
+
+### Answer sets for the featured gate tests (seed data as of 2026-10-28)
+
+Curri is the one active featured placement and hires for 14 of the 20 career types (all but biotech-lab-technician, cnc-machinist, electrician, elementary-teacher, medical-assistant and registered-nurse).
+
+- **Gate passes:** `l1-11115555111111111111444433333333BDBCDDDB`. Problem-solving (Q5 to Q8) at 5, organized (Q21 to Q24) at 4, other interests at 1, Block B all 3, Block C `B D B C D D D B`. Top five: software-developer, data-analyst, accountant, digital-marketing-specialist, product-designer. Curri is the featured card.
+- **Gate fails:** `l1-35544341114332452113113451525453BDAEBBCB`. Found by a search over the seed data. Top five: medical-assistant, cnc-machinist, registered-nurse, elementary-teacher, electrician. Curri's best type (software-developer, fit 0.717) is 0.10 below the fifth (electrician, 0.816). 11 basic listings match; the page shows nine.
+
+Both are documented in `e2e/quiz-results.spec.ts`. Re-check them if `data/` changes.
+
+### Review findings (.cache/review-p3)
+
+| # | Finding | Outcome |
+| --- | --- | --- |
+| 1 | MUST: print ran to 3 or 4 pages (public jobs band) | Fixed. The band has `results-band--public` and is hidden in print; unit test and both PDF e2e tests assert it. |
+| 2 | MUST: zod shipped on the results page | Fixed. `lib/newsletter-shared.ts` is zod-free; the form and `copy.ts` import it. Checked on the dev server: the results page's client chunk has `lib/newsletter-shared.ts` and no `lib/newsletter.ts` or `node_modules/zod`. |
+| 3 | MUST (orchestrator): PROGRESS.md Phase 3 entry | This file is that entry, ready to paste. |
+| 4 | MUST (orchestrator): restore `tsconfig.json` | Not mine to edit. My two dev-server runs left it byte-identical (diffed before and after); the reformatting and the `.next-p3/-p4/-p5/-gov` include lines came from earlier runs. Run `git checkout tsconfig.json` before committing. |
+| 5 | SHOULD: school sessions lose the school flag on a local id | Fixed. `getQuizSession(id, { schoolCode })`; `loadResults` passes the `vcc_school` cookie for `l1-` ids and the code is validated with `getActiveSchool`. Test: `a local id re-scored with the school cookie keeps the school flag (SPEC 9.5)`. |
+| 6 | SHOULD: a dropped featured employer could show unlabeled, first in its group | Fixed. `orderShownEmployers(…, { exclude: session.featuredEmployerSlug, featuredShown })`. Test: `when dropped, never comes back as an unlabeled card at the head of its group`. |
+| 7 | SHOULD: cap members at six | Fixed without touching `featured.ts`: new `lib/quiz/result-employers.ts` (`orderResultEmployersCapped`), used by `quiz-sessions.ts`, so `employer_slugs_shown` matches what is displayed. The page applies the same cap. |
+| 8 | SHOULD: no h1 on question screens | Fixed. `<h1 className="sr-only">Career quiz</h1>` during the quiz; `QuizFlow.test.tsx` asserts exactly one h1. |
+| 9 | SHOULD: two accent buttons on `/quiz` (Header) | Declined here: `components/layout/Header.tsx` is shared and Phase 5 is editing it. Proposed change below. |
+| 10 | SHOULD: `JsonLd.tsx` / `jsonld.ts` clash | Fixed on the Phase 3 side now that `lib/seo/JsonLdScript.tsx` has landed: the careers pages import `@/lib/seo/jsonld` and `JsonLdScript`, and `components/careers/seo.ts` and `StructuredData.tsx` are deleted. |
+| 11 | SHOULD: OG logo file tracing (`next.config.ts`) | Shared file; proposed change below. |
+| 12 | SHOULD: unsalted IP hash (`lib/rate-limit.ts`) | Shared file; proposed change below. |
+| 13 | SHOULD: email link scanners can confirm a sign-up | Fixed. GET shows a Confirm button; the POST confirms. Tests: `confirm.test.ts` › `accepts a valid token without writing anything, so a link scanner confirms nobody`; e2e `opening a newsletter confirmation link never confirms by itself`. |
+| 14 | SHOULD: flaky 404 test | Fixed with `page.request.get(...).status()`. The careers 404 test got the same change, and `careers.spec.ts` now uses a retrying `open()` (the quiz-flow helper), because a Fast Refresh full reload aborted one navigation in the 20-page loop. |
+| 15 | SHOULD: Retake duplicates the storage key | Fixed. `RetakeButton` imports `clearQuizProgress` from `components/quiz/progress-storage.ts`, the one definition. |
+| 16 | SHOULD (low): directory link filters to the top type only | Kept. Phase 4's `/directory` takes one `career_type`; widen it if Phase 4 adds multi-select. |
+| 17 | SHOULD (Phase 6 / shared): `/about/featured`, `robots.txt`, `<Analytics/>` `beforeSend` | Not Phase 3 files; listed below. |
+| 18 | SHOULD (shared Phase 1): footer Curri link and header mark link under 44px | Not Phase 3 files; listed below. |
+
+### Deviations from SPEC, and why
+
+- **Scoring runs in the Server Action, not on the client** (SPEC 8.1 says client-side). `saveQuizSession` scores and picks employers on the server, which keeps zod and the scoring weights out of the quiz bundle (about 10 KB gzipped of our own code on `/quiz`). If the action throws, the client encodes a local id and still navigates, and the results page re-scores it.
+- **`/quiz` renders dynamically** because it reads the `vcc_school` cookie for the school caption.
+- **Second interstitial copy** `Last part. A few practical questions.` is not in SPEC (SPEC gives only the first). It comes from `lib/quiz/questions.ts`.
+- **Results gained a `Public jobs that fit` band** (City and County classes from `lib/data/gov`). It renders only when there are rows and is hidden in print.
+- **Career pages have two `surface` bands in a row** (header, then `What you'd do`), divided by a line, because `How to get there` has to sit on `surface-warm` and patterns.md fixes the band order.
+- **Featured card on a local id depends on the viewer's cookie.** A local id cannot carry a school code, so the results page uses the viewer's `vcc_school` cookie. A school student and a parent opening the same `l1-` link can see different featured cards when `FEATURED_IN_SCHOOL_SESSIONS=false`. Saved (UUID) sessions always use the stored `school_code`. Local ids record no appearance events.
+- **Newsletter confirmation is two steps** (open the link, press Confirm) so link scanners cannot opt someone in. The success copy now says `You're not signed up until you open it and press Confirm.`
+- **Extra files:** `app/s/[schoolCode]/handler.ts`, `/newsletter/confirmed`, `lib/newsletter-shared.ts`, `components/quiz/progress-storage.ts`, `lib/quiz/result-employers.ts`, `app/quiz/careers/[slug]/twitter-image.tsx` (without it the root X image would replace the career card).
+- **Training time** on cards and stats uses `components/careers/format.ts` `formatTrainingTime` (`Up to 4 yrs`, `6 months to 2 yrs`), not `lib/format.formatTrainingYears`, which prints `0 to 4 yrs`. Results cards use `careerCardProps` so they match `/quiz/careers`.
+- **OG image font:** next/og's default font; the repo has no local Bricolage file.
+- **Rate limits:** the quiz save allows 120 per 10 minutes per hashed IP (a class shares one school IP); over the limit the session is not saved and gets a local id. The newsletter allows 5 per 10 minutes.
+
+### Open [CONFIRM] items
+
+1. **SPEC 9.5 counsel** (`lib/quiz/featured.ts`): with `FEATURED_IN_SCHOOL_SESSIONS=false`, school sessions show the featured card only when it is the sole fitting placement. Counsel may prefer none at all. Resolve before `/about/schools` goes live.
+2. **Newsletter cadence and contents** (`components/forms/NewsletterForm.tsx`): `About once a month: new jobs, programs and events in Ventura County.`
+3. **Newsletter sign-ups from minors** (`app/newsletter/actions.ts`): the form sits on quiz results, so high school students can sign up. Is double opt-in with no age gate enough under COPPA and SOPIPA? Attorney review.
+4. **Training-time caption** (`components/careers/CareerStats.tsx`): `Training time is based on the typical education for this job and the local programs in How to get there.` Check it describes how the figure is derived.
+5. **O\*NET credit line** (`components/careers/OnetAttribution.tsx`): it names vccareer.com as the party that modified the data; should it name the operating organization? Already open in `data/sources/README.md`.
+
+### Changes needed in files Phase 3 does not own
+
+- **`tsconfig.json`:** `git checkout tsconfig.json` before the commit (finding 4).
+- **`components/layout/Header.tsx`:** hide the header's accent `Take the quiz` when the pathname starts with `/quiz` (one accent per page; the intro's `Start` is the page's).
+- **`next.config.ts`:** add `./public/brand/vc-careers-logo-horizontal-reverse.svg` to `outputFileTracingIncludes` for the career OG routes; `components/careers/og-image.tsx` reads it with `readFile`, and on Vercel it would otherwise render without the logo (SPEC 13.2).
+- **`lib/rate-limit.ts`:** `hashKeyPart` is unsalted SHA-256, and the IPv4 space is small enough to reverse. Use an HMAC with a server secret, since quiz and newsletter keys come from student IPs (SPEC 13.6).
+- **Phase 6:** build `/about/featured` (the disclosure links to it; 404 today). Add `robots.txt` disallowing `/quiz/results/` and `/newsletter/` (SPEC 13.1). When `<Analytics/>` is mounted in `app/layout.tsx`, add a `beforeSend` that rewrites `/quiz/results/<id>` to `/quiz/results/[id]` (local ids carry the full answer set) and strips `?token=` from `/newsletter/confirm`.
+- **Phase 1 components:** the footer `Curri` link (31×17) and, at 390px, the header mark link (28×44) are under 44px (SPEC 13.5).
+- **Phase 4 (`employers.ts`):** `EmployerMatch` has no latest-news date, so `quiz-sessions.ts` passes lib/data's own order as the tie-break key. Exposing `latestPostAt` would be cleaner. `/directory` must keep accepting `?career_type=`.
+
+### Commands and results (2026-10-28)
+
+- `npx vitest run lib/quiz lib/data/quiz-sessions lib/data/schools lib/newsletter components/quiz components/careers components/forms app/s app/newsletter app/quiz`: 22 files, 221 tests, all pass.
+- `npx tsc --noEmit`: no errors in Phase 3 paths. Remaining errors at the time are in the public-careers build's files (`app/directory/government/**`, `components/gov/format.test.ts`), which were being edited during the run.
+- `npx eslint <Phase 3 paths> --max-warnings=0`: clean.
+- `npm run lint:colors`: `no-raw-colors: clean`.
+- Playwright, `E2E_DEV=1 PORT=3431 NEXT_DIST_DIR=.next-p3`, `e2e/quiz-flow.spec.ts e2e/quiz-results.spec.ts e2e/careers.spec.ts`, mobile and desktop: 53 passed, 3 skipped by design (the 2 PDF tests and the copy-link Share test run on desktop only). A later full rerun, while other agents edited 16 files, had 2 mobile quiz-flow failures caused by Fast Refresh full reloads mid-test. A rerun of `quiz-flow.spec.ts` straight after passed 16 of 16.
+
+### Not verified here
+
+- `next build`, the production bundle size (the 150 KB budget), Lighthouse and the OG prerender need the orchestrator's build.
+- The Supabase path runs only against a fake client; there is no Supabase project yet.
+- No `data/school-codes.json`, so the happy path of `/s/<code>` is unit-tested only.
+
+## Public careers pages: City and County careers
+
+Updated 2026-10-28. Owner: the public careers pages build. Design and rules: `docs/public-careers/README.md`. Data: `data/public/README.md`. Nothing committed.
+
+### Status
+
+All 8 MUST and all 12 SHOULD review findings are fixed. Three are fixed only in part, with the rest outside this build's paths or waiting on Luke (see "Fixed in part" below). Every check passes:
+
+| Check | Result |
+|---|---|
+| `npx vitest run lib/data/gov components/gov scripts/seed-gov supabase/tests/gov.test.ts` | 6 files, 96 tests pass (was 68) |
+| `npx vitest run supabase` (every migration, after gov) | 13 files, 182 tests pass: the 11 `supabase/tests` files (170 tests), plus `lib/data/gov-supabase.test.ts` and `lib/data/quiz-sessions.supabase.test.ts`, which the filter also matches |
+| `npx tsc --noEmit` | 0 errors repo-wide |
+| `npx eslint <gov paths> --max-warnings=0` | clean |
+| `npm run lint:colors` | clean |
+| `E2E_DEV=1 PORT=3461 NEXT_DIST_DIR=.next-gov npx playwright test e2e/government.spec.ts` | 30 of 30 (15 tests x mobile and desktop) |
+
+The e2e ran five times. Three runs passed 30 of 30. Two runs had one failure each, and neither was in the page code:
+- The 390px test timed out: it loads six pages in 30s under `next dev`. It now has a 90s timeout.
+- The Ojai agency page and the Assessor page each returned one 404. Both came right after `next dev` recompiled for another workflow's file edit (log: `Compiled in 367ms (1289 modules)`). The same URLs returned 200 within a second, and no catalog issue was logged.
+
+The dev server on 3461 is stopped. Screenshots after the fixes are in `.cache/review-gov/fix/`.
+
+### Routes and files
+
+| Route | File | Rendering |
+|---|---|---|
+| `/directory/government` | `app/directory/government/page.tsx` | ISR hourly |
+| `/directory/government/search` | `app/directory/government/search/page.tsx` | dynamic, noindex/follow |
+| `/directory/government/[agency]` | `app/directory/government/[agency]/page.tsx` | ISR hourly, the 6 agencies with data built ahead, others 404 |
+| `/directory/government/[agency]/[class]` | `app/directory/government/[agency]/[class]/page.tsx` | ISR hourly, the 259 starter-series classes built ahead |
+
+The search page reads these URL params: `q`, `agency`, `series` (a starter job family), `family` (one of the agency's own job families; requires `agency`, and results come lowest pay first) and `page`.
+
+Components live in `components/gov/`:
+- `AgencyHeader`, `AgencyJobs` (`AgencySeriesGroups`, `AgencyOtherJobs`, `seriesPayText`, `jobLinePay`), `AgencyList`.
+- `GoodToKnow` (and `HowToRead`), `GovBreadcrumbs`, `GovJobList` (`jobRowMeta`, `JobTitle`), `GovSearchForm`.
+- `Ladder` (`LadderBelow`, `LadderAbove`, `CheckSpecLine`), `OfficialLinks`, `PayBlock` (`variantText`), `SearchParamsForward`, `StarterSeriesGrid`.
+- `format.ts`: the pure helpers, tested in `format.test.ts`.
+- `load.ts`: now a thin alias of `getGovClasses`, used by nothing. It is safe to remove.
+
+The data layer lives in `lib/data/`: `gov.ts` (the public API) and the `gov-*.ts` modules. The migration is `supabase/migrations/20261028002000_gov.sql`, with its tests in `supabase/tests/gov.test.ts`. The seed is `scripts/seed-gov.ts`, tested in `scripts/seed-gov.test.ts`. The e2e is `e2e/government.spec.ts`.
+
+The data API gained two things in this pass. `getPublicJobsForCareerTypes` and `PublicJobMatch` are unchanged.
+- `GovSearchParams.family`: one agency's own job family, in the family's order.
+- `GovAgency.payAsOfKind`, `payDatesVary`, `payDatesFrom` and `payDatesTo`, plus `GovClassSummary.payAsOfKind` and `ratesOnFile`.
+
+### How each rule is enforced and tested
+
+| Rule | Enforced in | Tested in |
+|---|---|---|
+| Pay only from the agency's own schedule, with its source link, date and status | The pay block shows the source link, the Effective date and the Status line. Every row with pay adds its status and date (`rowStatusText`, for example "County payroll listing as of Sep 2026"). Each pay variant line has its own status and date (`variantText`). | e2e: County class, search rows, Port Hueneme rows. format tests: "row status and date". |
+| Proposed: a Tag plus "not adopted yet" | The Proposed Tag shows in the pay block, job rows, ladder steps and variant lines. The status line uses `GOV_COPY.proposedNote`. Family pay ranges say "proposed schedule". | e2e: Santa Paula 268 and the 280 ladder. |
+| hr_report: County says payroll listing; a city only what the document is | `GOV_COPY.hrReportCounty` and `hrReportCity` ("compiled by the City's HR office. It does not say which council action adopted these rates.") | format tests: "status". |
+| Full-time equivalent: hourly rate first | `payDisplay` leads with the hourly rate. Rows use `payText`: "$X an hour ($Y a year full-time equivalent)". Volunteer classes show the rate only, with no yearly figure. | format tests; e2e: lifeguard search, Ojai Recreation Leader, Port Hueneme Accountant P/T. |
+| Hours a year named only when printed | Shown only for an hourly rate with hours other than 2,080 (Fillmore's 2,912 and 1,885) | format tests; e2e: Port Hueneme police-officer (no line) and Fillmore firefighter (line shown). |
+| single_incumbent and court_position: no amount | `gov-model` withholds the pay, raw row and variants. It also adds `single_incumbent` to flat-rate heads the ingest missed (County Public Defender 01427). The schema check and the `gov_class_pay` trigger refuse such rows, and the anon policy hides variants of withheld classes. | gov.test (20 withheld, Public Defender with no leak); seed-gov test (20 withheld, 0 leaked); supabase gov.test (trigger and policy); e2e Assessor and Public Defender (no "13,475" or "350,363" in the HTML). |
+| Elected and single-incumbent offices | The intro says "an elected office or the top job at...". No openings link. | e2e. |
+| Court positions are not County jobs | The intro gives the Superior Court sentence, the eyebrow says "Superior Court position", and the metadata names the salary listing. The page has no ladder, official links, openings or career band. Rows say "Superior Court position, pay set separately". | e2e: 01845. format tests. |
+| Below the state minimum wage | A note on the class page. These rates are left out of starter cards, family ranges and public job rows. | format tests; e2e: starter cards. |
+| Starter cards | They count only pay that needs no caveat (`isCardPay`: not withheld, proposed, below minimum wage or volunteer). A caption under the grid explains the figure. | format tests; e2e: Recreation, Intern, Mechanic and Police cards no longer start at $34k or $55k. |
+| Dates | Agency pay dates are one of: "Pay as of ...", "Adopted ..." (Moorpark), "Pay dates vary by section ... from July 1, 2024 to October 12, 2026" (Port Hueneme), or "does not print". Port Hueneme job lines add "as of Mon YYYY". A future-dated class says "Rate starts January 2, 2027". | format tests; gov.test; e2e: Port Hueneme, Moorpark, the landing. |
+| Ladders: basis on every step, never "official" unless approved | `edgeBasisLabel` uses the data module's label, with a guard so an unapproved edge is never called official. The check line with the spec link sits under both "How to get here" and "Where it leads". Held edges are dropped in the data layer. | format tests; gov.test; e2e: County class. |
+| Spec links are keyword searches | The row reads "Find the official job description". The link text is "Search the official job descriptions for {title}". Where an agency posts none, the page says so (Fillmore and Ojai). The "Official links" intro names only the links that exist. | e2e: County class and Fillmore. |
+| No fetching other sites | Links are plain `href`s built in the catalog. Nothing in the gov paths fetches. | review grep (unchanged). |
+| No individual data, no agency branding | No person columns; no logos. | supabase gov.test: column-name check. |
+| One `.vcc-highlight` per page | The landing, agency and search h1s each have one. The class page has it in "How to get here", or in "Part of the state courts" for court positions. | e2e: landing, County class and court pages. |
+| WCAG 2.1 AA | axe on 11 pages; no sideways scroll at 390px on 6 pages; 44px targets | e2e. |
+
+### Review findings
+
+| # | Finding | Status |
+|---|---|---|
+| 1 | Public Defender pay shown | Fixed in `lib/data/gov-model.ts` (`modelCaveats`: one-cent tolerance plus the missing title). Tests were added in this pass. The ingest fix itself is outside these paths (below). |
+| 2 | Court positions presented as County jobs | Fixed: new intro, no ladder, links or openings, and the row text above. |
+| 3 | False "as the schedule prints it" line | Fixed: shown for hourly rates only. |
+| 4 | Port Hueneme "no effective date" | Fixed: a date range in the header, "dates vary" on the landing, "as of" on agency lines, and "Rate starts ..." in the pay block. |
+| 5 | Starter cards counted below-minimum-wage and proposed pay | Fixed, and volunteer rates are left out too. The caption was added. |
+| 6 | Ladder steps had no Proposed Tag | Fixed. Step pay also carries its status and date now. |
+| 7 | Search rows had no date or status | Fixed for every row with pay. |
+| 8 | City hr_report copy | Fixed in `GOV_COPY.hrReportCity`. |
+| 9 | Moorpark adoption date read as "Pay as of" | Fixed: "Adopted July 1, 2026"; the pay block says "No single effective date printed; see the adoption date below." |
+| 10 | Full-time-equivalent rows led with the yearly figure; volunteers got a yearly figure | Fixed. |
+| 11 | Elected offices read like openings | Fixed. |
+| 12 | Future-dated rates said "Pay not published" | Fixed on pages. `getPublicJobsForCareerTypes` now skips classes with no current pay. |
+| 13 | The first career type took most quiz rows | Fixed: a round robin per career type, interleaved. |
+| 14 | "Coming soon" | Fixed: the data's plain note under "Waiting on a pay schedule". |
+| 15 | Spec links labeled as the description | Fixed. [CONFIRM] added. |
+| 16 | No check line under "Where it leads" | Fixed. |
+| 17 | `edgeBasisLabel` ignored the model's label | Fixed, with the guard. |
+| 18 | The database did not block variants on withheld classes | Fixed with a policy and a trigger, plus a test. |
+| 19 | The County page was heavy | Fixed. Agencies with more than 24 families link each family to `search?agency=...&family=...` (lowest pay first). The page reads its classes in one `getGovClasses` call. County markup went from 478 KB to 232 KB without scripts, and from 5,690 to 3,811 elements in the browser (2,512 in markup). It has 652 links and no `<details>`. The production RSC payload was not measured. |
+| 20 | e2e gaps | Fixed: 10 tests became 15 per project, covering 1 to 6 and more. |
+
+**Fixed in part, or left for others**
+
+- **Finding 1.** The root cause is in `ingest/gov/caveats.ts`, which is not this build's file. The pages are safe now because the model applies the rule again.
+- **Finding 19.** "Other jobs, A to Z" on the County page still lists its 389 classes inline. They are single titles with no family to link to, and listing them keeps every class one click from an indexable page.
+- **Finding 2.** Court positions stay in the County's search and class list, labeled as above, until Luke decides.
+- **Finding 15.** County spec links are still keyword searches. Building them from the class code is a [CONFIRM] and an ingest change.
+
+**Also fixed while here**
+
+- The "Official links" intro said Fillmore and Ojai keep job descriptions on their job site. They post none.
+- The no-pay intro said "Here is what it pays".
+- The future-rate Effective line repeated the pay sentence.
+- An agency family name mid-sentence read "accounting Assistant". Title-case names now stay as printed.
+
+### Changes needed in files this build does not own
+
+1. **`ingest/gov/caveats.ts`** (ingest owner): `isFlatRate` should use `Math.abs(p.max - p.min) < 0.01`, and "public defender" should be added to `HEAD_OR_ELECTED`. Then rerun `npx tsx ingest/gov/run.ts county-of-ventura` and `npx tsx ingest/gov/series-run.ts`, and update the counts in `data/public/README.md` (10 County single_incumbent, 17 single_incumbent in total). `gov-model`'s extra check then changes nothing.
+2. **Directory index and nav** (`app/directory/page.tsx`, `components/layout/*`): link to `/directory/government` as a highlighted landing inside Directory, per the design doc. [CONFIRM: or a sixth nav item]
+3. **Home** (`app/page.tsx`): add a "City and County" band. It can use `getStarterSeries()` and `StarterSeriesGrid`, plus the caption it already renders.
+4. **Agency employer profiles** (`app/directory/[slug]/page.tsx`, `components/directory/*`): add "Every job here" for the County and the city profiles. Use `getGovAgencies()` to find the agency whose `employerSlug` matches, then `getGovSeries(slug)` for the families, and link to `govAgencyHref(slug)`. Also add a link from `/directory/county-of-ventura` to `/directory/government/county-of-ventura`.
+5. **Sitemap** (none exists yet): add the landing, the 6 agency pages from `getGovAgencies().filter(a => a.available)` and the class pages from `getGovClasses(slug)`. Leave out the search route.
+6. **`components/careers/PublicJobs.tsx`** (Phase 3): it shows "$75,794 to $106,112 (as of Sep 2026)". Add "a year". Rule 1 also wants the status there: either add "payroll salary listing" or "adopted schedule" text once `PublicJobMatch` carries a status (see the [CONFIRM] below), or link "pay from the agency's schedule" to the class page. The rows already exclude anything that needs a caveat.
+7. **`PROGRESS.md`**: add a "Public careers pages" section with this status and the [CONFIRM] items below.
+8. **`components/layout` footer**: the "Curri" link is 31x17px, under the 44px target (reported by review).
+9. Already done by their owners (checked): `package.json` `seed:gov`, the gov tables in `supabase/tests/migrations.test.ts`, the gov tables in `lib/data/database.types.ts`, and `.next-*` excluded in `tsconfig.json`.
+
+### [CONFIRM] items
+
+- [CONFIRM: show pay for elected and single-incumbent offices? 20 classes are withheld: the 16 flagged by the ingest plus the County Public Defender (01427), added by gov-model, and the 3 court positions. The database enforces this, so showing them needs a migration.]
+- [CONFIRM: County 01820 Presiding Court Judge, 01845 Superior Court Judge and 01509 Court Commissioner are Superior Court (state) positions. Keep them in the County catalog (now labeled as court positions, with no ladder or openings), or drop them?]
+- [CONFIRM: add a pay status and a full-time-equivalent field to `PublicJobMatch`? Then full-time-equivalent, proposed and dated classes could appear in career and quiz rows with their labels, and `PublicJobs.tsx` could show the status.]
+- [CONFIRM: public job rows use the unreviewed keyword career-type links (anything not rejected). OK until review?]
+- [CONFIRM: build County spec links from the class code instead of a title keyword search? Payroll titles are abbreviated ("HS Public Authority Adminstrtr"), so a search can come back empty.]
+- [CONFIRM: Port Hueneme: are the "City HR salary table" rows the council-approved MOA schedules, and under which resolutions? (The page says only that HR compiled them.)]
+- [CONFIRM: Port Hueneme's 38 management classes show "Rate starts January 2, 2027" until View/10401 (the current rates) is approved for auto-fetch or saved to the inbox.]
+- [CONFIRM: is the starter card stat right? It shows the range of the entry job's first step across agencies, leaving out proposed, below-minimum-wage and volunteer rates, and labels full-time equivalents.]
+- [CONFIRM: Fillmore's paid fire volunteer hourly rates may be stipends. The pages show the rate only, with no yearly figure, and say to ask the agency.]
+- [CONFIRM: show the County's 49 APCD classes under the County of Ventura? (from the data README)]
+- [CONFIRM: City and County careers as a highlighted landing inside Directory, or a sixth nav item?]
 
 ## Public careers, Phase A: City and County pay catalog
 
@@ -263,7 +830,7 @@ Each link in `employer-career-types.csv` names, in `evidence`, the posting or jo
 7. **Natural keys.** `stripe_events` (Stripe event id) and `rate_limits` (`key` plus `window_start`) use natural keys instead of a uuid; they keep `created_at`, `updated_at` and the trigger. `quiz_sessions.school_code` is not a foreign key, so a mistyped code cannot make a session insert fail.
 8. **Migration order.** Functions come before RLS because the policies call helper functions.
 9. **Data contract additions.** Both employer CSVs may carry optional provenance columns that are never imported. `employers-sweep.csv` takes `summary_sources` and `confirm`, and `employer-career-types.csv` takes `evidence` and `confirm`. The audits needed a place for evidence and open questions, and the public `note` column is the wrong place. Track B can leave them out. A pathway step with no program behind it may have `url: null` (dispatcher step 4).
-10. **Curri has 4 career types, not the 14 in SPEC 9.3.** Only 4 had a Ventura County posting on 2026-10-27, and SPEC 7 caps an employer at 10. The other 10 wait for Curri's answer (see `[CONFIRM]` below). The max-10 trigger is unchanged.
+10. **Curri carries all 14 SPEC 9.3 career types.** 4 had a Ventura County posting on 2026-10-27; the other 10 carry [CONFIRM: with Curri]. The max-10 trigger binds employer users only, and the seed validator and importer exempt featured employers (see the cap deviation above).
 
 ### Importer report: sweep rows not published
 

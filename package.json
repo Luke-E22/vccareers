@@ -16,7 +16,8 @@
     "check": "npm run typecheck && npm run lint && npm run lint:colors && npm run test && npm run build",
     "db:test": "vitest run supabase",
     "seed": "tsx scripts/seed.ts",
-    "import:sweep": "tsx scripts/import-sweep.ts"
+    "import:sweep": "tsx scripts/import-sweep.ts",
+    "seed:gov": "tsx scripts/seed-gov.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

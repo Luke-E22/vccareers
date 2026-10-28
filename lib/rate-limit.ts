@@ -35,8 +35,20 @@ export async function allowRequest(key: string, limit: number, windowSeconds: nu
   return entry.count <= limit;
 }
 
-/** SHA-256 hex of a value (an IP or email) so rate limit keys never store it in the clear. */
+/**
+ * Keyed hash of a value (an IP or email) so rate limit keys never store it in the clear. HMAC with a
+ * server secret, so the short IPv4 space cannot be reversed by hashing every address. Falls back to
+ * a plain SHA-256 only when no secret is configured (local development).
+ */
 export async function hashKeyPart(value: string): Promise<string> {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  const secret = env.RATE_LIMIT_SECRET;
+  const data = new TextEncoder().encode(value);
+  let bytes: ArrayBuffer;
+  if (secret) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    bytes = await crypto.subtle.sign("HMAC", key, data);
+  } else {
+    bytes = await crypto.subtle.digest("SHA-256", data);
+  }
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }

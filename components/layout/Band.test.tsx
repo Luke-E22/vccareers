@@ -75,7 +75,7 @@ describe("SectionHeader", () => {
 
   it("places the action beside the text, right-aligned from 768px", () => {
     const { container } = render(
-      <SectionHeader title="Employers hiring here" action={<a href="/directory">See the whole directory</a>} />,
+      <SectionHeader title="Employers hiring here" action={<a href="#directory">See the whole directory</a>} />,
     );
     expect(screen.getByRole("link", { name: "See the whole directory" })).toBeInTheDocument();
     expect(container.firstElementChild).toHaveClass("md:flex-row", "md:justify-between");

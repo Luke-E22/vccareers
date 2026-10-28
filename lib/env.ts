@@ -31,6 +31,7 @@ const schema = z.object({
   FEATURED_IN_SCHOOL_SESSIONS: boolish,
   NEWSLETTER_SECRET: z.string().min(16).optional(),
   CRON_SECRET: z.string().min(16).optional(),
+  RATE_LIMIT_SECRET: z.string().min(16).optional(),
 });
 
 function blankToUndefined(source: Record<string, string | undefined>) {
@@ -59,6 +60,7 @@ export const env = schema.parse(
     FEATURED_IN_SCHOOL_SESSIONS: process.env.FEATURED_IN_SCHOOL_SESSIONS,
     NEWSLETTER_SECRET: process.env.NEWSLETTER_SECRET,
     CRON_SECRET: process.env.CRON_SECRET,
+    RATE_LIMIT_SECRET: process.env.RATE_LIMIT_SECRET,
   }),
 );
 
