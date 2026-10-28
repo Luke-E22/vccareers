@@ -254,3 +254,75 @@ export async function getActiveFeaturedPlacements(): Promise<FeaturedPlacement[]
     .sort((a, b) => a.employerSlug.localeCompare(b.employerSlug));
 }
 
+// ---------------------------------------------------------------------------------------------
+// Employer profiles and industry pages (Phase 4)
+// ---------------------------------------------------------------------------------------------
+
+/** PostgREST returns at most 1000 rows per request by default. */
+const SLUG_PAGE = 1000;
+
+/**
+ * Slugs of every public employer profile (published and not hidden, as employers_public shows
+ * them), sorted. For generateStaticParams on /directory/[slug] and its OG image.
+ */
+export async function getPublishedEmployerSlugs(): Promise<string[]> {
+  if (!hasSupabase) {
+    return getSeedStore()
+      .employers.filter((e) => e.published && e.status !== "hidden")
+      .map((e) => e.slug)
+      .sort();
+  }
+  const out: string[] = [];
+  for (let from = 0; ; from += SLUG_PAGE) {
+    const { data, error } = await publicDb()
+      .from("employers_public")
+      .select("slug")
+      .order("slug")
+      .range(from, from + SLUG_PAGE - 1);
+    if (error) throw dbError("getPublishedEmployerSlugs", error);
+    out.push(...data.map((row) => row.slug));
+    if (data.length < SLUG_PAGE) break;
+  }
+  return out;
+}
+
+/** Same as MAX_PER_PAGE in ./shared: the largest page searchEmployers serves. */
+const INDUSTRY_PAGE = 100;
+/** Stops a runaway loop if a backend ever reports a total it never reaches (100 pages = 10,000 rows). */
+const INDUSTRY_MAX_PAGES = 100;
+
+/**
+ * Every public employer in an industry as card data, in the directory order (members first,
+ * then name). Reads each page of searchEmployers, so the seed and Supabase paths share one order
+ * and the same members-only rules (a lapsed employer shows as basic).
+ */
+export async function getEmployersInIndustry(industrySlug: string): Promise<EmployerCardData[]> {
+  const out: EmployerCardData[] = [];
+  for (let page = 1; page <= INDUSTRY_MAX_PAGES; page += 1) {
+    const result = await searchEmployers({ industry: industrySlug, page, perPage: INDUSTRY_PAGE });
+    out.push(...result.items);
+    if (result.items.length < INDUSTRY_PAGE || out.length >= result.total) break;
+  }
+  return out;
+}
+
+
+/** One industry on the industries index, with how many public employers are listed in it. */
+export interface IndustryEmployerCount {
+  industrySlug: string;
+  employers: number;
+}
+
+/**
+ * Public employers per industry, for /directory/industries. Each count is searchEmployers' total
+ * for that industry, so it follows the directory's visibility rules on both the seed and Supabase
+ * paths (one perPage: 1 read per industry; the page revalidates every 10 minutes).
+ */
+export async function getEmployerCountsByIndustry(industrySlugs: readonly string[]): Promise<IndustryEmployerCount[]> {
+  return Promise.all(
+    industrySlugs.map(async (industrySlug) => ({
+      industrySlug,
+      employers: (await searchEmployers({ industry: industrySlug, page: 1, perPage: 1 })).total,
+    })),
+  );
+}
