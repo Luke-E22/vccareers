@@ -54,7 +54,7 @@ const NOT_FULL_TIME = new Set<GovClass["employment_type"]>(["part_time", "season
  * amount is one person's pay (README rule 6), so they are flagged, not dropped. [CONFIRM: Luke]
  */
 const HEAD_OR_ELECTED =
-  /^(?:city manager(?: contract employee)?|county executive officer|county counsel|sheriff|district attorney|assessor|auditor[ -]controller|clerk[ -]recorder|treasurer-tax collector|county supervisor|mayor and council members?|council ?members?|city clerk|(?:city )?treasurer)$/;
+  /^(?:city manager(?: contract employee)?|county executive officer|county counsel|sheriff|district attorney|public defender|assessor|auditor[ -]controller|clerk[ -]recorder|treasurer-tax collector|county supervisor|mayor and council members?|council ?members?|city clerk|(?:city )?treasurer)$/;
 
 /** Superior Court judicial positions (state employees) that the County's report lists. */
 const COURT_POSITION = /\bcourt (?:judge|commissioner)\b/;
@@ -66,7 +66,8 @@ function payRows(cls: Pick<GovClass, "pay" | "pay_variants">): Pay[] {
 /** True when the class has at least one pay row and every one is a single flat rate. */
 export function isFlatRate(cls: Pick<GovClass, "pay" | "pay_variants">): boolean {
   const rows = payRows(cls);
-  return rows.length > 0 && rows.every((p) => p.min === p.max);
+  // Within a cent: some schedules print min and max a rounding step apart for one flat rate.
+  return rows.length > 0 && rows.every((p) => Math.abs(p.max - p.min) <= 0.01);
 }
 
 /** The generic caveats for one class (parser caveats are kept). */

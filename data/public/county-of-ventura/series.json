@@ -3,7 +3,7 @@
   "derived_by": "title-pattern v1",
   "source": {
     "classes_file": "data/public/county-of-ventura/classes.json",
-    "classes_generated_at": "2026-10-28T11:09:33.708Z",
+    "classes_generated_at": "2026-10-28T19:51:58.320Z",
     "parser": {
       "name": "county-of-ventura-classsalary",
       "version": "1.1.0"

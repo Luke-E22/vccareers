@@ -23023,7 +23023,9 @@
       "raw_row": "01427 Public Defender Y MMA P $13,475.511680 $13,475.511840 $29,196.94 $29,196.94 $350,363.30 $350,363.31",
       "class_spec_url": "https://www.governmentjobs.com/careers/ventura/classspecs?keywords=Public%20Defender",
       "openings_url": "https://www.governmentjobs.com/careers/ventura?keywords=Public%20Defender",
-      "caveats": []
+      "caveats": [
+        "single_incumbent"
+      ]
     },
     {
       "key": "01430",
@@ -34154,7 +34156,7 @@
       "caveats": []
     }
   ],
-  "generated_at": "2026-10-28T11:09:33.708Z",
+  "generated_at": "2026-10-28T19:51:58.320Z",
   "parser": {
     "name": "county-of-ventura-classsalary",
     "version": "1.1.0"
@@ -34182,7 +34184,7 @@
     "[CONFIRM: union code MCC is \"MGMT Confidential Clerical\" in the legend, so its 13 classes are marked confidential (the \"-C\"/\"-CC\" titles among them): 09156 APCD Management Asst IV; 00796 Accounting Technician-CC; 01340 Legal Management Asst-C; 01337 Management Assistant-C; 01350 Office Assistant-C; 00797 Senior Accounting TechnicianCC; 01341 Senior Legal Management Asst-C; 01338 Senior Management Assistant-C; 01354 Senior Office Assistant-C; 01531 Technical Specialist I-C; 01532 Technical Specialist II-C; 01533 Technical Specialist III-C; 01534 Technical Specialist IV-C.]",
     "[CONFIRM: 49 classes titled \"APCD ...\" are Air Pollution Control District classes in the County listing; show them under the County of Ventura?]",
     "[CONFIRM: 3 classes have letter-prefixed job codes (N0945 Environmental Hlth Spec III-NE; N0622 Program Administrator I-NE; N1710 Staff/Services Manager II-NE); they are kept as separate classes.]",
-    "[CONFIRM: these are elected offices or heads of the agency at one flat rate, so the amount is effectively one person's pay (README rule 6): 00090 Assessor; 00236 Auditor Controller; 00395 Clerk Recorder; 00455 County Counsel; 00261 County Executive Officer; 01628 County Supervisor; 00640 District Attorney; 01760 Sheriff; 01975 Treasurer-Tax Collector. Keep them, exclude them, or show them without the amount? They are flagged single_incumbent; pages should not show the amount until Luke decides.]",
+    "[CONFIRM: these are elected offices or heads of the agency at one flat rate, so the amount is effectively one person's pay (README rule 6): 00090 Assessor; 00236 Auditor Controller; 00395 Clerk Recorder; 00455 County Counsel; 00261 County Executive Officer; 01628 County Supervisor; 00640 District Attorney; 01427 Public Defender; 01760 Sheriff; 01975 Treasurer-Tax Collector. Keep them, exclude them, or show them without the amount? They are flagged single_incumbent; pages should not show the amount until Luke decides.]",
     "[CONFIRM: 01509 Court Commissioner; 01820 Presiding Court Judge; 01845 Superior Court Judge are Superior Court positions (state, not County, employment) in the County's listing. Keep them in the catalog? They are flagged court_position.]"
   ]
 }
