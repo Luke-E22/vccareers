@@ -19,7 +19,8 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel } },
   ],
   webServer: {
-    command: `npm run start -- --port ${PORT}`,
+    // E2E_DEV=1 runs against next dev (no build needed); otherwise the production build.
+    command: process.env.E2E_DEV ? `npx next dev --port ${PORT}` : `npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

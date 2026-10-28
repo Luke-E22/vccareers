@@ -9,6 +9,7 @@ const eslintConfig = [
   {
     ignores: [
       ".next/**",
+      ".next-*/**",
       "node_modules/**",
       "brand/**",
       "playwright-report/**",

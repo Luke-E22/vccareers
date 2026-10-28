@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // NEXT_DIST_DIR lets parallel builds and dev servers in one checkout use separate output folders.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   // Seed mode (no Supabase env vars): lib/data reads data/ at runtime with fs, so every
