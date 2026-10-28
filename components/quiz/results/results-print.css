@@ -1,0 +1,228 @@
+/*
+ * Quiz results print stylesheet (SPEC 14 Phase 3: "print works on one page", US Letter).
+ * Every rule is scoped to .vcc-results (RESULTS_ROOT_CLASS in print.ts), so loading this file never
+ * changes another page. Unlayered on purpose: it must beat the components layer (bundle.css) and the
+ * Tailwind utilities layer. Colors are tokens only (npm run lint:colors).
+ *
+ * In print: the site header, footer, skip link, Buttons, the share band, the public jobs band and the
+ * newsletter are hidden (public jobs are a list of links, and with them the sheet ran to 3 or 4 pages);
+ * the cards are compacted into three columns; the featured label, the disclosure line and the
+ * results link stay.
+ */
+
+.vcc-results [data-print="only"] {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body:has(.vcc-results) {
+    display: block;
+    min-height: 0;
+    background: var(--surface);
+  }
+
+  body:has(.vcc-results) > header,
+  body:has(.vcc-results) > footer,
+  body:has(.vcc-results) > a[href="#main"],
+  body:has(.vcc-results) nextjs-portal {
+    display: none !important;
+  }
+
+  .vcc-results {
+    color: var(--ink);
+  }
+
+  .vcc-results [data-print="hide"],
+  .vcc-results .results-band--share,
+  .vcc-results .results-band--public,
+  .vcc-results .vcc-btn {
+    display: none !important;
+  }
+
+  .vcc-results [data-print="only"] {
+    display: block;
+  }
+
+  /* Bands: no grounds, no big padding, full printable width. */
+  .vcc-results .results-band {
+    padding-block: 0 0.12in;
+    background: var(--surface);
+    break-inside: avoid;
+  }
+
+  .vcc-results .results-band > div {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* Headings. */
+  .vcc-results .results-head {
+    gap: 3px;
+    margin-bottom: 0.08in;
+    max-width: none;
+  }
+
+  .vcc-results .results-head .type-display-lg {
+    font-size: 22pt;
+    line-height: 1.1;
+  }
+
+  .vcc-results .results-head .type-body-lg {
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .vcc-results .type-eyebrow {
+    font-size: 7pt;
+  }
+
+  /* SectionHeader: the band's eyebrow and h2, without the intro. */
+  .vcc-results .results-band > div > div:has(> div > h2) {
+    gap: 0;
+    margin-bottom: 5px;
+  }
+
+  .vcc-results .results-band > div > div:has(> div > h2) > div {
+    gap: 1px;
+  }
+
+  .vcc-results .results-band h2.type-h2 {
+    font-size: 12.5pt;
+    line-height: 1.2;
+  }
+
+  .vcc-results .results-band > div > div:has(> div > h2) .type-body-lg {
+    display: none;
+  }
+
+  /* Three columns everywhere. */
+  .vcc-results .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .vcc-results .results-grid > li {
+    break-inside: avoid;
+  }
+
+  /* Career type cards. */
+  .vcc-results .vcc-card,
+  .vcc-results .vcc-employer {
+    gap: 3px;
+    padding: 6px 8px;
+    border-width: 1px;
+    border-radius: 8px;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .vcc-results .vcc-card__eyebrow {
+    font-size: 6.5pt;
+  }
+
+  .vcc-results .vcc-card__title {
+    font-size: 11pt;
+    line-height: 1.2;
+  }
+
+  .vcc-results .vcc-card__summary {
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+
+  .vcc-results .vcc-card__stats {
+    gap: 4px;
+    margin-top: 0;
+  }
+
+  .vcc-results .vcc-card__stat b {
+    min-height: 0;
+    font-size: 10.5pt;
+  }
+
+  .vcc-results .vcc-card__stat span {
+    font-size: 6pt;
+  }
+
+  .vcc-results .vcc-card .type-label {
+    font-size: 7.5pt;
+  }
+
+  .vcc-results .vcc-card ul {
+    gap: 1px;
+    padding-left: 12px;
+    font-size: 7.5pt;
+    line-height: 1.3;
+  }
+
+  .vcc-results .vcc-card__tags,
+  .vcc-results .vcc-employer__top {
+    gap: 3px;
+  }
+
+  .vcc-results .vcc-tag {
+    min-height: 0;
+    gap: 2px;
+    padding: 1px 5px;
+    font-size: 6.5pt;
+    line-height: 1.3;
+  }
+
+  .vcc-results .vcc-tag svg {
+    width: 8px;
+    height: 8px;
+  }
+
+  .vcc-results .results-grid--more .vcc-card__summary,
+  .vcc-results .results-grid--more .vcc-card__tags {
+    display: none;
+  }
+
+  /* Employer cards: name, place and status only. */
+  .vcc-results .vcc-employer__logo,
+  .vcc-results .vcc-employer__summary,
+  .vcc-results .vcc-employer__hiring,
+  .vcc-results .vcc-employer__foot {
+    display: none;
+  }
+
+  .vcc-results .vcc-employer--featured {
+    border: 1.5px solid var(--line-strong);
+  }
+
+  .vcc-results .vcc-employer__name {
+    font-size: 10pt;
+    line-height: 1.2;
+  }
+
+  .vcc-results .vcc-employer__meta {
+    margin: 0;
+    font-size: 7pt;
+  }
+
+  .vcc-results .vcc-employer__meta svg {
+    width: 8px;
+    height: 8px;
+  }
+
+
+  /* Small print: the pay note, the disclosure and the results link. */
+  .vcc-results .type-body-sm {
+    margin-top: 3px;
+    font-size: 7.5pt;
+  }
+
+  .vcc-results .type-caption {
+    font-size: 7pt;
+  }
+
+  .vcc-results .results-band--last a {
+    min-height: 0;
+  }
+}
