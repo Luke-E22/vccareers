@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // SPEC section 5: a no-raw-colors grep in `npm run check`. Hex, rgb() and hsl() colors may only
 // appear in app/globals.css (and brand/, which is read-only reference). Everything else uses tokens.
+// SVG files are scanned too; app/icon.svg is brand/assets/Logos/favicon.svg copied unchanged, a logo asset
+// whose fills are the brand colors by definition, so it is allowlisted by name.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const scanDirs = ["app", "components", "lib", "styles", "scripts", "e2e"];
-const allow = new Set(["app/globals.css", "scripts/check-raw-colors.mjs"]);
-const exts = new Set([".ts", ".tsx", ".css", ".mjs", ".js", ".jsx"]);
+const allow = new Set(["app/globals.css", "scripts/check-raw-colors.mjs", "app/icon.svg"]);
+const exts = new Set([".ts", ".tsx", ".css", ".mjs", ".js", ".jsx", ".svg"]);
 const patterns = [
   { name: "hex color", re: /(?<![\w&/-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g },
   { name: "rgb()/hsl() color", re: /\b(?:rgba?|hsla?)\(\s*\d/g },

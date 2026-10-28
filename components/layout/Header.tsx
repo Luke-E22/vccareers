@@ -1,14 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
-import { primaryNav, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { buttonClasses } from "@/components/ui/Button";
 import { Container } from "./Container";
+import { MobileDrawer } from "./MobileDrawer";
+import { NavLinks } from "./NavLinks";
 
-export function Header() {
+export type HeaderProps = {
+  /**
+   * A signed-in employer also gets a ghost `Dashboard` Button (SPEC section 6). Phase 5 passes
+   * this from the auth session.
+   */
+  signedIn?: boolean;
+};
+
+/**
+ * The site header on `surface`: the logo (the mark alone at 28px under 480px, the no-tagline
+ * lockup at 36px above, SPEC section 4), the five-section primary nav with the current section
+ * marked, and the accent `Take the quiz` Button on the right. Under 768px the nav and the Button
+ * move into MobileDrawer behind a `Menu` button.
+ */
+export function Header({ signedIn = false }: HeaderProps) {
   return (
-    <header className="border-b border-thin border-line bg-surface">
-      <Container className="flex min-h-[72px] items-center gap-6">
-        <Link href="/" className="flex shrink-0 items-center rounded-md" aria-label={`${site.name} home`}>
-          {/* Mark alone at 28px under 480px; the no-tagline lockup at 36px above (SPEC section 4). */}
+    // border-b alone (1px, the border-thin weight): the border-thin utility would set all four sides.
+    <header className="border-b border-line bg-surface">
+      <Container className="flex min-h-[72px] items-center gap-4 lg:gap-6">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center rounded-md" aria-label={`${site.name} home`}>
           <Image src="/brand/vc-careers-mark.svg" alt="" width={28} height={28} className="xs:hidden" priority />
           <Image
             src="/brand/vc-careers-logo-horizontal-no-tagline.svg"
@@ -19,23 +36,33 @@ export function Header() {
             priority
           />
         </Link>
-        <nav aria-label="Primary" className="flex-1">
-          <ul className="flex flex-wrap items-center gap-x-1 gap-y-2">
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="type-label inline-flex min-h-11 items-center rounded-md px-3 text-ink hover:bg-brand-tint"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+
+        <nav aria-label="Primary" className="hidden flex-1 md:block">
+          <NavLinks />
         </nav>
-        <Link href="/quiz" className="vcc-btn vcc-btn--accent vcc-btn--sm hidden md:inline-flex">
-          Take the quiz
-        </Link>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          {signedIn ? (
+            <Link
+              href="/dashboard"
+              className={buttonClasses({ variant: "ghost", size: "sm", className: "hidden min-h-11 md:inline-flex" })}
+            >
+              Dashboard
+            </Link>
+          ) : null}
+          {/* With Dashboard in the bar, the CTA waits for 1024px so the row never overflows at 768px. */}
+          <Link
+            href="/quiz"
+            className={buttonClasses({
+              variant: "accent",
+              size: "sm",
+              className: `hidden min-h-11 ${signedIn ? "lg:inline-flex" : "md:inline-flex"}`,
+            })}
+          >
+            Take the quiz
+          </Link>
+          <MobileDrawer signedIn={signedIn} />
+        </div>
       </Container>
     </header>
   );

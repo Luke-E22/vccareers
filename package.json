@@ -12,12 +12,17 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run lint:colors && npm run test && npm run build"
+    "visual:compare": "node scripts/visual/brand-previews.mjs",
+    "check": "npm run typecheck && npm run lint && npm run lint:colors && npm run test && npm run build",
+    "db:test": "vitest run supabase",
+    "seed": "tsx scripts/seed.ts",
+    "import:sweep": "tsx scripts/import-sweep.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "@vercel/analytics": "^2.0.1",
+    "csv-parse": "^7.0.3",
     "lucide-react": "^1.62.0",
     "next": "^15.5.28",
     "react": "^19.3.1",
@@ -28,6 +33,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@electric-sql/pglite": "^0.5.12",
     "@eslint/eslintrc": "^3.3.7",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4.3.3",

@@ -5,6 +5,9 @@ test("home shows the header with the logo and the five sections", async ({ page 
   await page.goto("/");
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "VC Careers home" })).toBeVisible();
+  // Under 768px the sections live in MobileDrawer behind Menu; its nav is also named "Primary".
+  const menu = page.getByRole("button", { name: "Menu" });
+  if (await menu.isVisible()) await menu.click();
   const nav = page.getByRole("navigation", { name: "Primary" });
   for (const label of ["Quiz", "Directory", "News", "Join", "About"]) {
     await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
