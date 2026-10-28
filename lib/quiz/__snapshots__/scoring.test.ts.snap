@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scoreQuiz > scores are reproducible from answers alone (regression fixture) 1`] = `
+{
+  "more": [
+    "fixture-machining",
+    "fixture-electrical-trade",
+    "fixture-nursing",
+  ],
+  "scores": {
+    "interest": {
+      "a": -1,
+      "c": 2.75,
+      "e": -0.5,
+      "i": 5.5,
+      "r": 1,
+      "s": 0,
+    },
+    "routineScore": 0,
+    "settingWeights": {
+      "office": 5,
+    },
+    "signals": {
+      "currentStatus": "college",
+      "eduMax": 3,
+      "excludedSetting": null,
+      "paidTrainingPref": true,
+      "region": "west",
+      "routine": 0,
+      "settingPref": "office",
+      "startHorizon": "within_year",
+    },
+    "user": {
+      "a": 0,
+      "c": 0.441415,
+      "e": 0,
+      "i": 0.88283,
+      "r": 0.160514,
+      "s": 0,
+    },
+    "version": 1,
+  },
+  "top3": [
+    "fixture-software",
+    "fixture-lab-tech",
+    "fixture-accounting",
+  ],
+  "topDimensions": [
+    "i",
+    "c",
+  ],
+}
+`;
