@@ -316,13 +316,20 @@ describe("employer users manage their own news posts", () => {
      values ('${employerId}', '${slug}', 'update', 'Test post', 'Test.', '${status}', ${status === "published" ? "now()" : "null"})`;
 
   it("can create, publish and delete their own posts", async () => {
-    await asUser(db, u.clinicOwner, (tx) => tx.exec(insertPost(emp.exampleClinic, "owner-draft")));
-    const published = await asUser(db, u.clinicOwner, (tx) =>
-      tx.query("update news_posts set status = 'published', published_at = now() where slug = 'owner-draft'"),
-    );
-    expect(published.affectedRows).toBe(1);
-    const deleted = await asUser(db, u.clinicOwner, (tx) => tx.query("delete from news_posts where slug = 'owner-draft'"));
-    expect(deleted.affectedRows).toBe(1);
+    // Phase 5 news_posts_quota_guard gives a publish the current period's key, which the fixture
+    // clinic-opening ('2026-10') holds during October 2026. Move it aside for this test.
+    await asService(db, (tx) => tx.query("update news_posts set period_key = '2000-01' where slug = 'clinic-opening'"));
+    try {
+      await asUser(db, u.clinicOwner, (tx) => tx.exec(insertPost(emp.exampleClinic, "owner-draft")));
+      const published = await asUser(db, u.clinicOwner, (tx) =>
+        tx.query("update news_posts set status = 'published', published_at = now() where slug = 'owner-draft'"),
+      );
+      expect(published.affectedRows).toBe(1);
+      const deleted = await asUser(db, u.clinicOwner, (tx) => tx.query("delete from news_posts where slug = 'owner-draft'"));
+      expect(deleted.affectedRows).toBe(1);
+    } finally {
+      await asService(db, (tx) => tx.query("update news_posts set period_key = '2026-10' where slug = 'clinic-opening'"));
+    }
   });
 
   it("cannot post as another employer", async () => {
@@ -526,8 +533,14 @@ describe("storage: employer-logos", () => {
     expect(rows[0]?.allowed_mime_types).toEqual(["image/png", "image/svg+xml"]);
   });
 
-  it("an employer user writes under their own employer id only", async () => {
-    await asUser(db, u.clinicOwner, (tx) => tx.exec(insertObject(`${emp.exampleClinic}/logo.png`)));
+  // Phase 5 (20261028000500_logo_uploads.sql): employer users no longer write objects directly;
+  // the listing Server Actions upload checked files with the service role. Reads of their own
+  // folder stay.
+  it("an employer user cannot write objects, even in their own folder; the service role can", async () => {
+    await expect(asUser(db, u.clinicOwner, (tx) => tx.exec(insertObject(`${emp.exampleClinic}/direct.svg`)))).rejects.toThrow(RLS_VIOLATION);
+    await db.exec(insertObject(`${emp.exampleClinic}/logo.png`));
+    const own = await asUser(db, u.clinicOwner, (tx) => tx.query("select name from storage.objects where name = $1", [`${emp.exampleClinic}/logo.png`]));
+    expect(own.rows).toHaveLength(1);
     for (const name of [`${emp.sampleLogistics}/logo.png`, "not-a-uuid/logo.png", "logo.png"]) {
       await expect(asUser(db, u.clinicOwner, (tx) => tx.exec(insertObject(name))), name).rejects.toThrow(RLS_VIOLATION);
     }
@@ -549,9 +562,10 @@ describe("storage: employer-logos", () => {
       tx.query("delete from storage.objects where name = $1", [`${emp.sampleLogistics}/logo.png`]),
     );
     expect(deleted.affectedRows).toBe(0);
+    // Their own logo too: replacing a logo means a new checked upload through the app.
     const own = await asUser(db, u.logisticsOwner, (tx) =>
       tx.query("delete from storage.objects where name = $1", [`${emp.sampleLogistics}/logo.png`]),
     );
-    expect(own.affectedRows).toBe(1);
+    expect(own.affectedRows).toBe(0);
   });
 });
