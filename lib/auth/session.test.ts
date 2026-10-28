@@ -59,8 +59,11 @@ vi.mock("@/lib/supabase/server", () => ({
 }));
 
 import {
+  DEMO_ADMIN_USER,
   DEMO_WRITE_ERROR,
+  NOT_ADMIN_WRITE_ERROR,
   OWNER_ONLY_ERROR,
+  adminForWrite,
   SIGNED_OUT_WRITE_ERROR,
   employerForWrite,
   getAdminUser,
@@ -245,10 +248,63 @@ describe("requireAdmin and getAdminUser", () => {
     expect(await getAdminUser()).toEqual({ id: OWNER.id, email: "luke@vccareer.example" });
   });
 
-  it("has no admin in demo mode", async () => {
+  it("returns the demo admin in demo mode (read-only: writes refuse)", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
+    expect(await getAdminUser()).toEqual(DEMO_ADMIN_USER);
+    await expect(requireAdmin()).resolves.toEqual(DEMO_ADMIN_USER);
+    expect(DEMO_ADMIN_USER.email).toBe("admin@example.com");
+    expect(await adminForWrite()).toEqual({ ok: false, error: DEMO_WRITE_ERROR });
+  });
+
+  it("has no demo admin when only the URL and service role key are set (no anon key)", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "fake-service-key");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", undefined);
+    expect(isDemo()).toBe(false);
     expect(await getAdminUser()).toBeNull();
     await expect(requireAdmin()).rejects.toThrow("NEXT_REDIRECT /sign-in?next=%2Fadmin");
+    expect(await adminForWrite()).toEqual({ ok: false, error: NOT_ADMIN_WRITE_ERROR });
+  });
+
+  it("turns demo mode off when any one Supabase value is set", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    for (const name of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]) {
+      vi.unstubAllEnvs();
+      vi.stubEnv("VERCEL_ENV", "preview");
+      vi.stubEnv(name, "set");
+      expect(isDemo(), name).toBe(false);
+    }
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "   ");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    expect(isDemo()).toBe(true);
+  });
+
+  it("never has a demo admin in production, even without Supabase", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await getAdminUser()).toBeNull();
+    await expect(requireAdmin()).rejects.toThrow("NEXT_REDIRECT /sign-in?next=%2Fadmin");
+    expect(await adminForWrite()).toEqual({ ok: false, error: NOT_ADMIN_WRITE_ERROR });
+  });
+});
+
+describe("adminForWrite", () => {
+  beforeEach(() => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("ADMIN_EMAILS", "luke@vccareer.example");
+  });
+
+  it("refuses a signed-out caller and a signed-in non-admin", async () => {
+    state.hasSupabase = true;
+    expect(await adminForWrite()).toEqual({ ok: false, error: NOT_ADMIN_WRITE_ERROR });
+    signInAs(OWNER);
+    expect(await adminForWrite()).toEqual({ ok: false, error: NOT_ADMIN_WRITE_ERROR });
+  });
+
+  it("passes an admin on ADMIN_EMAILS", async () => {
+    signInAs({ id: OWNER.id, email: "luke@vccareer.example" });
+    expect(await adminForWrite()).toEqual({ ok: true, admin: { id: OWNER.id, email: "luke@vccareer.example" } });
   });
 });
 

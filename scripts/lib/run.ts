@@ -222,7 +222,31 @@ export async function importEmployers(
   }
 
   if (inserts.length > 0) await ex.insert("employers", inserts);
-  if (refreshes.length > 0) await ex.upsert("employers", refreshes, ["slug"]);
+  if (refreshes.length > 0) {
+    // A Stripe webhook (or an admin) can make a listing a member or claim it between the read above
+    // and this write, and the upsert sets status back to basic. Read those rows again right before
+    // writing and leave alone any that are no longer the sweep's. This narrows the window to one
+    // round trip; it does not close it (that would need a row lock in one transaction).
+    const again = await ex.select("employers", ["id", "slug", "status", "claimed_at"], {
+      column: "slug",
+      in: refreshes.map((r) => String(r.slug)),
+    });
+    const changed = new Map(
+      again.filter((r) => r.status !== "basic" || !isBlank(r.claimed_at)).map((r) => [String(r.slug), String(r.id)]),
+    );
+    if (changed.size > 0) {
+      for (let i = refreshes.length - 1; i >= 0; i--) {
+        if (!changed.has(String(refreshes[i]!.slug))) continue;
+        refreshes.splice(i, 1);
+        report.updated--;
+        report.skipped++;
+      }
+      const changedIds = new Set(changed.values());
+      for (let i = fills.length - 1; i >= 0; i--) if (changedIds.has(fills[i]!.id)) fills.splice(i, 1);
+      for (const slug of changed.keys()) protectedSlugs.add(slug);
+    }
+    if (refreshes.length > 0) await ex.upsert("employers", refreshes, ["slug"]);
+  }
   for (const f of fills) await ex.update("employers", f.id, f.values);
   if (fills.length > 0) report.notes.push(`filled blank outreach fields on ${fills.length} employer(s)`);
   if (protectedSlugs.size > 0) {

@@ -8,6 +8,7 @@ import { recordNewsReport } from "@/lib/data/news";
 import { notifyAdmin } from "@/lib/email/send";
 import { postHiddenForReviewEmail } from "@/lib/email/templates/news";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
   postId: z.string().uuid(),
@@ -39,7 +40,7 @@ export async function reportNewsPost(_previous: ReportState, formData: FormData)
   }
   const { postId } = parsed.data;
 
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(await headers());
   const reader = await hashKeyPart(ip);
   if (!(await allowRequest(`news-report:${reader}`, REPORTS_PER_HOUR, HOUR))) {
     return { status: "error", message: "You have sent several reports in a short time. Try again in an hour." };

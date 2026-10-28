@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { env } from "@/lib/env";
+import { env, hasSupabase } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
 import type { Database } from "./database.types";
@@ -18,11 +18,13 @@ export function publicDb(): Db {
 }
 
 /**
- * Service-role client, or null when SUPABASE_SERVICE_ROLE_KEY is not set. Used by lib/data only
- * for the featured placement list, which RLS keeps from anon (see getActiveFeaturedPlacements).
+ * Service-role client, or null unless the project is fully configured: the URL and anon key
+ * (hasSupabase, the same test demo mode and sign-in use) and SUPABASE_SERVICE_ROLE_KEY. A
+ * deployment with the service key but no anon key has no sign-in, so it must not read with the
+ * service role either. Callers verify the user first (admin pages: requireAdmin, then this).
  */
 export function serviceDbOrNull(): Db | null {
-  if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return null;
+  if (!hasSupabase || !env.SUPABASE_SERVICE_ROLE_KEY) return null;
   return createSupabaseAdminClient() as unknown as Db;
 }
 

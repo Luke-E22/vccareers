@@ -12,8 +12,224 @@ Build log for vccareer.com against SPEC.md (v2.0). Newest phase first.
 | 3 Quiz | Done, committed | Flow, sessions, results with the labeled featured card, career pages, school links, newsletter double opt-in. |
 | 4 Directory | Done, committed | URL-driven search and filters, profiles, industry pages, claim path, OG images. Lighthouse mobile 97 to 98 on profiles. |
 | 5 Join, billing, dashboard, news | Done locally, committed | Proven with Stripe fixtures, PGlite and demo mode; needs real Stripe and Supabase keys for an end-to-end run. |
-| 6 Home, About, County pitch, admin | Next | |
+| 6 Home, About, County pitch, admin | Done, committed | Live home counts, About and schools pitch, featured disclosure, data page, contact, legal drafts ([CONFIRM] attorney), admin (outreach, CSV, claims, memberships, featured, news, quiz stats, school codes, inquiries, careers review), sitemap, robots, manifest, analytics. |
+| 7 QA and launch | Next | Needs Supabase, Stripe, GitHub, Vercel, domain, attorney review. |
 | Public careers (City and County) | Catalog and pages committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages: /directory/government, agency and class pages, Public jobs on career pages and quiz results. |
+
+## Phase 6: Home, About, County pitch, admin
+
+Status (2026-10-28): built by six parallel builders, reviewed twice (content and accessibility; security and privacy), every MUST from both reviews fixed, and the clearly right SHOULDs fixed (two declined or narrowed, see Deviations). Verified in seed and demo mode only: there is no Supabase project, so the Supabase paths are written, type-checked and tested on PGlite and with a PostgREST stand-in, never against real Supabase. Committed after the orchestrator verification below.
+
+Verification in the fix pass:
+
+- `npx vitest run` (whole suite): 168 files, 2,128 tests pass.
+- `npx tsc --noEmit`: 0 errors. `npx eslint . --max-warnings=0`: clean. `npm run lint:colors`: clean.
+- `E2E_DEV=1 PORT=3479 NEXT_DIST_DIR=.next-p6 npx playwright test e2e/home.spec.ts e2e/about.spec.ts e2e/legal.spec.ts e2e/admin*.spec.ts e2e/platform.spec.ts e2e/smoke.spec.ts --output .cache/pw-p6`: 107 passed, 1 skipped (the CSV download-event check runs on desktop only), mobile and desktop, on the first and the last run. One run in between, while another project's vitest held the machine at a load average of about 22, had 5 timeouts (client navigations on /admin/employers, /admin/quiz, /admin/careers waiting past 5 s, and the sitemap URL sweep past 30 s); the admin and platform specs then passed 47 of 47 with `--workers=2`, and the full run passed again once the load dropped. Confirm on the production-build e2e run.
+- axe with every rule set (WCAG and best-practice, so `landmark-unique` too) on the nine admin pages, /about, /about/data, /about/schools and /contact at 390 and 1280 px: no violations, no sideways scroll, no standalone link or button under 44 px tall.
+- A probe server with `VERCEL_ENV=preview`, the Supabase URL and a service role key but no anon key: `/admin/inquiries`, `/admin/schools`, `/admin/quiz` and `/admin/employers/export` all 307 to `/sign-in?next=...` without a cookie, and no request reached the fake Supabase URL (security MUST 1).
+
+### Routes
+
+| Route | What | Render |
+| --- | --- | --- |
+| `/` | Hero, live stat tiles, how it works, employers (members first), City and County starter families, latest news, schools, closing CTA strip; Organization JSON-LD | ISR 600 |
+| `/about` | Mission, how it works for students and employers (PathwayStep columns), schools pitch in short, featured and data links, who is behind it | static |
+| `/about/schools` | The County pitch (SPEC 12) with the school inquiry form (`school_inquiries`), proposal button or "being written" caption, named public bodies, privacy posture, FEATURED_IN_SCHOOL_SESSIONS rule | static + Server Action |
+| `/about/featured` | How featured results work, and the active featured employers from `getActiveFeaturedPlacements` | ISR 600 (admin edits revalidate it) |
+| `/about/data` | Datasets from `data/sources/*.json` and README, education mapping, scoring rules, agency pay sources, limits, update plan, corrections | static |
+| `/contact` | Contact form (`contact_messages`), topics incl. privacy requests, `?topic=` preselect, works without JavaScript | static + Server Action |
+| `/privacy`, `/terms`, `/employer-terms` | Plain-language drafts tied to code values, every unverified fact [CONFIRM] | static |
+| `/admin` and `/admin/{employers,employers/import,employers/export,claims,memberships,featured,news,quiz,schools,inquiries,careers}` | SPEC 10.5 admin: tables, forms, Server Actions; demo mode read-only | dynamic, noindex, no-store |
+| `/api/quiz/start` (POST) | Counts a quiz start per county day and school code (completion rate) | route handler |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | 1,654 URLs in seed mode; previews get `Disallow: /` | revalidate 3600 |
+| 404 (`app/not-found.tsx`) | "This page is not here", status 404, noindex | |
+
+### Files
+
+- Home: `app/page.tsx`, `app/not-found.tsx`, `components/home/*` (HomeHero, HomeStatTiles, stat-tiles, HowItWorks, HomeEmployers, HomeGovernment, HomeNews, HomeSchools, HomeClosingCta, bands, home-data + tests), `e2e/home.spec.ts`; `components/layout/HeaderQuizCta.tsx` (header accent button hidden on `/`).
+- About: `app/about/{page,schools/page,schools/actions,featured/page,data/page}.tsx`, `components/about/*` (SchoolInquiry, school-inquiry, school-inquiry-shared, featured, FeaturedList, sources, DatasetFacts, AgencyPaySources, proposal, bodies, links + tests), `e2e/about.spec.ts`.
+- Contact and legal: `app/contact/{page,actions}.tsx`, `app/{privacy,terms,employer-terms}/page.tsx`, `components/contact/*`, `components/legal/*`, `e2e/legal.spec.ts`.
+- Admin, employer side: `supabase/migrations/20261028003000_admin.sql`, `supabase/tests/admin.test.ts`, `lib/admin/*`, `lib/data/admin-employers.ts`, `components/admin/*`, `app/admin/{layout,page}.tsx`, `app/admin/{employers,claims,memberships,featured}/**`, `e2e/admin-employers.spec.ts`.
+- Admin, operations: `supabase/migrations/20261028003200_admin_ops.sql`, `supabase/tests/admin-ops.test.ts`, `lib/data/admin-ops.ts` (+ test), `lib/admin/ops-db.ts` (new in the fix pass), `app/admin/{news,quiz,schools,inquiries,careers}/**`, `components/admin/ops/*`, `app/api/quiz/start/route.ts` (+ test), `components/quiz/QuizFlow.tsx` (start beacon), `e2e/admin-ops.spec.ts`.
+- Platform: `lib/seo/sitemap.ts` (+ test), `app/{sitemap,robots,manifest}.ts` (+ manifest test), `components/analytics/*`, `app/layout.tsx` (SiteAnalytics), `lib/analytics.ts` (additions), `components/directory/ProfileViewBeacon.tsx`, `components/news/PostLinkButton.tsx`, `components/gov/AgencyHeader.tsx`, `e2e/platform.spec.ts`.
+- Shared files changed in the fix pass (outside the builders' sets): `lib/data/database.types.ts` (admin tables and functions merged), `supabase/tests/migrations.test.ts` (PUBLIC_TABLES), `lib/auth/config.ts` + `lib/auth/session.ts` + `middleware.ts` (demo mode needs every Supabase value missing), `lib/data/supabase.ts` (+ new test), `lib/env.ts` (+ new test), `lib/rate-limit.ts` (+ new test), `lib/client-ip.ts` (+ test, new) and its callers (`app/{contact,about/schools,newsletter,sign-in,quiz,news/[slug]}/actions.ts`, `app/join/checkout/route.ts`, `app/api/events/route.ts`, `app/api/quiz/start/route.ts`), `lib/email/send.ts`, `lib/security-headers.ts` (+ test, new) and `next.config.ts`, `app/globals.css` (no-JavaScript disclosure rule), `scripts/lib/run.ts` + `scripts/import-sweep.test.ts`, `components/gov/{OfficialLinks,GovSearchForm}.tsx`, `components/gov/GovFilterForm.tsx` (+ test, new), `app/directory/government/[agency]/[class]/page.tsx`.
+
+### Acceptance criteria and their proof
+
+| Criterion | Proof |
+| --- | --- |
+| Home stats are live counts | `components/home/home-data.test.ts` "returns the live counts from lib/data, with quizzes null"; `components/home/stat-tiles.test.ts`; e2e `home › stat tiles show the live counts from the data` (20 employers from the directory's count, 20 career types and 1,528 City and County jobs with pay read from `data/`; the quizzes tile hides while that count is null). |
+| Every page has unique metadata | e2e `About pages › every About page has its own title and description`, `/about/* renders its h1, a unique title and description, and no axe violations`, `/contact › has its heading, unique metadata and no axe violations`, `/privacy`, `/terms`, `/employer-terms` `renders its h1, Last updated, ...`, `home › has unique metadata and the site's Organization JSON-LD`. The content review crawled all 1,678 URLs (sitemap plus private routes): one title and one description per 200 page, all unique except query-string variants of one page; admin, dashboard, sign-in, welcome and newsletter noindex. |
+| Admin can edit outreach fields and export CSV | `supabase/tests/admin.test.ts` `admin_update_employer › changes outreach fields and writes one audit row with from and to` (and the status rule, the 10-type cap, and the new `refuses a save from an editor opened before the listing changed, so a stale status never wins`); `lib/admin/employer-edit.test.ts`; `lib/admin/csv.test.ts` and `lib/admin/import.test.ts` (an export re-imports with no changes; list cells round-trip); e2e `admin-employers › the inline editor opens from the table, and a save shows the demo message` and `Export CSV downloads the filtered view with the header row, a BOM and a dated name`. |
+| School codes create and attribute sessions | `supabase/tests/admin-ops.test.ts` `school codes create and attribute sessions (SPEC 14 Phase 6)`: `creates a code with its audit row...`, `/s/<code> sets the vcc_school cookie for the new code`, `a quiz finished with the code saves a session row that carries the school_code`, `shows the code's sessions and starts in the admin stats, per month`, `a deactivated code stops attributing`; new `admin quiz aggregates › totals the top career types per campus and per district`. e2e `admin-ops › /s/<unknown code> goes to the plain quiz and sets no cookie`, `pressing Start sends one start beacon with no school`. |
+| The disclosure page lists active featured employers automatically | `components/about/featured.test.ts`; e2e `/about/featured › lists Curri, the seeded active placement, with the exact Featured employer label`. Reads `getActiveFeaturedPlacements`, ISR 600; admin featured, employer and claim actions call `revalidatePath("/about/featured")`. |
+| Sitemap validates | `lib/seo/sitemap.test.ts` (`is absolute, unique, free of excluded routes, and valid XML`, `has every static page and as many dynamic URLs as lib/data publishes`); e2e `sitemap.xml › is valid XML with every kind of page and none of the private ones`, `its dynamic URLs load`, `robots.txt allows the site, disallows the private routes and names the sitemap`, `manifest.webmanifest › ...`. |
+
+### SPEC 13.4 analytics events
+
+| Event | Fires in |
+| --- | --- |
+| quiz_start, quiz_block_complete, quiz_complete | `components/quiz/QuizFlow.tsx` |
+| career_type_view | `components/careers/CareerTypeView.tsx` |
+| employer_view (slug, from) | `components/directory/ProfileViewBeacon.tsx`; `?from=featured` from `quiz/results/model.ts`; results, directory and news from the in-app page history (`components/analytics/route-history.ts`) |
+| featured_impression, featured_click | `quiz/results/FeaturedEmployerCard.tsx` |
+| outbound_click (host, employer) | `ProfileOutboundLinks`, `components/news/PostLinkButton.tsx`, `components/gov/AgencyHeader.tsx`, and (fix pass) the class page's official links (`components/gov/OfficialLinks.tsx`, employer = the agency's directory slug or agency slug) |
+| post_view, post_click | `PostViewBeacon`, `PostLinkButton` |
+| directory_search | `DirectorySearch` |
+| filter_apply | `DirectoryFilters`, `NewsFilterForm`, and (fix pass) the City and County search filters (`components/gov/GovFilterForm.tsx`, `gov_agency:<slug>` and `gov_series:<slug>`, never the search text) |
+| join_view, checkout_start | `JoinAnalytics` |
+| checkout_complete, listing_claimed | `CheckoutCompleteEvent` on /join/welcome |
+| newsletter_subscribe | `NewsletterForm` |
+| school_inquiry | `components/about/SchoolInquiry.tsx` on success, once, no properties (no TrackOnMount as well, or it would count twice) |
+| share | `ShareCallout` (results only; career types and posts have no share button yet) |
+
+Vercel Analytics loads only when `VERCEL === "1"`. `beforeSend` (`components/analytics/scrub.ts`) drops /admin and /dashboard entirely, rewrites results ids to `[id]`, keeps only the site's own enum and slug query parameters (allowlist, fix pass), drops any value that looks like an email or runs past 80 characters, redacts email-looking path segments and always drops the hash.
+
+### Migrations, RLS and grants
+
+Both Phase 6 migrations were edited in place in the fix pass: they are uncommitted and have never been applied anywhere (no Supabase project). Verified on PGlite with Supabase's default grants (`supabase/tests/admin.test.ts`, `admin-ops.test.ts`, `migrations.test.ts`, `database-types.test.ts`).
+
+- `20261028003000_admin.sql`
+  - `admin_audit`: append-only admin log. RLS on, no policies; anon and authenticated revoked; service role select and insert only (no update, delete or truncate).
+  - Functions, service role only (execute revoked from public, anon, authenticated): `admin_audit_value`, `admin_changed_fields`, `admin_has_live_membership`, `admin_employers`, `admin_update_employer`, `admin_claim_queue`, `admin_approve_claim`, `admin_reject_claim`, `admin_create_featured_placement`, `admin_update_featured_placement`. `admin_claim_queue`, `admin_approve_claim` and `admin_reject_claim` are SECURITY DEFINER (they read auth.users) with `search_path` set.
+  - Fix pass: `admin_update_employer(..., p_expected_updated_at timestamptz default null)` refuses with 55000 when the row changed since the editor opened (a webhook made it a member); the editor sends it as a hidden field and shows "This listing changed since you opened it. Reload the page...". `admin_approve_claim` refuses with 23514 when the listing has no live membership any more.
+- `20261028003200_admin_ops.sql`
+  - `quiz_starts_daily` (date, school_code, starts): RLS on, service role only. `record_quiz_start(p_school_code)`.
+  - `handled_at` on `school_inquiries`, `contact_messages`, `employer_inquiries` (the inboxes stay service role only).
+  - Aggregates, SECURITY INVOKER, service role only: `admin_quiz_daily`, `admin_quiz_top_career_types`, `admin_quiz_school_months`, `admin_featured_appearances`, and (fix pass) `admin_quiz_school_career_types` and `admin_quiz_district_career_types` (per-campus and per-district top career types, shown on /admin/quiz).
+  - Writes, each with its `admin_audit` row in one transaction, no SECURITY DEFINER: `admin_moderate_news_post`, `admin_create_school_code`, `admin_set_school_code_active`, `admin_set_inquiry_handled`, `admin_review_gov_item`.
+- `lib/data/database.types.ts` now holds `admin_audit`, `quiz_starts_daily`, the `handled_at` columns and every function above; `lib/admin/database.types.ts` only derives the RPC row types from it, and `lib/data/admin-employers.ts` uses `Database`. PUBLIC_TABLES lists 31 tables.
+
+### Review findings: what changed
+
+Content and accessibility review:
+
+1. Correction link: `/contact?topic=listing`.
+2. School totals: built (option a) and the copy kept honest. New per-campus and per-district aggregates and two /admin/quiz sections; /about, /about/schools and /privacy now describe what exists ("finished the quiz each month and which career types came up most"); sharing them with a school stays [CONFIRM].
+3. /about/data programs line: "Each step links to the college's or program's own page when there is one, and we record the day we checked it." (every pathway source has an accessed date; 83 of 84 steps have a link). The update plan line now says "We record the day we last checked each step."
+4. `size="sm"` removed from the /about and /about/data Buttons.
+5. Shared schema tests: merged and passing.
+6. Housekeeping: `tsconfig.json` restored to HEAD; this file is the Phase 6 section for PROGRESS.md. `npm run check` is left to the orchestrator's build.
+7. School form in seed mode returns `preview: true` and says "Message checked. This preview does not store messages, so nothing was sent."
+8. School form without JavaScript: `@media (scripting: none)` in `app/globals.css` shows the panel and hides the toggle; e2e `/about/schools without JavaScript › shows the inquiry form instead of the toggle, and the form posts`.
+9. "Student data is never sold. Only the companies that run the site for us handle it." [CONFIRM] beside "We share the totals with each school".
+10. "ahead of basic listings in quiz results" on /about, the home closing CTA and /terms.
+11. "with the pay in Ventura County where it is published".
+12. /about/data names the in-demand boost.
+13. `siteUrl` falls back to `https://vccareer.com` on Vercel production and `https://$VERCEL_URL` on previews.
+14. Demo mode blanks the outreach contact fields and notes in the admin table and CSV.
+15. Admin captions renamed ("Employer list", "Membership list", "Placement list"); small admin buttons now 48 px; edit links `min-w-11`; table links `min-h-11`; /about/data pay schedule links `min-h-11`.
+16. Class-page outbound_click and gov search filter_apply added; school_inquiry left as is.
+17. `revalidatePath("/")` after employer edits, imports (also partial ones), news moderation and claims.
+18. Letter step: "A short letter from the Board of Supervisors and the Workforce Development Board..."
+19. /contact h1 "Contact us. We reply by email." (highlight on the promise); /about/data agencies not in the catalog say "Not in our catalog yet."; update plan intro "We plan to update each kind of data on this schedule."; /privacy and /employer-terms descriptions 152 and 153 characters; the 45-word privacy sentence is a list.
+20. Admin e2e under load: not changed. The same navigation tests timed out once under a load average of about 22 (another project's tests) and passed on rerun and in the final run; check them on the production build before raising timeouts.
+
+Security review:
+
+1. MUST fixed: `isDemo()` and middleware treat any Supabase value as configured; `serviceDbOrNull()` needs the URL, anon key and service key; ops pages and actions get their client from `lib/admin/ops-db.ts` `opsServiceDb(admin)` (null in demo mode, re-checks ADMIN_EMAILS). Tests: `lib/auth/session.test.ts` (`has no demo admin when only the URL and service role key are set`, `turns demo mode off when any one Supabase value is set`), `lib/data/supabase.test.ts`, plus the probe server above.
+2. Declined (see Deviations).
+3. Fixed with content 14.
+4. Fixed: `p_expected_updated_at` (above).
+5. Fixed: approve needs a live membership.
+6. Fixed: a partial import writes an audit row (`partial: true`, the error cut to 200 characters); `recordAdminAudit` returns `{ ok }` and the export answers 503 when its audit row fails.
+7. Fixed: without `RATE_LIMIT_SECRET` the limiter never writes to `rate_limits` (memory only, logged once). Test `lib/rate-limit.test.ts`.
+8. Fixed: the outbox fills only under NODE_ENV=test; the log line is fixed text.
+9. Fixed: `lib/security-headers.ts` via `next.config.ts` headers(): Referrer-Policy strict-origin-when-cross-origin and nosniff everywhere; no-referrer on `/quiz/results/*`, `/auth/*`, `/newsletter/*`, `/join/welcome`, `/sign-in`, `/s/*`; `X-Frame-Options: DENY` and `frame-ancestors 'none'` on /admin and /dashboard. Checked with curl on the dev server.
+10. Narrowed: the importer re-reads status and claim right before its upsert and leaves alone listings that changed (`scripts/import-sweep.test.ts` `leaves alone a listing that became a member between the importer's read and its write`). A row lock in one transaction would close it fully.
+11. Fixed: cells with ";" or a tab are quoted and every list item is neutralized; the import restores items in list columns.
+12. Fixed: allowlist scrubber and email path redaction.
+13. Fixed: ClaimCard gets `stripeTestMode` (a boolean), never the key.
+14. Fixed with 1 (`opsServiceDb`).
+15. Fixed: /admin/quiz says the counts are self-reported; minimum count stays [CONFIRM].
+16. Fixed: `lib/client-ip.ts` `clientIp()` (x-vercel-forwarded-for, then x-real-ip, then the first x-forwarded-for) at all nine call sites.
+
+### Deviations and notes
+
+- Security 2 declined: demo mode still applies to a non-Vercel `next start` without Supabase. The local production-build e2e run (`npm run test:e2e`, `next start`, no VERCEL_ENV) depends on demo mode for the dashboard and admin specs, and SPEC 5 deploys to Vercel, where production never runs demo mode. If the site is ever hosted elsewhere, set `VERCEL_ENV=production` there or add an explicit opt-in.
+- Migrations edited in place rather than new 20261028003xxx files: both are uncommitted and were never applied.
+- Admin pages read with the service role in Server Components, after `requireAdmin` and an ADMIN_EMAILS re-check (`serviceDb(admin)`, `opsServiceDb(admin)`): no client role can read the outreach columns or the inboxes. SPEC 5 says service role only in Server Actions and route handlers.
+- `lib/data/admin-ops.ts` still takes an untyped `SupabaseClient` (OpsDb); typing it with `Database` is a follow-up.
+- `contact_messages` has no topic column; the stored message starts with `Topic: <label>` (and `Request: <label>` for privacy requests).
+- Home band tones flipped after the City and County band to keep strict alternation (City and County warm, news surface, schools warm).
+- The /about/schools form uses `@media (scripting: none)` (Chrome 120+, Firefox 113+, Safari 17+) for no-JavaScript visitors.
+- /about/data no longer prints why an agency is missing; /directory/government keeps those reasons.
+- Set on Vercel production: `NEXT_PUBLIC_SITE_URL=https://vccareer.com` (the fallback now covers it), `RATE_LIMIT_SECRET` (else limits are in memory per instance), `ADMIN_EMAILS`, `ADMIN_NOTIFY_EMAIL`, Supabase and Stripe keys.
+- The Vercel script may send `document.referrer` itself; the new Referrer-Policy headers keep ids and tokens out of it.
+
+### Open [CONFIRM] items
+
+Legal (attorney review before launch, SPEC 13.6 and 15 item 3, covers the three legal pages and /about/schools):
+
+- SOPIPA and COPPA review of SPEC 9.5 and FEATURED_IN_SCHOOL_SESSIONS before /about/schools goes live; counsel may want no featured card in school sessions at all.
+- The privacy posture wording ("never sold", shared only with the companies that run the site).
+- Legal entity name, tax line and the Startup Ventura relationship (SPEC 15 item 4); pages say "VC Careers" until then.
+- Public contact email (not the owner's personal address) and mailing address.
+- Governing law and venue.
+- Whether the CCPA applies (thresholds), and the rights listed (know, copy, correct, delete, opt out, equal treatment).
+- How privacy requests are verified, authorized agent rules, and the answer deadline.
+- The steps for deleting one saved quiz result by its id.
+- Retention periods for quiz sessions, messages, subscribers, employer records and event counts.
+- The children-under-13 rule (no age gate on the newsletter or contact form); wording for users under 18.
+- A one-click unsubscribe link in every newsletter before the first send (no unsubscribe route yet).
+- What Supabase Auth's log keeps (it can include the IP) and for how long; what Vercel and Supabase keep in request logs; Supabase auth cookie names and lifetime.
+- Outreach contacts come from public pages (SPEC 11): notice to those people.
+- Wording for disclosures the law requires; rules on scraping and automated access; ownership of the name, logo and writing; the warranty disclaimer and limit of liability; how people are told about a material change (and members before a change to what they pay or can post).
+- Employer terms: taking down a basic listing on request; proof for a claim that does not match by domain; posting rules beyond the three the composer shows (pay in openings, equal opportunity wording); ending a membership for breaking the terms and any refund; license wording for employer content (including the share image made from a logo).
+- Billing terms: prices (SPEC 15 item 1); which tiers can buy featured placement and whether it bills monthly, yearly or both; how a placement's share of turns is set; Stripe Customer Portal settings, proration of a mid-period add-on, receipts on, sales tax; grace counted from the paid-through date (SPEC 7 says period end plus 14 days); refund policy (memberships, the add-on, a rejected claim); free Annual-level listing for public agencies and schools; Curri's terms and whether its placement is billed.
+
+County pitch:
+
+- Luke writes the County proposal PDF from the SPEC 12 outline (`public/county-proposal.pdf`; the page shows "The County proposal is being written." until it exists).
+- Who to name publicly on /about/schools (only bodies today), and which ask goes to which body.
+- "County of Ventura Board of Supervisors" is our composite of the page title "Board of Supervisors" and the footer "County of Ventura"; print it that way or as "Ventura County Board of Supervisors"?
+- Whether and how per-school totals are shared with a school, district, the County or VCOE, and a minimum count before any per-school number is shared (the counts are self-reported).
+- Should the home page name the County of Ventura and VCOE (today only "the County" in the eyebrow)?
+- The notification address for inquiries (SPEC 15 item 5).
+
+Analytics:
+
+- Analytics choice: Vercel only or add Plausible (SPEC 15 item 6), and Vercel Web Analytics' current list of what it collects.
+- Keep the school code in analytics URLs (`/quiz?school=`) or drop it.
+
+Admin:
+
+- Invite each ADMIN_EMAILS address in Supabase Auth.
+- Rejected claim: memberships the admin ticks end at once (lapsed, no grace) and Stripe cancels them without proration; nothing is refunded automatically.
+- Status rules: admin sets basic or hidden, and member only with a live membership; lapsed is set by billing only.
+- Reject hides every post created since the claimant's request (on a lapsed listing that window could include an old owner's posts).
+- Held placements: approve resumes all of them; reject ends them only when no other request waits on the listing.
+- Curri's placement is labeled "Admin-made, not billed through Stripe" (term and billing open).
+- News moderation: should the hidden-post email include the admin's reason, and which address do employers reply to? Hide and Restore both reset the report count to 0 (kept in the audit row): is that the rule?
+- Completion rate counts from the first day a start was recorded and is not capped at 100%; starts can be undercounted.
+- The start counter allows 120 starts per hashed IP per 10 minutes, so a class behind one school network still counts.
+- Admin forms have zod and the admin check but no honeypot or rate limit (sign-in required).
+- Featured appearances count saved sessions only; quizzes saved under a local id are not counted.
+- Which featured placement notes, if any, show publicly (today only "Founding partner").
+
+Content:
+
+- The "jobs with pay" home tile (1,528) includes 20 classes whose pay the pages withhold (single-incumbent offices and court positions): subtract them?
+- Curri founding partner wording, logo files and approval (named in text in the hero caption, /about and the footer until then).
+- Luke's own voice for the /about mission text.
+- Exact wording of the Startup Ventura connection, and whether to name people.
+- Update cadence for each dataset (the /about/data list is a plan, not a schedule anyone runs yet); how often to take a new O*NET release.
+- The O*NET credit line names "vccareer.com" as the party that modified the data: name the operating organization instead?
+- New home copy to review: "from Oxnard to Simi Valley", "Each with the steps to get there", the schools callout.
+- "Your career types come from your answers and public job data, never from who pays" replaces "answers only" on /about/featured, because scoring also uses the in-demand data.
+
+### Next
+
+- Orchestrator: merge this section and the [CONFIRM] lists into PROGRESS.md, set the status row for Phase 6, run `npm run check` and the production-build `npm run test:e2e`, then commit.
+- With a Supabase project: run the admin pages, the inquiry and contact inserts, the start counter and the stats against real PostgREST; type `OpsDb` with `Database`.
+
+### Orchestrator verification and changes (2026-10-28)
+
+- Demo mode is secure by default: `isDemoMode` now also needs `next dev`, a Vercel preview or development deployment, or the explicit flag `VCC_DEMO_MODE=1` (set by playwright.config.ts for local and CI e2e; documented in .env.example; never on a real deployment). A production-mode server elsewhere (next start, Docker) without Supabase is no longer a demo. Tests in lib/auth/config.test.ts.
+- `npm run check`: 2,129 tests in 168 files, types, lint, no-raw-colors, production build.
+- `npm run test:e2e` on the production build: 342 passed, 4 skipped by design, 18 spec files, mobile and desktop.
+- Lighthouse mobile on /, /about, /about/schools, /about/featured, /about/data, /contact, /privacy, /employer-terms: performance 97 to 98, accessibility, best practices and SEO 100; LCP 2.4 to 2.6 s; CLS 0.
+- sitemap.xml lists 1,654 URLs; robots.txt disallows results, dashboard, admin, styleguide, api, auth, sign-in, checkout, welcome, newsletter and the government search page.
 
 ## Integration of Phases 3, 4, 5 and the City and County pages (2026-10-28)
 

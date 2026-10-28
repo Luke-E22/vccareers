@@ -7,6 +7,7 @@ import { resolveOrigin } from "@/lib/auth/config";
 import { HONEYPOT_FIELD, requestMagicLink, type SignInState } from "@/lib/auth/sign-in";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { clientIp } from "@/lib/client-ip";
 
 /**
  * Emails a magic link (Supabase signInWithOtp, shouldCreateUser false: only purchasers, invited
@@ -14,14 +15,14 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
  */
 export async function requestMagicLinkAction(_previous: SignInState, formData: FormData): Promise<SignInState> {
   const h = await headers();
-  const clientIp = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || "unknown";
+  const callerIp = clientIp(h);
   return requestMagicLink(
     { email: formData.get("email"), next: formData.get("next"), honeypot: formData.get(HONEYPOT_FIELD) },
     {
       mode: hasSupabase ? "live" : isDemo() ? "demo" : "unavailable",
       allow: allowRequest,
       hash: hashKeyPart,
-      clientIp,
+      clientIp: callerIp,
       origin: resolveOrigin({
         siteUrl: env.NEXT_PUBLIC_SITE_URL,
         host: h.get("host"),

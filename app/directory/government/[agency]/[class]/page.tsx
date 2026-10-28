@@ -200,7 +200,13 @@ export default async function GovClassPage({ params }: Props) {
               title="Official links"
               intro={officialLinksIntro(where, { classSpecUrl: cls.classSpecUrl, openingsUrl })}
             />
-            <OfficialLinks agencyName={cls.agency.name} title={cls.title} classSpecUrl={cls.classSpecUrl} openingsUrl={openingsUrl} />
+            <OfficialLinks
+              agencyName={cls.agency.name}
+              title={cls.title}
+              classSpecUrl={cls.classSpecUrl}
+              openingsUrl={openingsUrl}
+              analyticsEmployer={cls.agency.employerSlug ?? cls.agency.slug}
+            />
           </Band>
         </>
       )}

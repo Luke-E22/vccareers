@@ -34,3 +34,12 @@ export function track<E extends AnalyticsEvent>(name: E["name"], props: E["props
     // Analytics must never break the page.
   }
 }
+
+/** Every event name in SPEC 13.4. */
+export type AnalyticsEventName = AnalyticsEvent["name"];
+
+/** The props one event takes. */
+export type AnalyticsEventProps<N extends AnalyticsEventName> = Extract<AnalyticsEvent, { name: N }>["props"];
+
+/** Where an employer_view came from (SPEC 13.4). */
+export const EMPLOYER_VIEW_SOURCES = ["results", "directory", "news", "featured"] as const;

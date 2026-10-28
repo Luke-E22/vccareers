@@ -23,13 +23,18 @@ export interface SendResult {
   error?: string;
 }
 
-/** Every message sent in this process while no provider is configured (for tests). */
+/**
+ * Every message "sent" while no provider is configured, in tests only (NODE_ENV=test). Elsewhere
+ * nothing is kept: messages carry names, addresses and message text, and a long-running server
+ * would hold them in memory for good.
+ */
 export const outbox: EmailMessage[] = [];
 
 export async function sendEmail(message: EmailMessage): Promise<SendResult> {
   if (!env.RESEND_API_KEY) {
-    outbox.push(message);
-    if (process.env.NODE_ENV !== "test") console.info(`[email not sent: no RESEND_API_KEY] ${message.subject}`);
+    if (process.env.NODE_ENV === "test") outbox.push(message);
+    // A fixed line: subjects can carry what a visitor typed (an organization name).
+    else console.info("[email not sent: no RESEND_API_KEY]");
     return { sent: false, error: "no provider configured" };
   }
   try {

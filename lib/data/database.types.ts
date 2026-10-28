@@ -15,6 +15,40 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      /** Phase 6 (20261028003000_admin.sql): append-only admin log. Service role reads and inserts only. */
+      admin_audit: {
+        Row: {
+          action: string;
+          admin_email: string;
+          changes: Json;
+          created_at: string;
+          id: string;
+          target_id: string | null;
+          target_table: string;
+          updated_at: string;
+        };
+        Insert: {
+          action: string;
+          admin_email: string;
+          changes?: Json;
+          created_at?: string;
+          id?: string;
+          target_id?: string | null;
+          target_table: string;
+          updated_at?: string;
+        };
+        Update: {
+          action?: string;
+          admin_email?: string;
+          changes?: Json;
+          created_at?: string;
+          id?: string;
+          target_id?: string | null;
+          target_table?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       career_types: {
         Row: {
           created_at: string;
@@ -126,6 +160,8 @@ export type Database = {
         Row: {
           created_at: string;
           email: string;
+          /** Phase 6 (20261028003200_admin_ops.sql): when admin marked it handled; null while open. */
+          handled_at: string | null;
           id: string;
           message: string;
           name: string;
@@ -136,6 +172,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           email: string;
+          handled_at?: string | null;
           id?: string;
           message: string;
           name: string;
@@ -146,6 +183,7 @@ export type Database = {
         Update: {
           created_at?: string;
           email?: string;
+          handled_at?: string | null;
           id?: string;
           message?: string;
           name?: string;
@@ -260,6 +298,8 @@ export type Database = {
         Row: {
           created_at: string;
           email: string;
+          /** Phase 6 (20261028003200_admin_ops.sql): when admin marked it handled; null while open. */
+          handled_at: string | null;
           id: string;
           message: string;
           name: string;
@@ -270,6 +310,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           email: string;
+          handled_at?: string | null;
           id?: string;
           message: string;
           name: string;
@@ -280,6 +321,7 @@ export type Database = {
         Update: {
           created_at?: string;
           email?: string;
+          handled_at?: string | null;
           id?: string;
           message?: string;
           name?: string;
@@ -1667,6 +1709,34 @@ export type Database = {
           },
         ];
       };
+      /** Phase 6 (20261028003200_admin_ops.sql): quiz starts per county day and school code. Service role only. */
+      quiz_starts_daily: {
+        Row: {
+          created_at: string;
+          date: string;
+          id: string;
+          school_code: string | null;
+          starts: number;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          date: string;
+          id?: string;
+          school_code?: string | null;
+          starts?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          date?: string;
+          id?: string;
+          school_code?: string | null;
+          starts?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       rate_limits: {
         Row: {
           count: number;
@@ -1731,6 +1801,8 @@ export type Database = {
         Row: {
           created_at: string;
           email: string;
+          /** Phase 6 (20261028003200_admin_ops.sql): when admin marked it handled; null while open. */
+          handled_at: string | null;
           id: string;
           message: string;
           name: string;
@@ -1741,6 +1813,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           email: string;
+          handled_at?: string | null;
           id?: string;
           message: string;
           name: string;
@@ -1751,6 +1824,7 @@ export type Database = {
         Update: {
           created_at?: string;
           email?: string;
+          handled_at?: string | null;
           id?: string;
           message?: string;
           name?: string;
@@ -1865,6 +1939,189 @@ export type Database = {
       };
     };
     Functions: {
+      /** Phase 6 (20261028003000_admin.sql), service role only. Refuses a listing with no live membership. */
+      admin_approve_claim: {
+        Args: { p_admin_email: string; p_employer_id: string; p_remove_others?: boolean; p_user_id: string };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_audit_value: {
+        Args: { p: Json };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_changed_fields: {
+        Args: { p_keys: string[]; p_new: Json; p_old: Json };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_claim_queue: {
+        Args: never;
+        Returns: {
+          claim_pending: boolean;
+          claim_requested_email: string | null;
+          email_domain: string | null;
+          employer_id: string;
+          employer_name: string;
+          employer_slug: string;
+          employer_status: Database["public"]["Enums"]["employer_status"];
+          kind: string;
+          other_team_members: number;
+          owner_accepted: boolean;
+          published: boolean;
+          requested_at: string;
+          requester_email: string | null;
+          user_id: string | null;
+          website: string | null;
+        }[];
+      };
+      /** Phase 6 (20261028003200_admin_ops.sql), service role only. */
+      admin_create_school_code: {
+        Args: {
+          p_active: boolean;
+          p_admin_email: string;
+          p_code: string;
+          p_contact_email: string;
+          p_contact_name: string;
+          p_district: string;
+          p_school_name: string;
+        };
+        Returns: string;
+      };
+      /** Service role only. */
+      admin_create_featured_placement: {
+        Args: {
+          p_admin_email: string;
+          p_employer_id: string;
+          p_ends_at?: string | null;
+          p_notes: string | null;
+          p_starts_at?: string | null;
+          p_weight: number;
+        };
+        Returns: string;
+      };
+      /** Service role only. */
+      admin_employers: {
+        Args: { p_limit?: number | null; p_offset?: number; p_outreach?: string | null; p_q?: string; p_status?: string | null };
+        Returns: {
+          careers_url: string | null;
+          career_type_slugs: string[];
+          career_type_titles: string[];
+          cities: string[];
+          claim_pending: boolean;
+          claim_requested_email: string | null;
+          claimed_at: string | null;
+          contact_email: string | null;
+          contact_name: string | null;
+          contact_phone: string | null;
+          contact_title: string | null;
+          created_at: string;
+          description: string | null;
+          email_domain: string | null;
+          hq_city: string | null;
+          id: string;
+          industry_name: string | null;
+          industry_slug: string | null;
+          last_contacted_at: string | null;
+          logo_url: string | null;
+          name: string;
+          next_followup_at: string | null;
+          outreach_notes: string | null;
+          outreach_status: Database["public"]["Enums"]["outreach_status"];
+          priority: number | null;
+          published: boolean;
+          region: Database["public"]["Enums"]["region"][];
+          sector: Database["public"]["Enums"]["employer_sector"] | null;
+          size: Database["public"]["Enums"]["size_band"] | null;
+          slug: string;
+          source: string | null;
+          source_url: string | null;
+          status: Database["public"]["Enums"]["employer_status"];
+          summary: string | null;
+          total_count: number;
+          updated_at: string;
+          website: string | null;
+        }[];
+      };
+      /** Service role only. */
+      admin_featured_appearances: {
+        Args: { p_from: string; p_to: string };
+        Returns: { appearances: number; employer_id: string; employer_name: string; employer_slug: string }[];
+      };
+      /** Service role only. */
+      admin_has_live_membership: {
+        Args: { p_employer_id: string };
+        Returns: boolean;
+      };
+      /** Service role only. */
+      admin_moderate_news_post: {
+        Args: { p_action: string; p_admin_email: string; p_post_id: string };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_quiz_daily: {
+        Args: { p_from: string; p_to: string };
+        Returns: { day: string; sessions: number; starts: number }[];
+      };
+      /** Service role only. Saved sessions per school district (school_codes.district) and career type. */
+      admin_quiz_district_career_types: {
+        Args: { p_from: string; p_to: string };
+        Returns: { career_type_slug: string; district: string | null; in_top_three: number; top_match: number }[];
+      };
+      /** Service role only. Saved sessions per school code and career type. */
+      admin_quiz_school_career_types: {
+        Args: { p_from: string; p_to: string };
+        Returns: { career_type_slug: string; in_top_three: number; school_code: string; top_match: number }[];
+      };
+      /** Service role only. */
+      admin_quiz_school_months: {
+        Args: { p_from: string; p_to: string };
+        Returns: { month: string; school_code: string; sessions: number; starts: number }[];
+      };
+      /** Service role only. */
+      admin_quiz_top_career_types: {
+        Args: { p_from: string; p_to: string };
+        Returns: { career_type_slug: string; in_top_three: number; top_match: number }[];
+      };
+      /** Service role only. */
+      admin_reject_claim: {
+        Args: { p_admin_email: string; p_employer_id: string; p_end_membership_ids?: string[]; p_user_id: string | null };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_review_gov_item: {
+        Args: { p_admin_email: string; p_decision: string; p_id: string; p_kind: string };
+        Returns: undefined;
+      };
+      /** Service role only. */
+      admin_set_inquiry_handled: {
+        Args: { p_admin_email: string; p_handled: boolean; p_id: string; p_kind: string };
+        Returns: boolean;
+      };
+      /** Service role only. */
+      admin_set_school_code_active: {
+        Args: { p_active: boolean; p_admin_email: string; p_code: string };
+        Returns: boolean;
+      };
+      /**
+       * Service role only. p_expected_updated_at: the employers.updated_at the editor was opened
+       * with; a different value raises 55000 (someone else changed the listing meanwhile).
+       */
+      admin_update_employer: {
+        Args: {
+          p_admin_email: string;
+          p_career_type_ids?: string[] | null;
+          p_employer_id: string;
+          p_expected_updated_at?: string | null;
+          p_patch: Json;
+        };
+        Returns: Json;
+      };
+      /** Service role only. */
+      admin_update_featured_placement: {
+        Args: { p_admin_email: string; p_patch: Json; p_placement_id: string };
+        Returns: Json;
+      };
       /** Phase 5 (20261028000200_claim_guard.sql): employer user with no claim pending. */
       can_edit_listing: {
         Args: { p_employer_id: string };
@@ -1932,6 +2189,11 @@ export type Database = {
       rate_limit_hit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
+      };
+      /** Phase 6 (20261028003200_admin_ops.sql), service role only: one quiz start for today. */
+      record_quiz_start: {
+        Args: { p_school_code?: string };
+        Returns: number;
       };
       region_for_city: {
         Args: { p_city: string };

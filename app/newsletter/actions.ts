@@ -5,6 +5,7 @@ import { env, hasSupabase, siteUrl } from "@/lib/env";
 import { sendEmail } from "@/lib/email/send";
 import { serviceDbOrNull } from "@/lib/data/supabase";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 import {
   EMAIL_ERROR,
   NEWSLETTER_HONEYPOT,
@@ -36,7 +37,7 @@ const TRY_LATER = "We couldn't sign you up right now. Try again in a few minutes
 
 async function clientKey(): Promise<string> {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const ip = clientIp(h);
   return `newsletter:${await hashKeyPart(ip)}`;
 }
 

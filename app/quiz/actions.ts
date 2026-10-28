@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { createQuizSession } from "@/lib/data/quiz-sessions";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 
 export interface SaveQuizSessionInput {
   /** All 40 answers: 1 to 5 for questions 1 to 32, A to E for 33 to 40. Validated on the server. */
@@ -30,8 +31,7 @@ const WINDOW_SECONDS = 600;
  * to a local id. The caller's IP is only hashed into the rate limit key and is never stored.
  */
 export async function saveQuizSession(input: SaveQuizSessionInput): Promise<SaveQuizSessionResult> {
-  const forwarded = (await headers()).get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(await headers());
   const persist = await allowRequest(`quiz:${await hashKeyPart(ip)}`, SAVES_PER_WINDOW, WINDOW_SECONDS);
   const session = await createQuizSession({
     answers: input?.answers,

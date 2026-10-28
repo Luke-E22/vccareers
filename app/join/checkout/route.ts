@@ -7,6 +7,7 @@ import { getStripe, hasStripe } from "@/lib/billing/stripe";
 import { getEmployer } from "@/lib/data/employers";
 import { env } from "@/lib/env";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 
 /**
  * GET /join/checkout?tier=&employer=&featured=1&cadence=monthly|yearly (SPEC 10.2 step 2).
@@ -45,7 +46,7 @@ function redirect(url: string) {
 
 export async function GET(request: NextRequest) {
   const origin = requestOrigin(request);
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = clientIp(request.headers);
   if (!(await allowRequest(`checkout:${await hashKeyPart(ip)}`, 20, 600))) {
     return redirect(joinRedirect(origin, "error"));
   }

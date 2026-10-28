@@ -150,6 +150,31 @@ describe("import:sweep", () => {
     expect(writes(await runSweepImport(next, serviceExecutor(db)))).toBe(0);
   });
 
+  it("leaves alone a listing that became a member between the importer's read and its write", async () => {
+    const sweep = {
+      ...FIXTURE_SWEEP_ROWS,
+      derived: `,"Example Derived Slug, Inc.",example.net,,manufacturing,private,,Moorpark,moorpark;Newbury Park,Test fixture: a racing sweep summary.,Fixture list,https://example.com/source,2,Sweep Contact,,,,`,
+    };
+    const base = serviceExecutor(db);
+    let employerReads = 0;
+    // The first read of employers is the importer's check; a Stripe webhook lands right after it.
+    const racing = {
+      ...base,
+      name: base.name,
+      select: async (...args: Parameters<typeof base.select>) => {
+        const rows = await base.select(...args);
+        if (args[0] === "employers" && ++employerReads === 1) {
+          await db.exec("update public.employers set status = 'member', claimed_at = now() where slug = 'example-derived-slug-inc'");
+        }
+        return rows;
+      },
+    };
+    const report = await runSweepImport(planFor({ sweep }), racing);
+    expect(stepOf(report, "employers").updated).toBe(0);
+    expect(await employer(db, "example-derived-slug-inc")).toMatchObject({ status: "member", summary: "Test fixture: a refreshed summary." });
+    expect(stepOf(report, "employers").notes.join(" ")).toContain("example-derived-slug-inc");
+  });
+
   it("re-imports an employer with 10 career types without tripping the max-10 trigger", async () => {
     const slugs = Array.from({ length: 10 }, (_, i) => `example-type-${i + 1}`);
     const opts: FixtureOptions = {

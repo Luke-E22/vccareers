@@ -4,6 +4,7 @@ import {
   EMPLOYER_HINT_COOKIE,
   PATHNAME_HEADER,
   employerHintCookieOptions,
+  anySupabaseEnv,
   isDemoMode,
   requiresSignIn,
   signInPath,
@@ -47,7 +48,14 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey || !supabaseEnvConfigured(url, anonKey)) {
-    if (isDemoMode({ supabaseConfigured: false, vercelEnv: process.env.VERCEL_ENV }) || !requiresSignIn(pathname)) {
+    // Demo mode only when no Supabase value is set at all (lib/auth/session.ts isDemo, same rule).
+    const demo = isDemoMode({
+      supabaseConfigured: anySupabaseEnv(url, anonKey, process.env.SUPABASE_SERVICE_ROLE_KEY),
+      vercelEnv: process.env.VERCEL_ENV,
+      nodeEnv: process.env.NODE_ENV,
+      demoFlag: process.env.VCC_DEMO_MODE,
+    });
+    if (demo || !requiresSignIn(pathname)) {
       return forward();
     }
     // Production without an account system: nobody can be signed in.

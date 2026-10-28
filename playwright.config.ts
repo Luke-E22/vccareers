@@ -23,6 +23,8 @@ export default defineConfig({
     command: process.env.E2E_DEV ? `npx next dev --port ${PORT}` : `npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
+    // The dashboard and admin specs run on the read-only demo; a production-mode server needs the flag.
+    env: { VCC_DEMO_MODE: "1" },
     timeout: 120_000,
   },
 });

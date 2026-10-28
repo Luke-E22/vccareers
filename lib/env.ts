@@ -64,7 +64,19 @@ export const env = schema.parse(
   }),
 );
 
-export const siteUrl = env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3400";
+/**
+ * The site origin when NEXT_PUBLIC_SITE_URL is not set: the canonical domain on the Vercel
+ * production deployment (so the sitemap, robots and canonicals never point at localhost there),
+ * the deployment URL on a preview, and the dev server otherwise. Set NEXT_PUBLIC_SITE_URL anyway.
+ */
+export function defaultSiteUrl({ vercelEnv, vercelUrl }: { vercelEnv?: string; vercelUrl?: string }): string {
+  if (vercelEnv === "production") return "https://vccareer.com";
+  if (vercelUrl && /^[a-z0-9.-]+$/i.test(vercelUrl)) return `https://${vercelUrl}`;
+  return "http://localhost:3400";
+}
+
+export const siteUrl =
+  env.NEXT_PUBLIC_SITE_URL ?? defaultSiteUrl({ vercelEnv: process.env.VERCEL_ENV, vercelUrl: process.env.VERCEL_URL });
 
 /** True when the Supabase project is configured; otherwise lib/data serves seed JSON. */
 export const hasSupabase = Boolean(env.NEXT_PUBLIC_SUPABASE_URL && env.NEXT_PUBLIC_SUPABASE_ANON_KEY);

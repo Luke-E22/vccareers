@@ -4,7 +4,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { hasSupabase } from "@/lib/env";
-import { ADMIN_HOME, DEFAULT_NEXT, DEMO_WRITE_ERROR, PATHNAME_HEADER, isAdminEmail, isDemoMode, safeNextPath, signInPath } from "./config";
+import { ADMIN_HOME, DEFAULT_NEXT, DEMO_WRITE_ERROR, PATHNAME_HEADER, anySupabaseEnv, isAdminEmail, isDemoMode, safeNextPath, signInPath } from "./config";
 import { buildEmployerContext } from "./context";
 import { demoEmployerContext } from "./demo";
 import { supabaseContextSource, userDb } from "./supabase-source";
@@ -19,9 +19,20 @@ import type { EmployerContext, EmployerRole, SessionUser } from "./types";
 export type { EmployerContext, EmployerRole, EmployerSummary, MembershipSummary, SessionUser } from "./types";
 export { DEMO_WRITE_ERROR, isAdminEmail } from "./config";
 
-/** Demo mode: no Supabase configured and not the production deployment (see lib/auth/config.ts). */
+/**
+ * Demo mode: no Supabase value set at all and not the production deployment (see
+ * lib/auth/config.ts). Any one Supabase value (URL, anon key or service role key) turns it off.
+ */
 export function isDemo(): boolean {
-  return isDemoMode({ supabaseConfigured: hasSupabase, vercelEnv: process.env.VERCEL_ENV });
+  const supabaseConfigured =
+    hasSupabase ||
+    anySupabaseEnv(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return isDemoMode({
+    supabaseConfigured,
+    vercelEnv: process.env.VERCEL_ENV,
+    nodeEnv: process.env.NODE_ENV,
+    demoFlag: process.env.VCC_DEMO_MODE,
+  });
 }
 
 function isMissingSession(error: { name?: string; message?: string }): boolean {
@@ -79,8 +90,19 @@ export async function requireEmployer(next?: string): Promise<EmployerContext> {
   redirect(signInPath(next ?? (await currentPath())));
 }
 
-/** The admin user when the signed-in email is on ADMIN_EMAILS, otherwise null. For Server Actions and route handlers. */
+/**
+ * The demo admin (demo mode only: no Supabase and not production). example.com is reserved, so the
+ * address can never reach a real inbox. Admin pages show seed data read-only for it, and every
+ * admin write refuses with DEMO_WRITE_ERROR (adminForWrite).
+ */
+export const DEMO_ADMIN_USER: Readonly<SessionUser> = { id: "00000000-0000-4000-8000-000000000002", email: "admin@example.com" };
+
+/**
+ * The admin user when the signed-in email is on ADMIN_EMAILS, otherwise null. For Server Actions and
+ * route handlers. In demo mode: the demo admin (writes must still go through adminForWrite).
+ */
 export async function getAdminUser(): Promise<SessionUser | null> {
+  if (isDemo()) return { ...DEMO_ADMIN_USER };
   const user = await getSessionUser();
   return user && isAdminEmail(user.email) ? user : null;
 }
@@ -92,6 +114,8 @@ export async function getAdminUser(): Promise<SessionUser | null> {
  * [CONFIRM: invite each ADMIN_EMAILS address in Supabase Auth once the project exists]
  */
 export async function requireAdmin(next?: string): Promise<SessionUser> {
+  // Demo mode (never production): admin pages render seed data read-only.
+  if (isDemo()) return { ...DEMO_ADMIN_USER };
   const user = await getSessionUser();
   if (!user) redirect(signInPath(next ?? (await currentPath(ADMIN_HOME))));
   if (!isAdminEmail(user.email)) notFound();
@@ -116,4 +140,21 @@ export async function employerForWrite({ role }: { role?: EmployerRole } = {}): 
   if (context.demo) return { ok: false, error: DEMO_WRITE_ERROR };
   if (role === "owner" && context.role !== "owner") return { ok: false, error: OWNER_ONLY_ERROR };
   return { ok: true, context };
+}
+
+export type AdminWriteCheck = { ok: true; admin: SessionUser } | { ok: false; error: string };
+
+/** Message when an admin write comes from someone who is not (or no longer) a signed-in admin. */
+export const NOT_ADMIN_WRITE_ERROR = "Your admin session has ended. Sign in again, then try once more.";
+
+/**
+ * The guard every admin write (Server Action or route handler) starts with. Re-checks the signed-in
+ * user against ADMIN_EMAILS (getAdminUser), and in demo mode refuses with DEMO_WRITE_ERROR, so
+ * nothing is saved. Only after `ok` may the caller use the service role.
+ */
+export async function adminForWrite(): Promise<AdminWriteCheck> {
+  if (isDemo()) return { ok: false, error: DEMO_WRITE_ERROR };
+  const admin = await getAdminUser();
+  if (!admin) return { ok: false, error: NOT_ADMIN_WRITE_ERROR };
+  return { ok: true, admin };
 }

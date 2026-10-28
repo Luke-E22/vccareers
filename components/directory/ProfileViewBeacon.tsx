@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { inAppReferrer } from "@/components/analytics/route-history";
 import { track } from "@/lib/analytics";
 
 /** Employer event kinds a profile sends to /api/events (lib/data/events.ts EMPLOYER_EVENT_KINDS). */
@@ -59,7 +60,11 @@ export function ProfileViewBeacon({ employer }: { employer: string }) {
     if (sent.current === employer) return;
     sent.current = employer;
     sendEmployerEvent(employer, "profile_view");
-    const from = profileViewSource(window.location.search, document.referrer, window.location.origin);
+    // After a client-side navigation document.referrer is stale (it names the first page of the
+    // visit), so the in-app referrer from RouteHistory comes first.
+    const { pathname, origin, search } = window.location;
+    const referrer = inAppReferrer(pathname, origin) ?? document.referrer;
+    const from = profileViewSource(search, referrer, origin);
     if (from) track("employer_view", { slug: employer, from });
   }, [employer]);
   return null;

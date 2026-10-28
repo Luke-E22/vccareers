@@ -166,3 +166,20 @@
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 }
+
+/*
+ * Disclosure panels opened by a button (the school inquiry form on /about/schools) start hidden.
+ * Without JavaScript the button does nothing, so show the panel and hide the button instead. In
+ * the base layer, next to preflight's [hidden] { display: none !important }, which this outranks
+ * by specificity.
+ */
+@layer base {
+  @media (scripting: none) {
+    [data-nojs-show][hidden] {
+      display: block !important;
+    }
+    [data-nojs-hide] {
+      display: none !important;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { OutboundClicks } from "@/components/analytics/OutboundClicks";
 import { Band } from "@/components/layout/Band";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
@@ -65,7 +66,8 @@ export function AgencyHeader({ agency, crumbs }: { agency: GovAgency; crumbs: re
           </dd>
         </dl>
 
-        <div className="flex flex-wrap gap-3">
+        {/* outbound_click for the jobs board and job descriptions (the profile link stays in the site). */}
+        <OutboundClicks employer={agency.employerSlug ?? agency.slug} className="flex flex-wrap gap-3">
           <Button href={agency.jobsUrl} variant="primary" icon={ArrowUpRight}>
             See open jobs
           </Button>
@@ -79,7 +81,7 @@ export function AgencyHeader({ agency, crumbs }: { agency: GovAgency; crumbs: re
               Employer profile
             </Button>
           ) : null}
-        </div>
+        </OutboundClicks>
       </div>
     </Band>
   );

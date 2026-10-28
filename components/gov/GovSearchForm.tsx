@@ -3,6 +3,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { Field, type FieldOption } from "@/components/ui/Field";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { GOV_SEARCH_PATH, formatCount } from "./format";
+import { GovFilterForm } from "./GovFilterForm";
 
 export type GovSearchFormProps = {
   /** Every class across the agencies with data, for the placeholder. */
@@ -51,10 +52,9 @@ export function GovSearchForm({
         className="max-w-measure"
       />
       {showFilters ? (
-        <form
-          method="get"
+        <GovFilterForm
           action={GOV_SEARCH_PATH}
-          aria-label="Filter jobs"
+          label="Filter jobs"
           className="grid max-w-measure grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_1fr_auto]"
         >
           {q ? <input type="hidden" name="q" value={q} /> : null}
@@ -71,7 +71,7 @@ export function GovSearchForm({
           <button type="submit" className={buttonClasses({ variant: "secondary" })}>
             Apply filters
           </button>
-        </form>
+        </GovFilterForm>
       ) : null}
     </div>
   );

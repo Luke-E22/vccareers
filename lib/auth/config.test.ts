@@ -78,6 +78,15 @@ describe("isDemoMode", () => {
     expect(isDemoMode({ supabaseConfigured: true, vercelEnv: undefined })).toBe(false);
     expect(isDemoMode({ supabaseConfigured: true, vercelEnv: "production" })).toBe(false);
   });
+
+  it("needs VCC_DEMO_MODE=1 for a production-mode server off Vercel", () => {
+    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "production" })).toBe(false);
+    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "production", demoFlag: "1" })).toBe(true);
+    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "development" })).toBe(true);
+    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "preview", nodeEnv: "production" })).toBe(true);
+    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "production", nodeEnv: "production", demoFlag: "1" })).toBe(false);
+    expect(isDemoMode({ supabaseConfigured: true, vercelEnv: undefined, nodeEnv: "production", demoFlag: "1" })).toBe(false);
+  });
 });
 
 describe("requiresSignIn", () => {

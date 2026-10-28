@@ -1,26 +1,54 @@
-import Link from "next/link";
-import { Container } from "@/components/layout/Container";
+import type { Metadata } from "next";
+import { bandTone } from "@/components/home/bands";
+import { HomeClosingCta } from "@/components/home/HomeClosingCta";
+import { HomeEmployers } from "@/components/home/HomeEmployers";
+import { HomeGovernment } from "@/components/home/HomeGovernment";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeNews } from "@/components/home/HomeNews";
+import { HomeSchools } from "@/components/home/HomeSchools";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { loadHomeData } from "@/components/home/home-data";
+import { countsAsOf, homeStatTiles } from "@/components/home/stat-tiles";
+import { siteOrganization } from "@/lib/seo/jsonld";
+import { JsonLdScript } from "@/lib/seo/JsonLdScript";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { site } from "@/lib/site";
 
-export default function HomePage() {
+/** ISR: the counts, employers and news change through the day; ten minutes is fresh enough. */
+export const revalidate = 600;
+
+const HOME_TITLE = "Careers in Ventura County: quiz and local employers";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: HOME_TITLE,
+    description:
+      "Find careers in Ventura County. Take a free career quiz, see what each job takes, and meet the local employers and public agencies that hire for it.",
+    path: "/",
+  }),
+  // The layout's "%s | VC Careers" template applies to child segments only, not to "/" itself.
+  title: { absolute: `${HOME_TITLE} | ${site.name}` },
+};
+
+/**
+ * Home (SPEC 6 and 14 Phase 6; brand patterns.md "Home"): hero with live stat tiles, how it works,
+ * employers, City and County careers, latest news, the schools pitch and the closing CTA strip for
+ * employers. The footer comes from the root layout.
+ */
+export default async function HomePage() {
+  const data = await loadHomeData();
+  const tiles = homeStatTiles(data.counts);
+
   return (
-    <section className="bg-surface py-12 md:py-24">
-      <Container className="flex flex-col gap-6">
-        <p className="type-eyebrow text-brand-deep">Ventura County Careers</p>
-        <h1 className="type-display-xl max-w-[16ch] text-ink">
-          Find the job you want. <span className="vcc-highlight">Right here.</span>
-        </h1>
-        <p className="type-body-lg max-w-measure text-ink-muted">
-          A free career quiz and a directory of the employers hiring in Ventura County. No account, no email.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/quiz" className="vcc-btn vcc-btn--accent vcc-btn--lg">
-            Take the quiz
-          </Link>
-          <Link href="/directory" className="vcc-btn vcc-btn--secondary vcc-btn--lg">
-            Browse the directory
-          </Link>
-        </div>
-      </Container>
-    </section>
+    <>
+      <JsonLdScript data={siteOrganization()} />
+      <HomeHero tiles={tiles} asOf={countsAsOf()} />
+      <HowItWorks tone={bandTone("how-it-works")} />
+      <HomeEmployers tone={bandTone("employers")} employers={data.employers} />
+      <HomeGovernment tone={bandTone("city-and-county")} agencies={data.agencies} starters={data.starters} />
+      <HomeNews tone={bandTone("latest-news")} posts={data.news} />
+      <HomeSchools tone={bandTone("schools")} />
+      <HomeClosingCta />
+    </>
   );
 }

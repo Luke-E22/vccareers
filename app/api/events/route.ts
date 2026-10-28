@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { isEmployerEventKind, recordEmployerEvents, type EmployerEventKind } from "@/lib/data/events";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 
 /**
  * Client-side employer events that a server render cannot see: clicks out to an employer's site,
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success || !CLIENT_KINDS.has(parsed.data.kind)) return new NextResponse(null, { status: 400 });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = clientIp(request.headers);
   if (!(await allowRequest(`events:${await hashKeyPart(ip)}`, 60, 60))) return new NextResponse(null, { status: 429 });
 
   await recordEmployerEvents([

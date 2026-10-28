@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SECURITY_HEADERS } from "./lib/security-headers";
 
 const supabaseHost = (() => {
   try {
@@ -16,6 +17,10 @@ const nextConfig: NextConfig = {
   // into <body>, which link previews and audits outside the bot list miss (SPEC 13.1).
   htmlLimitedBots: /.*/,
   poweredByHeader: false,
+  // Referrer-Policy and frame rules (lib/security-headers.ts).
+  async headers() {
+    return SECURITY_HEADERS.map((rule) => ({ source: rule.source, headers: rule.headers.map((h) => ({ ...h })) }));
+  },
   // Seed mode (no Supabase env vars) reads data/ at runtime with fs, so every serverless function
   // ships the seed files; the brand SVGs are read by next/og images that inline the logo.
   outputFileTracingIncludes: { "/**": ["./data/**/*", "./public/brand/*.svg"] },

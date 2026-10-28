@@ -18,6 +18,7 @@ async function schemaSnapshot(db: PGlite) {
 }
 
 const PUBLIC_TABLES = [
+  "admin_audit",
   "career_types",
   "contact_messages",
   "employer_career_types",
@@ -42,6 +43,7 @@ const PUBLIC_TABLES = [
   "news_posts",
   "pathway_steps",
   "quiz_sessions",
+  "quiz_starts_daily",
   "rate_limits",
   "school_codes",
   "school_inquiries",

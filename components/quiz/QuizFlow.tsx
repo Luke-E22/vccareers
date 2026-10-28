@@ -61,6 +61,7 @@ export function QuizFlow({ school: initialSchool, rememberSchool = false, forget
   const focusPending = useRef(false);
   const initialized = useRef(false);
   const blocksTracked = useRef(new Set<BlockId>());
+  const startCounted = useRef(false);
 
   function clearTimer() {
     if (timer.current !== null) {
@@ -117,6 +118,16 @@ export function QuizFlow({ school: initialSchool, rememberSchool = false, forget
 
   function start() {
     track("quiz_start", { has_school_code: Boolean(school) });
+    // Counts the start for the admin completion rate (app/api/quiz/start): the school code or
+    // nothing, never anything about the taker. Once per page load; resuming saved progress skips it.
+    if (!startCounted.current) {
+      startCounted.current = true;
+      try {
+        navigator.sendBeacon?.("/api/quiz/start", JSON.stringify(school ? { school: school.code } : {}));
+      } catch {
+        // Counting must never block the quiz.
+      }
+    }
     clearTimer();
     focusPending.current = true;
     setScreenIndex(0);

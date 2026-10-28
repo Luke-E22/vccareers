@@ -37,12 +37,36 @@ export function supabaseEnvConfigured(url: string | undefined, anonKey: string |
 }
 
 /**
+ * True when any of the Supabase values is set (blank counts as missing). Demo mode needs all of
+ * them missing: a half-configured deployment (say the URL and the service role key without the
+ * anon key) is never a demo, so the demo admin can never meet a working service role client.
+ */
+export function anySupabaseEnv(...values: ReadonlyArray<string | undefined>): boolean {
+  return values.some((v) => Boolean(v && v.trim()));
+}
+
+/**
  * Demo mode: no Supabase project is configured and this is not the production deployment
  * (VERCEL_ENV is "production" only there). The dashboard then shows a read-only demo context for
  * the seeded member Curri, and every write returns DEMO_WRITE_ERROR.
  */
-export function isDemoMode({ supabaseConfigured, vercelEnv }: { supabaseConfigured: boolean; vercelEnv: string | undefined }): boolean {
-  return !supabaseConfigured && vercelEnv !== "production";
+export function isDemoMode({
+  supabaseConfigured,
+  vercelEnv,
+  nodeEnv,
+  demoFlag,
+}: {
+  supabaseConfigured: boolean;
+  vercelEnv: string | undefined;
+  /** process.env.NODE_ENV: "production" for next build and next start. */
+  nodeEnv?: string | undefined;
+  /** process.env.VCC_DEMO_MODE: "1" opts a production-mode server into demo mode (local e2e, CI). */
+  demoFlag?: string | undefined;
+}): boolean {
+  if (supabaseConfigured || vercelEnv === "production") return false;
+  // Secure by default: a production-mode server off Vercel (next start, Docker) needs the explicit
+  // flag. Local next dev and Vercel previews and development deployments are demos without it.
+  return vercelEnv === "preview" || vercelEnv === "development" || nodeEnv !== "production" || demoFlag === "1";
 }
 
 function pathOf(pathname: string, prefix: string): boolean {

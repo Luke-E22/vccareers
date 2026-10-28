@@ -5,14 +5,24 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 /**
  * Fixed-window rate limit for forms and event endpoints (SPEC 5: honeypot + rate limit, no
- * CAPTCHA). Uses the rate_limit_hit RPC when Supabase is configured; otherwise an in-memory
- * window, which is enough for local development. Keys must not contain PII: hash anything
- * derived from a person (see hashKeyPart).
+ * CAPTCHA). Uses the rate_limit_hit RPC when Supabase and RATE_LIMIT_SECRET are configured;
+ * otherwise an in-memory window, which is enough for local development. Keys must not contain
+ * PII: hash anything derived from a person (see hashKeyPart).
+ *
+ * Without RATE_LIMIT_SECRET, hashKeyPart is a plain SHA-256, which can be reversed for IPv4
+ * addresses by hashing all of them. Such keys never go to the shared rate_limits table (the
+ * privacy page says it never holds the address itself): they stay in this process's memory,
+ * and the missing secret is logged once.
  */
 const memory = new Map<string, { windowStart: number; count: number }>();
+let warnedNoSecret = false;
 
 export async function allowRequest(key: string, limit: number, windowSeconds: number): Promise<boolean> {
-  if (hasSupabase && env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (hasSupabase && env.SUPABASE_SERVICE_ROLE_KEY && !env.RATE_LIMIT_SECRET && !warnedNoSecret) {
+    warnedNoSecret = true;
+    console.error("[rate-limit] RATE_LIMIT_SECRET is not set, so limits are kept in memory per server instance only. Set it in production.");
+  }
+  if (hasSupabase && env.SUPABASE_SERVICE_ROLE_KEY && env.RATE_LIMIT_SECRET) {
     try {
       const { data, error } = await createSupabaseAdminClient().rpc("rate_limit_hit", {
         p_key: key,
