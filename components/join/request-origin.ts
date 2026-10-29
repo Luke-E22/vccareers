@@ -4,8 +4,8 @@ import { headers } from "next/headers";
 import { siteUrl } from "@/lib/env";
 
 /**
- * The origin of the current request (https://vccareer.com, a Vercel preview, localhost), so the
- * checkout links point at the server that rendered the page. Falls back to NEXT_PUBLIC_SITE_URL.
+ * The origin of the current request (https://vccareer.com, a Netlify deploy preview, localhost), so
+ * the checkout links point at the server that rendered the page. Falls back to lib/env siteUrl.
  */
 export async function requestOrigin(): Promise<string> {
   const h = await headers();

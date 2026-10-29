@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { env, hasSupabase } from "@/lib/env";
+import { env, hasSupabase, siteUrl } from "@/lib/env";
 import { isDemo } from "@/lib/auth/session";
 import { resolveOrigin } from "@/lib/auth/config";
 import { HONEYPOT_FIELD, requestMagicLink, type SignInState } from "@/lib/auth/sign-in";
@@ -28,7 +28,7 @@ export async function requestMagicLinkAction(_previous: SignInState, formData: F
         host: h.get("host"),
         forwardedHost: h.get("x-forwarded-host"),
         forwardedProto: h.get("x-forwarded-proto"),
-        vercelUrl: process.env.VERCEL_URL,
+        fallbackUrl: siteUrl,
       }),
       signInWithOtp: async (params) => {
         const supabase = await createSupabaseServerClient();

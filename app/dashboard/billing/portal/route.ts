@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { resolveOrigin } from "@/lib/auth/config";
 import { DEMO_WRITE_ERROR, OWNER_ONLY_ERROR, employerForWrite } from "@/lib/auth/session";
 import { getStripe, hasStripe } from "@/lib/billing/stripe";
+import { siteUrl } from "@/lib/env";
 
 /**
  * POST /dashboard/billing/portal: the Stripe Customer Portal for the signed-in owner (card
@@ -21,7 +22,7 @@ export async function POST(request: NextRequest) {
     host: request.headers.get("host"),
     forwardedHost: request.headers.get("x-forwarded-host"),
     forwardedProto: request.headers.get("x-forwarded-proto"),
-    vercelUrl: process.env.VERCEL_URL,
+    fallbackUrl: siteUrl,
   });
   // Forms post from our own pages; refuse cross-site posts outright.
   const from = request.headers.get("origin");

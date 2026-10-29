@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 /**
- * The analytics island and the events it wires (SPEC 13.4): SiteAnalytics with the beforeSend
- * scrubber, the in-app route history employer_view uses for `from`, outbound_click on links that
- * leave the site (OutboundClicks, the post link, the agency header) and TrackOnMount.
+ * The analytics island and the events it wires (SPEC 13.4): SiteAnalytics with the Plausible script
+ * and scrubbed page views, the provider config, the in-app route history employer_view uses for
+ * `from`, outbound_click on links that leave the site (OutboundClicks, the post link, the agency
+ * header) and TrackOnMount.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -17,10 +18,10 @@ vi.mock("@/lib/analytics", async (importOriginal) => ({
   track: (...args: unknown[]) => track(...args),
 }));
 
-const analyticsProps = vi.fn();
-vi.mock("@vercel/analytics/next", () => ({
-  Analytics: (props: Record<string, unknown>) => {
-    analyticsProps(props);
+const scriptProps = vi.fn();
+vi.mock("next/script", () => ({
+  default: (props: Record<string, unknown>) => {
+    scriptProps(props);
     return null;
   },
 }));
@@ -32,9 +33,8 @@ import { SiteAnalytics } from "./SiteAnalytics";
 import { RouteHistory } from "./RouteHistory";
 import { OutboundClicks, outboundLinkHost } from "./OutboundClicks";
 import { TrackOnMount } from "./TrackOnMount";
-import { analyticsEnabled } from "./config";
+import { PLAUSIBLE_DEFAULT_SRC, analyticsConfig, analyticsEnabled, resolveAnalyticsConfig } from "./config";
 import { inAppReferrer, previousInAppPath, recordPathname, resetRouteHistory } from "./route-history";
-import { scrubAnalyticsEvent } from "./scrub";
 import { ProfileViewBeacon } from "@/components/directory/ProfileViewBeacon";
 import { PostLinkButton } from "@/components/news/PostLinkButton";
 import { AgencyHeader } from "@/components/gov/AgencyHeader";
@@ -48,7 +48,8 @@ const stopNavigation = (e: Event) => e.preventDefault();
 beforeEach(() => {
   document.addEventListener("click", stopNavigation);
   track.mockClear();
-  analyticsProps.mockClear();
+  scriptProps.mockClear();
+  delete window.plausible;
   resetRouteHistory();
   pathname = "/";
   Object.defineProperty(navigator, "sendBeacon", { value: vi.fn(() => true), configurable: true });
@@ -57,27 +58,99 @@ afterEach(() => {
   document.removeEventListener("click", stopNavigation);
   cleanup();
   window.history.replaceState(null, "", "/");
+  vi.unstubAllEnvs();
 });
 
-describe("analyticsEnabled", () => {
-  it("is on only on a Vercel deployment", () => {
-    expect(analyticsEnabled({ VERCEL: "1" })).toBe(true);
-    expect(analyticsEnabled({})).toBe(false);
-    expect(analyticsEnabled({ VERCEL: "" })).toBe(false);
+/** Plausible on, as on Netlify production with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set. */
+function enablePlausible() {
+  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "vccareer.com");
+  vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+}
+
+describe("analytics config", () => {
+  it("is Plausible only with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set, in production", () => {
+    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "production" })).toEqual({
+      provider: "plausible",
+      domain: "vccareer.com",
+      src: PLAUSIBLE_DEFAULT_SRC,
+    });
+    expect(PLAUSIBLE_DEFAULT_SRC).toBe("https://plausible.io/js/script.manual.js");
+    expect(resolveAnalyticsConfig({ plausibleDomain: undefined, plausibleSrc: undefined, context: "production" })).toBeNull();
+    expect(resolveAnalyticsConfig({ plausibleDomain: " ", plausibleSrc: undefined, context: "production" })).toBeNull();
+    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "preview" })).toBeNull();
+    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "development" })).toBeNull();
+  });
+
+  it("takes NEXT_PUBLIC_PLAUSIBLE_SRC when it is an https URL or a root-relative path", () => {
+    const src = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc, context: "production" })?.src;
+    expect(src("/js/script.manual.js")).toBe("/js/script.manual.js");
+    expect(src("https://stats.example.org/js/script.manual.js")).toBe("https://stats.example.org/js/script.manual.js");
+    expect(src("http://plausible.io/js/script.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
+    expect(src("javascript:alert(1)")).toBe(PLAUSIBLE_DEFAULT_SRC);
+    expect(src("//evil.example/x.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
+  });
+
+  it("refuses a domain that is not a host name", () => {
+    for (const plausibleDomain of ["vccareer", "https://vccareer.com", "vccareer.com/x", "a b.com"]) {
+      expect(resolveAnalyticsConfig({ plausibleDomain, plausibleSrc: undefined, context: "production" }), plausibleDomain).toBeNull();
+    }
+    expect(resolveAnalyticsConfig({ plausibleDomain: "VCCareer.com,staging.vccareer.com", plausibleSrc: undefined, context: "production" })?.domain).toBe(
+      "vccareer.com,staging.vccareer.com",
+    );
+  });
+
+  it("reads the environment: off by default, on for Netlify production, off on deploy previews", () => {
+    expect(analyticsEnabled()).toBe(false);
+    enablePlausible();
+    expect(analyticsConfig()).toMatchObject({ provider: "plausible", domain: "vccareer.com" });
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "deploy-preview");
+    expect(analyticsEnabled()).toBe(false);
   });
 });
 
 describe("SiteAnalytics", () => {
-  it("renders Vercel Analytics with the scrubber as beforeSend when enabled", () => {
-    render(<SiteAnalytics enabled />);
-    expect(analyticsProps).toHaveBeenCalledTimes(1);
-    expect(analyticsProps.mock.calls[0]?.[0]).toEqual({ beforeSend: scrubAnalyticsEvent });
+  it("loads Plausible's script with the domain and sends a scrubbed page view", () => {
+    enablePlausible();
+    pathname = "/quiz/results/abc";
+    window.history.replaceState(null, "", "/quiz/results/abc?token=t&school=rio-mesa#x");
+    render(
+      <StrictMode>
+        <SiteAnalytics config={analyticsConfig()} />
+      </StrictMode>,
+    );
+    expect(scriptProps).toHaveBeenCalled();
+    expect(scriptProps.mock.calls[0]?.[0]).toMatchObject({
+      id: "plausible",
+      src: PLAUSIBLE_DEFAULT_SRC,
+      "data-domain": "vccareer.com",
+      strategy: "afterInteractive",
+    });
+    // One page view (also under Strict Mode), queued until the script loads.
+    expect(window.plausible?.q).toEqual([["pageview", { u: `${ORIGIN}/quiz/results/[id]?school=rio-mesa` }]]);
   });
 
-  it("loads no analytics script when disabled, and still records the route", () => {
+  it("sends a page view per pathname, and none for /admin or /dashboard", () => {
+    enablePlausible();
     pathname = "/news";
-    render(<SiteAnalytics enabled={false} />);
-    expect(analyticsProps).not.toHaveBeenCalled();
+    window.history.replaceState(null, "", "/news");
+    const { rerender } = render(<SiteAnalytics config={analyticsConfig()} />);
+    pathname = "/admin/employers";
+    window.history.replaceState(null, "", "/admin/employers?q=haas");
+    rerender(<SiteAnalytics config={analyticsConfig()} />);
+    pathname = "/directory/curri";
+    window.history.replaceState(null, "", "/directory/curri?from=featured");
+    rerender(<SiteAnalytics config={analyticsConfig()} />);
+    expect(window.plausible?.q).toEqual([
+      ["pageview", { u: `${ORIGIN}/news` }],
+      ["pageview", { u: `${ORIGIN}/directory/curri?from=featured` }],
+    ]);
+  });
+
+  it("loads no analytics script when no provider is configured, and still records the route", () => {
+    pathname = "/news";
+    render(<SiteAnalytics config={null} />);
+    expect(scriptProps).not.toHaveBeenCalled();
+    expect(window.plausible).toBeUndefined();
     expect(previousInAppPath("/directory/curri")).toBe("/news");
   });
 });

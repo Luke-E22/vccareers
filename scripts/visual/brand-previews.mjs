@@ -9,7 +9,8 @@
 //    shot at 1150px so each frame is 1100px wide inside, matching the preview width.
 // 3. Writes .cache/visual/compare.html with the pairs side by side.
 //
-// Usage:  npm run visual:compare              both parts (start a server first: npx next start -p 3401)
+// Usage:  npm run visual:compare              both parts (start a server first: npx next dev -p 3401;
+//                                             /styleguide is a 404 in a production build, lib/deploy.ts)
 //         npm run visual:compare -- brand     brand previews only, no server needed
 //         npm run visual:compare -- styleguide
 // Env:    BASE_URL (default http://localhost:3401). CI uses Playwright Chromium, locally the installed Chrome.

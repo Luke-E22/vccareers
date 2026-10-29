@@ -25,7 +25,8 @@ afterEach(cleanup);
 const DAY = 24 * 60 * 60;
 
 const docs = [
-  { name: "privacy", sections: privacySections({ featuredInSchoolSessions: true }), lastUpdated: PRIVACY_LAST_UPDATED },
+  { name: "privacy", sections: privacySections({ featuredInSchoolSessions: true, analytics: "plausible" }), lastUpdated: PRIVACY_LAST_UPDATED },
+  { name: "privacy without analytics", sections: privacySections({ featuredInSchoolSessions: true, analytics: null }), lastUpdated: PRIVACY_LAST_UPDATED },
   { name: "terms", sections: termsSections(), lastUpdated: TERMS_LAST_UPDATED },
   {
     name: "employer terms",
@@ -99,7 +100,8 @@ describe.each(docs)("$name", ({ sections, lastUpdated }) => {
 });
 
 describe("privacy policy", () => {
-  const sections = privacySections({ featuredInSchoolSessions: true });
+  const sections = privacySections({ featuredInSchoolSessions: true, analytics: "plausible" });
+  const noAnalytics = privacySections({ featuredInSchoolSessions: true, analytics: null });
 
   it("puts students first", () => {
     expect(sections.map((s) => s.id).slice(0, 4)).toEqual(["short-version", "quiz", "school-codes", "students"]);
@@ -141,12 +143,37 @@ describe("privacy policy", () => {
   it("says we do not sell or share, and names the service providers", () => {
     const text = sectionText(sections, "sharing");
     expect(text).toMatch(/We do not sell your personal information/);
-    for (const name of ["Vercel", "Supabase", "Stripe", "Resend"]) expect(text).toContain(name);
+    for (const name of ["Netlify", "Supabase", "Stripe", "Resend", "Plausible"]) expect(text).toContain(name);
+    expect(text).toMatch(/Netlify hosts the website/);
+    expect(text).toMatch(/Like any web host, Netlify and Supabase see the internet address/);
+  });
+
+  it("never names Vercel, which no longer hosts or measures anything", () => {
+    for (const doc of [sections, noAnalytics]) {
+      const { container, unmount } = renderDoc(doc);
+      expect(container.textContent).not.toMatch(/Vercel/);
+      unmount();
+    }
+  });
+
+  it("names Plausible and says it is cookieless only when Plausible runs", () => {
+    const on = sectionText(sections, "analytics");
+    expect(on).toMatch(/We use Plausible Analytics/);
+    expect(on).toMatch(/It does not use cookies/);
+    expect(on).toMatch(/Nothing is sent from the employer dashboard or the admin pages/);
+    expect(on).toMatch(/A search sends how long it was and how many results it found, not what you typed/);
+
+    const off = sectionText(noAnalytics, "analytics");
+    expect(off).toMatch(/We do not use an analytics service on this site right now/);
+    expect(off).toMatch(/does not use cookies/);
+    expect(off).not.toMatch(/Plausible/);
+    expect(off).toMatch(/how many quizzes are started each day/);
+    expect(sectionText(noAnalytics, "sharing")).not.toMatch(/Plausible/);
   });
 
   it("follows FEATURED_IN_SCHOOL_SESSIONS", () => {
     expect(sectionText(sections, "school-codes")).toMatch(/follow the same Featured employer rules/);
-    const off = privacySections({ featuredInSchoolSessions: false });
+    const off = privacySections({ featuredInSchoolSessions: false, analytics: null });
     expect(sectionText(off, "school-codes")).toMatch(/shows only when it is the one featured employer that fits/);
   });
 });

@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
-import { analyticsEnabled } from "@/components/analytics/config";
+import { analyticsConfig } from "@/components/analytics/config";
 import { site } from "@/lib/site";
 import { tokenColor } from "@/lib/tokens";
 import { siteUrl } from "@/lib/env";
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
-        <SiteAnalytics enabled={analyticsEnabled()} />
+        <SiteAnalytics config={analyticsConfig()} />
       </body>
     </html>
   );

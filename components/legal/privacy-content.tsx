@@ -13,11 +13,16 @@ import type { LegalSection } from "./LegalPage";
 export interface PrivacyOptions {
   /** env.FEATURED_IN_SCHOOL_SESSIONS (SPEC 9.5): the featured card's rule in school sessions. */
   featuredInSchoolSessions: boolean;
+  /**
+   * The analytics provider this build runs (components/analytics/config.ts analyticsConfig()), or
+   * null when none is configured: the page names only what actually runs.
+   */
+  analytics: "plausible" | null;
 }
 
 export const PRIVACY_PATH = "/privacy";
 
-export function privacySections({ featuredInSchoolSessions }: PrivacyOptions): LegalSection[] {
+export function privacySections({ featuredInSchoolSessions, analytics }: PrivacyOptions): LegalSection[] {
   return [
     {
       id: "short-version",
@@ -223,22 +228,41 @@ export function privacySections({ featuredInSchoolSessions }: PrivacyOptions): L
       ),
     },
     {
-      // lib/analytics.ts (SPEC 13.4 events), quiz_starts_daily (admin migration), employer_events
+      // lib/analytics.ts (SPEC 13.4 events, scrubbed by components/analytics/scrub.ts),
+      // components/analytics/config.ts (Plausible only when configured, production only),
+      // quiz_starts_daily (admin migration), employer_events
       id: "analytics",
       title: "Analytics and counts",
       body: (
         <>
-          {/* [CONFIRM: analytics choice (SPEC 15 item 6), and check Vercel's current list of what Web Analytics collects before launch] */}
-          <P>
-            We use Vercel Web Analytics to see how the site is used. It does not use cookies. It sees things like the page you
-            are on, the site you came from, your kind of device and browser, and your country.
-          </P>
-          <P>
-            We also send it a short list of events, such as &ldquo;quiz started&rdquo; or &ldquo;filter used.&rdquo; The
-            details of an event are things like a career type&apos;s short name, a yes or no, or a count. A search sends how
-            long it was and how many results it found, not what you typed. Events never include your answers, your name,
-            your email or anything you write.
-          </P>
+          {/* [CONFIRM: analytics choice (SPEC 15 item 6): Plausible recommended on Netlify; check Plausible's current data policy (plausible.io/data-policy) before launch] */}
+          {analytics === "plausible" ? (
+            <>
+              <P>
+                We use Plausible Analytics to see how the site is used. It does not use cookies, and it does not keep
+                anything on your device that could follow you from one day to the next. It sees things like the page you
+                are on, the site you came from, your kind of device and browser, and roughly where you are (country, region
+                and city, worked out from your internet address). It uses your internet address to tell visits apart for
+                one day and does not store the address.
+              </P>
+              <P>
+                Before a page address is sent, we take out saved quiz result codes, email addresses and search words, and
+                keep only our own page settings, like a filter or a school code. Nothing is sent from the employer
+                dashboard or the admin pages.
+              </P>
+              <P>
+                We also send it a short list of events, such as &ldquo;quiz started&rdquo; or &ldquo;filter used.&rdquo; The
+                details of an event are things like a career type&apos;s short name, a yes or no, or a count. A search sends
+                how long it was and how many results it found, not what you typed. Events never include your answers, your
+                name, your email or anything you write.
+              </P>
+            </>
+          ) : (
+            <P>
+              We do not use an analytics service on this site right now. If we add one, it will be one that does not use
+              cookies, and we will name it here.
+            </P>
+          )}
           <P>
             We also count how many quizzes are started each day, and for which school code when there is one. That count is a
             number and nothing else.
@@ -302,7 +326,8 @@ export function privacySections({ featuredInSchoolSessions }: PrivacyOptions): L
       ),
     },
     {
-      // SPEC 5 (Vercel, Supabase, Stripe, Resend), lib/rate-limit.ts (HMAC of the IP)
+      // Hosting on Netlify (Luke, 2026-10-28; SPEC 5 said Vercel), Supabase, Stripe, Resend, the
+      // analytics provider when configured, lib/rate-limit.ts (HMAC of the IP)
       id: "sharing",
       title: "Who else sees your information",
       body: (
@@ -313,14 +338,15 @@ export function privacySections({ featuredInSchoolSessions }: PrivacyOptions): L
           </P>
           {/* [CONFIRM: email provider (SPEC 15 item 5)] */}
           <Ul>
-            <Li>Vercel hosts the website and runs our analytics.</Li>
+            <Li>Netlify hosts the website.</Li>
+            {analytics === "plausible" ? <Li>Plausible counts visits to the site for us, without cookies.</Li> : null}
             <Li>Supabase hosts our database and runs employer sign-in.</Li>
             <Li>Stripe handles payments for memberships.</Li>
             <Li>Resend sends our emails.</Li>
           </Ul>
-          {/* [CONFIRM: what Vercel and Supabase keep in their request logs, and for how long] */}
+          {/* [CONFIRM: what Netlify and Supabase keep in their request logs, and for how long] */}
           <P>
-            Like any web host, Vercel and Supabase see the internet address of each visit while they serve it. Our own code
+            Like any web host, Netlify and Supabase see the internet address of each visit while they serve it. Our own code
             does not save it.
           </P>
           <P>

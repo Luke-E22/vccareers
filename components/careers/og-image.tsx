@@ -20,9 +20,9 @@ const LOGO_HEIGHT = 72;
 let logoDataUrl: Promise<string | null> | null = null;
 
 /**
- * The reverse logo inlined as a data URL, read once. On Vercel, public/ is not traced into server
- * functions by default; next.config.ts must include this file (see PROGRESS.md) or the image
- * renders without the logo.
+ * The reverse logo inlined as a data URL, read once. public/ is not traced into server functions by
+ * default (on Netlify, Vercel or any standalone build); next.config.ts outputFileTracingIncludes
+ * must include this file or the image renders without the logo.
  */
 function reverseLogo(): Promise<string | null> {
   logoDataUrl ??= readFile(LOGO_FILE)

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import type { DeployContext } from "@/lib/deploy";
 
 /**
  * sitemap.xml and robots.txt rules (SPEC 13.1). Pure: app/sitemap.ts loads the data through lib/data
@@ -175,22 +176,24 @@ export function buildSitemap(data: SitemapData, baseUrl: string): MetadataRoute.
 }
 
 export interface RobotsOptions {
-  /** process.env.VERCEL_ENV: "production", "preview", "development" or undefined off Vercel. */
-  vercelEnv: string | undefined;
+  /** lib/deploy.ts deployContext(): "production", "preview" or "development". */
+  deployContext: DeployContext;
   baseUrl: string;
 }
 
-/** True on a Vercel preview or development deployment, where nothing should be indexed. */
-export function isNonProductionDeployment(vercelEnv: string | undefined): boolean {
-  return vercelEnv !== undefined && vercelEnv !== "" && vercelEnv !== "production";
+/** True on a Netlify deploy preview or branch deploy (or a Vercel preview), where nothing should be indexed. */
+export function disallowsAllRobots(deployContext: DeployContext): boolean {
+  return deployContext === "preview";
 }
 
 /**
- * robots.txt: allow everything but the private routes, and point at the sitemap. Previews and other
- * non-production Vercel deployments disallow everything so they are never indexed.
+ * robots.txt: allow everything but the private routes, and point at the sitemap. Deploy previews
+ * and branch deploys disallow everything so they are never indexed (Netlify also sends
+ * X-Robots-Tag: noindex on deploy previews, but not on the latest deploy of a branch). Development
+ * (next dev) serves the production rules, as a local next start does.
  */
-export function buildRobots({ vercelEnv, baseUrl }: RobotsOptions): MetadataRoute.Robots {
-  if (isNonProductionDeployment(vercelEnv)) {
+export function buildRobots({ deployContext, baseUrl }: RobotsOptions): MetadataRoute.Robots {
+  if (disallowsAllRobots(deployContext)) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {

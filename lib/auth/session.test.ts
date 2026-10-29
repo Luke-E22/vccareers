@@ -140,6 +140,22 @@ describe("demo mode", () => {
     expect(await getEmployerContext()).toBeNull();
   });
 
+  it("applies on Netlify deploy previews and branch deploys", async () => {
+    for (const context of ["deploy-preview", "branch-deploy"]) {
+      vi.stubEnv("VCC_NETLIFY_CONTEXT", context);
+      expect(isDemo(), context).toBe(true);
+      expect((await getEmployerContext())?.demo, context).toBe(true);
+    }
+  });
+
+  it("never applies on Netlify production, even with VCC_DEMO_MODE=1 or a stray VERCEL_ENV", async () => {
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+    vi.stubEnv("VCC_DEMO_MODE", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(isDemo()).toBe(false);
+    expect(await getEmployerContext()).toBeNull();
+  });
+
   it("never applies when Supabase is configured", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     state.hasSupabase = true;

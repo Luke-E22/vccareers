@@ -134,7 +134,7 @@ function loadSeedAdmin(data: SeedData): SeedAdmin {
       source_url: e.source_url,
       // The sweep has no outreach status or contact dates; the database default is not_contacted.
       outreach_status: "not_contacted",
-      // Demo mode has a demo admin anyone can be (a Vercel preview with no Supabase), so the
+      // Demo mode has a demo admin anyone can be (a deploy preview with no Supabase), so the
       // people in the sweep never show here or in the CSV export: contacts and notes stay blank.
       // With Supabase they come from the database, behind a real admin sign-in.
       contact_name: null,

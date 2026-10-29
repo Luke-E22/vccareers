@@ -1,7 +1,8 @@
 import "server-only";
 
 import members from "@/data/members.json";
-import { resolveOrigin } from "@/lib/auth/config";
+import { anySupabaseEnv, isDemoMode } from "@/lib/auth/config";
+import { deployTarget } from "@/lib/deploy";
 import type { MembershipSummary } from "@/lib/auth/types";
 import { localDate, type MembershipStatus } from "@/lib/billing/quotas";
 import { isTier, type Tier } from "@/lib/billing/tiers";
@@ -16,7 +17,7 @@ import {
   type MembershipSnapshot,
   type PlacementSnapshot,
 } from "@/lib/billing/webhooks";
-import { env, hasSupabase } from "@/lib/env";
+import { env, hasSupabase, siteUrl } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { startOfCountyDay } from "./shared";
@@ -121,8 +122,12 @@ function toSnapshot(row: MembershipRow): MembershipSnapshot {
   };
 }
 
+/** The same demo rule as the dashboard and middleware (lib/auth/session.ts isDemo). */
 function isDemo(): boolean {
-  return !hasSupabase && process.env.VERCEL_ENV !== "production";
+  const supabaseConfigured =
+    hasSupabase ||
+    anySupabaseEnv(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return isDemoMode({ supabaseConfigured, deploy: deployTarget(), demoFlag: process.env.VCC_DEMO_MODE });
 }
 
 function time(iso: string | null): number {
@@ -680,9 +685,12 @@ export function createBillingAuth(db: Db): BillingAuth {
   };
 }
 
-/** The origin for links in billing emails (NEXT_PUBLIC_SITE_URL, else the Vercel URL). */
+/**
+ * The origin for links in billing emails, which have no request to take a host from (the Stripe
+ * webhook, the lapse job): lib/env siteUrl, so NEXT_PUBLIC_SITE_URL, else the deploy's own address.
+ */
 export function billingSiteUrl(): string {
-  return resolveOrigin({ siteUrl: env.NEXT_PUBLIC_SITE_URL, vercelUrl: process.env.VERCEL_URL });
+  return new URL(siteUrl).origin;
 }
 
 /** Store and auth over the service role, or null when it is not configured. Route handlers only. */

@@ -1,6 +1,7 @@
 /**
- * Vercel Analytics beforeSend: every rule in scrub.ts. Students and employers must never reach
- * analytics as a token, an email, a results id or free text (SPEC 13.4, 13.6).
+ * The analytics scrubber (a beforeSend hook that lib/analytics.ts runs on every page view and
+ * event): every rule in scrub.ts. Students and employers must never reach analytics as a token, an
+ * email, a results id or free text (SPEC 13.4, 13.6).
  */
 import { describe, expect, it } from "vitest";
 import { isBlockedPath, scrubAnalyticsEvent, scrubAnalyticsUrl } from "./scrub";

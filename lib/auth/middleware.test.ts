@@ -45,6 +45,7 @@ beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
   vi.stubEnv("VERCEL_ENV", "");
+  vi.stubEnv("VCC_NETLIFY_CONTEXT", "");
 });
 
 afterEach(() => vi.unstubAllEnvs());
@@ -121,6 +122,21 @@ describe("without Supabase", () => {
     expect(admin.headers.get("location")).toContain("/sign-in?next=%2Fadmin");
     const welcome = await middleware(request("/join/welcome?session_id=cs_test_1"));
     expect(welcome.headers.get("location")).toBeNull();
+  });
+
+  it("does the same on Netlify production, whose context next.config.ts writes in at build time", async () => {
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+    vi.stubEnv("VCC_DEMO_MODE", "1");
+    const dashboard = await middleware(request("/dashboard"));
+    expect(dashboard.status).toBe(307);
+    expect(dashboard.headers.get("location")).toContain("/sign-in?next=%2Fdashboard");
+  });
+
+  it("passes through on a Netlify deploy preview (demo mode)", async () => {
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "deploy-preview");
+    const response = await middleware(request("/admin"));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("location")).toBeNull();
   });
 });
 

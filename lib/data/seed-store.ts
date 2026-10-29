@@ -8,7 +8,7 @@ import { formatIssue } from "./seed-schema";
 /**
  * The seed files in data/, loaded and validated once per server process (seed mode: no Supabase
  * env vars). In `next dev` they reload every couple of seconds so edits to data/ show up without
- * a restart. next.config.ts traces data/** into every serverless function so this works on Vercel.
+ * a restart. next.config.ts traces data/** into every server function so this works on Netlify too.
  * Items that fail validation are left out and logged; lib/data/seed-data.test.ts fails on them.
  */
 const DEV_RELOAD_MS = 2_000;

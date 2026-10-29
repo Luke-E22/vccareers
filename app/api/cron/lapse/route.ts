@@ -5,8 +5,9 @@ import { notifyAdmin, sendEmail } from "@/lib/email/send";
 import { env } from "@/lib/env";
 
 /**
- * GET /api/cron/lapse, daily from vercel.json. Vercel Cron sends `Authorization: Bearer
- * <CRON_SECRET>`; anything else is a 401. Lapses memberships that are canceled or unpaid past
+ * GET /api/cron/lapse, daily from the Netlify Scheduled Function netlify/functions/lapse-cron.mts,
+ * which sends `Authorization: Bearer <CRON_SECRET>`; anything else is a 401. The route is public, so
+ * the bearer check is what guards it. Lapses memberships that are canceled or unpaid past
  * grace_until (employer to lapsed, Stripe-billed featured placements ended), emails owners on
  * lapse, and sends the 14-days-before-period-end email once per period.
  */

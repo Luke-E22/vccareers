@@ -1101,7 +1101,7 @@ export interface CronResult {
 }
 
 /**
- * The daily job (vercel.json): memberships canceled or unpaid past grace_until become lapsed, their
+ * The daily job (netlify/functions/lapse-cron.mts calls /api/cron/lapse): memberships canceled or unpaid past grace_until become lapsed, their
  * employer lapses to a basic-looking listing (RLS then hides its posts) and Stripe-billed
  * placements end; owners get the lapse email, and the 14-days-before email once per period.
  */

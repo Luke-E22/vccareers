@@ -31,6 +31,7 @@ import { PricingTier, type PricingTierProps } from "@/components/ui/PricingTier"
 import { ResourceRow } from "@/components/ui/ResourceRow";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Tag } from "@/components/ui/Tag";
+import { showsDevOnlyPages } from "@/lib/deploy";
 import { FilterTagDemo } from "./FilterTagDemo";
 import { LikertScaleDemo, LikertScaleSpecimens } from "./LikertScaleDemo";
 import { QuizOptionDemo, QuizOptionSpecimens } from "./QuizOptionDemo";
@@ -50,7 +51,8 @@ import {
 /*
  * Dev-only styleguide (SPEC section 4 and section 14 Phase 1): every component in every documented
  * state, with the sample text of each brand/components/<Name>/preview.html so the two can be compared
- * side by side (npm run visual:compare). It renders locally and on Vercel previews and 404s in production.
+ * side by side (npm run visual:compare). It renders in next dev and on Netlify deploy previews and
+ * branch deploys, and 404s in production, including a local production build (next start).
  */
 
 export const metadata: Metadata = {
@@ -339,8 +341,9 @@ const SHADOWS = [
 const cardGrid = "grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6";
 
 export default function StyleguidePage() {
-  // Dev and preview only. VERCEL_ENV is "production" only on the production deployment.
-  if (process.env.VERCEL_ENV === "production") notFound();
+  // Development and previews only (lib/deploy.ts): production, and a production build with no host
+  // context, get the 404.
+  if (!showsDevOnlyPages()) notFound();
 
   return (
     <div className="pb-8">

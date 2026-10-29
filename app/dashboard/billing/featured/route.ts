@@ -4,6 +4,7 @@ import { DEMO_WRITE_ERROR, OWNER_ONLY_ERROR, employerForWrite } from "@/lib/auth
 import { addFeaturedAddOn, decideFeaturedAddOn, featuredResultParam, parseCadence } from "@/lib/billing/featured";
 import { priceIdConfig } from "@/lib/billing/prices";
 import { getStripe, hasStripe } from "@/lib/billing/stripe";
+import { siteUrl } from "@/lib/env";
 import { getFeaturedPlacementForEmployer } from "@/lib/data/memberships";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
 
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
     host: request.headers.get("host"),
     forwardedHost: request.headers.get("x-forwarded-host"),
     forwardedProto: request.headers.get("x-forwarded-proto"),
-    vercelUrl: process.env.VERCEL_URL,
+    fallbackUrl: siteUrl,
   });
   // Forms post from our own pages; refuse cross-site posts outright.
   const from = request.headers.get("origin");

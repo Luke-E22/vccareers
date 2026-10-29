@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { analyticsConfig } from "@/components/analytics/config";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { PRIVACY_LAST_UPDATED } from "@/components/legal/entity";
 import { PRIVACY_PATH, privacySections } from "@/components/legal/privacy-content";
@@ -29,7 +30,10 @@ export default function PrivacyPage() {
       }
       intro="What we keep, what we never ask for, and how to ask us to see or delete your information."
       lastUpdated={PRIVACY_LAST_UPDATED}
-      sections={privacySections({ featuredInSchoolSessions: env.FEATURED_IN_SCHOOL_SESSIONS })}
+      sections={privacySections({
+        featuredInSchoolSessions: env.FEATURED_IN_SCHOOL_SESSIONS,
+        analytics: analyticsConfig()?.provider ?? null,
+      })}
     />
   );
 }

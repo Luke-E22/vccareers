@@ -5,7 +5,8 @@
  *   and nosniff.
  * - Pages whose URL carries an id or a token (a saved quiz result, sign-in and email links, the
  *   Checkout return): no-referrer, so the full URL never reaches the next page's
- *   document.referrer, which the analytics script may send and beforeSend cannot scrub.
+ *   document.referrer, which the analytics script (Plausible) sends as it is: the scrubber cannot
+ *   reach it.
  * - /admin and /dashboard: never framed by another site (clickjacking).
  *
  * When two entries match one path, the later entry wins for the same header (Next.js rule), so the

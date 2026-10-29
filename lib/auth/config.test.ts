@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { deployTarget, type DeployEnv } from "@/lib/deploy";
 import {
   DEFAULT_NEXT,
   authCallbackUrl,
@@ -70,22 +71,37 @@ describe("isAdminEmail", () => {
 });
 
 describe("isDemoMode", () => {
+  const demo = (supabaseConfigured: boolean, env: DeployEnv, demoFlag?: string) =>
+    isDemoMode({ supabaseConfigured, deploy: deployTarget(env), demoFlag });
+
   it("is on only without Supabase and outside production", () => {
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "preview" })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "development" })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "production" })).toBe(false);
-    expect(isDemoMode({ supabaseConfigured: true, vercelEnv: undefined })).toBe(false);
-    expect(isDemoMode({ supabaseConfigured: true, vercelEnv: "production" })).toBe(false);
+    expect(demo(false, {})).toBe(true);
+    expect(demo(false, { VERCEL_ENV: "preview" })).toBe(true);
+    expect(demo(false, { VERCEL_ENV: "development" })).toBe(true);
+    expect(demo(false, { VERCEL_ENV: "production" })).toBe(false);
+    expect(demo(true, {})).toBe(false);
+    expect(demo(true, { VERCEL_ENV: "production" })).toBe(false);
   });
 
-  it("needs VCC_DEMO_MODE=1 for a production-mode server off Vercel", () => {
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "production" })).toBe(false);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "production", demoFlag: "1" })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: undefined, nodeEnv: "development" })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "preview", nodeEnv: "production" })).toBe(true);
-    expect(isDemoMode({ supabaseConfigured: false, vercelEnv: "production", nodeEnv: "production", demoFlag: "1" })).toBe(false);
-    expect(isDemoMode({ supabaseConfigured: true, vercelEnv: undefined, nodeEnv: "production", demoFlag: "1" })).toBe(false);
+  it("is on for Netlify deploy previews, branch deploys and netlify dev, never Netlify production", () => {
+    for (const CONTEXT of ["deploy-preview", "branch-deploy", "dev"]) {
+      expect(demo(false, { CONTEXT, NODE_ENV: "production" }), CONTEXT).toBe(true);
+      expect(demo(true, { CONTEXT, NODE_ENV: "production" }), `${CONTEXT} with Supabase`).toBe(false);
+    }
+    expect(demo(false, { CONTEXT: "production", NODE_ENV: "production" })).toBe(false);
+    expect(demo(false, { CONTEXT: "production", NODE_ENV: "production" }, "1")).toBe(false);
+    // Netlify's context wins over a stray VERCEL_ENV.
+    expect(demo(false, { CONTEXT: "production", VERCEL_ENV: "preview" })).toBe(false);
+  });
+
+  it("needs VCC_DEMO_MODE=1 for a production build with no host context (next start, CI e2e)", () => {
+    expect(demo(false, { NODE_ENV: "production" })).toBe(false);
+    expect(demo(false, { NODE_ENV: "production" }, "1")).toBe(true);
+    expect(demo(false, { NODE_ENV: "development" })).toBe(true);
+    expect(demo(false, { VERCEL_ENV: "preview", NODE_ENV: "production" })).toBe(true);
+    expect(demo(false, { VERCEL_ENV: "production", NODE_ENV: "production" }, "1")).toBe(false);
+    expect(demo(true, { NODE_ENV: "production" }, "1")).toBe(false);
+    expect(demo(false, { NODE_ENV: "production" }, "true")).toBe(false);
   });
 });
 
@@ -202,14 +218,18 @@ describe("resolveOrigin", () => {
 
   it("uses the request host otherwise: http for localhost, https elsewhere", () => {
     expect(resolveOrigin({ host: "localhost:3451" })).toBe("http://localhost:3451");
-    expect(resolveOrigin({ host: "vccareer-git-x.vercel.app" })).toBe("https://vccareer-git-x.vercel.app");
-    expect(resolveOrigin({ host: "internal:3000", forwardedHost: "preview.vercel.app", forwardedProto: "https" })).toBe(
-      "https://preview.vercel.app",
+    expect(resolveOrigin({ host: "deploy-preview-12--vccareer.netlify.app" })).toBe("https://deploy-preview-12--vccareer.netlify.app");
+    expect(resolveOrigin({ host: "internal:3000", forwardedHost: "preview--vccareer.netlify.app", forwardedProto: "https" })).toBe(
+      "https://preview--vccareer.netlify.app",
     );
   });
 
-  it("ignores malformed hosts and falls back to VERCEL_URL, then the dev default", () => {
-    expect(resolveOrigin({ host: "evil.example/path", vercelUrl: "abc.vercel.app" })).toBe("https://abc.vercel.app");
+  it("ignores malformed hosts and falls back to the site URL, then the dev default", () => {
+    expect(resolveOrigin({ host: "evil.example/path", fallbackUrl: "https://deploy-preview-3--vccareer.netlify.app/" })).toBe(
+      "https://deploy-preview-3--vccareer.netlify.app",
+    );
+    expect(resolveOrigin({ fallbackUrl: "https://vccareer.com" })).toBe("https://vccareer.com");
+    expect(resolveOrigin({ fallbackUrl: "not a url" })).toBe("http://localhost:3400");
     expect(resolveOrigin({})).toBe("http://localhost:3400");
   });
 });

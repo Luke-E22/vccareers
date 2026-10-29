@@ -3,6 +3,7 @@
  * admins only", SPEC 10.5). Shared by middleware (edge runtime), route handlers, Server Actions
  * and client components, so this file has no server-only imports and parses no env at import.
  */
+import type { DeployTarget } from "@/lib/deploy";
 
 /** Non-HttpOnly hint cookie: "1" while an employer user is signed in. The header reads it on the client. */
 export const EMPLOYER_HINT_COOKIE = "vcc_employer";
@@ -46,27 +47,28 @@ export function anySupabaseEnv(...values: ReadonlyArray<string | undefined>): bo
 }
 
 /**
- * Demo mode: no Supabase project is configured and this is not the production deployment
- * (VERCEL_ENV is "production" only there). The dashboard then shows a read-only demo context for
- * the seeded member Curri, and every write returns DEMO_WRITE_ERROR.
+ * Demo mode: no Supabase value is set at all, and this is development, a preview, or a server
+ * started with VCC_DEMO_MODE=1. Never on the production deployment (Netlify CONTEXT=production, or
+ * VERCEL_ENV=production), even with the flag. A production build with no host context (next start,
+ * CI e2e) is a demo only with the flag. The dashboard then shows a read-only demo context for the
+ * seeded member Curri, and every write returns DEMO_WRITE_ERROR.
  */
 export function isDemoMode({
   supabaseConfigured,
-  vercelEnv,
-  nodeEnv,
+  deploy,
   demoFlag,
 }: {
   supabaseConfigured: boolean;
-  vercelEnv: string | undefined;
-  /** process.env.NODE_ENV: "production" for next build and next start. */
-  nodeEnv?: string | undefined;
+  /** lib/deploy.ts deployTarget(). */
+  deploy: DeployTarget;
   /** process.env.VCC_DEMO_MODE: "1" opts a production-mode server into demo mode (local e2e, CI). */
   demoFlag?: string | undefined;
 }): boolean {
-  if (supabaseConfigured || vercelEnv === "production") return false;
-  // Secure by default: a production-mode server off Vercel (next start, Docker) needs the explicit
-  // flag. Local next dev and Vercel previews and development deployments are demos without it.
-  return vercelEnv === "preview" || vercelEnv === "development" || nodeEnv !== "production" || demoFlag === "1";
+  if (supabaseConfigured) return false;
+  if (deploy.context === "production" && deploy.host !== null) return false;
+  // Secure by default: a production build without a host context (next start, Docker) needs the
+  // explicit flag. next dev and Netlify deploy previews and branch deploys are demos without it.
+  return deploy.context === "development" || deploy.context === "preview" || demoFlag === "1";
 }
 
 function pathOf(pathname: string, prefix: string): boolean {
@@ -185,24 +187,26 @@ export function authCallbackUrl(
 }
 
 /**
- * The origin for links in auth emails. NEXT_PUBLIC_SITE_URL wins when set (production). Otherwise
- * the request's own host (local dev on any port, Vercel previews), then VERCEL_URL, then the dev
- * default. Supabase only redirects to URLs on its Redirect URLs allowlist, so a forged Host header
- * cannot send a magic link elsewhere. [CONFIRM: add <origin>/auth/callback for production and
- * previews to the Supabase Auth Redirect URLs allowlist]
+ * The origin for links in auth emails and Stripe return URLs. NEXT_PUBLIC_SITE_URL wins when the
+ * caller passes it. Otherwise the request's own host (local dev on any port, Netlify deploy
+ * previews), then `fallbackUrl` (lib/env siteUrl: the deploy's own address, or
+ * https://vccareer.com in production), then the dev default. Supabase only redirects to URLs on its
+ * Redirect URLs allowlist, so a forged Host header cannot send a magic link elsewhere. [CONFIRM: add
+ * <origin>/auth/callback for production, Netlify deploy previews (https://deploy-preview-*--<site>.netlify.app)
+ * and branch deploys to the Supabase Auth Redirect URLs allowlist]
  */
 export function resolveOrigin({
   siteUrl,
   host,
   forwardedHost,
   forwardedProto,
-  vercelUrl,
+  fallbackUrl,
 }: {
   siteUrl?: string;
   host?: string | null;
   forwardedHost?: string | null;
   forwardedProto?: string | null;
-  vercelUrl?: string;
+  fallbackUrl?: string;
 }): string {
   if (siteUrl) return new URL(siteUrl).origin;
   const requestHost = (forwardedHost ?? host ?? "").split(",")[0]?.trim();
@@ -211,6 +215,12 @@ export function resolveOrigin({
     const proto = forwardedProto?.split(",")[0]?.trim() || (local ? "http" : "https");
     return `${proto === "http" ? "http" : "https"}://${requestHost}`;
   }
-  if (vercelUrl) return `https://${vercelUrl}`;
+  if (fallbackUrl) {
+    try {
+      return new URL(fallbackUrl).origin;
+    } catch {
+      // Not a URL: use the dev default.
+    }
+  }
   return "http://localhost:3400";
 }

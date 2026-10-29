@@ -5,7 +5,7 @@ import { joinRedirect, startCheckout, type CheckoutDeps } from "@/lib/billing/ch
 import { priceIdConfig } from "@/lib/billing/prices";
 import { getStripe, hasStripe } from "@/lib/billing/stripe";
 import { getEmployer } from "@/lib/data/employers";
-import { env } from "@/lib/env";
+import { env, siteUrl } from "@/lib/env";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/client-ip";
 
@@ -21,7 +21,7 @@ function requestOrigin(request: NextRequest): string {
     host: request.headers.get("host"),
     forwardedHost: request.headers.get("x-forwarded-host"),
     forwardedProto: request.headers.get("x-forwarded-proto"),
-    vercelUrl: process.env.VERCEL_URL,
+    fallbackUrl: siteUrl,
     siteUrl: request.headers.get("host") ? undefined : env.NEXT_PUBLIC_SITE_URL,
   });
 }

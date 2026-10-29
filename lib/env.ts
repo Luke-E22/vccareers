@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { readDeployEnv, siteUrlFromEnv } from "@/lib/deploy";
 
 /**
  * Typed access to environment variables. Every value is optional at build time so the site
- * renders from seed data on a fresh clone or a Vercel preview without secrets.
+ * renders from seed data on a fresh clone or a Netlify deploy preview without secrets.
  * Server-only values must never be read from a client component.
  */
 const boolish = z
@@ -65,18 +66,12 @@ export const env = schema.parse(
 );
 
 /**
- * The site origin when NEXT_PUBLIC_SITE_URL is not set: the canonical domain on the Vercel
- * production deployment (so the sitemap, robots and canonicals never point at localhost there),
- * the deployment URL on a preview, and the dev server otherwise. Set NEXT_PUBLIC_SITE_URL anyway.
+ * The site origin (lib/deploy.ts siteUrlFromEnv): NEXT_PUBLIC_SITE_URL, else the deploy's own
+ * address (Netlify's URL in production, DEPLOY_PRIME_URL on a preview), else https://vccareer.com in
+ * production and the dev server otherwise, so the sitemap, robots and canonicals never point at
+ * localhost in production. Set NEXT_PUBLIC_SITE_URL for Netlify's Production context anyway.
  */
-export function defaultSiteUrl({ vercelEnv, vercelUrl }: { vercelEnv?: string; vercelUrl?: string }): string {
-  if (vercelEnv === "production") return "https://vccareer.com";
-  if (vercelUrl && /^[a-z0-9.-]+$/i.test(vercelUrl)) return `https://${vercelUrl}`;
-  return "http://localhost:3400";
-}
-
-export const siteUrl =
-  env.NEXT_PUBLIC_SITE_URL ?? defaultSiteUrl({ vercelEnv: process.env.VERCEL_ENV, vercelUrl: process.env.VERCEL_URL });
+export const siteUrl = siteUrlFromEnv({ ...readDeployEnv(), NEXT_PUBLIC_SITE_URL: env.NEXT_PUBLIC_SITE_URL });
 
 /** True when the Supabase project is configured; otherwise lib/data serves seed JSON. */
 export const hasSupabase = Boolean(env.NEXT_PUBLIC_SUPABASE_URL && env.NEXT_PUBLIC_SUPABASE_ANON_KEY);

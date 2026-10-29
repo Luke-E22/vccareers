@@ -1,6 +1,8 @@
 /**
- * Vercel Analytics beforeSend (SPEC 13.4, 13.6): what leaves the browser is a path with no person in
- * it. Pure, so every rule is unit-tested (scrub.test.ts).
+ * The analytics scrubber (SPEC 13.4, 13.6), in the shape of a beforeSend hook: lib/analytics.ts runs
+ * every page view and event through scrubAnalyticsEvent before it reaches the provider (Plausible),
+ * so what leaves the browser is a path with no person in it. Pure, so every rule is unit-tested
+ * (scrub.test.ts).
  *
  * - /admin and /dashboard pages send nothing at all (page views and events).
  * - /quiz/results/<session id> becomes /quiz/results/[id]: a results link is shareable, so its id
@@ -16,7 +18,10 @@
  * - The hash is always dropped (Supabase can put tokens there).
  * - A URL that cannot be parsed is not sent.
  *
- * [CONFIRM: analytics choice, Vercel only or add Plausible (SPEC 15 item 6)]
+ * The referrer is not ours to scrub (Plausible's script sends document.referrer as it is), so pages
+ * with an id or a token in the URL send Referrer-Policy: no-referrer (lib/security-headers.ts).
+ *
+ * [CONFIRM: analytics choice (SPEC 15 item 6): Plausible recommended on Netlify]
  */
 
 /** Routes whose views and events are never sent. */
@@ -105,7 +110,7 @@ export function scrubAnalyticsUrl(raw: string): string | null {
     if (keepParam(name, value)) kept.append(name, value);
   }
   url.search = kept.toString();
-  // URL encodes "[id]" and "[redacted]" in the path; keep them readable, as Vercel's own route names are.
+  // URL encodes "[id]" and "[redacted]" in the path; keep them readable in the reports.
   return url.toString().replace("/quiz/results/%5Bid%5D", "/quiz/results/[id]").replace(/%5Bredacted%5D/g, "[redacted]");
 }
 

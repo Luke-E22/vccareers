@@ -29,7 +29,7 @@ import {
   buildRobots,
   buildSitemap,
   isExcludedFromSitemap,
-  isNonProductionDeployment,
+  disallowsAllRobots,
   latestDate,
   sitemapPaths,
   toLastModified,
@@ -242,7 +242,7 @@ describe("app/sitemap.ts on the seed data", () => {
 
 describe("robots", () => {
   it("allows all but the private routes on production and names the sitemap", () => {
-    const r = buildRobots({ vercelEnv: "production", baseUrl: BASE });
+    const r = buildRobots({ deployContext: "production", baseUrl: BASE });
     expect(r.sitemap).toBe(`${BASE}/sitemap.xml`);
     const text = resolveRobots(r);
     expect(text).toContain("User-Agent: *\nAllow: /\n");
@@ -269,26 +269,37 @@ describe("robots", () => {
     );
   });
 
-  it("uses the production rules off Vercel (local and self-hosted)", () => {
-    expect(buildRobots({ vercelEnv: undefined, baseUrl: BASE })).toEqual(buildRobots({ vercelEnv: "production", baseUrl: BASE }));
-    expect(isNonProductionDeployment(undefined)).toBe(false);
-    expect(isNonProductionDeployment("")).toBe(false);
+  it("uses the production rules in development (next dev) and in a local production build", () => {
+    expect(buildRobots({ deployContext: "development", baseUrl: BASE })).toEqual(buildRobots({ deployContext: "production", baseUrl: BASE }));
+    expect(disallowsAllRobots("production")).toBe(false);
+    expect(disallowsAllRobots("development")).toBe(false);
   });
 
-  it("disallows everything on previews and development deployments, with no sitemap line", () => {
-    for (const env of ["preview", "development"]) {
-      expect(isNonProductionDeployment(env)).toBe(true);
-      const r = buildRobots({ vercelEnv: env, baseUrl: BASE });
-      expect(r.sitemap).toBeUndefined();
-      const text = resolveRobots(r);
-      expect(text).toBe("User-Agent: *\nDisallow: /\n\n");
+  it("disallows everything on previews, with no sitemap line", () => {
+    expect(disallowsAllRobots("preview")).toBe(true);
+    const r = buildRobots({ deployContext: "preview", baseUrl: BASE });
+    expect(r.sitemap).toBeUndefined();
+    expect(resolveRobots(r)).toBe("User-Agent: *\nDisallow: /\n\n");
+  });
+
+  it("app/robots.ts follows the Netlify deploy context", () => {
+    const disallowAll = "User-Agent: *\nDisallow: /\n\n";
+    for (const context of ["deploy-preview", "branch-deploy"]) {
+      vi.stubEnv("VCC_NETLIFY_CONTEXT", context);
+      expect(resolveRobots(robots()), context).toBe(disallowAll);
     }
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+    expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
+    vi.unstubAllEnvs();
   });
 
-  it("app/robots.ts reads VERCEL_ENV", () => {
+  it("app/robots.ts keeps the Vercel fallback, and production rules with no host context", () => {
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "");
     vi.stubEnv("VERCEL_ENV", "preview");
     expect(resolveRobots(robots())).toContain("Disallow: /\n");
     vi.stubEnv("VERCEL_ENV", "production");
+    expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
+    vi.stubEnv("VERCEL_ENV", "");
     expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
     vi.unstubAllEnvs();
   });

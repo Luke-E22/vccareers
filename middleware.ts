@@ -10,6 +10,7 @@ import {
   signInPath,
   supabaseEnvConfigured,
 } from "@/lib/auth/config";
+import { deployTarget } from "@/lib/deploy";
 
 /**
  * Session upkeep for the signed-in parts of the site only (AUTH contract, Phase 5):
@@ -21,6 +22,12 @@ import {
  *
  * The matcher is deliberately narrow: public ISR pages, /api routes and static files never run
  * middleware, so their caching is untouched. /sign-in reads the session itself.
+ *
+ * On Netlify this runs as an Edge Function. The deploy context comes from lib/deploy.ts, whose
+ * values next.config.ts writes in at build time (Netlify's CONTEXT is not set at runtime), as are
+ * the NEXT_PUBLIC_ Supabase values. VCC_DEMO_MODE and SUPABASE_SERVICE_ROLE_KEY are read at
+ * runtime, so they belong in the Netlify UI with a scope that includes Functions (variables in
+ * netlify.toml never reach edge functions).
  */
 /** Public pages with slugs, matched only when the path has an uppercase letter (see config). */
 const CASE_FOLDED = /^\/(?:directory|quiz\/careers|news)\//;
@@ -51,8 +58,7 @@ export async function middleware(request: NextRequest) {
     // Demo mode only when no Supabase value is set at all (lib/auth/session.ts isDemo, same rule).
     const demo = isDemoMode({
       supabaseConfigured: anySupabaseEnv(url, anonKey, process.env.SUPABASE_SERVICE_ROLE_KEY),
-      vercelEnv: process.env.VERCEL_ENV,
-      nodeEnv: process.env.NODE_ENV,
+      deploy: deployTarget(),
       demoFlag: process.env.VCC_DEMO_MODE,
     });
     if (demo || !requiresSignIn(pathname)) {

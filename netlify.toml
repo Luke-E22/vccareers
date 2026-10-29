@@ -1,0 +1,26 @@
+# Netlify build settings (hosting is Netlify per Luke, 2026-10-28; SPEC 5 said Vercel).
+#
+# Netlify detects Next.js and adds its OpenNext adapter (@netlify/plugin-nextjs) on every build, so
+# there is no [[plugins]] entry: Netlify recommends leaving the adapter unpinned. The adapter turns
+# the app into one server function (pages, route handlers, Server Actions, ISR) plus an Edge
+# Function for middleware.ts, and serves next/image through the Netlify Image CDN.
+#
+# Environment variables are NOT set here. Values in this file reach the build only, never functions
+# or edge functions, so the runtime values (Supabase, Stripe, Resend, CRON_SECRET, RATE_LIMIT_SECRET,
+# ADMIN_EMAILS, VCC_DEMO_MODE) go in the Netlify UI with a scope that includes Functions; the
+# NEXT_PUBLIC_* values need the Builds scope (Next writes them in at build time). Redeploy after any
+# change. See .env.example. Do not set NODE_ENV (the build needs devDependencies; Next sets it) or
+# NEXT_DIST_DIR (the adapter expects the build in .next).
+#
+# Security headers stay in next.config.ts headers() (lib/security-headers.ts). Netlify applies them
+# after middleware, and not to middleware's own redirects.
+#
+# The daily lapse job is a Scheduled Function: netlify/functions/lapse-cron.mts (its schedule is in
+# the file). Scheduled functions run only on the published production deploy.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

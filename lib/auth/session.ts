@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { deployTarget } from "@/lib/deploy";
 import { hasSupabase } from "@/lib/env";
 import { ADMIN_HOME, DEFAULT_NEXT, DEMO_WRITE_ERROR, PATHNAME_HEADER, anySupabaseEnv, isAdminEmail, isDemoMode, safeNextPath, signInPath } from "./config";
 import { buildEmployerContext } from "./context";
@@ -29,8 +30,7 @@ export function isDemo(): boolean {
     anySupabaseEnv(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY);
   return isDemoMode({
     supabaseConfigured,
-    vercelEnv: process.env.VERCEL_ENV,
-    nodeEnv: process.env.NODE_ENV,
+    deploy: deployTarget(),
     demoFlag: process.env.VCC_DEMO_MODE,
   });
 }
