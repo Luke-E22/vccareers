@@ -6,7 +6,9 @@ import {
   deployTarget,
   deployUrlFromEnv,
   isProductionDeployment,
+  pinnedSiteUrlFromEnv,
   readDeployEnv,
+  searchIndexingAllowed,
   showsDevOnlyPages,
   siteUrlFromEnv,
   type DeployEnv,
@@ -66,6 +68,54 @@ describe("isProductionDeployment", () => {
   });
 });
 
+describe("searchIndexingAllowed", () => {
+  // [env, allowed, case]
+  const table: [DeployEnv, boolean, string][] = [
+    [{ CONTEXT: "production", SEARCH_INDEXING: "on" }, true, "Netlify production, SEARCH_INDEXING=on"],
+    [{ CONTEXT: "production" }, false, "Netlify production, no flag (before launch)"],
+    [{ CONTEXT: "production", SEARCH_INDEXING: "off" }, false, "Netlify production, off"],
+    [{ CONTEXT: "production", SEARCH_INDEXING: "true" }, false, "Netlify production, true is not on"],
+    [{ CONTEXT: "production", SEARCH_INDEXING: "ON" }, false, "Netlify production, ON is not on"],
+    [{ CONTEXT: "production", SEARCH_INDEXING: " on " }, true, "Netlify production, on with spaces"],
+    [{ CONTEXT: "deploy-preview", SEARCH_INDEXING: "on" }, false, "deploy preview, even with the flag"],
+    [{ CONTEXT: "deploy-preview" }, false, "deploy preview"],
+    [{ CONTEXT: "branch-deploy", SEARCH_INDEXING: "on" }, false, "branch deploy, even with the flag"],
+    [{ CONTEXT: "preview-server", SEARCH_INDEXING: "on" }, false, "preview server"],
+    [{ CONTEXT: "staging", SEARCH_INDEXING: "on" }, false, "unknown Netlify context (a preview)"],
+    [{ CONTEXT: "dev", SEARCH_INDEXING: "on" }, false, "netlify dev"],
+    [{ NODE_ENV: "development", SEARCH_INDEXING: "on" }, false, "next dev"],
+    [{ NODE_ENV: "test", SEARCH_INDEXING: "on" }, false, "vitest"],
+    [{ NODE_ENV: "production", SEARCH_INDEXING: "on" }, true, "next start or CI with the flag"],
+    [{ NODE_ENV: "production" }, false, "next start without the flag"],
+    [{ VERCEL_ENV: "production", SEARCH_INDEXING: "on" }, true, "Vercel production with the flag"],
+    [{ VERCEL_ENV: "production" }, false, "Vercel production without the flag"],
+    [{ VERCEL_ENV: "preview", NODE_ENV: "production", SEARCH_INDEXING: "on" }, false, "Vercel preview"],
+    [{ VERCEL_ENV: "development", SEARCH_INDEXING: "on" }, false, "Vercel development"],
+    [{ CONTEXT: "deploy-preview", VERCEL_ENV: "production", NODE_ENV: "production", SEARCH_INDEXING: "on" }, false, "Netlify's context wins"],
+    [{}, false, "nothing set"],
+  ];
+
+  it.each(table)("%j -> %s (%s)", (env, allowed) => {
+    expect(searchIndexingAllowed(env)).toBe(allowed);
+  });
+
+  it("reads the build's copy first, then SEARCH_INDEXING", () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+    vi.stubEnv("VCC_SEARCH_INDEXING", "");
+    vi.stubEnv("SEARCH_INDEXING", "on");
+    expect(readDeployEnv().SEARCH_INDEXING).toBe("on");
+    expect(searchIndexingAllowed()).toBe(true);
+    vi.stubEnv("VCC_SEARCH_INDEXING", "off");
+    expect(searchIndexingAllowed()).toBe(false);
+    vi.stubEnv("VCC_SEARCH_INDEXING", "on");
+    vi.stubEnv("SEARCH_INDEXING", "");
+    expect(searchIndexingAllowed()).toBe(true);
+    vi.stubEnv("VCC_NETLIFY_CONTEXT", "branch-deploy");
+    expect(searchIndexingAllowed()).toBe(false);
+  });
+});
+
 describe("showsDevOnlyPages", () => {
   it("shows them in development and on previews, never in production", () => {
     expect(showsDevOnlyPages("development")).toBe(true);
@@ -91,9 +141,34 @@ describe("siteUrlFromEnv", () => {
     NODE_ENV: "production",
   };
 
-  it("uses NEXT_PUBLIC_SITE_URL first", () => {
-    expect(siteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://staging.example.org" })).toBe("https://staging.example.org");
+  it("uses NEXT_PUBLIC_SITE_URL first locally and in a production build with no host", () => {
     expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBe("http://localhost:3401");
+    expect(siteUrlFromEnv({ NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBe("http://localhost:3401");
+    expect(siteUrlFromEnv({ CONTEXT: "dev", NEXT_PUBLIC_SITE_URL: "http://localhost:8888/" })).toBe("http://localhost:8888");
+    expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "https://vccareer.com/some/path" })).toBe("https://vccareer.com");
+  });
+
+  it("on a preview, uses the deploy's own address before NEXT_PUBLIC_SITE_URL (set for every context by default)", () => {
+    expect(siteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe("https://deploy-preview-12--vccareer.netlify.app");
+    expect(
+      siteUrlFromEnv({ ...netlifyPreview, CONTEXT: "branch-deploy", DEPLOY_PRIME_URL: "https://feature--vccareer.netlify.app", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" }),
+    ).toBe("https://feature--vccareer.netlify.app");
+    expect(siteUrlFromEnv({ VERCEL_ENV: "preview", VERCEL_URL: "vccareer-git-x.vercel.app", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe(
+      "https://vccareer-git-x.vercel.app",
+    );
+    // Without its own address, the explicit value, then the dev default (never production's URL).
+    expect(siteUrlFromEnv({ ...netlifyPreview, DEPLOY_PRIME_URL: undefined, NEXT_PUBLIC_SITE_URL: "https://staging.example.org" })).toBe(
+      "https://staging.example.org",
+    );
+  });
+
+  it("on a production deployment, ignores an http or localhost NEXT_PUBLIC_SITE_URL", () => {
+    for (const bad of ["http://localhost:3400", "https://localhost:3400", "http://vccareer.com", "https://127.0.0.1", "https://[::1]:3000", "https://app.localhost", "http://0.0.0.0:3000"]) {
+      expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: bad }), bad).toBe("https://vccareer.com");
+      expect(siteUrlFromEnv({ CONTEXT: "production", URL: "https://vccareer.netlify.app", NEXT_PUBLIC_SITE_URL: bad }), bad).toBe(CANONICAL_SITE_URL);
+      expect(siteUrlFromEnv({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: bad }), bad).toBe(CANONICAL_SITE_URL);
+    }
+    expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "https://www.vccareer.com/" })).toBe("https://www.vccareer.com");
   });
 
   it("ignores a NEXT_PUBLIC_SITE_URL that is not an http(s) URL", () => {
@@ -101,9 +176,12 @@ describe("siteUrlFromEnv", () => {
     expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "  " })).toBe(DEV_SITE_URL);
   });
 
-  it("is Netlify's URL in production and DEPLOY_PRIME_URL on previews, never production's URL on a preview", () => {
+  it("is Netlify's URL in production only when it is a custom domain, and DEPLOY_PRIME_URL on previews", () => {
     expect(siteUrlFromEnv(netlifyProduction)).toBe("https://vccareer.com");
-    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://vccareer.netlify.app/" })).toBe("https://vccareer.netlify.app");
+    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://www.vccareer.com/" })).toBe("https://www.vccareer.com");
+    // Until the custom domain is primary (and a redeploy picks it up), URL is the .netlify.app address.
+    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://vccareer.netlify.app/" })).toBe(CANONICAL_SITE_URL);
+    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "http://vccareer.com" })).toBe(CANONICAL_SITE_URL);
     expect(siteUrlFromEnv(netlifyPreview)).toBe("https://deploy-preview-12--vccareer.netlify.app");
     expect(siteUrlFromEnv({ ...netlifyPreview, CONTEXT: "branch-deploy", DEPLOY_PRIME_URL: "https://feature--vccareer.netlify.app" })).toBe(
       "https://feature--vccareer.netlify.app",
@@ -125,6 +203,18 @@ describe("siteUrlFromEnv", () => {
     expect(siteUrlFromEnv({ NODE_ENV: "development" })).toBe(DEV_SITE_URL);
     expect(siteUrlFromEnv({ CONTEXT: "dev", URL: "http://localhost:8888" })).toBe(DEV_SITE_URL);
     expect(siteUrlFromEnv({})).toBe(DEV_SITE_URL);
+  });
+
+  it("pinnedSiteUrlFromEnv: the checked site URL on a production deployment, nothing elsewhere", () => {
+    expect(pinnedSiteUrlFromEnv(netlifyProduction)).toBe("https://vccareer.com");
+    expect(pinnedSiteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).toBe("https://vccareer.com");
+    expect(pinnedSiteUrlFromEnv({ CONTEXT: "production", URL: "https://vccareer.netlify.app" })).toBe(CANONICAL_SITE_URL);
+    expect(pinnedSiteUrlFromEnv({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe("https://vccareer.com");
+    // Previews and local runs use the request's own host (the PKCE cookie lives there).
+    expect(pinnedSiteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBeUndefined();
+    expect(pinnedSiteUrlFromEnv({ CONTEXT: "branch-deploy" })).toBeUndefined();
+    expect(pinnedSiteUrlFromEnv({ NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBeUndefined();
+    expect(pinnedSiteUrlFromEnv({ NODE_ENV: "development", NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).toBeUndefined();
   });
 
   it("deployUrlFromEnv gives only the host's own address", () => {

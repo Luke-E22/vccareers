@@ -29,7 +29,6 @@ import {
   buildRobots,
   buildSitemap,
   isExcludedFromSitemap,
-  disallowsAllRobots,
   latestDate,
   sitemapPaths,
   toLastModified,
@@ -241,8 +240,16 @@ describe("app/sitemap.ts on the seed data", () => {
 });
 
 describe("robots", () => {
-  it("allows all but the private routes on production and names the sitemap", () => {
-    const r = buildRobots({ deployContext: "production", baseUrl: BASE });
+  const disallowAll = "User-Agent: *\nDisallow: /\n\n";
+
+  /** The deploy variables app/robots.ts reads, all cleared, then the case's values. */
+  function stubDeploy(vars: Record<string, string>) {
+    for (const name of ["VCC_NETLIFY_CONTEXT", "VCC_SEARCH_INDEXING", "SEARCH_INDEXING", "NETLIFY", "CONTEXT", "VERCEL_ENV"]) vi.stubEnv(name, "");
+    for (const [name, value] of Object.entries(vars)) vi.stubEnv(name, value);
+  }
+
+  it("allows all but the private routes once indexing is allowed, and names the sitemap", () => {
+    const r = buildRobots({ indexingAllowed: true, baseUrl: BASE });
     expect(r.sitemap).toBe(`${BASE}/sitemap.xml`);
     const text = resolveRobots(r);
     expect(text).toContain("User-Agent: *\nAllow: /\n");
@@ -269,38 +276,46 @@ describe("robots", () => {
     );
   });
 
-  it("uses the production rules in development (next dev) and in a local production build", () => {
-    expect(buildRobots({ deployContext: "development", baseUrl: BASE })).toEqual(buildRobots({ deployContext: "production", baseUrl: BASE }));
-    expect(disallowsAllRobots("production")).toBe(false);
-    expect(disallowsAllRobots("development")).toBe(false);
-  });
-
-  it("disallows everything on previews, with no sitemap line", () => {
-    expect(disallowsAllRobots("preview")).toBe(true);
-    const r = buildRobots({ deployContext: "preview", baseUrl: BASE });
+  it("disallows everything before launch and on previews, with no sitemap line", () => {
+    const r = buildRobots({ indexingAllowed: false, baseUrl: BASE });
     expect(r.sitemap).toBeUndefined();
-    expect(resolveRobots(r)).toBe("User-Agent: *\nDisallow: /\n\n");
+    expect(resolveRobots(r)).toBe(disallowAll);
   });
 
-  it("app/robots.ts follows the Netlify deploy context", () => {
-    const disallowAll = "User-Agent: *\nDisallow: /\n\n";
-    for (const context of ["deploy-preview", "branch-deploy"]) {
-      vi.stubEnv("VCC_NETLIFY_CONTEXT", context);
-      expect(resolveRobots(robots()), context).toBe(disallowAll);
-    }
-    vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
+  it("app/robots.ts: Netlify production is indexed only with SEARCH_INDEXING=on", () => {
+    stubDeploy({ VCC_NETLIFY_CONTEXT: "production" });
+    expect(resolveRobots(robots()), "production, no flag").toBe(disallowAll);
+    stubDeploy({ VCC_NETLIFY_CONTEXT: "production", VCC_SEARCH_INDEXING: "off", SEARCH_INDEXING: "on" });
+    expect(resolveRobots(robots()), "the build's copy wins").toBe(disallowAll);
+    stubDeploy({ VCC_NETLIFY_CONTEXT: "production", VCC_SEARCH_INDEXING: "on" });
     expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
+    stubDeploy({ NETLIFY: "true", CONTEXT: "production", SEARCH_INDEXING: "on" });
+    expect(resolveRobots(robots()), "during the Netlify build").toContain(`Sitemap: ${BASE}/sitemap.xml`);
     vi.unstubAllEnvs();
   });
 
-  it("app/robots.ts keeps the Vercel fallback, and production rules with no host context", () => {
-    vi.stubEnv("VCC_NETLIFY_CONTEXT", "");
-    vi.stubEnv("VERCEL_ENV", "preview");
-    expect(resolveRobots(robots())).toContain("Disallow: /\n");
-    vi.stubEnv("VERCEL_ENV", "production");
+  it("app/robots.ts: deploy previews, branch deploys and development never are, even with the flag", () => {
+    for (const context of ["deploy-preview", "branch-deploy", "preview-server", "dev"]) {
+      stubDeploy({ VCC_NETLIFY_CONTEXT: context, VCC_SEARCH_INDEXING: "on", SEARCH_INDEXING: "on" });
+      expect(resolveRobots(robots()), context).toBe(disallowAll);
+    }
+    // Vitest runs with NODE_ENV=test: development, like next dev.
+    stubDeploy({ SEARCH_INDEXING: "on" });
+    expect(resolveRobots(robots()), "next dev").toBe(disallowAll);
+    vi.unstubAllEnvs();
+  });
+
+  it("app/robots.ts keeps the Vercel fallback, and a production build with no host follows the flag", () => {
+    stubDeploy({ VERCEL_ENV: "preview", SEARCH_INDEXING: "on" });
+    expect(resolveRobots(robots())).toBe(disallowAll);
+    stubDeploy({ VERCEL_ENV: "production" });
+    expect(resolveRobots(robots())).toBe(disallowAll);
+    stubDeploy({ VERCEL_ENV: "production", SEARCH_INDEXING: "on" });
     expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
-    vi.stubEnv("VERCEL_ENV", "");
-    expect(resolveRobots(robots())).toContain(`Sitemap: ${BASE}/sitemap.xml`);
+    stubDeploy({ NODE_ENV: "production" });
+    expect(resolveRobots(robots()), "next start").toBe(disallowAll);
+    stubDeploy({ NODE_ENV: "production", SEARCH_INDEXING: "on" });
+    expect(resolveRobots(robots()), "next start, CI e2e").toContain(`Sitemap: ${BASE}/sitemap.xml`);
     vi.unstubAllEnvs();
   });
 

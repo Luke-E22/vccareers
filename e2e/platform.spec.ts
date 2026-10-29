@@ -1,9 +1,24 @@
 import { expect, test, type Page } from "@playwright/test";
+import { searchIndexingAllowed } from "@/lib/deploy";
 
 /**
  * Generated platform files (SPEC 6, 13.1): /sitemap.xml, /robots.txt and /manifest.webmanifest, in
  * seed mode. Requests only, except where a page is needed to parse XML or read the <head>.
  */
+
+/**
+ * The pre-launch switch (lib/deploy.ts searchIndexingAllowed) is decided when the build runs:
+ * robots.txt is prerendered and next.config.ts headers are fixed then. A production build made
+ * with SEARCH_INDEXING=on serves the indexed rules; any other build, and next dev (E2E_DEV=1),
+ * serves Disallow: / and X-Robots-Tag: noindex, nofollow. This run expects the mode of its own
+ * environment, so set SEARCH_INDEXING the same for `next build` and Playwright. CI sets it to "on"
+ * for the whole job; the noindex mode is also unit-tested (lib/security-headers.test.ts,
+ * lib/seo/sitemap.test.ts).
+ */
+const INDEXED = searchIndexingAllowed({
+  NODE_ENV: process.env.E2E_DEV ? "development" : "production",
+  SEARCH_INDEXING: process.env.SEARCH_INDEXING,
+});
 
 /** The URL paths that must never be in the sitemap (lib/seo/sitemap.ts SITEMAP_EXCLUDED_PATHS). */
 const EXCLUDED = [
@@ -86,6 +101,7 @@ test.describe("sitemap.xml", () => {
 });
 
 test("robots.txt allows the site, disallows the private routes and names the sitemap", async ({ request }) => {
+  test.skip(!INDEXED, "pre-launch build (SEARCH_INDEXING is not on, or next dev): the noindex test below runs instead");
   const res = await request.get("/robots.txt");
   expect(res.status()).toBe(200);
   const text = await res.text();
@@ -108,6 +124,26 @@ test("robots.txt allows the site, disallows the private routes and names the sit
   }
   expect(text).toMatch(/^Sitemap: https?:\/\/[^/]+\/sitemap\.xml$/m);
   expect(text).not.toMatch(/^Disallow: \/$/m);
+  // And no blanket noindex header on the public pages.
+  for (const path of ["/", "/directory"]) {
+    expect((await request.get(path)).headers()["x-robots-tag"], path).toBeUndefined();
+  }
+});
+
+test("before launch, robots.txt disallows everything and every page sends noindex", async ({ request }) => {
+  test.skip(INDEXED, "indexed build (SEARCH_INDEXING=on): the rules test above runs instead");
+  const res = await request.get("/robots.txt");
+  expect(res.status()).toBe(200);
+  const text = await res.text();
+  expect(text).toContain("User-Agent: *");
+  expect(text).toMatch(/^Disallow: \/$/m);
+  expect(text).not.toContain("Sitemap:");
+  expect(text).not.toMatch(/^Allow: /m);
+  for (const path of ["/", "/directory", "/news", "/sitemap.xml"]) {
+    const page = await request.get(path);
+    expect(page.status(), path).toBe(200);
+    expect(page.headers()["x-robots-tag"], path).toBe("noindex, nofollow");
+  }
 });
 
 test.describe("manifest.webmanifest", () => {

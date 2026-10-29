@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { readDeployEnv, siteUrlFromEnv } from "@/lib/deploy";
+import { pinnedSiteUrlFromEnv, readDeployEnv, siteUrlFromEnv } from "@/lib/deploy";
 
 /**
  * Typed access to environment variables. Every value is optional at build time so the site
@@ -65,13 +65,24 @@ export const env = schema.parse(
   }),
 );
 
+const deployEnv = { ...readDeployEnv(), NEXT_PUBLIC_SITE_URL: env.NEXT_PUBLIC_SITE_URL };
+
 /**
- * The site origin (lib/deploy.ts siteUrlFromEnv): NEXT_PUBLIC_SITE_URL, else the deploy's own
- * address (Netlify's URL in production, DEPLOY_PRIME_URL on a preview), else https://vccareer.com in
- * production and the dev server otherwise, so the sitemap, robots and canonicals never point at
- * localhost in production. Set NEXT_PUBLIC_SITE_URL for Netlify's Production context anyway.
+ * The site origin (lib/deploy.ts siteUrlFromEnv). On a deploy preview or branch deploy, the
+ * deploy's own address (DEPLOY_PRIME_URL) before NEXT_PUBLIC_SITE_URL. On Netlify production,
+ * NEXT_PUBLIC_SITE_URL only when it is https on a public host, else Netlify's URL when it is a
+ * custom domain, else https://vccareer.com, so the sitemap, robots and canonicals never point at
+ * localhost or *.netlify.app there. Locally, NEXT_PUBLIC_SITE_URL, else the dev server (or
+ * https://vccareer.com in a production build).
  */
-export const siteUrl = siteUrlFromEnv({ ...readDeployEnv(), NEXT_PUBLIC_SITE_URL: env.NEXT_PUBLIC_SITE_URL });
+export const siteUrl = siteUrlFromEnv(deployEnv);
+
+/**
+ * The origin magic links and Stripe return URLs use whatever the request's Host says: siteUrl on
+ * a host's production deployment, undefined elsewhere (the request's own host then comes first;
+ * lib/deploy.ts pinnedSiteUrlFromEnv). Pass it as resolveOrigin's siteUrl.
+ */
+export const pinnedSiteUrl = pinnedSiteUrlFromEnv(deployEnv);
 
 /** True when the Supabase project is configured; otherwise lib/data serves seed JSON. */
 export const hasSupabase = Boolean(env.NEXT_PUBLIC_SUPABASE_URL && env.NEXT_PUBLIC_SUPABASE_ANON_KEY);

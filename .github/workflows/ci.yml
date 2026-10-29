@@ -15,6 +15,10 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_SITE_URL: http://localhost:3401
+      # The pre-launch switch (lib/deploy.ts searchIndexingAllowed) is read when `next build` runs;
+      # set for the whole job so the build and e2e/platform.spec.ts agree on the indexed rules. The
+      # noindex mode is covered by unit tests, which set their own values.
+      SEARCH_INDEXING: "on"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +30,13 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # /styleguide is a 404 in a production build, so its page, axe and focus checks run against
+      # next dev, on a port of their own (the production server above used 3401).
+      - name: Styleguide checks (next dev)
+        run: npx playwright test e2e/styleguide.spec.ts
+        env:
+          E2E_DEV: "1"
+          PORT: "3402"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

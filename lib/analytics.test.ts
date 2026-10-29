@@ -32,7 +32,14 @@ describe("track with Plausible", () => {
     at("/quiz/results/7d2c0d6e?token=abc&school=rio-mesa#answers");
     track("quiz_complete", { top_slug: "registered-nurse", has_school_code: true });
     expect(window.plausible?.q).toEqual([
-      ["quiz_complete", { u: `${ORIGIN}/quiz/results/[id]?school=rio-mesa`, props: { top_slug: "registered-nurse", has_school_code: true } }],
+      [
+        "quiz_complete",
+        {
+          u: `${ORIGIN}/quiz/results/[id]?school=rio-mesa`,
+          url: `${ORIGIN}/quiz/results/[id]?school=rio-mesa`,
+          props: { top_slug: "registered-nurse", has_school_code: true },
+        },
+      ],
     ]);
   });
 
@@ -40,7 +47,7 @@ describe("track with Plausible", () => {
     enablePlausible();
     at("/join/welcome?session_id=cs_test_1");
     track("listing_claimed", {});
-    expect(window.plausible?.q).toEqual([["listing_claimed", { u: `${ORIGIN}/join/welcome` }]]);
+    expect(window.plausible?.q).toEqual([["listing_claimed", { u: `${ORIGIN}/join/welcome`, url: `${ORIGIN}/join/welcome` }]]);
   });
 
   it("uses the real plausible() once the script has loaded", () => {
@@ -51,6 +58,7 @@ describe("track with Plausible", () => {
     track("directory_search", { query_length: 7, results: 3 });
     expect(plausible).toHaveBeenCalledWith("directory_search", {
       u: `${ORIGIN}/directory?industry=health-care`,
+      url: `${ORIGIN}/directory?industry=health-care`,
       props: { query_length: 7, results: 3 },
     });
   });

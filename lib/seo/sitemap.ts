@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import type { DeployContext } from "@/lib/deploy";
 
 /**
  * sitemap.xml and robots.txt rules (SPEC 13.1). Pure: app/sitemap.ts loads the data through lib/data
@@ -176,24 +175,20 @@ export function buildSitemap(data: SitemapData, baseUrl: string): MetadataRoute.
 }
 
 export interface RobotsOptions {
-  /** lib/deploy.ts deployContext(): "production", "preview" or "development". */
-  deployContext: DeployContext;
+  /** lib/deploy.ts searchIndexingAllowed(): production with SEARCH_INDEXING=on, decided at build. */
+  indexingAllowed: boolean;
   baseUrl: string;
 }
 
-/** True on a Netlify deploy preview or branch deploy (or a Vercel preview), where nothing should be indexed. */
-export function disallowsAllRobots(deployContext: DeployContext): boolean {
-  return deployContext === "preview";
-}
-
 /**
- * robots.txt: allow everything but the private routes, and point at the sitemap. Deploy previews
- * and branch deploys disallow everything so they are never indexed (Netlify also sends
- * X-Robots-Tag: noindex on deploy previews, but not on the latest deploy of a branch). Development
- * (next dev) serves the production rules, as a local next start does.
+ * robots.txt. Once search indexing is allowed (production after launch): allow everything but the
+ * private routes, and point at the sitemap. Otherwise (deploy previews, branch deploys, next dev,
+ * and production before launch): disallow everything, with no sitemap line. next.config.ts also
+ * sends X-Robots-Tag: noindex, nofollow on every path then, which Netlify adds itself only to
+ * deploy previews, not to the latest deploy of a branch.
  */
-export function buildRobots({ deployContext, baseUrl }: RobotsOptions): MetadataRoute.Robots {
-  if (disallowsAllRobots(deployContext)) {
+export function buildRobots({ indexingAllowed, baseUrl }: RobotsOptions): MetadataRoute.Robots {
+  if (!indexingAllowed) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {

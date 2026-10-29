@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { deployContext } from "@/lib/deploy";
+import { searchIndexingAllowed } from "@/lib/deploy";
 import { siteUrl } from "@/lib/env";
 import { buildRobots } from "@/lib/seo/sitemap";
 
 /**
- * /robots.txt (SPEC 13.1). Production allows everything but the private routes and names the
- * sitemap; Netlify deploy previews and branch deploys (lib/deploy.ts deployContext "preview")
- * disallow everything.
+ * /robots.txt (SPEC 13.1), prerendered at build. Production after launch (lib/deploy.ts
+ * searchIndexingAllowed: SEARCH_INDEXING=on at build) allows everything but the private routes and
+ * names the sitemap; everything else, including production before launch and every Netlify deploy
+ * preview and branch deploy, disallows everything. next.config.ts makes the same decision for the
+ * X-Robots-Tag header.
  */
 export default function robots(): MetadataRoute.Robots {
-  return buildRobots({ deployContext: deployContext(), baseUrl: siteUrl });
+  return buildRobots({ indexingAllowed: searchIndexingAllowed(), baseUrl: siteUrl });
 }

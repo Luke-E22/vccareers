@@ -1,6 +1,7 @@
 /**
  * Where this build runs, asked one way everywhere: the Stripe live-key guard, demo mode,
- * robots.txt, the /styleguide gate, the site URL and analytics. Hosting is Netlify (Luke,
+ * robots.txt and the pre-launch noindex switch, the /styleguide gate, the site URL, the client IP
+ * header and analytics. Hosting is Netlify (Luke,
  * 2026-10-28; SPEC 5 said Vercel). Vercel's variables still work as a fallback, so the app stays
  * host-agnostic. Pure and free of server-only imports: middleware (a Netlify Edge Function), route
  * handlers, Server Components and client components all use it.
@@ -13,8 +14,13 @@
  * readDeployEnv() therefore reads each variable as a literal `process.env.NAME`, the only form
  * Next replaces.
  *
- * [CONFIRM: on the first Netlify deploy preview, /robots.txt is "Disallow: /" and /styleguide
- * renders; on production, robots.txt names the sitemap and /styleguide is a 404]
+ * SEARCH_INDEXING is our own build-time switch (searchIndexingAllowed); next.config.ts copies the
+ * build's value into the bundles as VCC_SEARCH_INDEXING the same way.
+ *
+ * [CONFIRM: on the first Netlify deploy preview, /robots.txt is "Disallow: /", pages send
+ * X-Robots-Tag: noindex, nofollow and /styleguide renders; on production before launch the same
+ * noindex rules and a /styleguide 404; on production after launch (SEARCH_INDEXING=on, redeployed)
+ * robots.txt names the sitemap and no page sends X-Robots-Tag]
  */
 
 /** production: the live site. preview: Netlify deploy previews and branch deploys. development: next dev and the like. */
@@ -42,6 +48,8 @@ export interface DeployEnv {
   VERCEL_URL?: string;
   NODE_ENV?: string;
   NEXT_PUBLIC_SITE_URL?: string;
+  /** Our pre-launch switch: "on" lets search engines index production (searchIndexingAllowed). Build time. */
+  SEARCH_INDEXING?: string;
 }
 
 /** The canonical origin, used by a production build that has no other URL. */
@@ -73,7 +81,7 @@ function clean(value: string | undefined | null): string | undefined {
  * This process's deploy variables. The VCC_NETLIFY_* copies come first (written in at build time,
  * so they also hold at runtime); Netlify's own names are read directly only while NETLIFY is
  * "true" (during the Netlify build itself), so a stray CONTEXT or URL in a local shell changes
- * nothing.
+ * nothing. SEARCH_INDEXING likewise prefers the VCC_SEARCH_INDEXING copy ("on" or "off").
  */
 export function readDeployEnv(): DeployEnv {
   const netlifyBuild = process.env.NETLIFY === "true";
@@ -85,6 +93,8 @@ export function readDeployEnv(): DeployEnv {
     VERCEL_URL: process.env.VERCEL_URL,
     NODE_ENV: process.env.NODE_ENV,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    // The build's value, written in by next.config.ts; the variable itself only in next.config.ts and tests.
+    SEARCH_INDEXING: clean(process.env.VCC_SEARCH_INDEXING) ?? clean(process.env.SEARCH_INDEXING),
   };
 }
 
@@ -117,6 +127,24 @@ export function isProductionDeployment(env: DeployEnv = readDeployEnv()): boolea
   return target.context === "production" && target.host !== null;
 }
 
+/**
+ * The pre-launch switch: may search engines index this build? Only when the deploy context is
+ * production AND SEARCH_INDEXING is "on" (exactly; "true", "1" or "ON" do not count). Otherwise
+ * (deploy previews, branch deploys, next dev, and production until launch) next.config.ts sends
+ * X-Robots-Tag: noindex, nofollow on every path and app/robots.ts serves Disallow: / with no
+ * sitemap line.
+ *
+ * A production build with no host (next start, CI) follows the same flag: it is never public, so
+ * there the flag only picks which rules the e2e run checks (CI sets it).
+ *
+ * robots.txt is prerendered and next.config.ts headers are fixed when the build runs, so
+ * SEARCH_INDEXING is a build-time variable: on Netlify set it for the Production context only, with
+ * the Builds scope, at launch, then redeploy. Removing it (and redeploying) turns noindex back on.
+ */
+export function searchIndexingAllowed(env: DeployEnv = readDeployEnv()): boolean {
+  return deployContext(env) === "production" && clean(env.SEARCH_INDEXING) === "on";
+}
+
 /** Dev-only pages (/styleguide): shown in development and on previews, a 404 in production. */
 export function showsDevOnlyPages(context: DeployContext = deployContext()): boolean {
   return context === "development" || context === "preview";
@@ -132,6 +160,30 @@ function httpOrigin(value: string | undefined): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Loopback and local-only host names, which a public site URL must never name. */
+function isLocalHostname(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host === "0.0.0.0" ||
+    host === "[::1]" ||
+    host === "[::]" ||
+    /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)
+  );
+}
+
+/** True for an https origin on a public host name (not localhost or a loopback address). */
+function isPublicHttpsOrigin(origin: string): boolean {
+  const url = new URL(origin);
+  return url.protocol === "https:" && !isLocalHostname(url.hostname);
+}
+
+/** True for Netlify's default *.netlify.app address. */
+function isNetlifyAppOrigin(origin: string): boolean {
+  return new URL(origin).hostname.toLowerCase().endsWith(".netlify.app");
 }
 
 /** https://<host> for a bare host name (VERCEL_URL), or undefined. */
@@ -157,12 +209,43 @@ export function deployUrlFromEnv(env: DeployEnv = readDeployEnv()): string | und
 }
 
 /**
- * The site's origin for canonicals, the sitemap, robots.txt, OG and JSON-LD URLs and email links:
- * NEXT_PUBLIC_SITE_URL when set, else the deploy's own address (deployUrlFromEnv), else
- * https://vccareer.com in production (never localhost there) and the dev server otherwise.
+ * The site's origin for canonicals, the sitemap, robots.txt, OG and JSON-LD URLs and email links.
+ *
+ * - A host's preview (Netlify deploy preview or branch deploy, Vercel preview): the deploy's own
+ *   address first (deployUrlFromEnv), then NEXT_PUBLIC_SITE_URL, then the dev server. Netlify gives
+ *   a new variable the same value in every context by default, so a NEXT_PUBLIC_SITE_URL meant for
+ *   production must not send a preview's magic links and emails to production.
+ * - A host's production deployment: NEXT_PUBLIC_SITE_URL only when it is https on a public host
+ *   (an http or localhost value, such as the .env.example one, is ignored), else Netlify's URL
+ *   when it is a custom domain, else https://vccareer.com (CANONICAL_SITE_URL), never the
+ *   *.netlify.app address (Netlify's URL is that until the custom domain is primary and a redeploy
+ *   picks it up).
+ * - Anywhere else (next dev, netlify dev, next start, CI): NEXT_PUBLIC_SITE_URL when it is an
+ *   http(s) URL, else https://vccareer.com in a production build and the dev server otherwise.
+ *
+ * Always an origin (scheme, host and port, no path or trailing slash).
  */
 export function siteUrlFromEnv(env: DeployEnv = readDeployEnv()): string {
-  const explicit = clean(env.NEXT_PUBLIC_SITE_URL);
-  if (explicit && httpOrigin(explicit)) return explicit;
-  return deployUrlFromEnv(env) ?? (deployContext(env) === "production" ? CANONICAL_SITE_URL : DEV_SITE_URL);
+  const target = deployTarget(env);
+  const explicit = httpOrigin(env.NEXT_PUBLIC_SITE_URL);
+  if (target.host !== null && target.context === "preview") return deployUrlFromEnv(env) ?? explicit ?? DEV_SITE_URL;
+  if (target.host !== null && target.context === "production") {
+    if (explicit && isPublicHttpsOrigin(explicit)) return explicit;
+    const own = deployUrlFromEnv(env);
+    if (own && isPublicHttpsOrigin(own) && !isNetlifyAppOrigin(own)) return own;
+    return CANONICAL_SITE_URL;
+  }
+  return explicit ?? (target.context === "production" ? CANONICAL_SITE_URL : DEV_SITE_URL);
+}
+
+/**
+ * The origin that auth emails (magic links) and Stripe return URLs must use whatever Host header
+ * the request carries, or undefined to let lib/auth/config.ts resolveOrigin use the request's own
+ * host. On a host's production deployment it is siteUrlFromEnv() (the checked NEXT_PUBLIC_SITE_URL,
+ * else the canonical domain). Everywhere else (deploy previews, branch deploys, next dev, next
+ * start, CI) the request's own host comes first, because the sign-in PKCE cookie lives on the host
+ * the visitor is using. The sign-in action and /join/checkout both use it (lib/env pinnedSiteUrl).
+ */
+export function pinnedSiteUrlFromEnv(env: DeployEnv = readDeployEnv()): string | undefined {
+  return isProductionDeployment(env) ? siteUrlFromEnv(env) : undefined;
 }

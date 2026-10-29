@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { env, hasSupabase, siteUrl } from "@/lib/env";
+import { hasSupabase, pinnedSiteUrl, siteUrl } from "@/lib/env";
 import { isDemo } from "@/lib/auth/session";
 import { resolveOrigin } from "@/lib/auth/config";
 import { HONEYPOT_FIELD, requestMagicLink, type SignInState } from "@/lib/auth/sign-in";
@@ -24,7 +24,9 @@ export async function requestMagicLinkAction(_previous: SignInState, formData: F
       hash: hashKeyPart,
       clientIp: callerIp,
       origin: resolveOrigin({
-        siteUrl: env.NEXT_PUBLIC_SITE_URL,
+        // Production pins the link to the site URL; previews and local runs use the request's host,
+        // where the PKCE cookie is (lib/deploy.ts pinnedSiteUrlFromEnv).
+        siteUrl: pinnedSiteUrl,
         host: h.get("host"),
         forwardedHost: h.get("x-forwarded-host"),
         forwardedProto: h.get("x-forwarded-proto"),

@@ -33,7 +33,7 @@ import { SiteAnalytics } from "./SiteAnalytics";
 import { RouteHistory } from "./RouteHistory";
 import { OutboundClicks, outboundLinkHost } from "./OutboundClicks";
 import { TrackOnMount } from "./TrackOnMount";
-import { PLAUSIBLE_DEFAULT_SRC, analyticsConfig, analyticsEnabled, resolveAnalyticsConfig } from "./config";
+import { PLAUSIBLE_DEFAULT_SRC, acceptedPlausibleSrc, analyticsConfig, analyticsEnabled, resolveAnalyticsConfig } from "./config";
 import { inAppReferrer, previousInAppPath, recordPathname, resetRouteHistory } from "./route-history";
 import { ProfileViewBeacon } from "@/components/directory/ProfileViewBeacon";
 import { PostLinkButton } from "@/components/news/PostLinkButton";
@@ -59,13 +59,18 @@ afterEach(() => {
   cleanup();
   window.history.replaceState(null, "", "/");
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 /** Plausible on, as on Netlify production with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set. */
 function enablePlausible() {
   vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "vccareer.com");
+  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_SRC", "");
   vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
 }
+
+/** What window.plausible receives for a scrubbed URL: the same value as u and url. */
+const sent = (url: string) => ({ u: url, url });
 
 describe("analytics config", () => {
   it("is Plausible only with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set, in production", () => {
@@ -81,13 +86,63 @@ describe("analytics config", () => {
     expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "development" })).toBeNull();
   });
 
-  it("takes NEXT_PUBLIC_PLAUSIBLE_SRC when it is an https URL or a root-relative path", () => {
+  it("takes NEXT_PUBLIC_PLAUSIBLE_SRC only when it is Plausible's manual script, on plausible.io or a same-origin path", () => {
     const src = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc, context: "production" })?.src;
+    expect(src("https://plausible.io/js/script.manual.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
+    expect(src("  https://plausible.io/js/script.manual.js ")).toBe(PLAUSIBLE_DEFAULT_SRC);
     expect(src("/js/script.manual.js")).toBe("/js/script.manual.js");
-    expect(src("https://stats.example.org/js/script.manual.js")).toBe("https://stats.example.org/js/script.manual.js");
-    expect(src("http://plausible.io/js/script.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
-    expect(src("javascript:alert(1)")).toBe(PLAUSIBLE_DEFAULT_SRC);
-    expect(src("//evil.example/x.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
+    expect(src("/stats/js/script.manual.js")).toBe("/stats/js/script.manual.js");
+    expect(src("/script.manual.js")).toBe("/script.manual.js");
+    // Blank means the default.
+    expect(src("  ")).toBe(PLAUSIBLE_DEFAULT_SRC);
+  });
+
+  it("turns analytics off for any other script, such as Plausible's per-site pa-*.js, and says why", () => {
+    const warn = vi.fn();
+    const config = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc, context: "production", warn });
+    const refused = [
+      "https://plausible.io/js/pa-XXyyZZ123.js",
+      "/js/pa-XXyyZZ123.js",
+      "https://plausible.io/js/script.js",
+      "https://plausible.io/js/script.manual.outbound-links.js",
+      "https://plausible.io/js/script.manual.js?x=1",
+      "https://plausible.io/js/script.manual.js#x",
+      "https://plausible.io/js/script.manual.js?",
+      "https://plausible.io:8443/js/script.manual.js",
+      "https://user:pw@plausible.io/js/script.manual.js",
+      "https://plausible.io.evil.example/js/script.manual.js",
+      "https://stats.example.org/js/script.manual.js",
+      "http://plausible.io/js/script.manual.js",
+      "//plausible.io/js/script.manual.js",
+      "/js/../script.manual.js",
+      "/./script.manual.js",
+      "/js/script.manual.js?u=1",
+      "/\\evil.example/script.manual.js",
+      "javascript:alert(1)",
+      "plausible.io/js/script.manual.js",
+    ];
+    for (const plausibleSrc of refused) {
+      expect(config(plausibleSrc), plausibleSrc).toBeNull();
+      expect(acceptedPlausibleSrc(plausibleSrc), plausibleSrc).toBeNull();
+    }
+    expect(warn).toHaveBeenCalledTimes(refused.length);
+    expect(warn.mock.calls[0]?.[0]).toMatch(/NEXT_PUBLIC_PLAUSIBLE_SRC .*analytics is off/);
+    // No override, a preview, or no domain: nothing to warn about.
+    warn.mockClear();
+    config("");
+    resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: "https://plausible.io/js/pa-x.js", context: "preview", warn });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("analyticsConfig logs a refused script once per process", async () => {
+    vi.resetModules();
+    const fresh = await import("./config");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    enablePlausible();
+    vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_SRC", "https://plausible.io/js/pa-XXyyZZ123.js");
+    expect(fresh.analyticsConfig()).toBeNull();
+    expect(fresh.analyticsEnabled()).toBe(false);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
   it("refuses a domain that is not a host name", () => {
@@ -126,7 +181,7 @@ describe("SiteAnalytics", () => {
       strategy: "afterInteractive",
     });
     // One page view (also under Strict Mode), queued until the script loads.
-    expect(window.plausible?.q).toEqual([["pageview", { u: `${ORIGIN}/quiz/results/[id]?school=rio-mesa` }]]);
+    expect(window.plausible?.q).toEqual([["pageview", sent(`${ORIGIN}/quiz/results/[id]?school=rio-mesa`)]]);
   });
 
   it("sends a page view per pathname, and none for /admin or /dashboard", () => {
@@ -141,9 +196,39 @@ describe("SiteAnalytics", () => {
     window.history.replaceState(null, "", "/directory/curri?from=featured");
     rerender(<SiteAnalytics config={analyticsConfig()} />);
     expect(window.plausible?.q).toEqual([
-      ["pageview", { u: `${ORIGIN}/news` }],
-      ["pageview", { u: `${ORIGIN}/directory/curri?from=featured` }],
+      ["pageview", sent(`${ORIGIN}/news`)],
+      ["pageview", sent(`${ORIGIN}/directory/curri?from=featured`)],
     ]);
+  });
+
+  it("does not render the third-party script on /admin or /dashboard pages", () => {
+    enablePlausible();
+    for (const path of ["/admin", "/admin/employers", "/dashboard", "/dashboard/posts/new"]) {
+      pathname = path;
+      window.history.replaceState(null, "", path);
+      render(<SiteAnalytics config={analyticsConfig()} />);
+      expect(scriptProps, path).not.toHaveBeenCalled();
+      cleanup();
+    }
+    expect(window.plausible).toBeUndefined();
+    // A public page renders it; a look-alike path is not blocked.
+    pathname = "/administration-jobs";
+    window.history.replaceState(null, "", "/administration-jobs");
+    render(<SiteAnalytics config={analyticsConfig()} />);
+    expect(scriptProps).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders the script after a client-side move from /admin to a public page", () => {
+    enablePlausible();
+    pathname = "/admin/employers";
+    window.history.replaceState(null, "", "/admin/employers");
+    const { rerender } = render(<SiteAnalytics config={analyticsConfig()} />);
+    expect(scriptProps).not.toHaveBeenCalled();
+    pathname = "/news";
+    window.history.replaceState(null, "", "/news");
+    rerender(<SiteAnalytics config={analyticsConfig()} />);
+    expect(scriptProps).toHaveBeenCalled();
+    expect(window.plausible?.q).toEqual([["pageview", sent(`${ORIGIN}/news`)]]);
   });
 
   it("loads no analytics script when no provider is configured, and still records the route", () => {

@@ -14,79 +14,110 @@ Build log for vccareer.com against SPEC.md (v2.0). Newest phase first.
 | 5 Join, billing, dashboard, news | Done locally, committed | Proven with Stripe fixtures, PGlite and demo mode; needs real Stripe and Supabase keys for an end-to-end run. |
 | 6 Home, About, County pitch, admin | Done, committed | Live home counts, About and schools pitch, featured disclosure, data page, contact, legal drafts ([CONFIRM] attorney), admin (outreach, CSV, claims, memberships, featured, news, quiz stats, school codes, inquiries, careers review), sitemap, robots, manifest, analytics. |
 | 7 QA and launch | Next | Needs Supabase, Stripe, GitHub, a Netlify site, domain, attorney review. |
-| Hosting on Netlify | Done locally, not committed | `lib/deploy.ts` replaces every `VERCEL_ENV` check; `netlify.toml`; lapse job as a Netlify Scheduled Function; Netlify client IP header; Plausible replaces Vercel Analytics. Not yet deployed. |
+| Hosting on Netlify | Committed (36cb9ab); review fixes on top, not committed | `lib/deploy.ts` replaces every `VERCEL_ENV` check; `netlify.toml`; lapse job as a Netlify Scheduled Function; Netlify-only client IP header; Plausible replaces Vercel Analytics. Review fixes: pre-launch noindex switch (`SEARCH_INDEXING`), site URL per context, Plausible script allowlist, per-context secrets checklist. Not yet deployed. |
 | Public careers (City and County) | Catalog and pages committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages: /directory/government, agency and class pages, Public jobs on career pages and quiz results. |
 
 ## Hosting on Netlify (2026-10-28)
 
-Luke: "we are hosting on netlify". SPEC 5 named Vercel; SPEC.md is left as written (the owner's document) and the change is recorded under Assumptions. The code no longer asks Vercel anything directly: one helper, `lib/deploy.ts`, answers "which deploy is this?", with Netlify first and Vercel's variables kept as a fallback. Not committed.
+Luke: "we are hosting on netlify". SPEC 5 named Vercel; SPEC.md is left as written (the owner's document) and the change is recorded under Assumptions. The code no longer asks Vercel anything directly: one helper, `lib/deploy.ts`, answers "which deploy is this?", with Netlify first and Vercel's variables kept as a fallback. The switch is committed as `36cb9ab "netlify swap"`; the review fixes and the pre-launch noindex switch below sit on top of it, not yet committed.
 
 ### What changed
 
-- `lib/deploy.ts` (+ `lib/deploy.test.ts`): `deployTarget()` / `deployContext()` (production, preview, development) from Netlify's `CONTEXT` (production; deploy-preview, branch-deploy and preview-server are previews; dev is development; an unknown value counts as a preview), else `VERCEL_ENV`, else `NODE_ENV` (a production build with no host context is production). `isProductionDeployment()` is true only when a host says production. `showsDevOnlyPages()`, `deployUrlFromEnv()` and `siteUrlFromEnv()` (NEXT_PUBLIC_SITE_URL, else Netlify's `URL` in production and `DEPLOY_PRIME_URL` on previews, else the Vercel values, else https://vccareer.com in production and http://localhost:3400 otherwise).
-- `next.config.ts`: `env` copies Netlify's build-only `CONTEXT`, `URL` and `DEPLOY_PRIME_URL` into every bundle as `VCC_NETLIFY_CONTEXT`, `VCC_NETLIFY_URL`, `VCC_NETLIFY_DEPLOY_PRIME_URL` (only when `NETLIFY=true`, else ""), because Netlify functions and edge functions do not get `CONTEXT` or `DEPLOY_PRIME_URL` at runtime. Middleware (a Netlify Edge Function), route handlers, pages and client code all read the same values.
-- Every former `VERCEL_ENV` decision now goes through the helper: the Stripe live-key guard (`lib/billing/stripe.ts`, `isProductionDeployment`), demo mode (`lib/auth/config.ts` `isDemoMode({ supabaseConfigured, deploy, demoFlag })`, used by `middleware.ts`, `lib/auth/session.ts` and now also `lib/data/memberships.ts`, whose own looser rule is gone), robots.txt (`lib/seo/sitemap.ts` `buildRobots({ deployContext })`, `app/robots.ts`), the /styleguide gate, `siteUrl` (`lib/env.ts`), `billingSiteUrl()` (now `siteUrl`), and the `resolveOrigin` fallback (`vercelUrl` became `fallbackUrl: siteUrl` in /join/checkout, the billing portal and featured routes and the sign-in action).
+- `lib/deploy.ts` (+ `lib/deploy.test.ts`): `deployTarget()` / `deployContext()` (production, preview, development) from Netlify's `CONTEXT` (production; deploy-preview, branch-deploy and preview-server are previews; dev is development; an unknown value counts as a preview), else `VERCEL_ENV`, else `NODE_ENV` (a production build with no host context is production). `isProductionDeployment()` is true only when a host says production. `showsDevOnlyPages()`, `deployUrlFromEnv()`, `siteUrlFromEnv()`, `pinnedSiteUrlFromEnv()` and `searchIndexingAllowed()` (review fixes, below).
+- `next.config.ts`: `env` copies Netlify's build-only `CONTEXT`, `URL` and `DEPLOY_PRIME_URL` into every bundle as `VCC_NETLIFY_CONTEXT`, `VCC_NETLIFY_URL`, `VCC_NETLIFY_DEPLOY_PRIME_URL` (only when `NETLIFY=true`, else ""), because Netlify functions and edge functions do not get `CONTEXT` or `DEPLOY_PRIME_URL` at runtime. Middleware (a Netlify Edge Function), route handlers, pages and client code all read the same values. It also writes `VCC_SEARCH_INDEXING` ("on" or "off") the same way.
+- Every former `VERCEL_ENV` decision now goes through the helper: the Stripe live-key guard (`lib/billing/stripe.ts`, `isProductionDeployment`), demo mode (`lib/auth/config.ts` `isDemoMode({ supabaseConfigured, deploy, demoFlag })`, used by `middleware.ts`, `lib/auth/session.ts` and now also `lib/data/memberships.ts`, whose own looser rule is gone), robots.txt (`lib/seo/sitemap.ts` `buildRobots({ indexingAllowed })`, `app/robots.ts`), the /styleguide gate, `siteUrl` (`lib/env.ts`), `billingSiteUrl()` (now `siteUrl`), and the `resolveOrigin` fallback (`vercelUrl` became `fallbackUrl: siteUrl` in /join/checkout, the billing portal and featured routes and the sign-in action).
 - `netlify.toml`: `npm run build`, publish `.next`, `NODE_VERSION = "22"`, no plugin line (Netlify adds its Next.js adapter itself), no env vars (they never reach functions from there).
 - Lapse job: `netlify/functions/lapse-cron.mts` (Scheduled Function, `schedule: "0 15 * * *"`, same time as before) calls GET `<URL>/api/cron/lapse` with `Authorization: Bearer <CRON_SECRET>`; skips any deploy context other than production; logs the status and the job's counts only. Logic in `netlify/lib/lapse-cron.ts` (+ test). `vercel.json` deleted. `tsconfig.json` now includes `**/*.mts` so the function is type-checked.
-- `lib/client-ip.ts`: `x-nf-client-connection-ip`, then the first `x-forwarded-for`, then `x-real-ip`; `x-vercel-forwarded-for` is no longer read.
-- Analytics: `@vercel/analytics` uninstalled (package.json and package-lock through npm). `lib/analytics.ts` keeps the typed SPEC 13.4 events and sends each event and page view through the scrubber (`scrubAnalyticsEvent`, rules unchanged) to Plausible (`components/analytics/plausible.ts`, the documented `window.plausible` queue) or nowhere. `components/analytics/config.ts`: Plausible only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set and the deploy context is production; script `https://plausible.io/js/script.manual.js` or `NEXT_PUBLIC_PLAUSIBLE_SRC`. `SiteAnalytics` loads the script with `data-domain` and sends one scrubbed page view per pathname.
+- Analytics: `@vercel/analytics` uninstalled (package.json and package-lock through npm). `lib/analytics.ts` keeps the typed SPEC 13.4 events and sends each event and page view through the scrubber (`scrubAnalyticsEvent`, rules unchanged) to Plausible (`components/analytics/plausible.ts`, the documented `window.plausible` queue) or nowhere. `components/analytics/config.ts`: Plausible only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set and the deploy context is production. `SiteAnalytics` loads the script with `data-domain` and sends one scrubbed page view per pathname.
 - /privacy: "Netlify hosts the website"; the analytics section names Plausible and says it is cookieless only when Plausible is configured, and otherwise says the site uses no analytics service; request logs now say Netlify and Supabase. `privacySections` takes `analytics`.
-- `e2e/styleguide.spec.ts`: a production build (CI) now checks that /styleguide is a 404; the page, axe and focus checks run under `E2E_DEV=1` (next dev).
-- Docs: `.env.example`, `CLAUDE.md`, and the Vercel wording in this file's status rows, Phase 5 Stripe and env notes, Phase 6 notes and the open lists. Comments in the cron route, `lib/billing/webhooks.ts`, `lib/data/seed-store.ts`, `lib/data/admin-employers.ts`, `components/careers/og-image.tsx`, `components/join/request-origin.ts`, `lib/security-headers.ts`, `scripts/visual/brand-previews.mjs`. `.gitignore` adds `.netlify`.
+- `e2e/styleguide.spec.ts`: a production build (CI) now checks that /styleguide is a 404; the page, axe and focus checks run under `E2E_DEV=1` (next dev), now also as their own CI step.
+- Docs: `.env.example`, `CLAUDE.md`, and the Vercel wording in this file's status rows, Phase 5 Stripe and env notes, Phase 6 notes and the open lists. Comments in the cron route, `lib/billing/webhooks.ts`, `lib/data/seed-store.ts`, `lib/data/admin-employers.ts`, `components/careers/og-image.tsx`, `components/join/request-origin.ts`, `lib/security-headers.ts`, `scripts/visual/brand-previews.mjs`. `.gitignore` adds `.netlify` and no longer lists `.vercel`.
+
+### Review fixes and the pre-launch switch (2026-10-28, on top of 36cb9ab)
+
+From the Netlify review (`.cache/netlify-review.md`), plus Luke's rule that nothing is indexed until he launches.
+
+1. **Client IP (MUST).** `lib/client-ip.ts` `clientIp(headers, target = deployTarget())`. On Netlify only `x-nf-client-connection-ip`, and only when it is one valid IPv4 or IPv6 address (`isSingleIpAddress`: no list, port, brackets or zone); otherwise `"unknown"` and one `console.warn` per process (no header values). `x-forwarded-for` and `x-real-ip` are read only with no host (next dev, next start, CI, e2e). On a Vercel deployment only `x-forwarded-for` as one address (Vercel overwrites it), never the Netlify header. Tests: Netlify with only `x-forwarded-for` gives "unknown"; Netlify with `1.1.1.1, 2.2.2.2` gives "unknown"; the warning fires once.
+2. **Pre-launch noindex switch.** `searchIndexingAllowed(env)` in `lib/deploy.ts`: true only when the deploy context is production AND `SEARCH_INDEXING` is exactly "on". `next.config.ts` decides once at build: when not allowed, `headers()` starts with `source: "/:path*"`, `X-Robots-Tag: noindex, nofollow` (`lib/security-headers.ts` `responseHeaders`, `NOINDEX_RULE`), and the prerendered `app/robots.ts` serves `Disallow: /` with no sitemap line. So previews and branch deploys (finding 2: Netlify skips its own noindex header on the latest branch deploy) and production before launch are all noindex. `SEARCH_INDEXING` is a build-time variable: Production context, Builds scope, redeploy. CI sets it for the whole job so the e2e run checks the indexed rules; `e2e/platform.spec.ts` checks whichever mode its environment says (the noindex test asserts `Disallow: /` and the header on `/`, `/directory`, `/news`, `/sitemap.xml`). Unit tests: the truth table (`lib/deploy.test.ts`), `next.config.ts` headers per context (`lib/security-headers.test.ts`), `app/robots.ts` per context (`lib/seo/sitemap.test.ts`).
+3. **Site URL.** `siteUrlFromEnv`: on a host preview the deploy's own address comes before `NEXT_PUBLIC_SITE_URL` (Netlify gives a variable the same value in every context by default). On a host's production deployment an http or localhost/127.0.0.1/[::1] `NEXT_PUBLIC_SITE_URL` is ignored; then Netlify's `URL` only when it is a custom domain, else `CANONICAL_SITE_URL` (https://vccareer.com), never `*.netlify.app`. Always an origin. `pinnedSiteUrlFromEnv` (`lib/env.ts` `pinnedSiteUrl`): the checked site URL on a production deployment, undefined elsewhere; the sign-in action and `/join/checkout` both pass it to `resolveOrigin`, so production links are pinned and previews and local runs use the request's own host (where the PKCE cookie is).
+4. **Plausible script.** `components/analytics/config.ts` `acceptedPlausibleSrc`: `NEXT_PUBLIC_PLAUSIBLE_SRC` may only be `https://plausible.io/.../script.manual.js` (no port, credentials, query or hash) or a same-origin path ending in `/script.manual.js`. Anything else (a per-site `pa-*.js`, `script.js`, another host, `http:`) turns analytics off and logs once. `sendToPlausible` sends the scrubbed URL as both `u` (manual script) and `url` (newer script).
+5. **Admin and referrer.** `SiteAnalytics` does not render the Plausible `<Script>` while the path is under /admin or /dashboard (`isBlockedPath`). `Referrer-Policy: strict-origin` on `/admin`, `/admin/:path*`, `/dashboard`, `/dashboard/:path*` and the pages whose query can carry search words: `/directory`, `/directory/government` (forwards `?q=`), `/directory/government/search`, `/join` (employer claim search). Not `no-referrer`, which would make form posts send `Origin: null` and fail the billing routes' Origin check. `/news` was not added: it reads only `type`, `industry` and `page`, no search words, and strict-origin there would only cost the "news" source of `employer_view` on full page loads. The /privacy analytics text is now accurate as written, so it is unchanged.
+6. **CI.** `.github/workflows/ci.yml` runs `npx playwright test e2e/styleguide.spec.ts` with `E2E_DEV=1` and `PORT=3402` after the main e2e step.
+7. **Per-context variables.** Documented in `.env.example` and in the setup checklist below.
+8. **Nits.** `.vercel` removed from `.gitignore`. The "Vercel cron" wording in the committed migration `supabase/migrations/20261027000300_functions.sql` (a comment above `rollup_employer_stats`) is left as is: changing a committed migration is not needed for behavior; the open item below covers the missing schedule.
 
 ### What each deploy does
 
-NEXT_PUBLIC_SITE_URL, when set, wins over the site URL column everywhere.
-
-| Where | Context source | `deployContext()` | Production deployment | robots.txt | /styleguide | Live Stripe key | Demo mode (no Supabase value) | Plausible (domain set) | Site URL fallback |
+| Where | Context source | `deployContext()` | Production deployment | Search indexing | /styleguide | Live Stripe key | Demo mode (no Supabase value) | Plausible (domain set) | Site URL |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Netlify production | CONTEXT=production | production | yes | rules + sitemap | 404 | accepted | never, even with VCC_DEMO_MODE=1 | on | Netlify `URL` |
-| Netlify deploy preview | CONTEXT=deploy-preview | preview | no | Disallow: / | renders | refused | on | off | `DEPLOY_PRIME_URL` |
-| Netlify branch deploy | CONTEXT=branch-deploy | preview | no | Disallow: / | renders | refused | on | off | `DEPLOY_PRIME_URL` |
-| netlify dev | CONTEXT=dev | development | no | rules + sitemap | renders | refused | on | off | localhost:3400 |
-| next dev | NODE_ENV=development | development | no | rules + sitemap | renders | refused | on | off | localhost:3400 |
-| next start, CI e2e | NODE_ENV=production | production | no | rules + sitemap | 404 | refused | only with VCC_DEMO_MODE=1 | on (Plausible ignores localhost) | https://vccareer.com |
-| Vercel production (fallback) | VERCEL_ENV=production | production | yes | rules + sitemap | 404 | accepted | never | on | https://vccareer.com |
-| Vercel preview (fallback) | VERCEL_ENV=preview | preview | no | Disallow: / | renders | refused | on | off | https://$VERCEL_URL |
+| Netlify production, before launch | CONTEXT=production | production | yes | no: X-Robots-Tag noindex, robots `Disallow: /` | 404 | accepted | never, even with VCC_DEMO_MODE=1 | on | https `NEXT_PUBLIC_SITE_URL`, else custom-domain `URL`, else https://vccareer.com |
+| Netlify production, launched (SEARCH_INDEXING=on at build) | CONTEXT=production | production | yes | yes: rules + sitemap, no header | 404 | accepted | never | on | as above |
+| Netlify deploy preview | CONTEXT=deploy-preview | preview | no | no, even with the flag | renders | refused | on | off | `DEPLOY_PRIME_URL`, then `NEXT_PUBLIC_SITE_URL` |
+| Netlify branch deploy | CONTEXT=branch-deploy | preview | no | no, even with the flag | renders | refused | on | off | `DEPLOY_PRIME_URL`, then `NEXT_PUBLIC_SITE_URL` |
+| netlify dev | CONTEXT=dev | development | no | no | renders | refused | on | off | `NEXT_PUBLIC_SITE_URL`, else localhost:3400 |
+| next dev | NODE_ENV=development | development | no | no | renders | refused | on | off | `NEXT_PUBLIC_SITE_URL`, else localhost:3400 |
+| next start, CI e2e | NODE_ENV=production | production | no | only with SEARCH_INDEXING=on at build (CI sets it) | 404 | refused | only with VCC_DEMO_MODE=1 | on (Plausible ignores localhost) | `NEXT_PUBLIC_SITE_URL`, else https://vccareer.com |
+| Vercel production (fallback) | VERCEL_ENV=production | production | yes | only with SEARCH_INDEXING=on | 404 | accepted | never | on | https `NEXT_PUBLIC_SITE_URL`, else https://vccareer.com |
+| Vercel preview (fallback) | VERCEL_ENV=preview | preview | no | no | renders | refused | on | off | https://$VERCEL_URL, then `NEXT_PUBLIC_SITE_URL` |
+
+Client IP for rate limits: Netlify, `x-nf-client-connection-ip` only (one address, else "unknown"); Vercel, `x-forwarded-for` only (one address); no host, the Netlify header, then the first `x-forwarded-for`, then `x-real-ip`.
 
 ### Netlify setup (owner)
 
+A checklist for the Netlify UI. Variables live under Site configuration > Environment variables, never in `netlify.toml`. When adding one, pick its scopes and choose "Different value for each deploy context", then fill in only the contexts named here (Netlify's default gives a variable the same value in every context, which would hand previews the production secrets). Any change needs a redeploy.
+
 1. New site from the GitHub repo; build settings come from `netlify.toml`. Leave the Next.js adapter unpinned.
-2. Environment variables (Site configuration > Environment variables), never in `netlify.toml`; redeploy after any change. Netlify's default "All scopes" is fine; at minimum, `NEXT_PUBLIC_*` values need the Builds scope (Next writes them in at build time) and every other value the Functions scope (pages, route handlers, Server Actions, middleware and lapse-cron read them at runtime).
-   - `NEXT_PUBLIC_SITE_URL=https://vccareer.com` for the Production context only (previews then use their own address); `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`; `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` (Production) once analytics is chosen.
-   - `SUPABASE_SERVICE_ROLE_KEY`, the Stripe keys and Price ids (live keys in the Production context only), `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_EMAILS`, `ADMIN_NOTIFY_EMAIL`, `NEWSLETTER_SECRET`, `CRON_SECRET`, `RATE_LIMIT_SECRET`, `FEATURED_IN_SCHOOL_SESSIONS`.
-   - Never set `NODE_ENV`, `NEXT_DIST_DIR`, `VCC_DEMO_MODE` or the `VCC_NETLIFY_*` names.
-3. Domains: add vccareer.com and www.vccareer.com; Netlify sends www to the primary domain. Until the custom domain is primary, Netlify's `URL` is the .netlify.app address, so set `NEXT_PUBLIC_SITE_URL` anyway.
-4. Functions region (Site configuration > Functions): match the Supabase project's region (the default is Ohio, us-east-2).
-5. Stripe webhook: `https://vccareer.com/api/stripe/webhook` (see the Phase 5 Stripe setup below). Supabase Auth Redirect URLs: `https://vccareer.com/auth/callback`, `https://deploy-preview-*--<site>.netlify.app/auth/callback`, branch deploy hosts, localhost.
-6. After the first production deploy: Functions > lapse-cron shows the schedule; use Run now once and read its log line.
-7. Optional: `NETLIFY_NEXT_SKEW_PROTECTION=true` (production only).
+2. Scopes: `NEXT_PUBLIC_*` values and `SEARCH_INDEXING` need the Builds scope (they are written in or decided when the build runs); every other value needs the Functions scope (pages, route handlers, Server Actions, middleware and lapse-cron read them at runtime). "All scopes" covers both.
+3. Production context only:
+   - `NEXT_PUBLIC_SITE_URL=https://vccareer.com` (https; an http or localhost value is ignored in production).
+   - Supabase: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+   - Stripe live: `STRIPE_SECRET_KEY` (sk_live_), `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (pk_live_), the six `STRIPE_PRICE_*` live Price ids.
+   - Email: `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL`.
+   - `CRON_SECRET` (lapse-cron runs only on production), `NEWSLETTER_SECRET`, `RATE_LIMIT_SECRET`, `ADMIN_EMAILS`, `FEATURED_IN_SCHOOL_SESSIONS`.
+   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` once analytics is chosen; `NEXT_PUBLIC_PLAUSIBLE_SRC` only for a same-origin proxy of `script.manual.js`.
+4. Deploy Previews and Branch deploys, one of:
+   - (a) Nothing from step 3 (the default to start with): seed data, the read-only demo, no email, checkout shows "unavailable". Leave those contexts blank.
+   - (b) A separate staging Supabase project (its own URL, anon key and service role key), Stripe test keys (sk_test_, pk_test_, a test-mode webhook secret) and test Price ids, and its own `NEWSLETTER_SECRET` and `RATE_LIMIT_SECRET` values. Still no `RESEND_API_KEY` unless it is a separate key limited to test sending, and never `CRON_SECRET` (scheduled functions do not run on previews).
+   - Never production's service role key, Resend key, live Stripe keys or `CRON_SECRET`: a preview builds and runs the code of any pull request. Never `NEXT_PUBLIC_SITE_URL` or `SEARCH_INDEXING` there (previews use their own address and are always noindex).
+5. Tick "Contains secret values" for `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `NEWSLETTER_SECRET`, `CRON_SECRET` and `RATE_LIMIT_SECRET`. Never for `NEXT_PUBLIC_*` values: they end up in the public bundles, so Netlify's secret scan would find them in the build output and fail the deploy.
+6. Under Site configuration > Build & deploy > Continuous deployment, check the sensitive variable policy for deploy previews from forked repositories (require approval, or no secrets).
+7. Never set `NODE_ENV`, `NEXT_DIST_DIR`, `VCC_DEMO_MODE`, `VCC_SEARCH_INDEXING` or the `VCC_NETLIFY_*` names.
+8. Domains: add vccareer.com and www.vccareer.com; Netlify sends www to the primary domain. Until the custom domain is primary, Netlify's `URL` is the .netlify.app address, which the site URL now skips in favor of https://vccareer.com.
+9. Functions region (Site configuration > Functions): match the Supabase project's region (the default is Ohio, us-east-2).
+10. Stripe webhook: `https://vccareer.com/api/stripe/webhook` (see the Phase 5 Stripe setup below). Supabase Auth Redirect URLs: `https://vccareer.com/auth/callback`, `https://deploy-preview-*--<site>.netlify.app/auth/callback`, branch deploy hosts, localhost.
+11. After the first production deploy: Functions > lapse-cron shows the schedule; use Run now once and read its log line. Check the function log for a `[client-ip]` warning (see the open items).
+12. At launch only: add `SEARCH_INDEXING=on`, Production context, Builds scope, then Deploys > Trigger deploy > Deploy site. Check that `/robots.txt` names the sitemap and that `curl -sI https://vccareer.com/ | grep -i x-robots-tag` prints nothing. Deleting the variable and redeploying turns noindex back on.
+13. Optional: `NETLIFY_NEXT_SKEW_PROTECTION=true` (production only).
 
 ### Verification
 
-- `npx vitest run` (whole suite): 173 files, 2,193 tests pass.
-- `npx tsc --noEmit`: 0 errors (includes `netlify/functions/lapse-cron.mts`). `npx eslint . --max-warnings=0`: clean. `npm run lint:colors`: clean.
-- Not run here: `next build`, Playwright, or anything on Netlify (no site yet).
+- Review-fix pass: see the reply for this pass's counts; `npx vitest run` (whole suite), `npx tsc --noEmit`, `npx eslint . --max-warnings=0` and `npm run lint:colors`.
+- Not run here: `next build`, Playwright, or anything on Netlify (no site yet). To check the switch at build level: `NETLIFY=true CONTEXT=production URL=https://vccareer.com NEXT_DIST_DIR=.next-nf npx next build`, then `.next-nf/server/app/robots.txt.body` is `Disallow: /` and `.next-nf/routes-manifest.json` has the `X-Robots-Tag` rule; repeat with `SEARCH_INDEXING=on` for the sitemap line and no rule; delete `.next-nf`.
 
 ### Open [CONFIRM] items (Netlify)
 
-- First deploy preview: robots.txt is `Disallow: /`, /styleguide renders, the dashboard and admin show the demo, seed-mode pages and a career OG image with the logo load (file tracing through Netlify's adapter); production the reverse.
-- `x-nf-client-connection-ip` reaches the Next server function and Netlify overwrites a value the client sends (the rate limits depend on it).
+- First deploy preview: robots.txt is `Disallow: /`, pages send `X-Robots-Tag: noindex, nofollow`, /styleguide renders, the dashboard and admin show the demo, seed-mode pages and a career OG image with the logo load (file tracing through Netlify's adapter); production before launch is noindex with a /styleguide 404; after launch the reverse for indexing.
+- Whether Netlify's adapter applies the `next.config.ts` `X-Robots-Tag` rule to files it serves straight from the CDN (`public/`, `_next/static`); HTML pages and robots.txt are what matter.
+- `x-nf-client-connection-ip` reaches the Next server function as one address and Netlify overwrites a value the client sends. If the `[client-ip]` warning shows in the function log, every visitor shares the "unknown" rate limit bucket.
+- Plausible's `script.manual.js` still works for a newly registered site (Plausible's docs now describe the per-site `pa-*.js` snippet; the code sends `url` as well as `u` so either reads the scrubbed address).
 - Netlify's current Scheduled Function limit (30 s per the docs) against one lapse job run; the trigger stops waiting at 25 s, and the route itself has the 60 s function limit.
 - What Netlify keeps in its request logs and for how long (/privacy).
 - Analytics choice (SPEC 15 item 6): Plausible built and recommended; custom properties need its Business plan (the Starter plan drops event properties); Umami Cloud's free plan is the $0 fallback. Check Plausible's data policy against /privacy (country, region and city; the daily-salted visitor hash).
-- Middleware's own redirects (the 308 lowercase redirect, the 307 to sign-in) leave without the next.config headers on Netlify, which applies headers after middleware and not to edge responses. Only Referrer-Policy and nosniff are missing on a redirect; confirm that is acceptable.
-- `rollup_employer_stats` still runs nowhere on a schedule (its migration comment mentions a Vercel cron): pg_cron in Supabase, or a second Netlify Scheduled Function.
+- Middleware's own redirects (the 308 lowercase redirect, the 307 to sign-in) leave without the next.config headers on Netlify, which applies headers after middleware and not to edge responses. Only Referrer-Policy, nosniff and (before launch) X-Robots-Tag are missing on a redirect; confirm that is acceptable.
+- `rollup_employer_stats` still runs nowhere on a schedule (its migration comment, left unchanged, mentions a Vercel cron): pg_cron in Supabase, or a second Netlify Scheduled Function.
 
 ### Deviations and notes
 
 - The Stripe guard uses `isProductionDeployment()`, not `deployContext() === "production"`, so a local production build still refuses a live key, as before.
 - Demo mode's "never production" means the host's production deployment. A local `next start` (production context, no host) is a demo only with `VCC_DEMO_MODE=1`, which playwright.config.ts sets, so the e2e dashboard and admin specs keep working.
 - Analytics also needs the production context, so deploy previews never count visits even if the domain is set for every context.
-- /styleguide is now a 404 in a local production build, so CI no longer runs axe or the focus checks on it (they run with `E2E_DEV=1`), and `npm run visual:compare` needs next dev.
-- Behind a host other than Netlify a client could send its own `x-nf-client-connection-ip`; the comment in `lib/client-ip.ts` says to strip it there.
+- /styleguide is a 404 in a local production build, so its axe and focus checks run with `E2E_DEV=1` (a CI step of their own), and `npm run visual:compare` needs next dev.
+- `SEARCH_INDEXING` cannot be flipped at runtime: robots.txt is prerendered and the header rules live in the build's routes manifest, so setting it for `next start` or in playwright.config.ts's webServer env changes nothing. The e2e run therefore expects the mode of its own environment, and CI sets the flag for the whole job.
+- Robots `Disallow: /` before launch also keeps crawlers from fetching pages and seeing the noindex header; a URL linked from elsewhere could still be listed without content until launch. Both are in place because Luke asked for both.
+- With no host (next dev, next start, CI), `clientIp` still trusts whatever headers arrive, including a client-sent `x-nf-client-connection-ip`; behind any other proxy, strip it there.
+- `strict-origin` on /directory and /join means a profile opened in a new tab from those pages no longer gets `from: directory` (document.referrer is only the origin); client-side navigation still reports it through the in-app route history.
 - No `@netlify/functions` dependency (package.json was off limits); the function declares the one context field it reads.
-- Plausible's script sends `document.referrer` as it is; the existing `no-referrer` paths (results, auth, newsletter, welcome, sign-in, school links) keep ids and tokens out of it.
+- Plausible's script sends `document.referrer` as it is; the `no-referrer` paths (results, auth, newsletter, welcome, sign-in, school links) keep ids and tokens out of it, and the `strict-origin` paths keep admin, dashboard and search URLs out of it.
 
 ## Phase 6: Home, About, County pitch, admin
 
@@ -188,7 +219,7 @@ Content and accessibility review:
 10. "ahead of basic listings in quiz results" on /about, the home closing CTA and /terms.
 11. "with the pay in Ventura County where it is published".
 12. /about/data names the in-demand boost.
-13. `siteUrl` falls back to `https://vccareer.com` on Vercel production and `https://$VERCEL_URL` on previews. (Since 2026-10-28, `lib/deploy.ts` `siteUrlFromEnv`: Netlify's `URL` in production, `DEPLOY_PRIME_URL` on previews, the Vercel values as a fallback.)
+13. `siteUrl` falls back to `https://vccareer.com` on Vercel production and `https://$VERCEL_URL` on previews. (Since 2026-10-28, `lib/deploy.ts` `siteUrlFromEnv`: previews use `DEPLOY_PRIME_URL` first; production uses an https `NEXT_PUBLIC_SITE_URL`, else a custom-domain `URL`, else https://vccareer.com; the Vercel values as a fallback.)
 14. Demo mode blanks the outreach contact fields and notes in the admin table and CSV.
 15. Admin captions renamed ("Employer list", "Membership list", "Placement list"); small admin buttons now 48 px; edit links `min-w-11`; table links `min-h-11`; /about/data pay schedule links `min-h-11`.
 16. Class-page outbound_click and gov search filter_apply added; school_inquiry left as is.
@@ -214,7 +245,7 @@ Security review:
 13. Fixed: ClaimCard gets `stripeTestMode` (a boolean), never the key.
 14. Fixed with 1 (`opsServiceDb`).
 15. Fixed: /admin/quiz says the counts are self-reported; minimum count stays [CONFIRM].
-16. Fixed: `lib/client-ip.ts` `clientIp()` (x-vercel-forwarded-for, then x-real-ip, then the first x-forwarded-for) at all nine call sites. (Since 2026-10-28, for Netlify: x-nf-client-connection-ip, then the first x-forwarded-for, then x-real-ip.)
+16. Fixed: `lib/client-ip.ts` `clientIp()` (x-vercel-forwarded-for, then x-real-ip, then the first x-forwarded-for) at all nine call sites. (Since 2026-10-28: on Netlify only x-nf-client-connection-ip as one address, else "unknown"; the x-forwarded-for and x-real-ip fallbacks only with no host. See Hosting on Netlify.)
 
 ### Deviations and notes
 

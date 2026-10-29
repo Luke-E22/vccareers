@@ -187,8 +187,9 @@ export function authCallbackUrl(
 }
 
 /**
- * The origin for links in auth emails and Stripe return URLs. NEXT_PUBLIC_SITE_URL wins when the
- * caller passes it. Otherwise the request's own host (local dev on any port, Netlify deploy
+ * The origin for links in auth emails and Stripe return URLs. `siteUrl` wins when the caller
+ * passes it (lib/env pinnedSiteUrl: the checked site URL on a host's production deployment,
+ * undefined elsewhere). Otherwise the request's own host (local dev on any port, Netlify deploy
  * previews), then `fallbackUrl` (lib/env siteUrl: the deploy's own address, or
  * https://vccareer.com in production), then the dev default. Supabase only redirects to URLs on its
  * Redirect URLs allowlist, so a forged Host header cannot send a magic link elsewhere. [CONFIRM: add

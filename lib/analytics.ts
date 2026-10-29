@@ -53,7 +53,7 @@ export function track<E extends AnalyticsEvent>(name: E["name"], props: E["props
   try {
     const url = currentPageUrl();
     if (url === null) return;
-    sendToPlausible(window, name, { u: url, props: props as PlausibleProps });
+    sendToPlausible(window, name, { url, props: props as PlausibleProps });
   } catch {
     // Analytics must never break the page.
   }
@@ -64,7 +64,7 @@ export function trackPageview(): void {
   try {
     const url = currentPageUrl();
     if (url === null) return;
-    sendToPlausible(window, "pageview", { u: url });
+    sendToPlausible(window, "pageview", { url });
   } catch {
     // Analytics must never break the page.
   }

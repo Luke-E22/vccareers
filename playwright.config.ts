@@ -24,6 +24,10 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     // The dashboard and admin specs run on the read-only demo; a production-mode server needs the flag.
+    // SEARCH_INDEXING is not set here on purpose: it is a build-time switch (robots.txt is
+    // prerendered, next.config.ts headers are fixed by `next build`), so setting it for `next start`
+    // would change nothing. e2e/platform.spec.ts expects the mode of this run's own environment;
+    // CI sets SEARCH_INDEXING=on for the build and the run.
     env: { VCC_DEMO_MODE: "1" },
     timeout: 120_000,
   },

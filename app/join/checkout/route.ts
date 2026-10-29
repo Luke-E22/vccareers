@@ -5,7 +5,7 @@ import { joinRedirect, startCheckout, type CheckoutDeps } from "@/lib/billing/ch
 import { priceIdConfig } from "@/lib/billing/prices";
 import { getStripe, hasStripe } from "@/lib/billing/stripe";
 import { getEmployer } from "@/lib/data/employers";
-import { env, siteUrl } from "@/lib/env";
+import { pinnedSiteUrl, siteUrl } from "@/lib/env";
 import { allowRequest, hashKeyPart } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/client-ip";
 
@@ -22,7 +22,8 @@ function requestOrigin(request: NextRequest): string {
     forwardedHost: request.headers.get("x-forwarded-host"),
     forwardedProto: request.headers.get("x-forwarded-proto"),
     fallbackUrl: siteUrl,
-    siteUrl: request.headers.get("host") ? undefined : env.NEXT_PUBLIC_SITE_URL,
+    // Production pins Stripe's return URLs to the site URL; elsewhere the request's host (lib/env pinnedSiteUrl).
+    siteUrl: pinnedSiteUrl,
   });
 }
 

@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /** lib/env.ts reads the environment once, at import; each case loads a fresh copy. */
-async function loadSiteUrl(vars: Record<string, string | undefined>): Promise<string> {
+async function loadEnv(vars: Record<string, string | undefined>) {
   vi.resetModules();
   for (const [name, value] of Object.entries(vars)) vi.stubEnv(name, value);
-  return (await import("./env")).siteUrl;
+  return import("./env");
+}
+
+async function loadSiteUrl(vars: Record<string, string | undefined>): Promise<string> {
+  return (await loadEnv(vars)).siteUrl;
 }
 
 const NO_HOST = {
@@ -20,10 +24,40 @@ const NO_HOST = {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("siteUrl", () => {
-  it("is NEXT_PUBLIC_SITE_URL when set", async () => {
+  it("is NEXT_PUBLIC_SITE_URL when set, locally and in production", async () => {
+    expect(await loadSiteUrl({ ...NO_HOST, NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBe("http://localhost:3401");
+    expect(await loadSiteUrl({ ...NO_HOST, NEXT_PUBLIC_SITE_URL: "https://www.vccareer.com", VCC_NETLIFY_CONTEXT: "production" })).toBe(
+      "https://www.vccareer.com",
+    );
+    // A preview without its own address still uses it rather than the dev default.
     expect(await loadSiteUrl({ ...NO_HOST, NEXT_PUBLIC_SITE_URL: "https://vccareer.com", VCC_NETLIFY_CONTEXT: "deploy-preview" })).toBe(
       "https://vccareer.com",
     );
+  });
+
+  it("on Netlify production, ignores the .env.example localhost value", async () => {
+    expect(await loadSiteUrl({ ...NO_HOST, NEXT_PUBLIC_SITE_URL: "http://localhost:3400", VCC_NETLIFY_CONTEXT: "production" })).toBe(
+      "https://vccareer.com",
+    );
+    expect(
+      await loadSiteUrl({
+        ...NO_HOST,
+        NEXT_PUBLIC_SITE_URL: "http://localhost:3400",
+        VCC_NETLIFY_CONTEXT: "production",
+        VCC_NETLIFY_URL: "https://vccareer.netlify.app",
+      }),
+    ).toBe("https://vccareer.com");
+  });
+
+  it("on a deploy preview, is the preview's address even when NEXT_PUBLIC_SITE_URL is set for every context", async () => {
+    expect(
+      await loadSiteUrl({
+        ...NO_HOST,
+        NEXT_PUBLIC_SITE_URL: "https://vccareer.com",
+        VCC_NETLIFY_CONTEXT: "deploy-preview",
+        VCC_NETLIFY_DEPLOY_PRIME_URL: "https://deploy-preview-7--vccareer.netlify.app",
+      }),
+    ).toBe("https://deploy-preview-7--vccareer.netlify.app");
   });
 
   it("is Netlify's main URL in production, never localhost", async () => {
@@ -50,5 +84,28 @@ describe("siteUrl", () => {
       "https://vccareer-git-x.vercel.app",
     );
     expect(await loadSiteUrl(NO_HOST)).toBe("http://localhost:3400");
+  });
+});
+
+describe("pinnedSiteUrl (the sign-in action and /join/checkout)", () => {
+  it("is the checked site URL on Netlify production", async () => {
+    expect((await loadEnv({ ...NO_HOST, VCC_NETLIFY_CONTEXT: "production", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).pinnedSiteUrl).toBe(
+      "https://vccareer.com",
+    );
+    expect((await loadEnv({ ...NO_HOST, VCC_NETLIFY_CONTEXT: "production", NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).pinnedSiteUrl).toBe(
+      "https://vccareer.com",
+    );
+  });
+
+  it("is undefined on previews and locally, so the request's own host is used", async () => {
+    const preview = await loadEnv({
+      ...NO_HOST,
+      VCC_NETLIFY_CONTEXT: "deploy-preview",
+      VCC_NETLIFY_DEPLOY_PRIME_URL: "https://deploy-preview-7--vccareer.netlify.app",
+      NEXT_PUBLIC_SITE_URL: "https://vccareer.com",
+    });
+    expect(preview.pinnedSiteUrl).toBeUndefined();
+    expect(preview.siteUrl).toBe("https://deploy-preview-7--vccareer.netlify.app");
+    expect((await loadEnv({ ...NO_HOST, NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).pinnedSiteUrl).toBeUndefined();
   });
 });

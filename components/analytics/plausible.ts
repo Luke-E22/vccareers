@@ -9,11 +9,22 @@ export type PlausibleProps = Record<string, string | number | boolean>;
 
 export interface PlausibleOptions {
   /** The page URL to record, already scrubbed (components/analytics/scrub.ts). */
-  u: string;
+  url: string;
   props?: PlausibleProps;
 }
 
-export type PlausibleFn = ((event: string, options?: PlausibleOptions) => void) & { q?: unknown[][] };
+/**
+ * What window.plausible receives. The scrubbed URL goes in twice: `u` is the name the manual
+ * script (script.manual.js) reads, `url` the one Plausible's newer script takes, so neither can
+ * fall back to the raw location.href.
+ */
+export interface PlausibleCallOptions {
+  u: string;
+  url: string;
+  props?: PlausibleProps;
+}
+
+export type PlausibleFn = ((event: string, options?: PlausibleCallOptions) => void) & { q?: unknown[][] };
 
 declare global {
   interface Window {
@@ -32,8 +43,9 @@ export function plausibleFunction(win: Window): PlausibleFn {
   return queue;
 }
 
-/** Sends one page view ("pageview") or custom event to Plausible. */
+/** Sends one page view ("pageview") or custom event to Plausible, with the scrubbed URL as u and url. */
 export function sendToPlausible(win: Window, event: string, options: PlausibleOptions): void {
   const props = options.props && Object.keys(options.props).length > 0 ? options.props : undefined;
-  plausibleFunction(win)(event, props ? { u: options.u, props } : { u: options.u });
+  const call: PlausibleCallOptions = { u: options.url, url: options.url };
+  plausibleFunction(win)(event, props ? { ...call, props } : call);
 }
