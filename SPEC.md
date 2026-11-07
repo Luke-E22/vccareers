@@ -1,4 +1,4 @@
-# vccareer.com Build Spec
+# venturacountycareers.com Build Spec
 
 **Product:** VC Careers (Ventura County Careers). A free career quiz and employer directory for students and early-career people in Ventura County, funded by employers who pay for membership: a directory listing, the right to post news at a chosen cadence, and an optional featured slot in quiz results.
 **Tagline:** Start Local. Stay Local.
@@ -441,7 +441,7 @@ Done when: home stats are live counts; every page has unique metadata; admin can
 
 ### Phase 7: QA and launch (1 day)
 "Start Phase 7: run the launch checklist in SPEC.md section 14."
-Checklist: Lighthouse mobile 90+ on `/`, `/quiz`, a results page, `/directory`, a profile, `/news`, `/join`; axe clean; keyboard and screen reader pass on the quiz, results, directory, composer; Stripe live keys and webhook endpoint verified with a real $1 test and refund; every `[CONFIRM]` resolved or hidden; readability check on quiz copy and career type summaries; every employer URL in the sweep returns 200 or is unpublished; domain `vccareer.com` on Vercel with HTTPS and `www` redirect; Search Console and analytics verified; Privacy, Terms and Employer terms reviewed; Curri's featured placement and founding partner line live; `PROGRESS.md` final.
+Checklist: Lighthouse mobile 90+ on `/`, `/quiz`, a results page, `/directory`, a profile, `/news`, `/join`; axe clean; keyboard and screen reader pass on the quiz, results, directory, composer; Stripe live keys and webhook endpoint verified with a real $1 test and refund; every `[CONFIRM]` resolved or hidden; readability check on quiz copy and career type summaries; every employer URL in the sweep returns 200 or is unpublished; domain `venturacountycareers.com` on Vercel with HTTPS and `www` redirect; Search Console and analytics verified; Privacy, Terms and Employer terms reviewed; Curri's featured placement and founding partner line live; `PROGRESS.md` final.
 
 **Phase 2 backlog:** counselor results view and print packs per school code; Spanish; Block D of the quiz (50 questions); employer messaging to quiz takers who opt in; structured openings; Notion CRM sync for outreach; district-level dashboards for the County; API for schools' LMS.
 

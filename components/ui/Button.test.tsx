@@ -125,9 +125,9 @@ describe("Button", () => {
   });
 
   it("keeps mailto links plain without adding rel", () => {
-    render(<Button href="mailto:hello@vccareer.com">Email us</Button>);
+    render(<Button href="mailto:hello@venturacountycareers.com">Email us</Button>);
     const link = screen.getByRole("link", { name: "Email us" });
-    expect(link).toHaveAttribute("href", "mailto:hello@vccareer.com");
+    expect(link).toHaveAttribute("href", "mailto:hello@venturacountycareers.com");
     expect(link).not.toHaveAttribute("rel");
   });
 

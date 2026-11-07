@@ -2,7 +2,7 @@
 export const site = {
   name: "VC Careers",
   formalName: "Ventura County Careers",
-  domain: "vccareer.com",
+  domain: "venturacountycareers.com",
   tagline: "Start Local. Stay Local.",
   description:
     "A free career quiz and employer directory for students and early-career people in Ventura County.",

@@ -31,7 +31,7 @@ export function employerTermsSections({ featuredInSchoolSessions }: EmployerTerm
           {/* [CONFIRM: legal entity name (SPEC 15 item 4)] */}
           <P>
             These terms are between {operatorLegalName()} (&ldquo;we&rdquo;) and any organization with a listing on
-            vccareer.com, and the people who manage that listing. By claiming a listing, joining, or posting news, you agree
+            venturacountycareers.com, and the people who manage that listing. By claiming a listing, joining, or posting news, you agree
             to them. Our <A href="/terms">Terms of use</A> and <A href="/privacy">Privacy policy</A> apply too.
           </P>
         </>

@@ -11,7 +11,7 @@ export const NOT_PUBLISHED = "Not published";
 
 /** The O*NET CC BY 4.0 attribution for modified data, word for word from data/sources/README.md. */
 export const ONET_ATTRIBUTION =
-  "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. vccareer.com has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.";
+  "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. venturacountycareers.com has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.";
 
 function trimNumber(n: number): string {
   return String(Math.round(n * 10) / 10);

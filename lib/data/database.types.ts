@@ -1,5 +1,5 @@
 /**
- * Supabase database types for vccareer.com, hand-written in the shape `supabase gen types
+ * Supabase database types for venturacountycareers.com, hand-written in the shape `supabase gen types
  * typescript` produces (the Supabase CLI cannot run on this machine). They must match
  * supabase/migrations exactly: supabase/tests/database-types.test.ts compares every table, view,
  * column, nullability, Insert optionality, enum and RPC here against the migrated database.

@@ -10,7 +10,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/env", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/env")>()),
   hasSupabase: false,
-  siteUrl: "https://vccareer.com",
+  siteUrl: "https://venturacountycareers.com",
 }));
 
 import { resolveRobots, resolveSitemap } from "next/dist/build/webpack/loaders/metadata/resolve-route-data";
@@ -35,7 +35,7 @@ import {
   type SitemapData,
 } from "./sitemap";
 
-const BASE = "https://vccareer.com";
+const BASE = "https://venturacountycareers.com";
 
 const FIXTURE: SitemapData = {
   careerTypeSlugs: ["registered-nurse", "electrician"],

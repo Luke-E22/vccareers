@@ -89,7 +89,7 @@ export async function careerOgImage(slug: string): Promise<ImageResponse> {
             <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: tokenColor("ink-on-dark") }}>{pay}</div>
           ) : null}
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: tokenColor("ink-muted-on-dark") }}>vccareer.com</div>
+        <div style={{ display: "flex", fontSize: 26, color: tokenColor("ink-muted-on-dark") }}>venturacountycareers.com</div>
       </div>
     ),
     { ...CAREER_OG_SIZE },

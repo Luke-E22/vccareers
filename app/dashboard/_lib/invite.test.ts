@@ -19,10 +19,10 @@ function fakes(overrides: Partial<InviteDeps> = {}) {
   return deps;
 }
 
-const request = (email: string) => ({ employer: EMPLOYER, inviterEmail: "owner@example.com", email, siteUrl: "https://vccareer.com/", now: NOW });
+const request = (email: string) => ({ employer: EMPLOYER, inviterEmail: "owner@example.com", email, siteUrl: "https://venturacountycareers.com/", now: NOW });
 
 function acceptUrl(tokenHash: string, type: string): string {
-  const url = new URL("https://vccareer.com/auth/callback");
+  const url = new URL("https://venturacountycareers.com/auth/callback");
   url.searchParams.set("token_hash", tokenHash);
   url.searchParams.set("type", type);
   url.searchParams.set("next", acceptPath(EMPLOYER.id));
@@ -49,7 +49,7 @@ describe("inviteEditorFlow", () => {
     expect(mail?.to).toBe("editor@example.com");
     expect(mail?.subject).toBe("You're invited to help manage Example Clinic on VC Careers");
     expect(mail?.text).toContain(`Accept and sign in: ${acceptUrl("hash-new", "invite")}`);
-    expect(mail?.text).toContain("https://vccareer.com/sign-in");
+    expect(mail?.text).toContain("https://venturacountycareers.com/sign-in");
     expect(mail?.text).not.toMatch(/!/);
   });
 

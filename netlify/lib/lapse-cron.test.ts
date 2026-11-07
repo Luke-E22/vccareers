@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { LAPSE_CRON_PATH, describeLapseCronResponse, planLapseCron, runLapseCron, type LapseCronDeps } from "./lapse-cron";
 
 const SECRET = "test-cron-secret-0123456789";
-const PRODUCTION = { siteUrl: "https://vccareer.com", secret: SECRET, deployContext: "production" };
+const PRODUCTION = { siteUrl: "https://venturacountycareers.com", secret: SECRET, deployContext: "production" };
 
 function fakeFetch(status: number, body: unknown) {
   return vi.fn<LapseCronDeps["fetch"]>(async () => ({ ok: status >= 200 && status < 300, status, json: async () => body }));
@@ -14,7 +14,7 @@ describe("planLapseCron", () => {
   it("calls /api/cron/lapse on the site URL with the bearer secret", () => {
     expect(planLapseCron(PRODUCTION)).toEqual({
       ok: true,
-      url: "https://vccareer.com/api/cron/lapse",
+      url: "https://venturacountycareers.com/api/cron/lapse",
       headers: { authorization: `Bearer ${SECRET}`, accept: "application/json" },
     });
   });
@@ -36,8 +36,8 @@ describe("planLapseCron", () => {
     expect(planLapseCron({ ...PRODUCTION, secret: undefined })).toEqual({ ok: false, reason: "CRON_SECRET is not set" });
     expect(planLapseCron({ ...PRODUCTION, secret: "  " })).toEqual({ ok: false, reason: "CRON_SECRET is not set" });
     expect(planLapseCron({ ...PRODUCTION, siteUrl: undefined })).toEqual({ ok: false, reason: "URL is not set" });
-    expect(planLapseCron({ ...PRODUCTION, siteUrl: "vccareer.com" })).toEqual({ ok: false, reason: "URL is not set" });
-    expect(planLapseCron({ ...PRODUCTION, siteUrl: "ftp://vccareer.com" })).toEqual({ ok: false, reason: "URL is not an http(s) address" });
+    expect(planLapseCron({ ...PRODUCTION, siteUrl: "venturacountycareers.com" })).toEqual({ ok: false, reason: "URL is not set" });
+    expect(planLapseCron({ ...PRODUCTION, siteUrl: "ftp://venturacountycareers.com" })).toEqual({ ok: false, reason: "URL is not an http(s) address" });
   });
 });
 
@@ -48,7 +48,7 @@ describe("runLapseCron", () => {
     expect(await runLapseCron(PRODUCTION, { fetch, log: (l) => lines.push(l) })).toBe("ok");
     expect(fetch).toHaveBeenCalledTimes(1);
     const [url, init] = fetch.mock.calls[0]!;
-    expect(url).toBe(`https://vccareer.com${LAPSE_CRON_PATH}`);
+    expect(url).toBe(`https://venturacountycareers.com${LAPSE_CRON_PATH}`);
     expect(init.method).toBe("GET");
     expect(init.headers.authorization).toBe(`Bearer ${SECRET}`);
     expect(init.signal).toBeInstanceOf(AbortSignal);

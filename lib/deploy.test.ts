@@ -130,13 +130,13 @@ describe("showsDevOnlyPages", () => {
 describe("siteUrlFromEnv", () => {
   const netlifyProduction: DeployEnv = {
     CONTEXT: "production",
-    URL: "https://vccareer.com",
+    URL: "https://venturacountycareers.com",
     DEPLOY_PRIME_URL: "https://main--vccareer.netlify.app",
     NODE_ENV: "production",
   };
   const netlifyPreview: DeployEnv = {
     CONTEXT: "deploy-preview",
-    URL: "https://vccareer.com",
+    URL: "https://venturacountycareers.com",
     DEPLOY_PRIME_URL: "https://deploy-preview-12--vccareer.netlify.app",
     NODE_ENV: "production",
   };
@@ -145,15 +145,15 @@ describe("siteUrlFromEnv", () => {
     expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBe("http://localhost:3401");
     expect(siteUrlFromEnv({ NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBe("http://localhost:3401");
     expect(siteUrlFromEnv({ CONTEXT: "dev", NEXT_PUBLIC_SITE_URL: "http://localhost:8888/" })).toBe("http://localhost:8888");
-    expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "https://vccareer.com/some/path" })).toBe("https://vccareer.com");
+    expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com/some/path" })).toBe("https://venturacountycareers.com");
   });
 
   it("on a preview, uses the deploy's own address before NEXT_PUBLIC_SITE_URL (set for every context by default)", () => {
-    expect(siteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe("https://deploy-preview-12--vccareer.netlify.app");
+    expect(siteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com" })).toBe("https://deploy-preview-12--vccareer.netlify.app");
     expect(
-      siteUrlFromEnv({ ...netlifyPreview, CONTEXT: "branch-deploy", DEPLOY_PRIME_URL: "https://feature--vccareer.netlify.app", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" }),
+      siteUrlFromEnv({ ...netlifyPreview, CONTEXT: "branch-deploy", DEPLOY_PRIME_URL: "https://feature--vccareer.netlify.app", NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com" }),
     ).toBe("https://feature--vccareer.netlify.app");
-    expect(siteUrlFromEnv({ VERCEL_ENV: "preview", VERCEL_URL: "vccareer-git-x.vercel.app", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe(
+    expect(siteUrlFromEnv({ VERCEL_ENV: "preview", VERCEL_URL: "vccareer-git-x.vercel.app", NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com" })).toBe(
       "https://vccareer-git-x.vercel.app",
     );
     // Without its own address, the explicit value, then the dev default (never production's URL).
@@ -163,25 +163,25 @@ describe("siteUrlFromEnv", () => {
   });
 
   it("on a production deployment, ignores an http or localhost NEXT_PUBLIC_SITE_URL", () => {
-    for (const bad of ["http://localhost:3400", "https://localhost:3400", "http://vccareer.com", "https://127.0.0.1", "https://[::1]:3000", "https://app.localhost", "http://0.0.0.0:3000"]) {
-      expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: bad }), bad).toBe("https://vccareer.com");
+    for (const bad of ["http://localhost:3400", "https://localhost:3400", "http://venturacountycareers.com", "https://127.0.0.1", "https://[::1]:3000", "https://app.localhost", "http://0.0.0.0:3000"]) {
+      expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: bad }), bad).toBe("https://venturacountycareers.com");
       expect(siteUrlFromEnv({ CONTEXT: "production", URL: "https://vccareer.netlify.app", NEXT_PUBLIC_SITE_URL: bad }), bad).toBe(CANONICAL_SITE_URL);
       expect(siteUrlFromEnv({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: bad }), bad).toBe(CANONICAL_SITE_URL);
     }
-    expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "https://www.vccareer.com/" })).toBe("https://www.vccareer.com");
+    expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "https://www.venturacountycareers.com/" })).toBe("https://www.venturacountycareers.com");
   });
 
   it("ignores a NEXT_PUBLIC_SITE_URL that is not an http(s) URL", () => {
-    expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "vccareer.com" })).toBe("https://vccareer.com");
+    expect(siteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "venturacountycareers.com" })).toBe("https://venturacountycareers.com");
     expect(siteUrlFromEnv({ NEXT_PUBLIC_SITE_URL: "  " })).toBe(DEV_SITE_URL);
   });
 
   it("is Netlify's URL in production only when it is a custom domain, and DEPLOY_PRIME_URL on previews", () => {
-    expect(siteUrlFromEnv(netlifyProduction)).toBe("https://vccareer.com");
-    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://www.vccareer.com/" })).toBe("https://www.vccareer.com");
+    expect(siteUrlFromEnv(netlifyProduction)).toBe("https://venturacountycareers.com");
+    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://www.venturacountycareers.com/" })).toBe("https://www.venturacountycareers.com");
     // Until the custom domain is primary (and a redeploy picks it up), URL is the .netlify.app address.
     expect(siteUrlFromEnv({ ...netlifyProduction, URL: "https://vccareer.netlify.app/" })).toBe(CANONICAL_SITE_URL);
-    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "http://vccareer.com" })).toBe(CANONICAL_SITE_URL);
+    expect(siteUrlFromEnv({ ...netlifyProduction, URL: "http://venturacountycareers.com" })).toBe(CANONICAL_SITE_URL);
     expect(siteUrlFromEnv(netlifyPreview)).toBe("https://deploy-preview-12--vccareer.netlify.app");
     expect(siteUrlFromEnv({ ...netlifyPreview, CONTEXT: "branch-deploy", DEPLOY_PRIME_URL: "https://feature--vccareer.netlify.app" })).toBe(
       "https://feature--vccareer.netlify.app",
@@ -196,7 +196,7 @@ describe("siteUrlFromEnv", () => {
     expect(siteUrlFromEnv({ VERCEL_ENV: "preview", VERCEL_URL: "bad/host" })).toBe(DEV_SITE_URL);
   });
 
-  it("is https://vccareer.com in production without any URL, and the dev server otherwise", () => {
+  it("is https://venturacountycareers.com in production without any URL, and the dev server otherwise", () => {
     expect(siteUrlFromEnv({ CONTEXT: "production" })).toBe(CANONICAL_SITE_URL);
     expect(siteUrlFromEnv({ CONTEXT: "production", URL: "not a url" })).toBe(CANONICAL_SITE_URL);
     expect(siteUrlFromEnv({ NODE_ENV: "production" })).toBe(CANONICAL_SITE_URL);
@@ -206,19 +206,19 @@ describe("siteUrlFromEnv", () => {
   });
 
   it("pinnedSiteUrlFromEnv: the checked site URL on a production deployment, nothing elsewhere", () => {
-    expect(pinnedSiteUrlFromEnv(netlifyProduction)).toBe("https://vccareer.com");
-    expect(pinnedSiteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).toBe("https://vccareer.com");
+    expect(pinnedSiteUrlFromEnv(netlifyProduction)).toBe("https://venturacountycareers.com");
+    expect(pinnedSiteUrlFromEnv({ ...netlifyProduction, NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).toBe("https://venturacountycareers.com");
     expect(pinnedSiteUrlFromEnv({ CONTEXT: "production", URL: "https://vccareer.netlify.app" })).toBe(CANONICAL_SITE_URL);
-    expect(pinnedSiteUrlFromEnv({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBe("https://vccareer.com");
+    expect(pinnedSiteUrlFromEnv({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com" })).toBe("https://venturacountycareers.com");
     // Previews and local runs use the request's own host (the PKCE cookie lives there).
-    expect(pinnedSiteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://vccareer.com" })).toBeUndefined();
+    expect(pinnedSiteUrlFromEnv({ ...netlifyPreview, NEXT_PUBLIC_SITE_URL: "https://venturacountycareers.com" })).toBeUndefined();
     expect(pinnedSiteUrlFromEnv({ CONTEXT: "branch-deploy" })).toBeUndefined();
     expect(pinnedSiteUrlFromEnv({ NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "http://localhost:3401" })).toBeUndefined();
     expect(pinnedSiteUrlFromEnv({ NODE_ENV: "development", NEXT_PUBLIC_SITE_URL: "http://localhost:3400" })).toBeUndefined();
   });
 
   it("deployUrlFromEnv gives only the host's own address", () => {
-    expect(deployUrlFromEnv(netlifyProduction)).toBe("https://vccareer.com");
+    expect(deployUrlFromEnv(netlifyProduction)).toBe("https://venturacountycareers.com");
     expect(deployUrlFromEnv(netlifyPreview)).toBe("https://deploy-preview-12--vccareer.netlify.app");
     expect(deployUrlFromEnv({ VERCEL_ENV: "production", VERCEL_URL: "x.vercel.app" })).toBeUndefined();
     expect(deployUrlFromEnv({ NODE_ENV: "production" })).toBeUndefined();
@@ -228,13 +228,13 @@ describe("siteUrlFromEnv", () => {
 describe("readDeployEnv", () => {
   it("reads the build-time copies next.config.ts writes in", () => {
     vi.stubEnv("VCC_NETLIFY_CONTEXT", "deploy-preview");
-    vi.stubEnv("VCC_NETLIFY_URL", "https://vccareer.com");
+    vi.stubEnv("VCC_NETLIFY_URL", "https://venturacountycareers.com");
     vi.stubEnv("VCC_NETLIFY_DEPLOY_PRIME_URL", "https://deploy-preview-3--vccareer.netlify.app");
     vi.stubEnv("NETLIFY", "");
     vi.stubEnv("CONTEXT", "");
     expect(readDeployEnv()).toMatchObject({
       CONTEXT: "deploy-preview",
-      URL: "https://vccareer.com",
+      URL: "https://venturacountycareers.com",
       DEPLOY_PRIME_URL: "https://deploy-preview-3--vccareer.netlify.app",
     });
     expect(deployContext()).toBe("preview");
@@ -244,13 +244,13 @@ describe("readDeployEnv", () => {
   it("reads Netlify's own names only during a Netlify build (NETLIFY=true)", () => {
     vi.stubEnv("VCC_NETLIFY_CONTEXT", "");
     vi.stubEnv("CONTEXT", "production");
-    vi.stubEnv("URL", "https://vccareer.com");
+    vi.stubEnv("URL", "https://venturacountycareers.com");
     vi.stubEnv("NETLIFY", "");
     expect(readDeployEnv().CONTEXT).toBeUndefined();
     expect(readDeployEnv().URL).toBeUndefined();
     vi.stubEnv("NETLIFY", "true");
     expect(readDeployEnv().CONTEXT).toBe("production");
-    expect(readDeployEnv().URL).toBe("https://vccareer.com");
+    expect(readDeployEnv().URL).toBe("https://venturacountycareers.com");
     expect(isProductionDeployment()).toBe(true);
   });
 });

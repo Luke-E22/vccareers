@@ -48,8 +48,8 @@ describe("/s/[schoolCode]", () => {
   });
 
   it("marks the cookie Secure on https", async () => {
-    const response = await call(createSchoolRedirect(async () => EXAMPLE), "example-high", "https://vccareer.com");
-    expect(response.headers.get("location")).toBe("https://vccareer.com/quiz?school=example-high");
+    const response = await call(createSchoolRedirect(async () => EXAMPLE), "example-high", "https://venturacountycareers.com");
+    expect(response.headers.get("location")).toBe("https://venturacountycareers.com/quiz?school=example-high");
     expect(response.headers.get("set-cookie")).toMatch(/Secure/i);
   });
 

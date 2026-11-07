@@ -12,7 +12,7 @@ import path from "node:path";
 import { INBOX_DIR, autoFetchDocuments } from "./agencies";
 import { slugify } from "./normalize";
 
-export const USER_AGENT = "vccareer-bot/0.1 (+https://vccareer.com/about/data)";
+export const USER_AGENT = "vccareer-bot/0.1 (+https://venturacountycareers.com/about/data)";
 /** The product token matched against robots.txt User-agent lines. */
 export const ROBOTS_TOKEN = "vccareer-bot";
 export const MAX_BYTES = 50 * 1024 * 1024;

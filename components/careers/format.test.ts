@@ -170,6 +170,6 @@ describe("small formatters", () => {
   });
   it("carries the O*NET attribution word for word", () => {
     expect(ONET_ATTRIBUTION).toContain("O*NET 31.0 Database");
-    expect(ONET_ATTRIBUTION).toContain("vccareer.com has modified all or some of this information.");
+    expect(ONET_ATTRIBUTION).toContain("venturacountycareers.com has modified all or some of this information.");
   });
 });

@@ -41,7 +41,7 @@ export function SchoolCodeForm({ readOnly, readOnlyNote }: { readOnly: boolean; 
           maxLength={64}
           defaultValue={value("code")}
           error={state.fieldErrors.code}
-          help="Lowercase letters, numbers and hyphens, such as oxnard-high. Students use vccareer.com/s/ and the code."
+          help="Lowercase letters, numbers and hyphens, such as oxnard-high. Students use venturacountycareers.com/s/ and the code."
         />
         <Field label="School name" name="schoolName" required maxLength={120} defaultValue={value("schoolName")} error={state.fieldErrors.schoolName} />
         <Field label="District" name="district" maxLength={120} defaultValue={value("district")} error={state.fieldErrors.district} />

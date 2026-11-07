@@ -123,11 +123,11 @@ describe("confirmation tokens", () => {
 
 describe("confirmUrl and confirmationEmail", () => {
   it("builds the confirm link on the site origin with the token as a query parameter", () => {
-    expect(confirmUrl("https://vccareer.com", "v1.abc.def")).toBe("https://vccareer.com/newsletter/confirm?token=v1.abc.def");
+    expect(confirmUrl("https://venturacountycareers.com", "v1.abc.def")).toBe("https://venturacountycareers.com/newsletter/confirm?token=v1.abc.def");
   });
 
   it("puts the link in both bodies, escaped in HTML, with no exclamation points", () => {
-    const link = "https://vccareer.com/newsletter/confirm?token=v1.a&x=<b>";
+    const link = "https://venturacountycareers.com/newsletter/confirm?token=v1.a&x=<b>";
     const email = confirmationEmail(link);
     expect(email.subject).toBe("Confirm your VC Careers sign-up");
     expect(email.text).toContain(link);

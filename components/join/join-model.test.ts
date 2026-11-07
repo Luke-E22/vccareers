@@ -64,7 +64,7 @@ describe("tierCards", () => {
 
 describe("links and params", () => {
   it("builds checkout and claim links", () => {
-    expect(checkoutHref("https://vccareer.com/", "monthly", null)).toBe("https://vccareer.com/join/checkout?tier=monthly");
+    expect(checkoutHref("https://venturacountycareers.com/", "monthly", null)).toBe("https://venturacountycareers.com/join/checkout?tier=monthly");
     expect(claimHref("haas-automation")).toBe("/join?employer=haas-automation#tiers");
   });
 

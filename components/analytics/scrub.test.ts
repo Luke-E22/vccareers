@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { isBlockedPath, scrubAnalyticsEvent, scrubAnalyticsUrl } from "./scrub";
 
-const O = "https://vccareer.com";
+const O = "https://venturacountycareers.com";
 
 describe("scrubAnalyticsUrl", () => {
   it("replaces the results session id with [id]", () => {

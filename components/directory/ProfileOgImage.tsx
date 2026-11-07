@@ -13,7 +13,7 @@ import { storageLogoUrl } from "./employerLogo";
 export const EMPLOYER_OG_SIZE = { width: 1200, height: 630 } as const;
 
 const TAGLINE = "Hiring in Ventura County";
-const DOMAIN = "vccareer.com";
+const DOMAIN = "venturacountycareers.com";
 const FONT_TIMEOUT_MS = 4000;
 const LOGO_TIMEOUT_MS = 4000;
 /** Formats satori can draw from a data URI. */

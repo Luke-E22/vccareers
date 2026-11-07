@@ -53,7 +53,7 @@ export interface DeployEnv {
 }
 
 /** The canonical origin, used by a production build that has no other URL. */
-export const CANONICAL_SITE_URL = "https://vccareer.com";
+export const CANONICAL_SITE_URL = "https://venturacountycareers.com";
 
 /** The dev server (package.json `dev`), used outside production when nothing else is set. */
 export const DEV_SITE_URL = "http://localhost:3400";
@@ -217,11 +217,11 @@ export function deployUrlFromEnv(env: DeployEnv = readDeployEnv()): string | und
  *   production must not send a preview's magic links and emails to production.
  * - A host's production deployment: NEXT_PUBLIC_SITE_URL only when it is https on a public host
  *   (an http or localhost value, such as the .env.example one, is ignored), else Netlify's URL
- *   when it is a custom domain, else https://vccareer.com (CANONICAL_SITE_URL), never the
+ *   when it is a custom domain, else https://venturacountycareers.com (CANONICAL_SITE_URL), never the
  *   *.netlify.app address (Netlify's URL is that until the custom domain is primary and a redeploy
  *   picks it up).
  * - Anywhere else (next dev, netlify dev, next start, CI): NEXT_PUBLIC_SITE_URL when it is an
- *   http(s) URL, else https://vccareer.com in a production build and the dev server otherwise.
+ *   http(s) URL, else https://venturacountycareers.com in a production build and the dev server otherwise.
  *
  * Always an origin (scheme, host and port, no path or trailing slash).
  */

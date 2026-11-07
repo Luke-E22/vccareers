@@ -171,14 +171,14 @@ export function confirmationEmail(link: string): { subject: string; text: string
     "",
     "The link works for 7 days. If you did not ask for this, ignore this email and we will not write again.",
     "",
-    "VC Careers, vccareer.com",
+    "VC Careers, venturacountycareers.com",
   ].join("\n");
   const safeLink = link.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const html = [
     "<p>Someone, hopefully you, asked to get VC Careers news at this address.</p>",
     `<p><a href="${safeLink}">Confirm your sign-up</a></p>`,
     "<p>The link works for 7 days. If you did not ask for this, ignore this email and we will not write again.</p>",
-    "<p>VC Careers, vccareer.com</p>",
+    "<p>VC Careers, venturacountycareers.com</p>",
   ].join("");
   return { subject, text, html };
 }

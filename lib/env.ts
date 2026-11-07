@@ -71,9 +71,9 @@ const deployEnv = { ...readDeployEnv(), NEXT_PUBLIC_SITE_URL: env.NEXT_PUBLIC_SI
  * The site origin (lib/deploy.ts siteUrlFromEnv). On a deploy preview or branch deploy, the
  * deploy's own address (DEPLOY_PRIME_URL) before NEXT_PUBLIC_SITE_URL. On Netlify production,
  * NEXT_PUBLIC_SITE_URL only when it is https on a public host, else Netlify's URL when it is a
- * custom domain, else https://vccareer.com, so the sitemap, robots and canonicals never point at
+ * custom domain, else https://venturacountycareers.com, so the sitemap, robots and canonicals never point at
  * localhost or *.netlify.app there. Locally, NEXT_PUBLIC_SITE_URL, else the dev server (or
- * https://vccareer.com in a production build).
+ * https://venturacountycareers.com in a production build).
  */
 export const siteUrl = siteUrlFromEnv(deployEnv);
 

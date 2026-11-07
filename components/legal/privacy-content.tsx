@@ -96,7 +96,7 @@ export function privacySections({ featuredInSchoolSessions, analytics }: Privacy
       body: (
         <>
           <P>
-            A school can give its students a link that starts with vccareer.com/s/ and ends with a short code for the school.
+            A school can give its students a link that starts with venturacountycareers.com/s/ and ends with a short code for the school.
             The code names a school, never a student.
           </P>
           <P>
@@ -451,7 +451,7 @@ export function LegalContact({ topic }: { topic?: "privacy" | "employers" | "gen
   return (
     <>
       <P>
-        {OPERATOR_NAME} runs vccareer.com. For questions about this page, use the <A href={href}>contact form</A>
+        {OPERATOR_NAME} runs venturacountycareers.com. For questions about this page, use the <A href={href}>contact form</A>
         {topic === "privacy" ? " and choose Privacy request." : "."}
       </P>
       {PUBLIC_CONTACT_EMAIL ? (

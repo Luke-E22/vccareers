@@ -1,6 +1,6 @@
 # PROGRESS
 
-Build log for vccareer.com against SPEC.md (v2.0). Newest phase first.
+Build log for venturacountycareers.com against SPEC.md (v2.0). Newest phase first.
 
 ## Status
 
@@ -39,7 +39,7 @@ From the Netlify review (`.cache/netlify-review.md`), plus Luke's rule that noth
 
 1. **Client IP (MUST).** `lib/client-ip.ts` `clientIp(headers, target = deployTarget())`. On Netlify only `x-nf-client-connection-ip`, and only when it is one valid IPv4 or IPv6 address (`isSingleIpAddress`: no list, port, brackets or zone); otherwise `"unknown"` and one `console.warn` per process (no header values). `x-forwarded-for` and `x-real-ip` are read only with no host (next dev, next start, CI, e2e). On a Vercel deployment only `x-forwarded-for` as one address (Vercel overwrites it), never the Netlify header. Tests: Netlify with only `x-forwarded-for` gives "unknown"; Netlify with `1.1.1.1, 2.2.2.2` gives "unknown"; the warning fires once.
 2. **Pre-launch noindex switch.** `searchIndexingAllowed(env)` in `lib/deploy.ts`: true only when the deploy context is production AND `SEARCH_INDEXING` is exactly "on". `next.config.ts` decides once at build: when not allowed, `headers()` starts with `source: "/:path*"`, `X-Robots-Tag: noindex, nofollow` (`lib/security-headers.ts` `responseHeaders`, `NOINDEX_RULE`), and the prerendered `app/robots.ts` serves `Disallow: /` with no sitemap line. So previews and branch deploys (finding 2: Netlify skips its own noindex header on the latest branch deploy) and production before launch are all noindex. `SEARCH_INDEXING` is a build-time variable: Production context, Builds scope, redeploy. CI sets it for the whole job so the e2e run checks the indexed rules; `e2e/platform.spec.ts` checks whichever mode its environment says (the noindex test asserts `Disallow: /` and the header on `/`, `/directory`, `/news`, `/sitemap.xml`). Unit tests: the truth table (`lib/deploy.test.ts`), `next.config.ts` headers per context (`lib/security-headers.test.ts`), `app/robots.ts` per context (`lib/seo/sitemap.test.ts`).
-3. **Site URL.** `siteUrlFromEnv`: on a host preview the deploy's own address comes before `NEXT_PUBLIC_SITE_URL` (Netlify gives a variable the same value in every context by default). On a host's production deployment an http or localhost/127.0.0.1/[::1] `NEXT_PUBLIC_SITE_URL` is ignored; then Netlify's `URL` only when it is a custom domain, else `CANONICAL_SITE_URL` (https://vccareer.com), never `*.netlify.app`. Always an origin. `pinnedSiteUrlFromEnv` (`lib/env.ts` `pinnedSiteUrl`): the checked site URL on a production deployment, undefined elsewhere; the sign-in action and `/join/checkout` both pass it to `resolveOrigin`, so production links are pinned and previews and local runs use the request's own host (where the PKCE cookie is).
+3. **Site URL.** `siteUrlFromEnv`: on a host preview the deploy's own address comes before `NEXT_PUBLIC_SITE_URL` (Netlify gives a variable the same value in every context by default). On a host's production deployment an http or localhost/127.0.0.1/[::1] `NEXT_PUBLIC_SITE_URL` is ignored; then Netlify's `URL` only when it is a custom domain, else `CANONICAL_SITE_URL` (https://venturacountycareers.com), never `*.netlify.app`. Always an origin. `pinnedSiteUrlFromEnv` (`lib/env.ts` `pinnedSiteUrl`): the checked site URL on a production deployment, undefined elsewhere; the sign-in action and `/join/checkout` both pass it to `resolveOrigin`, so production links are pinned and previews and local runs use the request's own host (where the PKCE cookie is).
 4. **Plausible script.** `components/analytics/config.ts` `acceptedPlausibleSrc`: `NEXT_PUBLIC_PLAUSIBLE_SRC` may only be `https://plausible.io/.../script.manual.js` (no port, credentials, query or hash) or a same-origin path ending in `/script.manual.js`. Anything else (a per-site `pa-*.js`, `script.js`, another host, `http:`) turns analytics off and logs once. `sendToPlausible` sends the scrubbed URL as both `u` (manual script) and `url` (newer script).
 5. **Admin and referrer.** `SiteAnalytics` does not render the Plausible `<Script>` while the path is under /admin or /dashboard (`isBlockedPath`). `Referrer-Policy: strict-origin` on `/admin`, `/admin/:path*`, `/dashboard`, `/dashboard/:path*` and the pages whose query can carry search words: `/directory`, `/directory/government` (forwards `?q=`), `/directory/government/search`, `/join` (employer claim search). Not `no-referrer`, which would make form posts send `Origin: null` and fail the billing routes' Origin check. `/news` was not added: it reads only `type`, `industry` and `page`, no search words, and strict-origin there would only cost the "news" source of `employer_view` on full page loads. The /privacy analytics text is now accurate as written, so it is unchanged.
 6. **CI.** `.github/workflows/ci.yml` runs `npx playwright test e2e/styleguide.spec.ts` with `E2E_DEV=1` and `PORT=3402` after the main e2e step.
@@ -50,14 +50,14 @@ From the Netlify review (`.cache/netlify-review.md`), plus Luke's rule that noth
 
 | Where | Context source | `deployContext()` | Production deployment | Search indexing | /styleguide | Live Stripe key | Demo mode (no Supabase value) | Plausible (domain set) | Site URL |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Netlify production, before launch | CONTEXT=production | production | yes | no: X-Robots-Tag noindex, robots `Disallow: /` | 404 | accepted | never, even with VCC_DEMO_MODE=1 | on | https `NEXT_PUBLIC_SITE_URL`, else custom-domain `URL`, else https://vccareer.com |
+| Netlify production, before launch | CONTEXT=production | production | yes | no: X-Robots-Tag noindex, robots `Disallow: /` | 404 | accepted | never, even with VCC_DEMO_MODE=1 | on | https `NEXT_PUBLIC_SITE_URL`, else custom-domain `URL`, else https://venturacountycareers.com |
 | Netlify production, launched (SEARCH_INDEXING=on at build) | CONTEXT=production | production | yes | yes: rules + sitemap, no header | 404 | accepted | never | on | as above |
 | Netlify deploy preview | CONTEXT=deploy-preview | preview | no | no, even with the flag | renders | refused | on | off | `DEPLOY_PRIME_URL`, then `NEXT_PUBLIC_SITE_URL` |
 | Netlify branch deploy | CONTEXT=branch-deploy | preview | no | no, even with the flag | renders | refused | on | off | `DEPLOY_PRIME_URL`, then `NEXT_PUBLIC_SITE_URL` |
 | netlify dev | CONTEXT=dev | development | no | no | renders | refused | on | off | `NEXT_PUBLIC_SITE_URL`, else localhost:3400 |
 | next dev | NODE_ENV=development | development | no | no | renders | refused | on | off | `NEXT_PUBLIC_SITE_URL`, else localhost:3400 |
-| next start, CI e2e | NODE_ENV=production | production | no | only with SEARCH_INDEXING=on at build (CI sets it) | 404 | refused | only with VCC_DEMO_MODE=1 | on (Plausible ignores localhost) | `NEXT_PUBLIC_SITE_URL`, else https://vccareer.com |
-| Vercel production (fallback) | VERCEL_ENV=production | production | yes | only with SEARCH_INDEXING=on | 404 | accepted | never | on | https `NEXT_PUBLIC_SITE_URL`, else https://vccareer.com |
+| next start, CI e2e | NODE_ENV=production | production | no | only with SEARCH_INDEXING=on at build (CI sets it) | 404 | refused | only with VCC_DEMO_MODE=1 | on (Plausible ignores localhost) | `NEXT_PUBLIC_SITE_URL`, else https://venturacountycareers.com |
+| Vercel production (fallback) | VERCEL_ENV=production | production | yes | only with SEARCH_INDEXING=on | 404 | accepted | never | on | https `NEXT_PUBLIC_SITE_URL`, else https://venturacountycareers.com |
 | Vercel preview (fallback) | VERCEL_ENV=preview | preview | no | no | renders | refused | on | off | https://$VERCEL_URL, then `NEXT_PUBLIC_SITE_URL` |
 
 Client IP for rate limits: Netlify, `x-nf-client-connection-ip` only (one address, else "unknown"); Vercel, `x-forwarded-for` only (one address); no host, the Netlify header, then the first `x-forwarded-for`, then `x-real-ip`.
@@ -69,7 +69,7 @@ A checklist for the Netlify UI. Variables live under Site configuration > Enviro
 1. New site from the GitHub repo; build settings come from `netlify.toml`. Leave the Next.js adapter unpinned.
 2. Scopes: `NEXT_PUBLIC_*` values and `SEARCH_INDEXING` need the Builds scope (they are written in or decided when the build runs); every other value needs the Functions scope (pages, route handlers, Server Actions, middleware and lapse-cron read them at runtime). "All scopes" covers both.
 3. Production context only:
-   - `NEXT_PUBLIC_SITE_URL=https://vccareer.com` (https; an http or localhost value is ignored in production).
+   - `NEXT_PUBLIC_SITE_URL=https://venturacountycareers.com` (https; an http or localhost value is ignored in production).
    - Supabase: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
    - Stripe live: `STRIPE_SECRET_KEY` (sk_live_), `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (pk_live_), the six `STRIPE_PRICE_*` live Price ids.
    - Email: `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL`.
@@ -82,17 +82,17 @@ A checklist for the Netlify UI. Variables live under Site configuration > Enviro
 5. Tick "Contains secret values" for `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `NEWSLETTER_SECRET`, `CRON_SECRET` and `RATE_LIMIT_SECRET`. Never for `NEXT_PUBLIC_*` values: they end up in the public bundles, so Netlify's secret scan would find them in the build output and fail the deploy.
 6. Under Site configuration > Build & deploy > Continuous deployment, check the sensitive variable policy for deploy previews from forked repositories (require approval, or no secrets).
 7. Never set `NODE_ENV`, `NEXT_DIST_DIR`, `VCC_DEMO_MODE`, `VCC_SEARCH_INDEXING` or the `VCC_NETLIFY_*` names.
-8. Domains: add vccareer.com and www.vccareer.com; Netlify sends www to the primary domain. Until the custom domain is primary, Netlify's `URL` is the .netlify.app address, which the site URL now skips in favor of https://vccareer.com.
+8. Domains: add venturacountycareers.com and www.venturacountycareers.com; Netlify sends www to the primary domain. Until the custom domain is primary, Netlify's `URL` is the .netlify.app address, which the site URL now skips in favor of https://venturacountycareers.com.
 9. Functions region (Site configuration > Functions): match the Supabase project's region (the default is Ohio, us-east-2).
-10. Stripe webhook: `https://vccareer.com/api/stripe/webhook` (see the Phase 5 Stripe setup below). Supabase Auth Redirect URLs: `https://vccareer.com/auth/callback`, `https://deploy-preview-*--<site>.netlify.app/auth/callback`, branch deploy hosts, localhost.
+10. Stripe webhook: `https://venturacountycareers.com/api/stripe/webhook` (see the Phase 5 Stripe setup below). Supabase Auth Redirect URLs: `https://venturacountycareers.com/auth/callback`, `https://deploy-preview-*--<site>.netlify.app/auth/callback`, branch deploy hosts, localhost.
 11. After the first production deploy: Functions > lapse-cron shows the schedule; use Run now once and read its log line. Check the function log for a `[client-ip]` warning (see the open items).
-12. At launch only: add `SEARCH_INDEXING=on`, Production context, Builds scope, then Deploys > Trigger deploy > Deploy site. Check that `/robots.txt` names the sitemap and that `curl -sI https://vccareer.com/ | grep -i x-robots-tag` prints nothing. Deleting the variable and redeploying turns noindex back on.
+12. At launch only: add `SEARCH_INDEXING=on`, Production context, Builds scope, then Deploys > Trigger deploy > Deploy site. Check that `/robots.txt` names the sitemap and that `curl -sI https://venturacountycareers.com/ | grep -i x-robots-tag` prints nothing. Deleting the variable and redeploying turns noindex back on.
 13. Optional: `NETLIFY_NEXT_SKEW_PROTECTION=true` (production only).
 
 ### Verification
 
 - Review-fix pass: see the reply for this pass's counts; `npx vitest run` (whole suite), `npx tsc --noEmit`, `npx eslint . --max-warnings=0` and `npm run lint:colors`.
-- Not run here: `next build`, Playwright, or anything on Netlify (no site yet). To check the switch at build level: `NETLIFY=true CONTEXT=production URL=https://vccareer.com NEXT_DIST_DIR=.next-nf npx next build`, then `.next-nf/server/app/robots.txt.body` is `Disallow: /` and `.next-nf/routes-manifest.json` has the `X-Robots-Tag` rule; repeat with `SEARCH_INDEXING=on` for the sitemap line and no rule; delete `.next-nf`.
+- Not run here: `next build`, Playwright, or anything on Netlify (no site yet). To check the switch at build level: `NETLIFY=true CONTEXT=production URL=https://venturacountycareers.com NEXT_DIST_DIR=.next-nf npx next build`, then `.next-nf/server/app/robots.txt.body` is `Disallow: /` and `.next-nf/routes-manifest.json` has the `X-Robots-Tag` rule; repeat with `SEARCH_INDEXING=on` for the sitemap line and no rule; delete `.next-nf`.
 
 ### Open [CONFIRM] items (Netlify)
 
@@ -219,7 +219,7 @@ Content and accessibility review:
 10. "ahead of basic listings in quiz results" on /about, the home closing CTA and /terms.
 11. "with the pay in Ventura County where it is published".
 12. /about/data names the in-demand boost.
-13. `siteUrl` falls back to `https://vccareer.com` on Vercel production and `https://$VERCEL_URL` on previews. (Since 2026-10-28, `lib/deploy.ts` `siteUrlFromEnv`: previews use `DEPLOY_PRIME_URL` first; production uses an https `NEXT_PUBLIC_SITE_URL`, else a custom-domain `URL`, else https://vccareer.com; the Vercel values as a fallback.)
+13. `siteUrl` falls back to `https://venturacountycareers.com` on Vercel production and `https://$VERCEL_URL` on previews. (Since 2026-10-28, `lib/deploy.ts` `siteUrlFromEnv`: previews use `DEPLOY_PRIME_URL` first; production uses an https `NEXT_PUBLIC_SITE_URL`, else a custom-domain `URL`, else https://venturacountycareers.com; the Vercel values as a fallback.)
 14. Demo mode blanks the outreach contact fields and notes in the admin table and CSV.
 15. Admin captions renamed ("Employer list", "Membership list", "Placement list"); small admin buttons now 48 px; edit links `min-w-11`; table links `min-h-11`; /about/data pay schedule links `min-h-11`.
 16. Class-page outbound_click and gov search filter_apply added; school_inquiry left as is.
@@ -257,7 +257,7 @@ Security review:
 - Home band tones flipped after the City and County band to keep strict alternation (City and County warm, news surface, schools warm).
 - The /about/schools form uses `@media (scripting: none)` (Chrome 120+, Firefox 113+, Safari 17+) for no-JavaScript visitors.
 - /about/data no longer prints why an agency is missing; /directory/government keeps those reasons.
-- Set on Netlify production (UI, Functions scope; `NEXT_PUBLIC_SITE_URL` with the Builds scope): `NEXT_PUBLIC_SITE_URL=https://vccareer.com` (Netlify's URL covers it once the domain is primary), `RATE_LIMIT_SECRET` (else limits are in memory per instance), `ADMIN_EMAILS`, `ADMIN_NOTIFY_EMAIL`, Supabase and Stripe keys.
+- Set on Netlify production (UI, Functions scope; `NEXT_PUBLIC_SITE_URL` with the Builds scope): `NEXT_PUBLIC_SITE_URL=https://venturacountycareers.com` (Netlify's URL covers it once the domain is primary), `RATE_LIMIT_SECRET` (else limits are in memory per instance), `ADMIN_EMAILS`, `ADMIN_NOTIFY_EMAIL`, Supabase and Stripe keys.
 - Plausible's script sends `document.referrer` as it is (the Vercel script did too); the new Referrer-Policy headers keep ids and tokens out of it.
 
 ### Open [CONFIRM] items
@@ -317,7 +317,7 @@ Content:
 - Luke's own voice for the /about mission text.
 - Exact wording of the Startup Ventura connection, and whether to name people.
 - Update cadence for each dataset (the /about/data list is a plan, not a schedule anyone runs yet); how often to take a new O*NET release.
-- The O*NET credit line names "vccareer.com" as the party that modified the data: name the operating organization instead?
+- The O*NET credit line names "venturacountycareers.com" as the party that modified the data: name the operating organization instead?
 - New home copy to review: "from Oxnard to Simi Valley", "Each with the steps to get there", the schools callout.
 - "Your career types come from your answers and public job data, never from who pays" replaces "answers only" on /about/featured, because scoring also uses the in-demand data.
 
@@ -442,7 +442,7 @@ Status (2026-10-28): built, reviewed, every review MUST fixed, verified with fix
   - Featured placement product with a monthly and/or yearly recurring Price, Price metadata `kind=featured`.
   - Env: `STRIPE_PRICE_ANNUAL`, `STRIPE_PRICE_QUARTERLY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_WEEKLY`, `STRIPE_PRICE_FEATURED_MONTHLY`, `STRIPE_PRICE_FEATURED_YEARLY`, plus `STRIPE_SECRET_KEY` (sk_test_ outside production; `getStripe` refuses live keys there), `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`.
   - A monthly add-on Price on a yearly subscription needs Stripe's mixed-interval subscriptions; otherwise offer only the yearly add-on Price (leave `STRIPE_PRICE_FEATURED_MONTHLY` empty).
-- Webhook endpoint: `https://vccareer.com/api/stripe/webhook` on the Netlify production domain (`https://<site>.netlify.app/api/stripe/webhook` until vccareer.com is the site's primary domain; a test-mode endpoint per deploy preview as needed, `https://deploy-preview-<n>--<site>.netlify.app/api/stripe/webhook`), API version pinned to `2026-09-30.endive` (the stripe 23.0.1 package's version; the code also reads the pre-basil `invoice.subscription`). Events, exactly: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+- Webhook endpoint: `https://venturacountycareers.com/api/stripe/webhook` on the Netlify production domain (`https://<site>.netlify.app/api/stripe/webhook` until venturacountycareers.com is the site's primary domain; a test-mode endpoint per deploy preview as needed, `https://deploy-preview-<n>--<site>.netlify.app/api/stripe/webhook`), API version pinned to `2026-09-30.endive` (the stripe 23.0.1 package's version; the code also reads the pre-basil `invoice.subscription`). Events, exactly: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 - Customer Portal (Settings > Billing > Customer portal): allow updating payment methods, viewing invoices, canceling subscriptions (at period end), and switching between the four tier Prices (the webhook follows tier changes). Do not allow quantity changes. Return URL is set per session (`/dashboard`).
 - Emails: turn on Stripe's receipt emails for successful payments and refunds (the app never emails amounts).
 - Checkout: cards only (`allowed_payment_method_types: ["card"]`); promotion codes are not enabled.
@@ -738,7 +738,7 @@ Both are documented in `e2e/quiz-results.spec.ts`. Re-check them if `data/` chan
 2. **Newsletter cadence and contents** (`components/forms/NewsletterForm.tsx`): `About once a month: new jobs, programs and events in Ventura County.`
 3. **Newsletter sign-ups from minors** (`app/newsletter/actions.ts`): the form sits on quiz results, so high school students can sign up. Is double opt-in with no age gate enough under COPPA and SOPIPA? Attorney review.
 4. **Training-time caption** (`components/careers/CareerStats.tsx`): `Training time is based on the typical education for this job and the local programs in How to get there.` Check it describes how the figure is derived.
-5. **O\*NET credit line** (`components/careers/OnetAttribution.tsx`): it names vccareer.com as the party that modified the data; should it name the operating organization? Already open in `data/sources/README.md`.
+5. **O\*NET credit line** (`components/careers/OnetAttribution.tsx`): it names venturacountycareers.com as the party that modified the data; should it name the operating organization? Already open in `data/sources/README.md`.
 
 ### Changes needed in files Phase 3 does not own
 
@@ -1287,14 +1287,14 @@ Each link in `employer-career-types.csv` names, in `evidence`, the posting or jo
 - `career-types/sales-representative.json`: [CONFIRM: sales-representative uses 41-4012.00 (wholesale and manufacturing, the soc_hint). Should it be 41-3091.00 (sales reps of services), closer to how Curri sells delivery services? EDD rows for 41-3091 are not in the extracts yet.]
 - `career-types/truck-driver-cdl.json`: [CONFIRM: The O*NET 31.0 interest scores for 53-3032.00 are dated 02/2026 and come from O*NET's machine learning and expert method, not worker surveys. Should the page say so next to the quiz match?]
 - `career-types/warehouse-operations.json`: [CONFIRM: Pay, openings and in_demand use the first code, 53-7065 Stockers and Order Fillers, under the multi_soc rule. That makes the type in demand and puts median pay at $38,168, though hand material movers (53-7062) and forklift operators (53-7051) are not in demand and earn more. Keep the first-code rule here?]
-- `sources/onet.json`: [CONFIRM: Credit line names 'vccareer.com' as the party that modified O*NET data; is that the right name, or should it be the operating organization?]
+- `sources/onet.json`: [CONFIRM: Credit line names 'venturacountycareers.com' as the party that modified O*NET data; is that the right name, or should it be the operating organization?]
 - `sources/onet.json`: [CONFIRM: sales-representative uses 41-4012.00 (wholesale and manufacturing, the soc_hint). Should it be 41-3091.00 (sales reps of services), closer to how Curri sells delivery services?]
 - `sources/onet.json`: [CONFIRM: logistics-coordinator uses 13-1081.00 (Logisticians, job zone 4). Entry-level coordinator jobs may match 43-5011.00 (Cargo and Freight Agents, job zone 1-2) better. Keep 13-1081.00?]
 - `sources/onet.json`: [CONFIRM: product-designer uses 15-1255.00 (Web and Digital Interface Designers, digital UX/UI). If the type should include physical product design, add 27-1021.00.]
 - `sources/onet.json`: [CONFIRM: data-analyst averages 15-2051.00 (Data Scientists) and 15-2051.01 (Business Intelligence Analysts). Use only one?]
 - `sources/onet.json`: [CONFIRM: account-manager averages 41-4012.00 and 11-2022.00 (Sales Managers). Use only 41-4012.00 for an entry-level account role?]
 - `sources/onet.json`: [CONFIRM: delivery-driver averages 53-3033.00 (Light Truck Drivers) and 43-5021.00 (Couriers and Messengers). Curri-style drivers in their own pickup or van may be 53-3033.00 alone.]
-- `sources/README.md`: [CONFIRM: the credit line names "vccareer.com" as the party that modified the data; should it name the operating organization instead?]
+- `sources/README.md`: [CONFIRM: the credit line names "venturacountycareers.com" as the party that modified the data; should it name the operating organization instead?]
 
 #### Career types: rule outcomes (in demand, education level, pay and openings shown) (12)
 
@@ -1483,6 +1483,7 @@ No new items. PricingTier (prices, item 1) and Footer (Curri logo files, item 2)
 
 ## Assumptions
 
+- The domain is venturacountycareers.com (Luke, 2026-11-07); vccareer.com does not serve this site. The brand book line "the domain always vccareer.com" (brand/README.md, read-only) is superseded. `lib/domain-guard.test.ts` fails if the old domain appears anywhere the site reads. The already-applied SQL migrations keep it in comments only.
 - Hosting is Netlify, per Luke on 2026-10-28 ("we are hosting on netlify"), replacing SPEC 5's Vercel. SPEC.md is left as written; see "Hosting on Netlify (2026-10-28)" at the top.
 - Next.js 15 because SPEC section 5 names it (15.5.28 is the maintained `backport` line; 16.4 is npm `latest`).
 - Locally Playwright drives the installed Google Chrome (`channel: "chrome"`), so no browser download is needed; CI installs Playwright Chromium.

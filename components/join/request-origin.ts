@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { siteUrl } from "@/lib/env";
 
 /**
- * The origin of the current request (https://vccareer.com, a Netlify deploy preview, localhost), so
+ * The origin of the current request (https://venturacountycareers.com, a Netlify deploy preview, localhost), so
  * the checkout links point at the server that rendered the page. Falls back to lib/env siteUrl.
  */
 export async function requestOrigin(): Promise<string> {

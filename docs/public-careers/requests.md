@@ -19,7 +19,7 @@ Design and rules: [README.md](README.md). Per-agency sources and gotchas: [surve
 >
 > Hello,
 >
-> My name is Luke Erickson. I run VC Careers (vccareer.com), a free career site that helps Ventura County students see the public jobs close to home, including jobs with {Agency}.
+> My name is Luke Erickson. I run VC Careers (venturacountycareers.com), a free career site that helps Ventura County students see the public jobs close to home, including jobs with {Agency}.
 >
 > Under the California Public Records Act (Gov. Code 7920.000 et seq.), I am requesting:
 >
@@ -40,7 +40,7 @@ Design and rules: [README.md](README.md). Per-agency sources and gotchas: [surve
 > If someone else handles this, I would be grateful if you passed it along. Thank you for your time.
 >
 > Luke Erickson
-> VC Careers, vccareer.com
+> VC Careers, venturacountycareers.com
 > {VC Careers email}
 
 ## Agencies

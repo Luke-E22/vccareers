@@ -23,10 +23,10 @@ describe("Stripe dashboard links", () => {
 
 describe("claim emails", () => {
   it("tells the owner the claim is approved and where to sign in", () => {
-    const m = claimApprovedEmail({ to: "pat@example.com", employerName: "Example Co", signInUrl: "https://vccareer.com/sign-in" });
+    const m = claimApprovedEmail({ to: "pat@example.com", employerName: "Example Co", signInUrl: "https://venturacountycareers.com/sign-in" });
     expect(m.to).toBe("pat@example.com");
     expect(m.subject).toBe("Your Example Co listing is ready to edit");
-    expect(m.text).toContain("https://vccareer.com/sign-in");
+    expect(m.text).toContain("https://venturacountycareers.com/sign-in");
     expect(m.text).not.toMatch(/!/);
   });
 

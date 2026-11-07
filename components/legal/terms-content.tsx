@@ -21,7 +21,7 @@ export function termsSections(): LegalSection[] {
         <>
           {/* [CONFIRM: legal entity name (SPEC 15 item 4); operatorLegalName() shows "VC Careers" until then] */}
           <P>
-            These terms cover your use of vccareer.com, which {operatorLegalName()} runs (&ldquo;we&rdquo; and
+            These terms cover your use of venturacountycareers.com, which {operatorLegalName()} runs (&ldquo;we&rdquo; and
             &ldquo;us&rdquo;). By using the site, you agree to them. If you do not agree, please do not use the site.
           </P>
           {/* [CONFIRM: wording for users under 18] */}

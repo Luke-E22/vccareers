@@ -17,9 +17,9 @@ import {
 
 describe("parseAdminEmails", () => {
   it("splits on commas, semicolons and whitespace, trims and lowercases", () => {
-    expect(parseAdminEmails(" Luke@VCCareer.com, ops@vccareer.com ;\n team@example.org  ")).toEqual([
-      "luke@vccareer.com",
-      "ops@vccareer.com",
+    expect(parseAdminEmails(" Luke@VenturaCountyCareers.com, ops@venturacountycareers.com ;\n team@example.org  ")).toEqual([
+      "luke@venturacountycareers.com",
+      "ops@venturacountycareers.com",
       "team@example.org",
     ]);
   });
@@ -36,25 +36,25 @@ describe("parseAdminEmails", () => {
 });
 
 describe("isAdminEmail", () => {
-  const list = "luke@vccareer.com, Ops@VCCareer.com";
+  const list = "luke@venturacountycareers.com, Ops@VenturaCountyCareers.com";
 
   it("matches ignoring case and surrounding space", () => {
-    expect(isAdminEmail("LUKE@vccareer.com", list)).toBe(true);
-    expect(isAdminEmail("  ops@vccareer.com ", list)).toBe(true);
+    expect(isAdminEmail("LUKE@venturacountycareers.com", list)).toBe(true);
+    expect(isAdminEmail("  ops@venturacountycareers.com ", list)).toBe(true);
   });
 
   it("does not match other addresses, partial addresses or blanks", () => {
     expect(isAdminEmail("luke@vccareer.co", list)).toBe(false);
-    expect(isAdminEmail("uke@vccareer.com", list)).toBe(false);
-    expect(isAdminEmail("vccareer.com", list)).toBe(false);
+    expect(isAdminEmail("uke@venturacountycareers.com", list)).toBe(false);
+    expect(isAdminEmail("venturacountycareers.com", list)).toBe(false);
     expect(isAdminEmail("", list)).toBe(false);
     expect(isAdminEmail(null, list)).toBe(false);
     expect(isAdminEmail(undefined, list)).toBe(false);
   });
 
   it("is false for everyone when ADMIN_EMAILS is not set", () => {
-    expect(isAdminEmail("luke@vccareer.com", undefined)).toBe(false);
-    expect(isAdminEmail("luke@vccareer.com", "")).toBe(false);
+    expect(isAdminEmail("luke@venturacountycareers.com", undefined)).toBe(false);
+    expect(isAdminEmail("luke@venturacountycareers.com", "")).toBe(false);
   });
 
   it("reads ADMIN_EMAILS at call time by default", () => {
@@ -186,8 +186,8 @@ describe("employerHintCookieOptions", () => {
 
 describe("authCallbackUrl", () => {
   it("is the signInWithOtp redirect with a safe next", () => {
-    expect(authCallbackUrl("https://vccareer.com", { next: "/dashboard/posts/new" })).toBe(
-      "https://vccareer.com/auth/callback?next=%2Fdashboard%2Fposts%2Fnew",
+    expect(authCallbackUrl("https://venturacountycareers.com", { next: "/dashboard/posts/new" })).toBe(
+      "https://venturacountycareers.com/auth/callback?next=%2Fdashboard%2Fposts%2Fnew",
     );
     expect(authCallbackUrl("http://localhost:3451", { next: "//evil.example" })).toBe(
       "http://localhost:3451/auth/callback?next=%2Fdashboard",
@@ -195,12 +195,12 @@ describe("authCallbackUrl", () => {
   });
 
   it("builds a token_hash link for emails the app sends", () => {
-    const url = new URL(authCallbackUrl("https://vccareer.com", { tokenHash: "abc123", type: "invite", next: "/join/welcome" }));
+    const url = new URL(authCallbackUrl("https://venturacountycareers.com", { tokenHash: "abc123", type: "invite", next: "/join/welcome" }));
     expect(url.pathname).toBe("/auth/callback");
     expect(url.searchParams.get("token_hash")).toBe("abc123");
     expect(url.searchParams.get("type")).toBe("invite");
     expect(url.searchParams.get("next")).toBe("/join/welcome");
-    expect(new URL(authCallbackUrl("https://vccareer.com", { tokenHash: "x" })).searchParams.get("type")).toBe("magiclink");
+    expect(new URL(authCallbackUrl("https://venturacountycareers.com", { tokenHash: "x" })).searchParams.get("type")).toBe("magiclink");
   });
 
   it("accepts only the email link types the callback verifies", () => {
@@ -213,7 +213,7 @@ describe("authCallbackUrl", () => {
 
 describe("resolveOrigin", () => {
   it("prefers NEXT_PUBLIC_SITE_URL", () => {
-    expect(resolveOrigin({ siteUrl: "https://vccareer.com/", host: "evil.example" })).toBe("https://vccareer.com");
+    expect(resolveOrigin({ siteUrl: "https://venturacountycareers.com/", host: "evil.example" })).toBe("https://venturacountycareers.com");
   });
 
   it("uses the request host otherwise: http for localhost, https elsewhere", () => {
@@ -228,7 +228,7 @@ describe("resolveOrigin", () => {
     expect(resolveOrigin({ host: "evil.example/path", fallbackUrl: "https://deploy-preview-3--vccareer.netlify.app/" })).toBe(
       "https://deploy-preview-3--vccareer.netlify.app",
     );
-    expect(resolveOrigin({ fallbackUrl: "https://vccareer.com" })).toBe("https://vccareer.com");
+    expect(resolveOrigin({ fallbackUrl: "https://venturacountycareers.com" })).toBe("https://venturacountycareers.com");
     expect(resolveOrigin({ fallbackUrl: "not a url" })).toBe("http://localhost:3400");
     expect(resolveOrigin({})).toBe("http://localhost:3400");
   });

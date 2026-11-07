@@ -12,16 +12,16 @@ describe("resultsPath", () => {
 
 describe("displayUrl", () => {
   it("drops the scheme, www and a trailing slash", () => {
-    expect(displayUrl("https://www.vccareer.com/quiz/results/x/")).toBe("vccareer.com/quiz/results/x");
+    expect(displayUrl("https://www.venturacountycareers.com/quiz/results/x/")).toBe("venturacountycareers.com/quiz/results/x");
     expect(displayUrl("http://localhost:3400/quiz/results/x")).toBe("localhost:3400/quiz/results/x");
   });
 });
 
 describe("printSourceLine", () => {
   it("prints the link, and the date only for a stored session", () => {
-    const url = "https://vccareer.com/quiz/results/3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b";
+    const url = "https://venturacountycareers.com/quiz/results/3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b";
     expect(printSourceLine({ url, createdAt: null })).toBe(
-      "Your results: vccareer.com/quiz/results/3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b",
+      "Your results: venturacountycareers.com/quiz/results/3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b",
     );
     // 2026-10-28T06:30Z is still Oct 27 in Ventura County.
     expect(printSourceLine({ url, createdAt: "2026-10-28T06:30:00Z" })).toMatch(/5a6b · Taken Oct 27, 2026$/);

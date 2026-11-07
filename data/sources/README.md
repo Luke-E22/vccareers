@@ -67,9 +67,9 @@ A value outside this table would be stored as `null` with a `[CONFIRM]`. None of
 
 O\*NET data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([O\*NET license terms](https://www.onetcenter.org/license_db.html)). Because we average interest scores for some career types and summarize tasks in our own words, pages that show O\*NET-based content (career type pages, quiz results and `/about/data`) must carry the attribution for modified data, word for word:
 
-> This page includes information from the O\*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O\*NET® is a trademark of USDOL/ETA. vccareer.com has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
+> This page includes information from the O\*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O\*NET® is a trademark of USDOL/ETA. venturacountycareers.com has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
 
-Cite the version as "O\*NET 31.0 Database". Use O\*NET as an adjective ("information from the O\*NET database"), never possessive or plural. Task statements in `onet.json` (`top_tasks`) are kept for reference only and are never published as our copy. [CONFIRM: the credit line names "vccareer.com" as the party that modified the data; should it name the operating organization instead?]
+Cite the version as "O\*NET 31.0 Database". Use O\*NET as an adjective ("information from the O\*NET database"), never possessive or plural. Task statements in `onet.json` (`top_tasks`) are kept for reference only and are never published as our copy. [CONFIRM: the credit line names "venturacountycareers.com" as the party that modified the data; should it name the operating organization instead?]
 
 ## Employer data
 

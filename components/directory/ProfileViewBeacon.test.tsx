@@ -9,7 +9,7 @@ vi.mock("@/lib/analytics", () => ({ track: (...args: unknown[]) => track(...args
 import { ProfileViewBeacon, profileViewSource } from "./ProfileViewBeacon";
 import { outboundHost } from "./ProfileOutboundLinks";
 
-const ORIGIN = "https://vccareer.com";
+const ORIGIN = "https://venturacountycareers.com";
 
 describe("profileViewSource", () => {
   it("prefers an explicit ?from=", () => {

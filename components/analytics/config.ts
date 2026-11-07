@@ -27,7 +27,7 @@ export const PLAUSIBLE_DEFAULT_SRC = "https://plausible.io/js/script.manual.js";
 
 export interface PlausibleConfig {
   provider: "plausible";
-  /** The site as registered in Plausible (data-domain), for example vccareer.com. */
+  /** The site as registered in Plausible (data-domain), for example venturacountycareers.com. */
   domain: string;
   src: string;
 }

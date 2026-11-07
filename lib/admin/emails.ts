@@ -5,7 +5,7 @@
  */
 import type { EmailMessage } from "@/lib/email/send";
 
-const SIGN_OFF = ["", "VC Careers", "vccareer.com"];
+const SIGN_OFF = ["", "VC Careers", "venturacountycareers.com"];
 
 function lines(...parts: (string | false | null | undefined)[]): string {
   return [...parts.filter((p): p is string => typeof p === "string"), ...SIGN_OFF].join("\n");

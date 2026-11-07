@@ -25,7 +25,7 @@ const takenFormat = new Intl.DateTimeFormat("en-US", {
 
 /**
  * The line printed under the results so a counselor can open them again:
- * `Your results: vccareer.com/quiz/results/<id> · Taken Oct 28, 2026`. No period after the link, so it
+ * `Your results: venturacountycareers.com/quiz/results/<id> · Taken Oct 28, 2026`. No period after the link, so it
  * copies cleanly. The date shows only when the session was stored (local sessions have no created_at).
  */
 export function printSourceLine({ url, createdAt }: { url: string; createdAt: string | null }): string {

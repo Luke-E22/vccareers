@@ -16,7 +16,7 @@ vi.mock("@/lib/env", () => ({
     return state.hasSupabase;
   },
   env: state.env,
-  siteUrl: "https://vccareer.com",
+  siteUrl: "https://venturacountycareers.com",
 }));
 vi.mock("@/lib/rate-limit", () => ({
   allowRequest: async (key: string) => {
@@ -117,7 +117,7 @@ describe("subscribeToNewsletter", () => {
 
     expect(state.sent).toHaveLength(1);
     expect(state.sent[0]!.to).toBe("pat.lee@example.com");
-    const link = state.sent[0]!.text.match(/https:\/\/vccareer\.com\/newsletter\/confirm\?token=\S+/)?.[0];
+    const link = state.sent[0]!.text.match(/https:\/\/venturacountycareers\.com\/newsletter\/confirm\?token=\S+/)?.[0];
     expect(link).toBeTruthy();
     const token = new URL(link!).searchParams.get("token");
     expect(await verifyConfirmToken(token, "test-secret-0123456789abcdef")).toMatchObject({ ok: true, subscriberId: NEW_ID });

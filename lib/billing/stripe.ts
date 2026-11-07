@@ -16,7 +16,7 @@ export function getStripe(): Stripe {
   if (!isProductionDeployment() && !env.STRIPE_SECRET_KEY.startsWith("sk_test_")) {
     throw new Error("Refusing a live Stripe key outside production. Use a sk_test_ key.");
   }
-  client ??= new Stripe(env.STRIPE_SECRET_KEY, { appInfo: { name: "vccareer.com" } });
+  client ??= new Stripe(env.STRIPE_SECRET_KEY, { appInfo: { name: "venturacountycareers.com" } });
   return client;
 }
 

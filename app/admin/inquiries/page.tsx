@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Admin: inquiries",
-  description: "School inquiries, contact messages and employer inquiries sent through vccareer.com, newest first.",
+  description: "School inquiries, contact messages and employer inquiries sent through venturacountycareers.com, newest first.",
   path: "/admin/inquiries",
   noindex: true,
 });

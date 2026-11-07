@@ -91,7 +91,7 @@ export function isHoneypotFilled(form: FormLike): boolean {
 export function schoolInquiryNotice(inquiry: SchoolInquiry): { subject: string; text: string } {
   const subject = `School inquiry: ${inquiry.organization}`.slice(0, 150);
   const text = [
-    "Someone asked about bringing VC Careers to their school (vccareer.com/about/schools).",
+    "Someone asked about bringing VC Careers to their school (venturacountycareers.com/about/schools).",
     "",
     `Name: ${inquiry.name}`,
     `School or organization: ${inquiry.organization}`,

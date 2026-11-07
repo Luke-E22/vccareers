@@ -40,7 +40,7 @@ export async function sendEmail(message: EmailMessage): Promise<SendResult> {
   try {
     const resend = new Resend(env.RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
-      from: env.EMAIL_FROM ?? "VC Careers <hello@vccareer.com>",
+      from: env.EMAIL_FROM ?? "VC Careers <hello@venturacountycareers.com>",
       to: message.to,
       subject: message.subject,
       text: message.text,

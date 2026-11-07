@@ -191,7 +191,7 @@ export function authCallbackUrl(
  * passes it (lib/env pinnedSiteUrl: the checked site URL on a host's production deployment,
  * undefined elsewhere). Otherwise the request's own host (local dev on any port, Netlify deploy
  * previews), then `fallbackUrl` (lib/env siteUrl: the deploy's own address, or
- * https://vccareer.com in production), then the dev default. Supabase only redirects to URLs on its
+ * https://venturacountycareers.com in production), then the dev default. Supabase only redirects to URLs on its
  * Redirect URLs allowlist, so a forged Host header cannot send a magic link elsewhere. [CONFIRM: add
  * <origin>/auth/callback for production, Netlify deploy previews (https://deploy-preview-*--<site>.netlify.app)
  * and branch deploys to the Supabase Auth Redirect URLs allowlist]

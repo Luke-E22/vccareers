@@ -200,7 +200,7 @@ export default async function DataPage() {
           />
           <div className="flex max-w-measure flex-col gap-3">
             <h3 className="type-h4 text-ink">Credit</h3>
-            {/* [CONFIRM: the credit line names "vccareer.com" as the party that modified the data; should it name the operating organization instead? (data/sources/README.md)] */}
+            {/* [CONFIRM: the credit line names "venturacountycareers.com" as the party that modified the data; should it name the operating organization instead? (data/sources/README.md)] */}
             <p className="type-body-sm text-ink" data-testid="onet-attribution">
               {onet.attribution}{" "}
               <a href={onet.license.url} className="vcc-link">

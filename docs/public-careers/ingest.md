@@ -45,7 +45,7 @@ employer_slug is set for county-of-ventura, city-of-oxnard, city-of-camarillo an
 2. The host is not on `BLOCKED_SOURCES`. That list covers governmentjobs.com, schooljobs.com, calopps.org, oxnard.gov, cityofventura.ca.gov, toaks.gov /corecode/, cms7files.revize.com, cityofcamarillo.org and simivalley.org.
 3. robots.txt allows the path for both `*` and `vccareer-bot`. A 401, 403, 5xx or unreachable robots.txt counts as disallowed. A 404 counts as allowed.
 
-Each redirect hop is checked the same way. Every request sends `vccareer-bot/0.1 (+https://vccareer.com/about/data)` and waits out the host's Crawl-delay (at least 1 s). Each download is cached with a `.meta.json` sidecar holding the URL, final URL, retrieved_at, sha256, bytes, Last-Modified and the robots.txt verdict. When a refresh brings a changed file, the old copy is kept as `<name>.<sha8>.pdf`.
+Each redirect hop is checked the same way. Every request sends `vccareer-bot/0.1 (+https://venturacountycareers.com/about/data)` and waits out the host's Crawl-delay (at least 1 s). Each download is cached with a `.meta.json` sidecar holding the URL, final URL, retrieved_at, sha256, bytes, Last-Modified and the robots.txt verdict. When a refresh brings a changed file, the old copy is kept as `<name>.<sha8>.pdf`.
 
 Manual downloads go in `data/public/inbox/<agency>/`; see that folder's README.
 

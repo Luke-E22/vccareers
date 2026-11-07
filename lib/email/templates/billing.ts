@@ -15,7 +15,7 @@ export function formatEmailDate(at: Date | string): string {
   return new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, month: "long", day: "numeric", year: "numeric" }).format(date);
 }
 
-const SIGN_OFF = ["", "VC Careers", "vccareer.com"];
+const SIGN_OFF = ["", "VC Careers", "venturacountycareers.com"];
 
 /** "an Annual", "a Monthly". */
 function withArticle(word: string): string {

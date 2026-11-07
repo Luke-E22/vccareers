@@ -64,7 +64,7 @@ afterEach(() => {
 
 /** Plausible on, as on Netlify production with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set. */
 function enablePlausible() {
-  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "vccareer.com");
+  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "venturacountycareers.com");
   vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_SRC", "");
   vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
 }
@@ -74,20 +74,20 @@ const sent = (url: string) => ({ u: url, url });
 
 describe("analytics config", () => {
   it("is Plausible only with NEXT_PUBLIC_PLAUSIBLE_DOMAIN set, in production", () => {
-    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "production" })).toEqual({
+    expect(resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc: undefined, context: "production" })).toEqual({
       provider: "plausible",
-      domain: "vccareer.com",
+      domain: "venturacountycareers.com",
       src: PLAUSIBLE_DEFAULT_SRC,
     });
     expect(PLAUSIBLE_DEFAULT_SRC).toBe("https://plausible.io/js/script.manual.js");
     expect(resolveAnalyticsConfig({ plausibleDomain: undefined, plausibleSrc: undefined, context: "production" })).toBeNull();
     expect(resolveAnalyticsConfig({ plausibleDomain: " ", plausibleSrc: undefined, context: "production" })).toBeNull();
-    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "preview" })).toBeNull();
-    expect(resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: undefined, context: "development" })).toBeNull();
+    expect(resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc: undefined, context: "preview" })).toBeNull();
+    expect(resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc: undefined, context: "development" })).toBeNull();
   });
 
   it("takes NEXT_PUBLIC_PLAUSIBLE_SRC only when it is Plausible's manual script, on plausible.io or a same-origin path", () => {
-    const src = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc, context: "production" })?.src;
+    const src = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc, context: "production" })?.src;
     expect(src("https://plausible.io/js/script.manual.js")).toBe(PLAUSIBLE_DEFAULT_SRC);
     expect(src("  https://plausible.io/js/script.manual.js ")).toBe(PLAUSIBLE_DEFAULT_SRC);
     expect(src("/js/script.manual.js")).toBe("/js/script.manual.js");
@@ -99,7 +99,7 @@ describe("analytics config", () => {
 
   it("turns analytics off for any other script, such as Plausible's per-site pa-*.js, and says why", () => {
     const warn = vi.fn();
-    const config = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc, context: "production", warn });
+    const config = (plausibleSrc: string) => resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc, context: "production", warn });
     const refused = [
       "https://plausible.io/js/pa-XXyyZZ123.js",
       "/js/pa-XXyyZZ123.js",
@@ -130,7 +130,7 @@ describe("analytics config", () => {
     // No override, a preview, or no domain: nothing to warn about.
     warn.mockClear();
     config("");
-    resolveAnalyticsConfig({ plausibleDomain: "vccareer.com", plausibleSrc: "https://plausible.io/js/pa-x.js", context: "preview", warn });
+    resolveAnalyticsConfig({ plausibleDomain: "venturacountycareers.com", plausibleSrc: "https://plausible.io/js/pa-x.js", context: "preview", warn });
     expect(warn).not.toHaveBeenCalled();
   });
 
@@ -146,18 +146,18 @@ describe("analytics config", () => {
   });
 
   it("refuses a domain that is not a host name", () => {
-    for (const plausibleDomain of ["vccareer", "https://vccareer.com", "vccareer.com/x", "a b.com"]) {
+    for (const plausibleDomain of ["vccareer", "https://venturacountycareers.com", "venturacountycareers.com/x", "a b.com"]) {
       expect(resolveAnalyticsConfig({ plausibleDomain, plausibleSrc: undefined, context: "production" }), plausibleDomain).toBeNull();
     }
-    expect(resolveAnalyticsConfig({ plausibleDomain: "VCCareer.com,staging.vccareer.com", plausibleSrc: undefined, context: "production" })?.domain).toBe(
-      "vccareer.com,staging.vccareer.com",
+    expect(resolveAnalyticsConfig({ plausibleDomain: "VenturaCountyCareers.com,staging.venturacountycareers.com", plausibleSrc: undefined, context: "production" })?.domain).toBe(
+      "venturacountycareers.com,staging.venturacountycareers.com",
     );
   });
 
   it("reads the environment: off by default, on for Netlify production, off on deploy previews", () => {
     expect(analyticsEnabled()).toBe(false);
     enablePlausible();
-    expect(analyticsConfig()).toMatchObject({ provider: "plausible", domain: "vccareer.com" });
+    expect(analyticsConfig()).toMatchObject({ provider: "plausible", domain: "venturacountycareers.com" });
     vi.stubEnv("VCC_NETLIFY_CONTEXT", "deploy-preview");
     expect(analyticsEnabled()).toBe(false);
   });
@@ -177,7 +177,7 @@ describe("SiteAnalytics", () => {
     expect(scriptProps.mock.calls[0]?.[0]).toMatchObject({
       id: "plausible",
       src: PLAUSIBLE_DEFAULT_SRC,
-      "data-domain": "vccareer.com",
+      "data-domain": "venturacountycareers.com",
       strategy: "afterInteractive",
     });
     // One page view (also under Strict Mode), queued until the script loads.

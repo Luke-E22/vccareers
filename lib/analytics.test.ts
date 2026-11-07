@@ -9,7 +9,7 @@ import { track, trackPageview } from "./analytics";
 const ORIGIN = window.location.origin;
 
 function enablePlausible() {
-  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "vccareer.com");
+  vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "venturacountycareers.com");
   vi.stubEnv("VCC_NETLIFY_CONTEXT", "production");
 }
 
@@ -92,7 +92,7 @@ describe("without a provider", () => {
   });
 
   it("is a no-op on deploy previews and in development, even with the domain set", () => {
-    vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "vccareer.com");
+    vi.stubEnv("NEXT_PUBLIC_PLAUSIBLE_DOMAIN", "venturacountycareers.com");
     for (const context of ["deploy-preview", "branch-deploy", "dev"]) {
       vi.stubEnv("VCC_NETLIFY_CONTEXT", context);
       track("join_view", {});

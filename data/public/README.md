@@ -49,7 +49,7 @@ npx tsx ingest/gov/series-run.ts          # rebuild series.json and starter-seri
 npx vitest run ingest                     # tests (the cached PDFs are checked in full when present)
 ```
 
-`run.ts` without `--refresh` reads `.cache/gov/<agency>/` (gitignored) and fetches only what is missing. A file is rewritten only when something other than `generated_at` changed. `--refresh` is the only network step. It fetches only the registry's auto documents, checks robots.txt for `*` and `vccareer-bot` on every redirect hop, refuses every blocked host, and sends `vccareer-bot/0.1 (+https://vccareer.com/about/data)`.
+`run.ts` without `--refresh` reads `.cache/gov/<agency>/` (gitignored) and fetches only what is missing. A file is rewritten only when something other than `generated_at` changed. `--refresh` is the only network step. It fetches only the registry's auto documents, checks robots.txt for `*` and `vccareer-bot` on every redirect hop, refuses every blocked host, and sends `vccareer-bot/0.1 (+https://venturacountycareers.com/about/data)`.
 
 ## Access per agency
 

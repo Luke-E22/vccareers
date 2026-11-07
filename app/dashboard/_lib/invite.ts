@@ -56,7 +56,7 @@ export function inviteEmail({ to, employerName, acceptUrl, signInUrl }: { to: st
     to,
     subject: `You're invited to help manage ${employerName} on VC Careers`,
     text: [
-      `You've been added as an editor for ${employerName} on VC Careers (vccareer.com).`,
+      `You've been added as an editor for ${employerName} on VC Careers (venturacountycareers.com).`,
       "",
       "Editors can update the directory listing and write news posts.",
       "",
