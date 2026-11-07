@@ -1408,7 +1408,7 @@ Components in `components/ui/`, one per file, named exports, Server Components u
 | Pathway, PathwayStep | `components/ui/PathwayStep.tsx` | Rail layout, and a columns layout for the home How it works strip. |
 | ResourceRow | `components/ui/ResourceRow.tsx` | |
 | Callout | `components/ui/Callout.tsx` | highlight, brand, accent, ink. |
-| EmployerCard | `components/ui/EmployerCard.tsx` | featured (`Featured employer`), member, basic. A basic listing requires `claimHref` and links to the claim flow on Join. |
+| EmployerCard | `components/ui/EmployerCard.tsx` | featured (`Featured employer`), member, basic (muted `Basic listing` Tag). Every variant links to the profile and reads `View profile` (audit fix Q1). |
 | NewsCard, `formatNewsDate()` | `components/ui/NewsCard.tsx` | Dates in Pacific time, with the year when older than 11 months. |
 | PricingTier | `components/ui/PricingTier.tsx` | `price: null` shows `Price coming soon`. |
 
@@ -1487,6 +1487,7 @@ No new items. PricingTier (prices, item 1) and Footer (Curri logo files, item 2)
 - Hosting is Netlify, per Luke on 2026-10-28 ("we are hosting on netlify"), replacing SPEC 5's Vercel. SPEC.md is left as written; see "Hosting on Netlify (2026-10-28)" at the top.
 - Next.js 15 because SPEC section 5 names it (15.5.28 is the maintained `backport` line; 16.4 is npm `latest`).
 - Locally Playwright drives the installed Google Chrome (`channel: "chrome"`), so no browser download is needed; CI installs Playwright Chromium.
+- brand/components/EmployerCard/README.md says basic cards link to Join; superseded by audit fix Q1 (Luke, 2026-11-07): every card links to its profile; the claim offer lives on the profile.
 
 ## Open [CONFIRM] items
 

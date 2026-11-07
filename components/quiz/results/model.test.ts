@@ -5,7 +5,6 @@ import { buildAnswers } from "@/lib/quiz/test-helpers";
 import { FEATURED_EMPLOYER_LABEL } from "@/components/ui/EmployerCard";
 import {
   buildResultsView,
-  claimHref,
   directoryHrefFor,
   employerCard,
   orderShownEmployers,
@@ -234,12 +233,14 @@ describe("employer order and cards", () => {
     expect(out.slice(6).every((e) => e.status === "basic")).toBe(true);
   });
 
-  it("links basic listings to the claim flow on Join and members to their profile", () => {
+  it("links every card to the employer profile, never to Join", () => {
     const basic = employerCard(employer("fixture-basic"));
-    expect(basic).toMatchObject({ status: "basic", claimHref: "/join?employer=fixture-basic" });
+    expect(basic).toMatchObject({ status: "basic", href: "/directory/fixture-basic" });
+    expect("claimHref" in basic).toBe(false);
+    expect("hiringFor" in basic).toBe(false);
     const member = employerCard(employer("fixture-member", { status: "member" }));
-    expect(member).toMatchObject({ status: "member", href: "/directory/fixture-member" });
-    expect("claimHref" in member).toBe(false);
+    expect(member).toMatchObject({ status: "member", href: "/directory/fixture-member", hiringFor: ["Fixture electrician"] });
+    for (const card of [basic, member]) expect(card.href).not.toMatch(/^\/join/);
   });
 
   it("fills a missing city or industry with plain words, never a made-up fact", () => {
@@ -250,8 +251,7 @@ describe("employer order and cards", () => {
     });
   });
 
-  it("builds the claim and directory links", () => {
-    expect(claimHref("a&b")).toBe("/join?employer=a%26b");
+  it("builds the directory link", () => {
     expect(directoryHrefFor(undefined)).toBe("/directory");
   });
 });

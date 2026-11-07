@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import type { EmployerMatch, Institution, PathwayStep } from "@/lib/data/types";
 import { CareerDescription } from "./CareerDescription";
-import { CareerEmployers, claimHref, directoryHref, employerCardProps, orderForCareerPage } from "./CareerEmployers";
+import { CareerEmployers, directoryHref, employerCardProps, orderForCareerPage } from "./CareerEmployers";
 import { CareerPathway, stepLinks, stepMeta } from "./CareerPathway";
 import { CareerStats } from "./CareerStats";
 import { publicJobMeta } from "./PublicJobs";
@@ -112,8 +112,8 @@ describe("CareerEmployers", () => {
   it("builds member and basic cards, never featured", () => {
     expect(employerCardProps(match("cmh", "member")).status).toBe("member");
     const basic = employerCardProps(match("haas-automation", "basic"));
-    expect(basic).toMatchObject({ status: "basic", claimHref: "/join?employer=haas-automation" });
-    expect(claimHref("a b")).toBe("/join?employer=a%20b");
+    expect(basic).toMatchObject({ status: "basic", href: "/directory/haas-automation" });
+    expect("claimHref" in basic).toBe(false);
     expect(directoryHref("registered-nurse")).toBe("/directory?career_type=registered-nurse");
   });
   it("puts members first and caps the grid", () => {
@@ -121,11 +121,14 @@ describe("CareerEmployers", () => {
     expect(orderForCareerPage(list).map((e) => e.slug)).toEqual(["m1", "m2", "b1", "b2"]);
     expect(orderForCareerPage(list, 3)).toHaveLength(3);
   });
-  it("renders cards with the claim link for basic listings and no Featured employer label", () => {
+  it("links every card to its profile with View profile, and no Featured employer label", () => {
     render(<CareerEmployers careerTypeSlug="registered-nurse" employers={[match("haas", "basic"), match("cmh", "member")]} />);
     const links = screen.getAllByRole("link");
     expect(links[0]).toHaveAttribute("href", "/directory/cmh");
-    expect(links[1]).toHaveAttribute("href", "/join?employer=haas");
+    expect(links[1]).toHaveAttribute("href", "/directory/haas");
+    expect(links[1]).toHaveTextContent("Basic listing");
+    expect(links[1]).toHaveTextContent("View profile");
+    expect(links[1]).not.toHaveTextContent("Claim this listing");
     expect(screen.queryByText("Featured employer")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See all in the directory" })).toHaveAttribute(
       "href",

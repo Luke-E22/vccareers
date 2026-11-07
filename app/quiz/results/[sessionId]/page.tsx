@@ -103,7 +103,7 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
           }
         />
         {hasEmployers ? (
-          <ul className="results-grid results-grid--employers grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Employers">
+          <ul className="results-grid results-grid--employers grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Employers">
             {view.featured ? (
               <li key={view.featured.slug} className="flex">
                 <FeaturedEmployerCard slug={view.featured.slug} {...view.featured.card} className="w-full" />

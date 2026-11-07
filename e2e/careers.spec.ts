@@ -87,10 +87,16 @@ test("a career type without published pay says Not published and leaves estimate
   expect(blocks.join("")).not.toContain("estimatedSalary");
 });
 
-test("basic listings link to the claim flow and members to their profile", async ({ page }) => {
+test("every employer card, basic listings too, links to its profile, never to Join", async ({ page }) => {
   await open(page, "/quiz/careers/software-developer");
   const band = page.getByRole("region", { name: "Who hires for this here" });
-  await expect(band.locator('a[href^="/join?employer="]').first()).toBeVisible();
+  const cards = band.locator("a.vcc-employer");
+  expect(await cards.count()).toBeGreaterThan(0);
+  for (const href of await cards.evaluateAll((els) => els.map((el) => el.getAttribute("href")))) {
+    expect(href).toMatch(/^\/directory\/[a-z0-9-]+$/);
+  }
+  await expect(band.locator("a.vcc-employer--basic").first()).toContainText("View profile");
+  await expect(band.locator('a[href^="/join"]')).toHaveCount(0);
   await expect(band.getByRole("link", { name: "See all in the directory" })).toHaveAttribute(
     "href",
     "/directory?career_type=software-developer",

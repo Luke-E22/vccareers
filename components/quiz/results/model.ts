@@ -72,10 +72,6 @@ export interface ResultsView {
   topFive: string[];
 }
 
-export function claimHref(employerSlug: string): string {
-  return `/join?employer=${encodeURIComponent(employerSlug)}`;
-}
-
 export function directoryHrefFor(careerTypeSlug: string | undefined): string {
   return careerTypeSlug ? `/directory?career_type=${encodeURIComponent(careerTypeSlug)}` : "/directory";
 }
@@ -92,11 +88,14 @@ function cardBase(e: EmployerMatch) {
   };
 }
 
-/** EmployerCard props for a match. Basic listings link to the claim flow on Join. */
+/**
+ * EmployerCard props for a match. Every card links to the employer's profile; the claim offer is on
+ * the basic profile only. Basic listings show no hiring tags yet (EmployerCard shows them when passed).
+ */
 export function employerCard(e: EmployerMatch): EmployerCardProps {
-  return e.status === "member"
-    ? { ...cardBase(e), status: "member" }
-    : { ...cardBase(e), status: "basic", claimHref: claimHref(e.slug) };
+  if (e.status === "member") return { ...cardBase(e), status: "member" };
+  const { hiringFor: _hiringFor, ...base } = cardBase(e);
+  return { ...base, status: "basic" };
 }
 
 /**

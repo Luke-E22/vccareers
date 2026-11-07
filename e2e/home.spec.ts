@@ -129,7 +129,7 @@ test.describe("home", () => {
     await expectNoHorizontalScroll(page);
   });
 
-  test("members come first, and basic listings link to the claim flow", async ({ page }) => {
+  test("members come first, and every employer card links to its profile", async ({ page }) => {
     await open(page, "/");
     const cards = page.getByTestId("home-employers").locator(":scope > li > a");
     const n = await cards.count();
@@ -137,16 +137,20 @@ test.describe("home", () => {
     for (let i = 0; i < n; i++) {
       const card = cards.nth(i);
       const href = (await card.getAttribute("href")) ?? "";
+      expect(href).toMatch(/^\/directory\/[a-z0-9-]+$/);
+      await expect(card).toContainText("View profile");
+      await expect(card).not.toContainText("Claim this listing");
       const isMember = (await card.getByText("Member", { exact: true }).count()) > 0;
       if (isMember) {
         expect(seenBasic, "a member after a basic listing").toBe(false);
-        expect(href).toMatch(/^\/directory\/[a-z0-9-]+$/);
       } else {
         seenBasic = true;
-        expect(href).toMatch(/^\/join\?employer=[a-z0-9-]+$/);
-        await expect(card).toContainText("Basic listing.");
+        await expect(card.getByText("Basic listing", { exact: true })).toBeVisible();
+        await expect(card).not.toContainText("Basic listing.");
       }
     }
+    expect(seenBasic, "the home band shows basic listings too").toBe(true);
+    await expect(page.getByTestId("home-employers").locator('a[href^="/join"]')).toHaveCount(0);
   });
 
   test("stat tiles show the live counts from the data", async ({ page }) => {

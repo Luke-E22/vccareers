@@ -19,8 +19,8 @@ export function homeEmployers(employers: readonly EmployerCardData[], limit: num
 
 /**
  * Home band 3 (brand patterns.md "Home" 3): six directory EmployerCards, members first, then basic
- * listings that link to the claim flow (`/join?employer=<slug>`). Never a featured card: featured
- * is a quiz-results placement only (SPEC 9.2).
+ * listings; every card links to the employer's profile. Never a featured card: featured is a
+ * quiz-results placement only (SPEC 9.2).
  */
 export function HomeEmployers({ tone, employers }: { tone: BandTone; employers: readonly EmployerCardData[] }) {
   const shown = homeEmployers(employers);
@@ -38,7 +38,7 @@ export function HomeEmployers({ tone, employers }: { tone: BandTone; employers: 
         }
       />
       {shown.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" data-testid="home-employers">
+        <ul className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3" data-testid="home-employers">
           {shown.map((e) => (
             <li key={e.slug} className="min-w-0">
               <DirectoryEmployerCard employer={e} />

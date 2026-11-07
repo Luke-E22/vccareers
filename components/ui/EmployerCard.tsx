@@ -15,7 +15,10 @@ export const FEATURED_EMPLOYER_LABEL = "Featured employer";
 export const EMPLOYER_CARD_MAX_HIRING = 4;
 
 type EmployerCardBaseProps = {
-  /** The employer profile. The whole card is this one link (basic listings link to `claimHref` instead). */
+  /**
+   * The employer profile. The whole card is this one link, on every variant: the claim offer lives on
+   * the basic profile (ProfileClaimCallout), never on the card (audit fix Q1, Luke 2026-11-07).
+   */
   href: string;
   name: string;
   city: string;
@@ -24,7 +27,10 @@ type EmployerCardBaseProps = {
   summary: string;
   /** Logo image; without one (and always for basic listings) the card shows initials from `name`. */
   logoUrl?: string | null;
-  /** Up to four career type names. Not shown on basic listings. */
+  /**
+   * Up to four career type names. Optional on every variant; a basic listing shows them only when the
+   * caller passes them (the directory does not).
+   */
   hiringFor?: string[];
   /** Heading level for the employer name. Default 3. */
   headingLevel?: CardHeadingLevel;
@@ -36,17 +42,11 @@ type EmployerCardBaseProps = {
 /** A claimed listing: `featured` (paid add-on, one per set, first) or `member` (the default). */
 export type ClaimedEmployerCardProps = EmployerCardBaseProps & {
   status?: "featured" | "member";
-  claimHref?: never;
 };
 
-/**
- * An unclaimed listing from the employer sweep. Its foot reads `Work here? Claim this listing`, so the
- * card links to the claim flow on Join (README), not to the profile.
- */
+/** An unclaimed (or lapsed) listing from the employer sweep. Like every card, it links to the profile. */
 export type BasicEmployerCardProps = EmployerCardBaseProps & {
   status: "basic";
-  /** The Join page's claim flow for this employer. The card links here instead of `href`. */
-  claimHref: string;
 };
 
 export type EmployerCardProps = ClaimedEmployerCardProps | BasicEmployerCardProps;
@@ -86,19 +86,28 @@ function variantClassName(status: EmployerStatus): string {
   return "vcc-employer";
 }
 
-const FOOT_LABEL: Record<EmployerStatus, string> = {
-  featured: "See open roles",
-  member: "View profile",
-  basic: "Work here? Claim this listing",
-};
+/** The muted badge on a basic listing, in the slot where `Member` and `Featured employer` sit. */
+export const BASIC_LISTING_LABEL = "Basic listing";
 
 /**
- * EmployerCard: a directory listing as one link card. Logo or initials, name, city and industry, a
- * status badge, a summary, the career types it hires for, and one action line. Variants: `featured`
- * (paid placement, labeled exactly "Featured employer"; the consumer shows it first and never more
- * than one per set), `member` and `basic` (unclaimed: dashed border, initials, no hiring tags, and the
- * card links to `claimHref`, the claim flow on Join). No
- * ratings, no other sponsored styling, no Button inside.
+ * Every variant opens the profile, so every foot says so. The featured card's old `See open roles`
+ * promised roles the profile may not have (audit Q10).
+ */
+export const EMPLOYER_CARD_FOOT_LABEL = "View profile";
+
+/** A summary that already opens with "Basic listing." would repeat the badge; drop that prefix. */
+function basicSummary(summary: string): string {
+  return summary.replace(/^\s*basic listing\.?\s*/i, "");
+}
+
+/**
+ * EmployerCard: a directory listing as one link card to the employer's profile. Logo or initials,
+ * name, city and industry, a status badge, a summary, the career types it hires for, and one action
+ * line, `View profile`. Variants: `featured` (paid placement, labeled exactly "Featured employer";
+ * the consumer shows it first and never more than one per set), `member` and `basic` (unclaimed:
+ * dashed border, initials, a muted `Basic listing` badge, hiring tags only when passed). No card ever
+ * links to Join: the claim offer is on the basic profile only. No ratings, no other sponsored styling,
+ * no Button inside.
  */
 export function EmployerCard(props: EmployerCardProps) {
   const { href, name, city, industry, summary, logoUrl, hiringFor = [], headingLevel = 3, onClick, className } = props;
@@ -106,12 +115,11 @@ export function EmployerCard(props: EmployerCardProps) {
   const Heading = `h${headingLevel}` as const;
   const isBasic = status === "basic";
   const logo = isBasic ? null : logoUrl || null;
-  const hiring = isBasic ? [] : hiringFor.slice(0, EMPLOYER_CARD_MAX_HIRING);
-  const target = props.status === "basic" ? props.claimHref : href;
+  const hiring = hiringFor.slice(0, EMPLOYER_CARD_MAX_HIRING);
 
   return (
     <Link
-      href={target}
+      href={href}
       onClick={onClick}
       className={[variantClassName(status), FOCUS_RING, className].filter(Boolean).join(" ")}
     >
@@ -123,6 +131,11 @@ export function EmployerCard(props: EmployerCardProps) {
       {status === "member" && (
         <Tag variant="brand" className="vcc-employer__badge">
           Member
+        </Tag>
+      )}
+      {status === "basic" && (
+        <Tag variant="muted" className="vcc-employer__badge">
+          {BASIC_LISTING_LABEL}
         </Tag>
       )}
       <div className="vcc-employer__top">
@@ -144,9 +157,7 @@ export function EmployerCard(props: EmployerCardProps) {
           </p>
         </div>
       </div>
-      <p className="vcc-employer__summary">
-        {isBasic ? `Basic listing. ${summary.replace(/^\s*basic listing\.?\s*/i, "")}` : summary}
-      </p>
+      <p className="vcc-employer__summary">{isBasic ? basicSummary(summary) : summary}</p>
       {hiring.length > 0 && (
         <div className="vcc-employer__hiring">
           <span className="vcc-label">Hiring for</span>
@@ -160,7 +171,7 @@ export function EmployerCard(props: EmployerCardProps) {
         </div>
       )}
       <div className="vcc-employer__foot">
-        <span>{FOOT_LABEL[status]}</span>
+        <span>{EMPLOYER_CARD_FOOT_LABEL}</span>
         <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
       </div>
     </Link>

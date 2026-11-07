@@ -129,13 +129,17 @@ describe("homeEmployers and HomeEmployers", () => {
     expect(shown.slice(1).every((e) => e.status === "basic")).toBe(true);
   });
 
-  it("links members to their profile and basic listings to the claim flow on Join", () => {
+  it("links every card, member or basic, to its profile, never to Join", () => {
     render(<HomeEmployers tone="surface" employers={[...members, ...basic]} />);
     const list = screen.getByTestId("home-employers");
     const links = within(list).getAllByRole("link");
     expect(links).toHaveLength(6);
     expect(links[0]).toHaveAttribute("href", "/directory/curri");
-    expect(links[1]).toHaveAttribute("href", "/join?employer=basic-0");
+    expect(links[1]).toHaveAttribute("href", "/directory/basic-0");
+    expect(links[1]).toHaveTextContent("Basic listing");
+    expect(links[1]).toHaveTextContent("View profile");
+    expect(list.querySelector('a[href*="/join"]')).toBeNull();
+    expect(list).toHaveClass("items-start");
     expect(list).not.toHaveTextContent("Featured employer");
     expect(screen.getByRole("link", { name: "See the whole directory" })).toHaveAttribute("href", "/directory");
   });

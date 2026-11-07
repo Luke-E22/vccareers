@@ -142,14 +142,20 @@ test.describe("quiz results", () => {
     await expect(first.getByText("Featured employer", { exact: true })).toBeVisible();
     await expect(first.getByRole("heading", { name: "Curri" })).toBeVisible();
     await expect(first.getByRole("link")).toHaveAttribute("href", "/directory/curri?from=featured");
+    await expect(first).toContainText("View profile");
+    await expect(first).not.toContainText("See open roles");
     // One featured card per result set, never among the career type matches.
     await expect(page.getByText("Featured employer", { exact: true })).toHaveCount(1);
     await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("Featured employer");
     await expect(page.getByRole("list", { name: "More career types" })).not.toContainText("Featured employer");
     await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("Curri");
-    // Up to nine employers; basic listings link to the claim flow on Join.
+    // Up to nine employers; every card, basic listings too, links to the employer profile, never to Join.
     expect(await employers.count()).toBeLessThanOrEqual(9);
-    await expect(list.getByRole("link", { name: /^Moorpark College/ })).toHaveAttribute("href", "/join?employer=moorpark-college");
+    const moorpark = list.getByRole("link", { name: /Moorpark College/ });
+    await expect(moorpark).toHaveAttribute("href", "/directory/moorpark-college");
+    await expect(moorpark).toContainText("View profile");
+    await expect(list.locator('a[href^="/join"]')).toHaveCount(0);
+    await expect(list).not.toContainText("Claim this listing");
 
     // A click sends the featured_click beacon for the employer's stats.
     await first.getByRole("link").click();

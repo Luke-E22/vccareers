@@ -220,7 +220,7 @@ test.describe("directory index", () => {
     await expect(page.locator("#directory-results-heading")).toBeFocused();
   });
 
-  test("members come first, basic listings link to the claim flow, and nothing is featured", async ({ page }) => {
+  test("members come first, every card links to its profile, and nothing is featured", async ({ page }) => {
     await open(page, "/directory");
     await expect(page.getByText("Featured employer")).toHaveCount(0);
     const cards = list(page).locator("li > a");
@@ -230,17 +230,20 @@ test.describe("directory index", () => {
     for (let i = 0; i < n; i++) {
       const card = cards.nth(i);
       const href = await card.getAttribute("href");
+      // Every card, member or basic, opens the employer profile; the claim offer lives on the profile.
+      expect(href).toMatch(/^\/directory\/[a-z0-9-]+$/);
+      await expect(card).toContainText("View profile");
+      await expect(card).not.toContainText("Claim this listing");
       const isMember = (await card.getByText("Member", { exact: true }).count()) > 0;
       if (isMember) {
         expect(seenBasic, "a member after a basic listing").toBe(false);
-        expect(href).toMatch(/^\/directory\/[a-z0-9-]+$/);
       } else {
         seenBasic = true;
-        expect(href).toMatch(/^\/join\?employer=[a-z0-9-]+$/);
-        await expect(card).toContainText("Basic listing.");
-        await expect(card).toContainText("Work here? Claim this listing");
+        await expect(card.getByText("Basic listing", { exact: true })).toBeVisible();
+        await expect(card).not.toContainText("Basic listing.");
       }
     }
+    await expect(list(page).locator('a[href^="/join"]')).toHaveCount(0);
   });
 
   test("Load more adds the next 24 by URL, or is absent when everything shows", async ({ page }) => {

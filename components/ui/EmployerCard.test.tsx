@@ -3,7 +3,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MouseEvent } from "react";
-import { EmployerCard, employerInitials, type ClaimedEmployerCardProps } from "./EmployerCard";
+import {
+  BASIC_LISTING_LABEL,
+  EmployerCard,
+  employerInitials,
+  type ClaimedEmployerCardProps,
+  type EmployerStatus,
+} from "./EmployerCard";
 
 afterEach(cleanup);
 
@@ -49,44 +55,70 @@ describe("EmployerCard", () => {
     expect(container.querySelectorAll(".vcc-employer__badge")).toHaveLength(1);
     expect(screen.queryByText("Member")).toBeNull();
     expect(screen.queryByText(/top match/i)).toBeNull();
-    expect(container.querySelector(".vcc-employer__foot")).toHaveTextContent("See open roles");
+    expect(container.querySelector(".vcc-employer__foot")).toHaveTextContent(/^View profile$/);
+    expect(screen.queryByText(/see open roles/i)).toBeNull();
     expect(container.querySelectorAll(".vcc-employer__tags .vcc-tag")).toHaveLength(2);
   });
 
-  it("renders a basic listing with initials, no hiring tags, the Basic listing line and the claim foot", () => {
-    const { container } = render(<EmployerCard {...base} status="basic" claimHref="/join?claim=example-health" />);
-    expect(screen.getByRole("link")).toHaveClass("vcc-employer", "vcc-employer--basic");
-    expect(container.querySelector(".vcc-employer__badge")).toBeNull();
+  it("renders a basic listing with initials, the muted Basic listing badge, the plain summary and View profile", () => {
+    const { hiringFor: _hiringFor, ...noHiring } = base;
+    const { container } = render(<EmployerCard {...noHiring} status="basic" />);
+    const link = screen.getByRole("link");
+    expect(link).toHaveClass("vcc-employer", "vcc-employer--basic");
+    expect(link).toHaveAttribute("href", "/directory/example-health");
+    const badges = container.querySelectorAll(".vcc-employer__badge");
+    expect(badges).toHaveLength(1);
+    expect(badges[0]?.textContent).toBe(BASIC_LISTING_LABEL);
+    expect(badges[0]).toHaveClass("vcc-tag", "vcc-tag--muted");
+    // The badge sits in the same slot as Member and Featured employer: before the logo row.
+    expect(link.firstElementChild).toBe(badges[0]);
     expect(screen.queryByRole("img")).toBeNull();
     const logo = container.querySelector(".vcc-employer__logo");
     expect(logo).toHaveTextContent("EH");
     expect(logo).toHaveAttribute("aria-hidden", "true");
     expect(screen.queryByText("Hiring for")).toBeNull();
     expect(container.querySelector(".vcc-employer__summary")?.textContent).toBe(
-      "Basic listing. Hospitals and clinics across the county.",
+      "Hospitals and clinics across the county.",
     );
-    expect(container.querySelector(".vcc-employer__foot")).toHaveTextContent("Work here? Claim this listing");
+    expect(container.querySelector(".vcc-employer__foot")).toHaveTextContent(/^View profile$/);
+    expect(link).not.toHaveTextContent(/claim/i);
   });
 
-  it("does not repeat Basic listing when the summary already starts with it", () => {
-    const { container } = render(
-      <EmployerCard {...base} status="basic" claimHref="/join" summary="Basic listing. Machine shop." />,
-    );
-    expect(container.querySelector(".vcc-employer__summary")?.textContent).toBe("Basic listing. Machine shop.");
+  it("drops a Basic listing prefix the summary already carries, since the badge says it", () => {
+    const { container } = render(<EmployerCard {...base} status="basic" summary="Basic listing. Machine shop." />);
+    expect(container.querySelector(".vcc-employer__summary")?.textContent).toBe("Machine shop.");
   });
 
-  it("links a basic listing to its claimHref, the claim flow on Join, not to the profile", () => {
-    render(<EmployerCard {...base} status="basic" claimHref="/join?claim=example-health" />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/join?claim=example-health");
+  it("shows hiring tags on a basic listing only when the caller passes them", () => {
+    const { container } = render(<EmployerCard {...base} status="basic" hiringFor={["A", "B", "C", "D", "E"]} />);
+    expect(screen.getByText("Hiring for")).toBeInTheDocument();
+    const tags = Array.from(container.querySelectorAll(".vcc-employer__tags .vcc-tag"));
+    expect(tags.map((t) => t.textContent)).toEqual(["A", "B", "C", "D"]);
   });
 
-  it("requires claimHref on basic listings only (types), and links claimed cards to the profile", () => {
-    // @ts-expect-error a basic listing must say where its claim link goes
-    const basic = <EmployerCard {...base} status="basic" />;
+  it.each<EmployerStatus>(["featured", "member", "basic"])(
+    "never links the %s variant to Join: one link, to the profile, foot View profile",
+    (status) => {
+      const { container } =
+        status === "basic"
+          ? render(<EmployerCard {...base} status="basic" />)
+          : render(<EmployerCard {...base} status={status} />);
+      const links = screen.getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveAttribute("href", "/directory/example-health");
+      expect(links[0]!.getAttribute("href")).not.toMatch(/^\/join/);
+      expect(container.querySelector('a[href*="/join"]')).toBeNull();
+      expect(container.querySelector(".vcc-employer__foot")).toHaveTextContent(/^View profile$/);
+    },
+  );
+
+  it("takes no claimHref on any variant (types)", () => {
+    // @ts-expect-error the claim offer lives on the profile, never on the card
+    const basic = <EmployerCard {...base} status="basic" claimHref="/join?employer=example-health" />;
     expect(basic).toBeTruthy();
-    // @ts-expect-error claimHref is for basic listings only
-    render(<EmployerCard {...base} claimHref="/join?claim=example-health" />);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/directory/example-health");
+    // @ts-expect-error the claim offer lives on the profile, never on the card
+    const member = <EmployerCard {...base} claimHref="/join?employer=example-health" />;
+    expect(member).toBeTruthy();
   });
 
   it("keeps the browser's 14px margins on the city line, as the preview does", () => {

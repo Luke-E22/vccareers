@@ -5,19 +5,15 @@ import type { EmployerMatch } from "@/lib/data/types";
 /** Most employers a career type page shows before linking to the directory (SPEC 9.1 shows up to 9). */
 export const CAREER_PAGE_MAX_EMPLOYERS = 9;
 
-/** The claim flow on Join for a basic listing. */
-export function claimHref(employerSlug: string): string {
-  return `/join?employer=${encodeURIComponent(employerSlug)}`;
-}
-
 /** The directory filtered to one career type (SPEC 9.1 "See all in the directory"). */
 export function directoryHref(careerTypeSlug: string): string {
   return `/directory?career_type=${encodeURIComponent(careerTypeSlug)}`;
 }
 
 /**
- * EmployerCard props for "Who hires for this here": members link to their profile, basic listings
- * to the claim flow. Never the featured variant: paid placement lives in quiz results only.
+ * EmployerCard props for "Who hires for this here": every card links to the employer's profile
+ * (the claim offer is on the basic profile only). Members carry their hiring tags; basic listings
+ * none, as before. Never the featured variant: paid placement lives in quiz results only.
  */
 export function employerCardProps(e: EmployerMatch): EmployerCardProps {
   const base = {
@@ -27,11 +23,8 @@ export function employerCardProps(e: EmployerMatch): EmployerCardProps {
     industry: e.industry ?? "Employer",
     summary: e.summary ?? "",
     logoUrl: e.logoUrl,
-    hiringFor: e.hiringFor,
   };
-  return e.status === "member"
-    ? { ...base, status: "member" }
-    : { ...base, status: "basic", claimHref: claimHref(e.slug) };
+  return e.status === "member" ? { ...base, status: "member", hiringFor: e.hiringFor } : { ...base, status: "basic" };
 }
 
 /** Members first, then basic listings, keeping lib/data's order inside each group, capped. */
@@ -73,7 +66,7 @@ export function CareerEmployers({ careerTypeSlug, employers }: CareerEmployersPr
           ? "1 employer in our directory lists this career."
           : `${employers.length} employers in our directory list this career.`}
       </p>
-      <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((e) => (
           <li key={e.slug} className="flex">
             <EmployerCard {...employerCardProps(e)} className="w-full" />

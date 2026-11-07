@@ -49,14 +49,25 @@ describe("DirectoryGrid", () => {
     expect(within(card).getByText("Member")).toBeInTheDocument();
   });
 
-  it("says Basic listing and links basic listings to the claim flow on Join", () => {
+  it("tags basic listings Basic listing and links them to their profile, never to Join", () => {
     render(<DirectoryGrid employers={items} />);
     const card = screen.getByRole("link", { name: /Example Basic/ });
-    expect(card).toHaveAttribute("href", "/join?employer=example-basic");
-    expect(card).toHaveTextContent("Basic listing.");
-    expect(card).toHaveTextContent("Work here? Claim this listing");
+    expect(card).toHaveAttribute("href", "/directory/example-basic");
+    expect(card.querySelector(".vcc-employer__badge")?.textContent).toBe("Basic listing");
+    expect(card).not.toHaveTextContent("Basic listing.");
+    expect(card).toHaveTextContent("View profile");
+    expect(card).not.toHaveTextContent(/claim/i);
+    // The directory passes no hiring tags to basic listings.
+    expect(within(card).queryByText("Hiring for")).toBeNull();
     // No city or industry on the row: the card says so rather than inventing one.
     expect(card).toHaveTextContent("Ventura County · Industry not listed");
+  });
+
+  it("never links a card to Join, and keeps a tall card from stretching its row", () => {
+    render(<DirectoryGrid employers={items} />);
+    const list = screen.getByRole("list");
+    expect(list.querySelector('a[href*="/join"]')).toBeNull();
+    expect(list).toHaveClass("items-start");
   });
 
   it("never shows a featured card", () => {

@@ -90,7 +90,7 @@ describe("IndustryEmployers", () => {
     ...over,
   });
 
-  it("links members to their profile and basic listings to the claim flow, never as featured", () => {
+  it("links members and basic listings to their profile, never as featured", () => {
     render(
       <IndustryEmployers
         industrySlug="transportation-logistics"
@@ -102,7 +102,7 @@ describe("IndustryEmployers", () => {
     const links = screen.getAllByRole("link");
     expect(links[0]).toHaveAttribute("href", "/directory/curri");
     expect(links[0]).toHaveTextContent("Member");
-    expect(links[1]).toHaveAttribute("href", "/join?employer=port-of-hueneme");
+    expect(links[1]).toHaveAttribute("href", "/directory/port-of-hueneme");
     expect(links[1]).toHaveTextContent("Basic listing");
     expect(screen.queryByText("Featured employer")).toBeNull();
   });

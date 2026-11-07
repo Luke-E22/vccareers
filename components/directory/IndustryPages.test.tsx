@@ -35,10 +35,10 @@ describe("IndustryEmployers", () => {
       "href",
       "/directory?industry=healthcare",
     );
-    // Members first, linking to their profile; basic listings link to the claim flow.
+    // Members first; every card links to its profile.
     const links = within(band).getAllByRole("link");
     expect(links[0]).toHaveAttribute("href", "/directory/employer-0");
-    expect(links[2]).toHaveAttribute("href", "/join?employer=employer-2");
+    expect(links[2]).toHaveAttribute("href", "/directory/employer-2");
     expect(band).toHaveTextContent("Members first.");
     expect(screen.queryByText("Featured employer")).toBeNull();
   });

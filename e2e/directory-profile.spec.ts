@@ -186,10 +186,12 @@ test.describe("industry page", () => {
     await expect(cards.first()).toContainText("Curri");
     await expect(cards.first()).toContainText("Member");
     await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/directory/curri");
-    // Basic listings say so and link to the claim flow.
+    // Basic listings say so and, like every card, link to their profile; the claim offer is on it.
     const port = employers.getByRole("link", { name: /Port of Hueneme/ });
-    await expect(port).toHaveAttribute("href", "/join?employer=port-of-hueneme");
+    await expect(port).toHaveAttribute("href", "/directory/port-of-hueneme");
     await expect(port).toContainText("Basic listing");
+    await expect(port).toContainText("View profile");
+    await expect(employers.locator('a[href^="/join"]')).toHaveCount(0);
 
     const careers = page.getByRole("region", { name: /^Careers in/ });
     for (const slug of ["truck-driver-cdl", "dispatcher", "warehouse-operations"]) {

@@ -83,7 +83,7 @@ describe("DirectoryLoadMore", () => {
     const firstNew = document.querySelector<HTMLElement>('#directory-results-list [data-directory-index="24"] a');
     expect(firstNew).not.toBeNull();
     expect(firstNew).toHaveFocus();
-    expect(firstNew).toHaveAttribute("href", "/join?employer=employer-24");
+    expect(firstNew).toHaveAttribute("href", "/directory/employer-24");
     expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
   });
 

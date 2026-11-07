@@ -137,9 +137,8 @@ const HAAS: EmployerCardProps = {
   name: "Haas Automation",
   city: "Oxnard",
   industry: "Manufacturing",
-  summary: "Basic listing. Machine tool manufacturer, about 1,500 employees in Oxnard.",
+  summary: "Machine tool manufacturer, about 1,500 employees in Oxnard.",
   status: "basic",
-  claimHref: "#employer-card",
 };
 
 /** Pinned so the dates read as in the preview (no year) and screenshots stay stable. */
@@ -999,7 +998,7 @@ export default function StyleguidePage() {
       >
         <Block
           label="As in the preview"
-          note="Featured (the paid add-on, labeled Featured employer), member, and an unclaimed basic listing, which links to the claim flow on Join (claimHref). With logoUrl the initials become the logo image; no employer logo files exist yet."
+          note="Featured (the paid add-on, labeled Featured employer), member, and an unclaimed basic listing with its muted Basic listing tag. Every card links to the employer profile and says View profile; the claim offer is on the basic profile only (audit fix Q1). With logoUrl the initials become the logo image; no employer logo files exist yet."
         >
           <PreviewFrame>
             <div className={`${cardGrid} bg-surface-warm p-6`}>
