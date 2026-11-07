@@ -38,7 +38,8 @@ const GATE_PASSES_ID = "l1-11115555111111111111444433333333BDBCDDDB";
  * paid while training (Q35 A), a shop or studio (Q36 E), East County (Q37 B), within a year (Q38 B),
  * blood fine but indoors (Q39 C), a different problem every day (Q40 B).
  * Top five on 2026-10-28: medical-assistant, cnc-machinist, registered-nurse, elementary-teacher,
- * electrician. 11 basic listings match; the page shows nine.
+ * electrician. 11 basic listings match; the page shows nine. Haas Automation, the only CNC machinist
+ * employer, has no East County site and sorts last; the top-3 coverage rule (audit Q9) keeps it in.
  */
 const GATE_FAILS: Answers = {
   1: 3, 2: 5, 3: 5, 4: 4, 5: 4, 6: 3, 7: 4, 8: 1, 9: 1, 10: 1, 11: 4, 12: 3, 13: 3, 14: 2, 15: 4, 16: 5,
@@ -98,11 +99,24 @@ test.describe("quiz results", () => {
     await expect(top.nth(0)).toContainText("Top match");
     await expect(top.nth(0)).toContainText("Why this fits");
     await expect(top.nth(0).getByRole("link")).toHaveAttribute("href", "/quiz/careers/software-developer");
+    // Audit Q3: the card says it opens, and Top match sits above the title.
+    await expect(top.nth(0)).toContainText("See how to get there");
+    const order = await top.nth(0).evaluate((li) => {
+      const y = (sel: string) => li.querySelector(sel)!.getBoundingClientRect().top;
+      return { tags: y(".vcc-card__tags"), title: y(".vcc-card__title") };
+    });
+    expect(order.tags).toBeLessThan(order.title);
+    // Audit Q2: each reason leads with the taker's own answers; no pay line, no repeated "start at".
+    const reasons = top.nth(0).getByRole("listitem");
+    await expect(reasons.first()).toHaveText("You like figuring things out, and this job is about solving problems.");
+    await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("Median pay in Ventura County");
+    await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("You can start this path at");
     await expect(page.getByText("Top match", { exact: true })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 2, name: "3 more to explore" })).toBeVisible();
     await expect(page.getByRole("list", { name: "More career types" }).locator(":scope > li")).toHaveCount(3);
 
-    await expect(page.getByRole("link", { name: "See all in the directory" })).toHaveAttribute(
+    // Audit Q21: /directory filters on one career type, so the link names it.
+    await expect(page.getByRole("link", { name: "See every employer hiring software developers" })).toHaveAttribute(
       "href",
       "/directory?career_type=software-developer",
     );
@@ -110,11 +124,42 @@ test.describe("quiz results", () => {
     await expect(page.getByRole("button", { name: "Share" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Retake" })).toBeVisible();
+    await expect(page.getByText("Your results have their own link. Bookmark this page or tap Share to keep it.")).toBeVisible();
     await expect(page.getByRole("group", { name: "I am in" }).getByRole("button")).toHaveCount(5);
 
     const disclosure = page.getByRole("link", { name: DISCLOSURE, exact: true });
     await expect(disclosure).toHaveAttribute("href", "/about/featured");
     await page.context().close();
+  });
+
+  test("employers and Share come before the 3 more to explore, with jump links to them (audit Q8)", async ({ page }) => {
+    await page.goto(`/quiz/results/${GATE_PASSES_ID}`);
+    const jump = page.getByRole("navigation", { name: "On this page" });
+    const links = jump.getByRole("link");
+    const labels = await links.allTextContents();
+    const hasPublicJobs = (await page.getByRole("heading", { name: "Public jobs that fit" }).count()) > 0;
+    expect(labels).toEqual(["Employers hiring", ...(hasPublicJobs ? ["Public jobs"] : []), "Share or print"]);
+    for (const link of await links.all()) {
+      const href = (await link.getAttribute("href"))!;
+      expect(href).toMatch(/^#/);
+      await expect(page.locator(href)).toHaveCount(1);
+      const box = (await link.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    const top = async (name: string | RegExp) => (await page.getByRole("heading", { level: 2, name }).boundingBox())!.y;
+    const employersY = await top("Employers hiring for these here");
+    const moreY = await top("3 more to explore");
+    const shareY = await top("Share with a counselor or parent");
+    expect(employersY).toBeLessThan(moreY);
+    expect(moreY).toBeLessThan(shareY);
+    // The three more are compact rows: name, pay and training, each a link to its career page.
+    const more = page.getByRole("list", { name: "More career types" }).locator(":scope > li");
+    await expect(more).toHaveCount(3);
+    await expect(more.first()).toContainText("Median pay");
+    await expect(more.first()).toContainText("Training");
+    await expect(more.first().getByRole("link")).toHaveAttribute("href", /^\/quiz\/careers\//);
+    await page.getByRole("link", { name: "Share or print" }).click();
+    await expect(page).toHaveURL(/#share$/);
   });
 
   test("an unknown session id is a 404", async ({ page }) => {
@@ -144,6 +189,12 @@ test.describe("quiz results", () => {
     await expect(first.getByRole("link")).toHaveAttribute("href", "/directory/curri?from=featured");
     await expect(first).toContainText("View profile");
     await expect(first).not.toContainText("See open roles");
+    // Audit Q10: under the employers intro, which card is paid and why, with a link to how it works.
+    const note = page.getByText(/^The first card is a featured employer\. Featured employers pay to appear here, and only when they hire for your career types\./);
+    await expect(note).toBeVisible();
+    await expect(note.getByRole("link", { name: "How featured results work" })).toHaveAttribute("href", "/about/featured");
+    // Audit Q9: every card, basic listings too, says which of the taker's career types it hires for.
+    for (const card of await employers.all()) await expect(card).toContainText("Hiring for");
     // One featured card per result set, never among the career type matches.
     await expect(page.getByText("Featured employer", { exact: true })).toHaveCount(1);
     await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("Featured employer");
@@ -170,6 +221,17 @@ test.describe("quiz results", () => {
     await expect(employers).toHaveCount(9);
     await expect(page.getByText("Featured employer", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Curri" })).toHaveCount(0);
+    await expect(page.getByText(/^The first card is a featured employer/)).toHaveCount(0);
+    // Audit Q9: the #2 match's only employer makes the nine, and says what it hires for.
+    const haas = page.getByRole("list", { name: "Employers" }).getByRole("link", { name: /Haas Automation/ });
+    await expect(haas).toBeVisible();
+    await expect(haas).toContainText("CNC machinist");
+    // Audit Q2: the top match leads with the taker's own answers, never the median pay.
+    const reasons = top.nth(0).getByRole("listitem");
+    await expect(reasons.first()).toHaveText("You like helping people, and this job has you working with people.");
+    await expect(top.nth(0)).not.toContainText("Median pay in Ventura County");
+    // All three top types start at the same place, so no card repeats it.
+    await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("You can start this path at");
     // The disclosure still ends the page.
     await expect(page.getByRole("link", { name: DISCLOSURE, exact: true })).toBeVisible();
   });

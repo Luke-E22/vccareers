@@ -76,3 +76,20 @@ describe("orderResultEmployersCapped (SPEC 9.1, brand/patterns.md Quiz results)"
     expect(out.basic).toHaveLength(3);
   });
 });
+
+describe("orderResultEmployersCapped top-3 coverage (audit Q9)", () => {
+  it("swaps a member for a member when the six member places are full", () => {
+    const five = ["a", "b", "c", "d", "e"];
+    const all = [
+      ...Array.from({ length: 7 }, (_, i) => e(`member-${pad(i)}`, "member", ["a", "d"])),
+      e("member-zz-only-b", "member", ["b"]),
+      e("member-zz-only-c", "member", ["c"]),
+      ...Array.from({ length: 3 }, (_, i) => e(`basic-${pad(i)}`, "basic", ["a"])),
+    ];
+    const out = orderResultEmployersCapped(all, { topFive: five, region: null, featuredSlug: null });
+    expect(out.members).toHaveLength(6);
+    expect(out.members).toEqual(expect.arrayContaining(["member-zz-only-b", "member-zz-only-c"]));
+    expect(out.basic).toEqual(["basic-00", "basic-01", "basic-02"]);
+    expect(out.shown).toHaveLength(9);
+  });
+});

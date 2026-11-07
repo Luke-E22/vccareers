@@ -87,23 +87,86 @@ export interface OrderedEmployers {
 
 export const RESULT_EMPLOYER_LIMIT = 9;
 
+/** The top career types that each get at least one (non-featured) employer card when one exists. */
+export const COVERED_TOP_TYPES = 3;
+
+export interface OrderResultEmployersOptions {
+  /** The taker's top five career types, best first (scoring.ts topFive: the top 3, then two more). */
+  topFive: readonly string[];
+  region: Region | null;
+  featuredSlug: string | null;
+  /** Cards in all, the featured card included. Default nine (SPEC 9.1). */
+  limit?: number;
+  /** Member cards at most, after the featured card. Default no cap (result-employers.ts passes six). */
+  memberLimit?: number;
+}
+
+type Candidate = { e: ResultEmployer; matches: number };
+
+/**
+ * Coverage guarantee (audit fix Q9): every one of the taker's top three career types gets at least
+ * one non-featured employer card when one exists. For a top type nobody shown hires for, the best
+ * candidate left out (members first, then basic, in display order) is added if there is room, or
+ * swapped in for the lowest-placed card that is not the only card shown for another top type. The
+ * featured card never counts: it is not in `selected` or `pool`. A member is only swapped in for a
+ * member when the member cap is full.
+ */
+function ensureTopCoverage(
+  selected: Candidate[],
+  pool: readonly Candidate[],
+  topTypes: readonly string[],
+  room: number,
+  memberLimit: number,
+): Candidate[] {
+  const out = [...selected];
+  const covers = (x: Candidate, type: string) => x.e.careerTypeSlugs.includes(type);
+  const isMember = (x: Candidate) => x.e.status === "member";
+  for (const type of topTypes) {
+    if (out.some((x) => covers(x, type))) continue;
+    for (const candidate of pool) {
+      if (out.includes(candidate) || !covers(candidate, type)) continue;
+      const memberFull = isMember(candidate) && out.filter(isMember).length >= memberLimit;
+      if (out.length < room && !memberFull) {
+        out.push(candidate);
+        break;
+      }
+      // The lowest-placed card whose removal leaves every covered top type still covered.
+      let victim = -1;
+      for (let i = out.length - 1; i >= 0; i--) {
+        const card = out[i]!;
+        if (memberFull && !isMember(card)) continue;
+        const soleCover = topTypes.some((t) => covers(card, t) && !out.some((other) => other !== card && covers(other, t)));
+        if (!soleCover) {
+          victim = i;
+          break;
+        }
+      }
+      if (victim >= 0) {
+        out.splice(victim, 1, candidate);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * SPEC 9.1: employers hiring for the top five career types. Featured card first (if any), then
  * members, then basic listings, up to nine. Within each group: a site in the taker's region first
- * (never dropping the rest), then more matching career types, then recent news, then name.
+ * (never dropping the rest), then more matching career types, then recent news, then name. Which
+ * cards make the nine also guarantees one card per top-3 career type when an employer for it exists
+ * (ensureTopCoverage); the order they are shown in is the SPEC order above.
  */
-export function orderResultEmployers(
-  employers: readonly ResultEmployer[],
-  opts: { topFive: readonly string[]; region: Region | null; featuredSlug: string | null; limit?: number },
-): OrderedEmployers {
+export function orderResultEmployers(employers: readonly ResultEmployer[], opts: OrderResultEmployersOptions): OrderedEmployers {
   const limit = opts.limit ?? RESULT_EMPLOYER_LIMIT;
-  const matching = employers
+  const memberLimit = Math.max(0, opts.memberLimit ?? Number.POSITIVE_INFINITY);
+  const matching: Candidate[] = employers
     .map((e) => ({ e, matches: e.careerTypeSlugs.filter((s) => opts.topFive.includes(s)).length }))
     .filter((x) => x.matches > 0);
 
   const featured = opts.featuredSlug && matching.some((x) => x.e.slug === opts.featuredSlug) ? opts.featuredSlug : null;
 
-  const sort = (a: (typeof matching)[number], b: (typeof matching)[number]) => {
+  const sort = (a: Candidate, b: Candidate) => {
     if (opts.region) {
       const ra = a.e.regions.includes(opts.region) ? 1 : 0;
       const rb = b.e.regions.includes(opts.region) ? 1 : 0;
@@ -117,10 +180,21 @@ export function orderResultEmployers(
   };
 
   const rest = matching.filter((x) => x.e.slug !== featured);
-  let room = limit - (featured ? 1 : 0);
-  const members = rest.filter((x) => x.e.status === "member").sort(sort).slice(0, Math.max(0, room)).map((x) => x.e.slug);
-  room -= members.length;
-  const basic = rest.filter((x) => x.e.status === "basic").sort(sort).slice(0, Math.max(0, room)).map((x) => x.e.slug);
+  const room = Math.max(0, limit - (featured ? 1 : 0));
+  const memberPool = rest.filter((x) => x.e.status === "member").sort(sort);
+  const basicPool = rest.filter((x) => x.e.status === "basic").sort(sort);
+  const firstMembers = memberPool.slice(0, Math.min(room, memberLimit));
+  const firstBasic = basicPool.slice(0, room - firstMembers.length);
+
+  const chosen = ensureTopCoverage(
+    [...firstMembers, ...firstBasic],
+    [...memberPool, ...basicPool],
+    opts.topFive.slice(0, COVERED_TOP_TYPES),
+    room,
+    memberLimit,
+  );
+  const members = chosen.filter((x) => x.e.status === "member").sort(sort).map((x) => x.e.slug);
+  const basic = chosen.filter((x) => x.e.status === "basic").sort(sort).map((x) => x.e.slug);
 
   return { featured, members, basic, shown: [...(featured ? [featured] : []), ...members, ...basic] };
 }

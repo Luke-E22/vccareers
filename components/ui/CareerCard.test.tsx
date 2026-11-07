@@ -2,7 +2,14 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { TrendingUp } from "lucide-react";
-import { CareerCard, careerCardTags, type CareerCardProps, type CareerCardTag } from "./CareerCard";
+import {
+  CAREER_CARD_FOOT_LABEL,
+  CareerCard,
+  careerCardFootLabel,
+  careerCardTags,
+  type CareerCardProps,
+  type CareerCardTag,
+} from "./CareerCard";
 
 afterEach(cleanup);
 
@@ -116,6 +123,41 @@ describe("CareerCard", () => {
     render(<CareerCard {...base} whyThisFits={[]} />);
     expect(screen.queryByText("Why this fits")).toBeNull();
     expect(screen.queryByRole("list")).toBeNull();
+  });
+});
+
+describe("CareerCard layout (audit Q3)", () => {
+  it("puts the Tags row, Top match first, above the eyebrow and title", () => {
+    const { container } = render(<CareerCard {...base} topMatch whyThisFits={["You like helping people."]} />);
+    const card = container.querySelector(".vcc-card")!;
+    const children = Array.from(card.children);
+    const tagsAt = children.findIndex((el) => el.classList.contains("vcc-card__tags"));
+    const eyebrowAt = children.findIndex((el) => el.classList.contains("vcc-card__eyebrow"));
+    const titleAt = children.findIndex((el) => el.classList.contains("vcc-card__title"));
+    expect(tagsAt).toBe(0);
+    expect(tagsAt).toBeLessThan(eyebrowAt);
+    expect(eyebrowAt).toBeLessThan(titleAt);
+    expect(card.querySelector(".vcc-card__tags .vcc-tag")).toHaveTextContent("Top match");
+  });
+
+  it("ends a career type card with the foot line and a decorative arrow, inside the one link", () => {
+    const { container } = render(<CareerCard {...base} whyThisFits={["You like helping people."]} />);
+    const card = container.querySelector(".vcc-card")!;
+    const foot = card.lastElementChild!;
+    expect(foot).toHaveClass("vcc-card__foot");
+    expect(foot).toHaveTextContent(CAREER_CARD_FOOT_LABEL);
+    expect(foot.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(CAREER_CARD_FOOT_LABEL).toBe("See how to get there");
+  });
+
+  it("shows the default foot only on links to a career type page", () => {
+    expect(careerCardFootLabel("/quiz/careers/electrician")).toBe("See how to get there");
+    expect(careerCardFootLabel("/directory/government/search?series=x")).toBeNull();
+    expect(careerCardFootLabel("/directory/government/search?series=x", "See every job")).toBe("See every job");
+    expect(careerCardFootLabel("/quiz/careers/electrician", null)).toBeNull();
+    const { container } = render(<CareerCard {...base} href="/directory/government/search?series=x" />);
+    expect(container.querySelector(".vcc-card__foot")).toBeNull();
   });
 });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Star, type LucideIcon } from "lucide-react";
+import { ArrowRight, Star, type LucideIcon } from "lucide-react";
 import { Tag } from "./Tag";
 
 /** Heading levels a card title can render at, so it fits the page's heading order. */
@@ -19,6 +19,12 @@ export type CareerCardStat = { value: string | null; label: string };
 
 /** Cards never carry more than four Tags (brand/components/CareerCard/README.md). */
 export const CAREER_CARD_MAX_TAGS = 4;
+
+/** The foot line on a card that opens a career type page (audit Q3), with the EmployerCard arrow. */
+export const CAREER_CARD_FOOT_LABEL = "See how to get there";
+
+/** Career type pages, the only place the default foot promises to lead ("how to get there"). */
+const CAREER_PAGE = /^\/quiz\/careers\/[^/?#]+/;
 
 export type CareerCardProps = {
   /** The career page. The whole card is this one link. */
@@ -41,6 +47,12 @@ export type CareerCardProps = {
   moreSchool?: boolean;
   /** Quiz results: short reasons this career fits the taker. */
   whyThisFits?: string[];
+  /**
+   * The action line at the foot, with an arrow. Default `See how to get there` when `href` is a
+   * career type page (`/quiz/careers/...`); no foot for any other link unless one is passed. `null`
+   * hides it.
+   */
+  footLabel?: string | null;
   className?: string;
 };
 
@@ -72,11 +84,18 @@ export function careerCardTags(
   return [...head, ...own.slice(0, room), ...tail];
 }
 
+/** The foot label a card shows: the one passed, else the default on career type pages only. */
+export function careerCardFootLabel(href: string, footLabel?: string | null): string | null {
+  if (footLabel !== undefined) return footLabel;
+  return CAREER_PAGE.test(href) ? CAREER_CARD_FOOT_LABEL : null;
+}
+
 /**
- * CareerCard: the explorer's unit. One career as a link card with its industry, name, one-line
- * summary, two stats and up to four Tags. Use it in career grids (explorer, home, related careers,
- * quiz results). The whole card is one anchor to the career page; never put a Button inside it.
- * Hover and focus give the sticker lift.
+ * CareerCard: the explorer's unit. One career as a link card with its Tags (Top match first) above
+ * the industry and name, a one-line summary, two stats and a foot line with an arrow (`See how to get
+ * there`), like EmployerCard's (audit Q3: the Tags sat below the mobile fold and nothing said the
+ * card opens). Use it in career grids (explorer, home, related careers, quiz results). The whole card
+ * is one anchor to the career page; never put a Button inside it. Hover and focus give the sticker lift.
  */
 export function CareerCard({
   href,
@@ -89,14 +108,26 @@ export function CareerCard({
   topMatch = false,
   moreSchool = false,
   whyThisFits,
+  footLabel,
   className,
 }: CareerCardProps) {
   const Heading = `h${headingLevel}` as const;
   const cardTags = careerCardTags(tags, { topMatch, moreSchool });
   const reasons = whyThisFits?.filter((reason) => reason.trim() !== "") ?? [];
+  const foot = careerCardFootLabel(href, footLabel);
 
   return (
     <Link href={href} className={["vcc-card", FOCUS_RING, className].filter(Boolean).join(" ")}>
+      {cardTags.length > 0 && (
+        // mt-0: bundle.css pushes the Tags row to the bottom (margin-top: auto); at the top it must not.
+        <div className="vcc-card__tags mt-0">
+          {cardTags.map(({ label, variant, icon }, i) => (
+            <Tag variant={variant} icon={icon} key={`${i}-${label}`}>
+              {label}
+            </Tag>
+          ))}
+        </div>
+      )}
       <span className="vcc-card__eyebrow">{eyebrow}</span>
       <Heading className="vcc-card__title">{title}</Heading>
       <p className="vcc-card__summary">{summary}</p>
@@ -125,15 +156,13 @@ export function CareerCard({
           </ul>
         </div>
       )}
-      {cardTags.length > 0 && (
-        <div className="vcc-card__tags">
-          {cardTags.map(({ label, variant, icon }, i) => (
-            <Tag variant={variant} icon={icon} key={`${i}-${label}`}>
-              {label}
-            </Tag>
-          ))}
+      {foot ? (
+        // The EmployerCard foot pattern (bundle.css .vcc-employer__foot), in utilities: space-3 gap, space-2 top padding.
+        <div className="vcc-card__foot mt-auto flex items-center justify-between gap-3 pt-2 text-sm font-bold text-brand-deep">
+          <span>{foot}</span>
+          <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
         </div>
-      )}
+      ) : null}
     </Link>
   );
 }

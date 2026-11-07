@@ -9,9 +9,19 @@ import { EmployerCard } from "@/components/ui/EmployerCard";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { PublicJobs } from "@/components/careers/PublicJobs";
 import { FeaturedEmployerCard } from "@/components/quiz/results/FeaturedEmployerCard";
+import { JumpLinks } from "@/components/quiz/results/JumpLinks";
+import { MoreCareers } from "@/components/quiz/results/MoreCareers";
 import { RetakeButton } from "@/components/quiz/results/RetakeButton";
 import { ShareCallout } from "@/components/quiz/results/ShareCallout";
-import { FEATURED_DISCLOSURE, FEATURED_DISCLOSURE_HREF, NO_EMPLOYERS } from "@/components/quiz/results/copy";
+import {
+  FEATURED_DISCLOSURE,
+  FEATURED_DISCLOSURE_HREF,
+  FEATURED_NOTE,
+  FEATURED_NOTE_LINK,
+  NO_EMPLOYERS,
+  RESULTS_ANCHORS,
+  resultsJumpLinks,
+} from "@/components/quiz/results/copy";
 import { loadResults } from "@/components/quiz/results/load";
 import { printSourceLine, RESULTS_ROOT_CLASS, resultsPath } from "@/components/quiz/results/print";
 import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
@@ -21,6 +31,10 @@ import "@/components/quiz/results/results-print.css";
  * Quiz results (SPEC 6, 8.1, 9; brand patterns.md "Quiz" results). Server-rendered per request
  * from the stored session, shareable by its URL, and never indexed. Career type matches come
  * first; employers, with the one labeled featured card, are a separate section after them.
+ *
+ * Order (audit Q8): the top three cards, employers, public jobs, then "3 more to explore" as a
+ * compact list, then Share, Print and Retake, so on a phone the employers and Share are not below
+ * six tall cards. Jump links under the results sentence reach each of those sections.
  */
 export const dynamic = "force-dynamic";
 
@@ -52,6 +66,7 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
   const { view, publicJobs } = loaded;
   const hasEmployers = view.featured !== null || view.employers.length > 0;
   const showPublicJobs = publicJobs.length > 0;
+  const jumpLinks = resultsJumpLinks({ publicJobs: showPublicJobs });
   let band = 0;
 
   return (
@@ -65,6 +80,7 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
           <p className="type-body-lg text-ink-muted">
             {view.sentence} {view.copy.intro}
           </p>
+          <JumpLinks links={jumpLinks} />
         </div>
         <ul className="results-grid results-grid--top grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Top career types">
           {view.top.map(({ slug, ...card }) => (
@@ -77,28 +93,39 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
         <p className="type-body-sm mt-6 text-ink-muted">Pay figures are Ventura County medians. Each career page lists its sources.</p>
       </Band>
 
-      {view.more.length > 0 ? (
-        <Band tone={toneAt(band++)} aria-labelledby="more-heading" className="results-band">
-          <SectionHeader id="more-heading" title="3 more to explore" intro={view.moreIntro} eyebrow="Also a fit" />
-          <ul className="results-grid results-grid--more grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="More career types">
-            {view.more.map(({ slug, ...card }) => (
-              <li key={slug} className="flex">
-                <CareerCard {...card} className="w-full" />
-              </li>
-            ))}
-          </ul>
-        </Band>
-      ) : null}
-
-      <Band tone={toneAt(band++)} aria-labelledby="employers-heading" className="results-band">
+      <Band
+        id={RESULTS_ANCHORS.employers}
+        tone={toneAt(band++)}
+        aria-labelledby="employers-heading"
+        className="results-band"
+      >
         <SectionHeader
           id="employers-heading"
           eyebrow="Hiring here"
           title="Employers hiring for these here"
-          intro={hasEmployers ? view.copy.employersIntro : NO_EMPLOYERS}
+          intro={
+            hasEmployers ? (
+              <>
+                {view.copy.employersIntro}
+                {view.featured ? (
+                  // Audit Q10: which card is paid, and why, before the reader reaches it. The disclosure
+                  // still ends the page. Part of the intro, so print drops it with the intro.
+                  <span className="results-featured-note type-body-sm mt-3 block">
+                    {FEATURED_NOTE}
+                    <Link href={FEATURED_DISCLOSURE_HREF} className="vcc-link flex min-h-11 w-fit items-center">
+                      {FEATURED_NOTE_LINK}
+                    </Link>
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              NO_EMPLOYERS
+            )
+          }
           action={
-            <Button href={view.directoryHref} variant="ghost" data-print="hide">
-              See all in the directory
+            // The label names a career type, so it may wrap on a phone (vcc-btn never wraps by default).
+            <Button href={view.directoryHref} variant="ghost" data-print="hide" className="h-auto py-2 text-left whitespace-normal">
+              {view.directoryLabel}
             </Button>
           }
         />
@@ -119,7 +146,12 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
       </Band>
 
       {showPublicJobs ? (
-        <Band tone={toneAt(band++)} aria-labelledby="public-jobs-heading" className="results-band results-band--public">
+        <Band
+          id={RESULTS_ANCHORS.publicJobs}
+          tone={toneAt(band++)}
+          aria-labelledby="public-jobs-heading"
+          className="results-band results-band--public"
+        >
           <SectionHeader
             id="public-jobs-heading"
             eyebrow="City and County"
@@ -130,7 +162,24 @@ export default async function QuizResultsPage({ params }: { params: Promise<Para
         </Band>
       ) : null}
 
-      <Band tone={toneAt(band++)} aria-label="Share your results" className="results-band results-band--share">
+      {view.more.length > 0 ? (
+        <Band tone={toneAt(band++)} aria-labelledby="more-heading" className="results-band results-band--more">
+          <SectionHeader
+            id="more-heading"
+            title={`${view.more.length} more to explore`}
+            intro={view.moreIntro}
+            eyebrow="Also a fit"
+          />
+          <MoreCareers items={view.more} />
+        </Band>
+      ) : null}
+
+      <Band
+        id={RESULTS_ANCHORS.share}
+        tone={toneAt(band++)}
+        aria-label="Share your results"
+        className="results-band results-band--share"
+      >
         <div className="flex max-w-measure flex-col gap-6">
           <ShareCallout body={view.copy.shareBody} />
           <div>

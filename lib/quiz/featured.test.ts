@@ -128,3 +128,107 @@ describe("orderResultEmployers (SPEC 9.1)", () => {
     expect(out.members.length + out.basic.length).toBe(8);
   });
 });
+
+describe("top-3 coverage in the nine (audit Q9)", () => {
+  const e = (slug: string, status: "member" | "basic", cts: string[], regions: ResultEmployer["regions"] = ["east"]): ResultEmployer => ({
+    slug,
+    name: slug,
+    status,
+    careerTypeSlugs: cts,
+    regions,
+    latestNewsAt: null,
+  });
+
+  /**
+   * Mirrors the seed result behind e2e GATE_FAILS (East County taker): eleven basic listings, and
+   * Haas Automation, the only CNC machinist employer, sorts last (no East County site).
+   */
+  const FAILS_FIVE = ["medical-assistant", "cnc-machinist", "registered-nurse", "elementary-teacher", "electrician"];
+  const seedLike = [
+    e("county-of-ventura", "basic", ["medical-assistant", "registered-nurse", "electrician"]),
+    e("adventist-health", "basic", ["medical-assistant", "registered-nurse"]),
+    e("community-memorial", "basic", ["medical-assistant", "registered-nurse"]),
+    e("oxnard-school-district", "basic", ["elementary-teacher", "electrician"]),
+    e("conejo-valley-usd", "basic", ["elementary-teacher"]),
+    e("moorpark-college", "basic", ["electrician"]),
+    e("simi-valley-usd", "basic", ["elementary-teacher"]),
+    e("city-of-camarillo", "basic", ["electrician"]),
+    e("city-of-oxnard", "basic", ["electrician"]),
+    e("dignity-health", "basic", ["registered-nurse"]),
+    e("haas-automation", "basic", ["cnc-machinist"], ["west"]),
+  ];
+  const matchCount = (slug: string, list: readonly ResultEmployer[], five: readonly string[]) =>
+    list.find((x) => x.slug === slug)!.careerTypeSlugs.filter((s) => five.includes(s)).length;
+
+  it("keeps Haas, the only CNC machinist employer, in the nine", () => {
+    const out = orderResultEmployers(seedLike, { topFive: FAILS_FIVE, region: "east", featuredSlug: null });
+    expect(out.shown).toHaveLength(9);
+    expect(out.shown).toContain("haas-automation");
+    // The lowest-placed card made room: Moorpark College, which matches only #5 Electrician here.
+    expect(out.shown).toEqual([
+      "county-of-ventura",
+      "adventist-health",
+      "community-memorial",
+      "oxnard-school-district",
+      "city-of-camarillo",
+      "city-of-oxnard",
+      "conejo-valley-usd",
+      "dignity-health",
+      "haas-automation",
+    ]);
+    for (const type of FAILS_FIVE.slice(0, 3)) {
+      expect(out.shown.some((slug) => seedLike.find((x) => x.slug === slug)!.careerTypeSlugs.includes(type)), type).toBe(true);
+    }
+  });
+
+  it("keeps the SPEC display order after a swap: region, then matching types desc, then name", () => {
+    const out = orderResultEmployers(seedLike, { topFive: FAILS_FIVE, region: "east", featuredSlug: null });
+    expect(out.basic.at(-1)).toBe("haas-automation");
+    const east = out.basic.slice(0, -1);
+    const counts = east.map((slug) => matchCount(slug, seedLike, FAILS_FIVE));
+    expect(counts).toEqual([...counts].sort((a, b) => b - a));
+    const ones = east.filter((slug) => matchCount(slug, seedLike, FAILS_FIVE) === 1);
+    expect(ones).toEqual([...ones].sort());
+  });
+
+  it("never swaps out the only card for another top-3 type", () => {
+    const five = ["a", "b", "c", "d", "e"];
+    const list = [
+      ...Array.from({ length: 8 }, (_, i) => e(`filler-${i}`, "basic", ["d", "e"])),
+      e("only-a", "basic", ["a"]),
+      e("only-b", "basic", ["b"]),
+      e("only-c", "basic", ["c"]),
+    ];
+    const out = orderResultEmployers(list, { topFive: five, region: null, featuredSlug: null });
+    expect(out.shown).toHaveLength(9);
+    expect(out.shown).toEqual(expect.arrayContaining(["only-a", "only-b", "only-c"]));
+    expect(out.shown.filter((s) => s.startsWith("filler-"))).toHaveLength(6);
+  });
+
+  it("does not count the featured card toward coverage, and keeps it first, once", () => {
+    const five = ["software-developer", "data-analyst", "accountant", "recruiter", "dispatcher"];
+    const list = [
+      e("founding-partner", "member", ["software-developer", "data-analyst"]),
+      ...Array.from({ length: 9 }, (_, i) => e(`acct-${i}`, "basic", ["accountant", "recruiter", "software-developer"])),
+      e("only-analyst", "basic", ["data-analyst"]),
+    ];
+    const out = orderResultEmployers(list, { topFive: five, region: null, featuredSlug: "founding-partner" });
+    expect(out.featured).toBe("founding-partner");
+    expect(out.shown[0]).toBe("founding-partner");
+    expect(out.shown.filter((s) => s === "founding-partner")).toHaveLength(1);
+    expect(out.members).not.toContain("founding-partner");
+    expect(out.shown).toHaveLength(9);
+    // Data analyst's only non-featured employer is shown even though the featured card hires for it.
+    expect(out.shown).toContain("only-analyst");
+  });
+
+  it("changes nothing when a top type has no other employer, or every top type is already covered", () => {
+    const five = ["a", "b", "c", "d", "e"];
+    const list = Array.from({ length: 12 }, (_, i) => e(`card-${String(i).padStart(2, "0")}`, "basic", ["a", "b", "c"]));
+    const out = orderResultEmployers(list, { topFive: five, region: null, featuredSlug: null });
+    expect(out.shown).toEqual(list.slice(0, 9).map((x) => x.slug));
+    const onlyFeatured = [e("feat", "member", ["b"]), ...list.map((x) => ({ ...x, careerTypeSlugs: ["a", "c"] }))];
+    const withFeatured = orderResultEmployers(onlyFeatured, { topFive: five, region: null, featuredSlug: "feat" });
+    expect(withFeatured.shown).toEqual(["feat", ...list.slice(0, 8).map((x) => x.slug)]);
+  });
+});

@@ -5,6 +5,7 @@ import { Printer, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Callout } from "@/components/ui/Callout";
 import { track } from "@/lib/analytics";
+import { RESULTS_LINK_NOTE } from "./copy";
 
 type ShareStatus = "idle" | "shared" | "copied" | "failed";
 
@@ -47,7 +48,7 @@ async function copyText(text: string): Promise<boolean> {
 
 /**
  * "Share with a counselor or parent" (brand patterns.md "Quiz" results): a highlight Callout with
- * Print and Share. Share uses the Web Share API when the device has it, else copies the link. The
+ * Print and Share, and under it the line that the results have their own link (audit Q20). Share uses the Web Share API when the device has it, else copies the link. The
  * outcome is announced in a polite live region. No answers or identifiers go to analytics.
  */
 export function ShareCallout({ body }: { body: string }) {
@@ -89,6 +90,7 @@ export function ShareCallout({ body }: { body: string }) {
           </>
         }
       />
+      <p className="type-body-sm text-ink-muted">{RESULTS_LINK_NOTE}</p>
       <p role="status" aria-live="polite" className="type-body-sm min-h-[1lh] text-ink-muted">
         {STATUS_TEXT[status]}
       </p>

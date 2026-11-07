@@ -9,6 +9,7 @@ import {
   employerCard,
   orderShownEmployers,
   pickFeatured,
+  resultHiringFor,
   type BuildResultsInput,
   type ResultsSessionInput,
 } from "./model";
@@ -115,13 +116,41 @@ describe("career type cards", () => {
     expect(view.top.map((c) => c.slug)).toEqual(RESULT.top3);
     expect(view.more.map((c) => c.slug)).toEqual(RESULT.more);
     expect(view.top.map((c) => c.topMatch)).toEqual([true, false, false]);
-    expect(view.more.every((c) => !c.topMatch)).toBe(true);
+    // The three more are compact rows (audit Q8), each a link to its career page.
+    for (const row of view.more) {
+      expect(row.href).toBe(`/quiz/careers/${row.slug}`);
+      expect("topMatch" in row).toBe(false);
+    }
   });
 
   it("explains the top three only, naming the first step's institution", () => {
     expect(view.top[0]!.whyThisFits).toContain("You can start this path at Ventura College.");
     expect(view.top.every((c) => (c.whyThisFits?.length ?? 0) > 0)).toBe(true);
-    expect(view.more.every((c) => c.whyThisFits === undefined)).toBe(true);
+    expect(view.more.every((c) => !("whyThisFits" in c))).toBe(true);
+  });
+
+  it("leads every top card with a line from the answers, never the median pay", () => {
+    for (const card of view.top) {
+      expect(card.whyThisFits![0]).toMatch(/^(You picked |You like |You said |You want |Your answers )/);
+      expect(card.whyThisFits!.join(" ")).not.toMatch(/Median pay/);
+    }
+  });
+
+  it("names the first step only when it differs between the top cards", () => {
+    const same = buildResultsView({
+      ...input(),
+      firstStepInstitutions: new Map(RESULT.top3.map((slug) => [slug, "Ventura College"])),
+    });
+    expect(same.top.flatMap((c) => c.whyThisFits ?? []).join(" ")).not.toContain("Ventura College");
+  });
+
+  it("quotes Q36 only when the session carries the answers", () => {
+    const outside = "You picked working outside or on a job site, and this job keeps you out of the office.";
+    const withAnswers = buildResultsView(input({ answers: buildAnswers({ interests: { r: 5 }, interestDefault: 1, practical: { 33: "A", 34: "B", 36: "A" } }) }));
+    const without = buildResultsView(input());
+    const fieldCard = (v: typeof without) => v.top.find((c) => TYPES.find((t) => t.slug === c.slug)?.setting === "field");
+    expect(fieldCard(withAnswers)!.whyThisFits!.join(" ")).toContain(outside);
+    expect(without.top.flatMap((c) => c.whyThisFits ?? []).join(" ")).not.toContain(outside);
   });
 
   it("tags With more school when the type is above the education the taker wants", () => {
@@ -133,15 +162,15 @@ describe("career type cards", () => {
   });
 
   it("shows median pay and training time, and Not published (null) without a figure", () => {
-    const electrician = [...view.top, ...view.more].find((c) => c.slug === "fixture-electrician")!;
+    const electrician = view.top.find((c) => c.slug === "fixture-electrician")!;
     expect(electrician.stats).toEqual([
       { value: "$60k", label: "Median pay" },
       { value: "1 to 2 yrs", label: "Training" },
     ]);
     expect(electrician.eyebrow).toBe("Construction and trades");
     expect(electrician.href).toBe("/quiz/careers/fixture-electrician");
-    const engineer = [...view.top, ...view.more].find((c) => c.slug === "fixture-engineer");
-    if (engineer) expect(engineer.stats[0]!.value).toBeNull();
+    const engineer = view.more.find((c) => c.slug === "fixture-engineer")!;
+    expect(engineer).toMatchObject({ title: "Fixture engineer", pay: null, training: "1 to 2 yrs", moreSchool: true });
   });
 
   it("skips result slugs that are no longer published", () => {
@@ -151,8 +180,10 @@ describe("career type cards", () => {
     expect(v.top[0]!.topMatch).toBe(true);
   });
 
-  it("links the directory to the top career type and keeps the results sentence", () => {
+  it("links the directory to the top career type, says so, and keeps the results sentence", () => {
     expect(view.directoryHref).toBe(`/directory?career_type=${RESULT.top3[0]}`);
+    const topTitle = TYPES.find((t) => t.slug === RESULT.top3[0])!.title.toLowerCase();
+    expect(view.directoryLabel).toBe(`See every employer hiring ${topTitle}s`);
     expect(view.sentence).toMatch(/^Your answers lean toward hands-on/);
     expect(view.topFive).toEqual(FIVE);
   });
@@ -175,6 +206,8 @@ describe("featured employer", () => {
     expect(view.featured?.card.status).toBe("featured");
     expect(view.featured?.card.href).toBe("/directory/fixture-featured?from=featured");
     expect(view.employers.map((e) => e.slug)).toEqual([member.slug, basic.slug]);
+    // Labeled by EmployerCard's featured variant, and it says which of the taker's types it hires for.
+    expect(view.featured?.card.hiringFor).toEqual([TYPES.find((t) => t.slug === FIVE[1])!.title]);
     // The featured employer is never one of the career type matches.
     expect([...view.top, ...view.more].some((c) => c.slug === featured.slug)).toBe(false);
     expect(FEATURED_EMPLOYER_LABEL).toBe("Featured employer");
@@ -234,17 +267,24 @@ describe("employer order and cards", () => {
   });
 
   it("links every card to the employer profile, never to Join", () => {
-    const basic = employerCard(employer("fixture-basic"));
-    expect(basic).toMatchObject({ status: "basic", href: "/directory/fixture-basic" });
+    const basic = employerCard(employer("fixture-basic"), ["Fixture electrician"]);
+    expect(basic).toMatchObject({ status: "basic", href: "/directory/fixture-basic", hiringFor: ["Fixture electrician"] });
     expect("claimHref" in basic).toBe(false);
-    expect("hiringFor" in basic).toBe(false);
-    const member = employerCard(employer("fixture-member", { status: "member" }));
+    const member = employerCard(employer("fixture-member", { status: "member" }), ["Fixture electrician"]);
     expect(member).toMatchObject({ status: "member", href: "/directory/fixture-member", hiringFor: ["Fixture electrician"] });
     for (const card of [basic, member]) expect(card.href).not.toMatch(/^\/join/);
   });
 
+  it("says which of the taker's top five each card hires for, best-ranked first, basic listings too (audit Q9)", () => {
+    const titles = new Map(TYPES.map((t) => [t.slug, t]));
+    const e = employer("fixture-multi", { matchedCareerTypes: ["not-in-top-five", FIVE[3]!, FIVE[0]!] });
+    expect(resultHiringFor(e, FIVE, titles)).toEqual([titles.get(FIVE[0]!)!.title, titles.get(FIVE[3]!)!.title]);
+    const view = buildResultsView(input({}, [e]));
+    expect(view.employers[0]!.card).toMatchObject({ status: "basic", hiringFor: [titles.get(FIVE[0]!)!.title, titles.get(FIVE[3]!)!.title] });
+  });
+
   it("fills a missing city or industry with plain words, never a made-up fact", () => {
-    expect(employerCard(employer("x", { city: null, industry: null, summary: null }))).toMatchObject({
+    expect(employerCard(employer("x", { city: null, industry: null, summary: null }), [])).toMatchObject({
       city: "Ventura County",
       industry: "Employer",
       summary: "",
