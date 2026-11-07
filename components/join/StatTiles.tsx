@@ -1,5 +1,8 @@
 export interface StatTile {
-  /** A live count, already formatted ("20"). Tiles whose count is null are left out by the caller. */
+  /**
+   * A live count, already formatted ("20"). The caller leaves out a tile whose count is null or 0
+   * (joinStatTiles in join-model.ts), and passes no tiles when fewer than two are left.
+   */
   value: string;
   label: string;
 }

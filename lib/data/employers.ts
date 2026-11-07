@@ -313,16 +313,34 @@ export interface IndustryEmployerCount {
   employers: number;
 }
 
+/** Rows per read when counting employers by industry (PostgREST caps a response at 1,000). */
+const INDUSTRY_COUNT_PAGE = 1000;
+
 /**
- * Public employers per industry, for /directory/industries. Each count is searchEmployers' total
- * for that industry, so it follows the directory's visibility rules on both the seed and Supabase
- * paths (one perPage: 1 read per industry; the page revalidates every 10 minutes).
+ * Public employers per industry, for /directory/industries and the directory's industry chips. The
+ * seed path counts searchEmployers' totals in memory. On Supabase it reads only `industry_id` from
+ * `employers_public`, which applies the same visibility rule as search_employers (published, status
+ * not hidden), and counts in one pass instead of one search per industry.
  */
 export async function getEmployerCountsByIndustry(industrySlugs: readonly string[]): Promise<IndustryEmployerCount[]> {
-  return Promise.all(
-    industrySlugs.map(async (industrySlug) => ({
+  if (!hasSupabase) {
+    return industrySlugs.map((industrySlug) => ({
       industrySlug,
-      employers: (await searchEmployers({ industry: industrySlug, page: 1, perPage: 1 })).total,
-    })),
-  );
+      employers: seedSearchEmployers(getSeedStore(), { industry: industrySlug, page: 1, perPage: 1 }).total,
+    }));
+  }
+  const byId = new Map<string, number>();
+  for (let from = 0; ; from += INDUSTRY_COUNT_PAGE) {
+    const { data, error } = await publicDb()
+      .from("employers_public")
+      .select("industry_id")
+      .order("id")
+      .range(from, from + INDUSTRY_COUNT_PAGE - 1);
+    if (error) throw dbError("getEmployerCountsByIndustry", error);
+    for (const row of data) if (row.industry_id) byId.set(row.industry_id, (byId.get(row.industry_id) ?? 0) + 1);
+    if (data.length < INDUSTRY_COUNT_PAGE) break;
+  }
+  const bySlug = new Map<string, number>();
+  for (const [id, industry] of await industryLookup()) bySlug.set(industry.slug, byId.get(id) ?? 0);
+  return industrySlugs.map((industrySlug) => ({ industrySlug, employers: bySlug.get(industrySlug) ?? 0 }));
 }

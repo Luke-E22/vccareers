@@ -11,11 +11,13 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 const track = vi.fn();
 vi.mock("@/lib/analytics", () => ({ track: (...args: unknown[]) => track(...args) }));
 vi.mock("server-only", () => ({}));
+vi.mock("@/app/newsletter/actions", () => ({ subscribeToNewsletter: vi.fn() }));
 
 import { toNewsCardData } from "@/lib/data/news";
 import { EventDetails } from "./EventDetails";
 import { NewsFeedEmpty } from "./NewsFeedEmpty";
 import { NewsFilters } from "./NewsFilters";
+import { NewsStartsSoon } from "./NewsStartsSoon";
 import { NewsGrid } from "./NewsGrid";
 import { PostBody } from "./PostBody";
 import { PostByline } from "./PostByline";
@@ -114,16 +116,38 @@ describe("NewsFilters", () => {
   });
 });
 
-describe("NewsFeedEmpty", () => {
-  it("before the first post, says what to do next", () => {
-    render(<NewsFeedEmpty filtered={false} />);
-    expect(screen.getByRole("heading", { name: "No news yet" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Browse the directory" })).toHaveAttribute("href", "/directory");
-    expect(screen.getByRole("link", { name: "Post news as an employer" })).toHaveAttribute("href", "/join");
+describe("NewsStartsSoon", () => {
+  it("before the first post, says the feed is coming and what to do until then (audit Q14/G9)", () => {
+    render(<NewsStartsSoon />);
+    const card = screen.getByRole("region", { name: "Employer news starts soon" });
+    expect(within(card).getByRole("heading", { level: 2, name: "Employer news starts soon" })).toBeInTheDocument();
+    expect(card).toHaveTextContent(
+      "Local employers will post their openings, events and updates here, in their own words. Until then:",
+    );
+    const quiz = within(card).getByRole("link", { name: "Take the career quiz" });
+    expect(quiz).toHaveAttribute("href", "/quiz");
+    expect(quiz).toHaveClass("vcc-btn--primary");
+    expect(within(card).getByRole("link", { name: "See City and County jobs and pay" })).toHaveAttribute(
+      "href",
+      "/directory/government",
+    );
+    expect(within(card).getByRole("link", { name: "Browse local employers" })).toHaveAttribute("href", "/directory");
+    expect(within(card).getByRole("heading", { level: 3, name: "Get local career news" })).toBeInTheDocument();
+    expect(card.querySelector('input[name="source"]')).toHaveValue("news");
+    expect(card).toHaveTextContent("Employers: membership opens soon. Tell us you want to post.");
+    expect(within(card).getByRole("link", { name: "Tell us you want to post." })).toHaveAttribute(
+      "href",
+      "/contact?topic=employers",
+    );
+    // Never the closed Join checkout, and never an accent Button (the header keeps the page's one).
+    expect(card.querySelector('a[href^="/join"]')).toBeNull();
+    expect(card.querySelector(".vcc-btn--accent")).toBeNull();
   });
+});
 
+describe("NewsFeedEmpty", () => {
   it("with filters on, offers to clear them", () => {
-    render(<NewsFeedEmpty filtered />);
+    render(<NewsFeedEmpty />);
     expect(screen.getByRole("heading", { name: "No posts match these filters" })).toBeInTheDocument();
     expect(screen.getByText(/Clear a filter/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See all news" })).toHaveAttribute("href", "/news");

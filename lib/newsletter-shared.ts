@@ -22,8 +22,8 @@ export const NEWSLETTER_AUDIENCE_VALUES = NEWSLETTER_AUDIENCES.map((a) => a.valu
   ...NewsletterAudience[],
 ];
 
-/** subscribers.source values this build writes. */
-export const NEWSLETTER_SOURCES = ["quiz_results"] as const;
+/** subscribers.source values this build writes: the results page, and /news before its first post. */
+export const NEWSLETTER_SOURCES = ["quiz_results", "news"] as const;
 export type NewsletterSource = (typeof NEWSLETTER_SOURCES)[number];
 
 /** The honeypot input's name. People never see or fill it; a value means a bot sent the form. */

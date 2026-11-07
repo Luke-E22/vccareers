@@ -66,7 +66,8 @@ export function IndustryCareerTypes({ industryName, careerTypes }: { industryNam
         as="h2"
         id="careers-heading"
         title={`Careers in ${industryName.charAt(0).toLowerCase()}${industryName.slice(1)}`}
-        eyebrow={count}
+        // No "0 career types" eyebrow (audit D10); the empty state below says it in words.
+        eyebrow={careerTypes.length > 0 ? count : undefined}
         intro={careerTypes.length > 0 ? "What each one pays here and how long the training takes. Open one to see how to get started." : undefined}
       />
       {careerTypes.length === 0 ? (

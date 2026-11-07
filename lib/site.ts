@@ -8,7 +8,9 @@ export const site = {
     "A free career quiz and employer directory for students and early-career people in Ventura County.",
   footerLine: "Keeping Ventura County talent in Ventura County.",
   // [CONFIRM: Curri founding partner wording, logo files and approval]
-  foundingPartner: { name: "Curri", href: "/directory/curri" },
+  // href: Curri's directory profile. aboutHref: what "founding partner" means, on the featured
+  // results disclosure (audit A3); the About hero and the footer link the words there.
+  foundingPartner: { name: "Curri", href: "/directory/curri", aboutHref: "/about/featured#founding-partner" },
 } as const;
 
 export const primaryNav = [

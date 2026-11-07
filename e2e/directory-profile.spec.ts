@@ -231,6 +231,14 @@ test.describe("industry page", () => {
     expect(res.headers()["location"]).toMatch(/\/directory\/industries\/healthcare$/);
   });
 
+  test("an industry left off the index still answers by URL, with no zero counts", async ({ page }) => {
+    const res = await page.goto("/directory/industries/aerospace-defense");
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aerospace and defense");
+    await expect(page.getByText("No employers are listed in Aerospace and defense yet.", { exact: false })).toBeVisible();
+    await expect(page.getByRole("main")).not.toContainText(/\b0 (employers|career types)/);
+  });
+
   test("an unknown industry is a 404", async ({ page }) => {
     const res = await page.goto("/directory/industries/no-such-industry");
     expect(res?.status()).toBe(404);
@@ -248,16 +256,28 @@ test.describe("industries index", () => {
     await expect(page.locator(".vcc-highlight")).toHaveCount(1);
     await expectBreadcrumbs(page, ["Home", "Directory", "Industries"]);
 
+    // Industries with no employer yet are left out, and no card shows a zero (audit D10).
     const industries = JSON.parse(dataFile("industries.json")) as { slug: string; name: string }[];
     const cards = page.locator(`main a[href^="/directory/industries/"]`);
-    await expect(cards).toHaveCount(industries.length);
+    const shown = await cards.count();
+    expect(shown).toBeGreaterThan(1);
+    expect(shown).toBeLessThan(industries.length);
+    await expect(page.locator(".type-eyebrow").first()).toHaveText(`${shown} industries`);
+    await expect(page.locator('main a[href="/directory/industries/aerospace-defense"]')).toHaveCount(0);
     for (const industry of industries) {
       const card = page.locator(`main a[href="/directory/industries/${industry.slug}"]`);
+      if ((await card.count()) === 0) continue;
       await expect(card.getByRole("heading", { level: 3 })).toHaveText(industry.name);
-      await expect(card).toContainText(/(\d+ employers?|No employers listed yet) · \d+ career types?/);
+      await expect(card).toContainText(/\d+ employers?/);
+      await expect(card).not.toContainText(/No employers listed yet|\b0 career types/);
     }
     // Transportation and logistics lists Curri and Port of Hueneme at least.
     await expect(page.locator(`main a[href="/directory/industries/${INDUSTRY}"]`)).not.toContainText("No employers");
+    // Government also links to every City and County job.
+    await expect(page.getByRole("link", { name: "Plus every City and County job with its pay" })).toHaveAttribute(
+      "href",
+      "/directory/government",
+    );
 
     await page.locator(`main a[href="/directory/industries/${INDUSTRY}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/directory/industries/${INDUSTRY}$`));

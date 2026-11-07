@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Band } from "@/components/layout/Band";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { Button } from "@/components/ui/Button";
+import { GOV_BASE_PATH } from "@/lib/data/gov-types";
 import { site } from "@/lib/site";
 
 /*
@@ -12,20 +13,25 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   // Absolute: the layout template does not reach this root-level file.
   title: { absolute: `Page not found | ${site.name}` },
-  description: "We could not find that page on VC Careers. Take the career quiz, browse Ventura County employers or read the latest news.",
+  description:
+    "We could not find that page on VC Careers. Take the career quiz, browse Ventura County employers or see City and County careers and pay.",
   robots: { index: false, follow: true },
 };
 
-/** Where to go instead: the three things most people come for. */
+/**
+ * Where to go instead: the three things most people come for. City and County careers replaced
+ * "Read the news" (audit Q23), which led to an empty feed before the first post.
+ */
 const NOT_FOUND_LINKS = [
   { href: "/quiz", label: "Take the quiz", variant: "primary" },
   { href: "/directory", label: "Browse the directory", variant: "secondary" },
-  { href: "/news", label: "Read the news", variant: "secondary" },
+  { href: GOV_BASE_PATH, label: "See City and County careers", variant: "secondary" },
 ] as const;
 
 /**
  * Says the page is not here and what to do next (brand README "Content fundamentals": errors say
  * what to do next). No accent Button: the header keeps its own accent `Take the quiz` on this page.
+ * The headline highlight sits on the promise, "Start again below." (audit Q23), not on "not here".
  */
 export default function NotFound() {
   return (
@@ -36,10 +42,10 @@ export default function NotFound() {
         eyebrow="Page not found"
         title={
           <>
-            This page is <span className="vcc-highlight">not here</span>
+            This page is not here. <span className="vcc-highlight">Start again below.</span>
           </>
         }
-        intro="The link may be old, or the address may have a typo. You can start again from one of these."
+        intro="The link may be old, or the address may have a typo."
       />
       <nav aria-label="Try one of these">
         <ul className="flex flex-wrap gap-3">

@@ -4,7 +4,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import type { GovAgency } from "@/lib/data/gov-types";
 import type { NewsCardData } from "@/lib/data/news";
 import type { EmployerCardData } from "@/lib/data/types";
-import { HOME_BANDS, bandTone } from "./bands";
+import { HOME_BANDS, bandTone, homeBands } from "./bands";
 import { HomeClosingCta } from "./HomeClosingCta";
 import { HomeEmployers, homeEmployers } from "./HomeEmployers";
 import { HomeGovernment, govIntro } from "./HomeGovernment";
@@ -67,6 +67,16 @@ describe("home bands", () => {
       "join-cta",
     ]);
     expect(bandTone("how-it-works")).toBe("warm");
+  });
+
+  it("leave out Latest news before the first post and re-count the tones, so Schools turns surface (audit Q14/G9)", () => {
+    const bands = homeBands({ news: false });
+    expect(bands.map((b) => b.id)).toEqual(["home-hero", "how-it-works", "employers", "city-and-county", "schools", "join-cta"]);
+    expect(bands.map((b) => b.tone)).toEqual(["surface", "warm", "surface", "warm", "surface", "ink"]);
+    expect(bandTone("schools", bands)).toBe("surface");
+    expect(() => bandTone("latest-news", bands)).toThrow();
+    expect(homeBands({ news: true })).toEqual(HOME_BANDS);
+    expect(bandTone("schools")).toBe("warm");
   });
 });
 
@@ -138,6 +148,12 @@ describe("HowItWorks", () => {
 });
 
 describe("homeEmployers and HomeEmployers", () => {
+  it("says what a reader finds, without claiming members keep listings current (audit D7)", () => {
+    render(<HomeEmployers tone="surface" employers={[]} />);
+    expect(screen.getByText("Public and private employers across the county. Open one to see its careers page.")).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/Members keep/);
+  });
+
   const members = [employer({ slug: "curri", name: "Curri", status: "member" })];
   const basic = Array.from({ length: 7 }, (_, i) => employer({ slug: `basic-${i}`, name: `Basic ${i}`, status: "basic" }));
 
@@ -196,10 +212,14 @@ describe("HomeNews", () => {
     expect(screen.queryByTestId("home-news-empty")).not.toBeInTheDocument();
   });
 
-  it("shows a plain empty state before the first post, and still links to all news", () => {
-    render(<HomeNews tone="surface" posts={[]} />);
-    expect(screen.getByTestId("home-news-empty")).toHaveTextContent("No news yet.");
+  it("links to all news", () => {
+    render(<HomeNews tone="surface" posts={[post(1)]} />);
     expect(screen.getByRole("link", { name: "All news" })).toHaveAttribute("href", "/news");
+  });
+
+  it("renders nothing before the first post (audit Q14/G9)", () => {
+    const { container } = render(<HomeNews tone="surface" posts={[]} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

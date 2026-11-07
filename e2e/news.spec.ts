@@ -2,8 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 /*
- * /news in seed mode (no Supabase): the seed files have no posts, so the feed shows its empty state.
- * Post rendering with fixtures is covered by app/news/news.test.tsx.
+ * /news in seed mode (no Supabase): the seed files have no posts, so the page shows no filters and
+ * the "Employer news starts soon" card (audit Q14/G9). Post rendering, the filters and their empty
+ * state with fixture posts are covered by app/news/news.test.tsx and components/news/components.test.tsx.
  */
 test.describe.configure({ timeout: 90_000 });
 
@@ -11,12 +12,12 @@ const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 // next dev compiles each route and RSC payload on first request, so navigations can take a while.
 const NAV = { timeout: 30_000 };
 
-/** Waits until React has hydrated the filter forms, so a click takes the client-side path. */
-async function waitForHydration(page: Page) {
+/** Waits until React has hydrated the contact form, so its `?topic=` preselect has run. */
+async function waitForContactForm(page: Page) {
   await page.waitForFunction(
     () => {
-      const form = document.querySelector("form[action=\"/news\"]");
-      return !!form && Object.keys(form).some((k) => k.startsWith("__reactProps"));
+      const select = document.querySelector("select[name=topic]");
+      return !!select && Object.keys(select).some((k) => k.startsWith("__reactProps"));
     },
     undefined,
     NAV,
@@ -28,23 +29,29 @@ async function expectNoAxeViolations(page: Page) {
   expect(results.violations).toEqual([]);
 }
 
-test("news renders its heading, filters and empty state, with unique metadata", async ({ page }) => {
+test("before the first post: the heading, no filters, the starts-soon card, unique metadata", async ({ page }) => {
   await page.goto("/news");
   await expect(page).toHaveTitle("News from local employers | VC Careers");
   await expect(page.getByRole("heading", { level: 1, name: "News from local employers" })).toBeVisible();
 
-  const type = page.getByRole("group", { name: "Type" });
-  for (const label of ["All", "Openings", "Updates", "Events"]) {
-    await expect(type.getByRole("button", { name: label, exact: true })).toBeVisible();
-  }
-  await expect(type.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
-  const industry = page.getByRole("group", { name: "Industry" });
-  await expect(industry.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "true");
-  expect(await industry.getByRole("button").count()).toBeGreaterThan(1);
+  // No filter chips while there is nothing to filter.
+  await expect(page.getByRole("group", { name: "Type" })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Industry" })).toHaveCount(0);
+  await expect(page.getByText("No posts", { exact: true })).toHaveCount(0);
 
-  await expect(page.getByRole("heading", { name: "No news yet" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Browse the directory" })).toHaveAttribute("href", "/directory");
-  await expect(page.getByText("No posts", { exact: true })).toBeVisible();
+  const card = page.getByTestId("news-starts-soon");
+  await expect(card.getByRole("heading", { level: 2, name: "Employer news starts soon" })).toBeVisible();
+  await expect(card).toContainText(
+    "Local employers will post their openings, events and updates here, in their own words. Until then:",
+  );
+  await expect(card.getByRole("link", { name: "Take the career quiz" })).toHaveAttribute("href", "/quiz");
+  await expect(card.getByRole("link", { name: "See City and County jobs and pay" })).toHaveAttribute("href", "/directory/government");
+  await expect(card.getByRole("link", { name: "Browse local employers" })).toHaveAttribute("href", "/directory");
+  await expect(card.getByRole("heading", { level: 3, name: "Get local career news" })).toBeVisible();
+  await expect(card.getByRole("link", { name: "Tell us you want to post." })).toHaveAttribute("href", "/contact?topic=employers");
+  // Nothing in the card leads to the closed Join checkout.
+  await expect(card.locator('a[href^="/join"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Post news as an employer" })).toHaveCount(0);
 
   const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
   expect(canonical).toMatch(/\/news$/);
@@ -62,27 +69,27 @@ test("news has no horizontal scroll", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test("a filter chip updates the URL, the pressed state and the empty state", async ({ page }) => {
-  await page.goto("/news");
-  await waitForHydration(page);
-  const type = page.getByRole("group", { name: "Type" });
-  await type.getByRole("button", { name: "Events", exact: true }).click();
-  await expect(page).toHaveURL(/\/news\?type=event$/, NAV);
-  await expect(type.getByRole("button", { name: "Events", exact: true })).toHaveAttribute("aria-pressed", "true", NAV);
-  await expect(type.getByRole("button", { name: "All", exact: true })).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("heading", { name: "No posts match these filters" })).toBeVisible();
-  await expect(page).toHaveTitle("Events from local employers | VC Careers");
-
-  // Pressing the pressed chip clears it.
-  await type.getByRole("button", { name: "Events", exact: true }).click();
-  await expect(page).toHaveURL(/\/news$/, NAV);
-  await expect(page.getByRole("heading", { name: "No news yet" })).toBeVisible(NAV);
+test("a filtered URL from before the first post still works and shows the same card", async ({ page }) => {
+  const response = await page.goto("/news?type=event&industry=healthcare");
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle("Events from local employers: Healthcare | VC Careers");
+  await expect(page.getByRole("heading", { name: "Employer news starts soon" })).toBeVisible(NAV);
+  await expect(page.getByRole("heading", { name: "No posts match these filters" })).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Type" })).toHaveCount(0);
 });
 
 test("filtered news has no axe violations", async ({ page }) => {
   await page.goto("/news?type=opening");
-  await expect(page.getByRole("heading", { name: "No posts match these filters" })).toBeVisible(NAV);
+  await expect(page.getByRole("heading", { name: "Employer news starts soon" })).toBeVisible(NAV);
   await expectNoAxeViolations(page);
+});
+
+test("the employers line opens the contact form with Employers and membership chosen", async ({ page }) => {
+  await page.goto("/news");
+  await page.getByTestId("news-starts-soon").getByRole("link", { name: "Tell us you want to post." }).click();
+  await expect(page).toHaveURL(/\/contact\?topic=employers$/, NAV);
+  await waitForContactForm(page);
+  await expect(page.getByLabel(/What is this about/)).toHaveValue("employers");
 });
 
 test("an unknown post is a 404 that points back to the feed", async ({ page }) => {
@@ -95,22 +102,11 @@ test("an unknown post is a 404 that points back to the feed", async ({ page }) =
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the filters still work: each chip submits its form", async ({ page }) => {
+  test("the starts-soon card renders on the server and its links work", async ({ page }) => {
     await page.goto("/news");
-    await page.getByRole("group", { name: "Type" }).getByRole("button", { name: "Openings", exact: true }).click();
-    await expect(page).toHaveURL(/\/news\?type=opening$/, NAV);
-    await expect(page.getByRole("group", { name: "Type" }).getByRole("button", { name: "Openings", exact: true })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-
-    // The industry row carries the type filter along.
-    const industry = page.getByRole("group", { name: "Industry" });
-    const chip = industry.getByRole("button").nth(1);
-    const slug = await chip.getAttribute("value");
-    await chip.click();
-    await expect(page).toHaveURL(new RegExp(`/news\\?type=opening&industry=${slug}$`), NAV);
-    await expect(page.getByRole("group", { name: "Industry" }).getByRole("button").nth(1)).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("heading", { name: "No posts match these filters" })).toBeVisible();
+    const card = page.getByTestId("news-starts-soon");
+    await expect(card.getByRole("heading", { name: "Employer news starts soon" })).toBeVisible();
+    await card.getByRole("link", { name: "Browse local employers" }).click();
+    await expect(page).toHaveURL(/\/directory$/, NAV);
   });
 });

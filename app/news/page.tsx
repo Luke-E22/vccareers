@@ -7,6 +7,7 @@ import { LoadMoreFocus } from "@/components/news/LoadMoreFocus";
 import { NewsFeedEmpty } from "@/components/news/NewsFeedEmpty";
 import { NewsFilters } from "@/components/news/NewsFilters";
 import { NewsGrid } from "@/components/news/NewsGrid";
+import { NewsStartsSoon } from "@/components/news/NewsStartsSoon";
 import {
   feedCountLine,
   feedItemId,
@@ -24,6 +25,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 /**
  * /news (SPEC 10.3, brand patterns.md "News"): NewsCards newest first, filters by type and
  * industry in the URL, 24 per page with "Load more". Rendered on the server from the URL params.
+ * Before the first post there are no filters, only NewsStartsSoon (audit Q14/G9); a filtered URL
+ * from then (?type=event) shows the same card rather than "No posts match".
  */
 type Props = { searchParams: Promise<SearchParamsRecord> };
 
@@ -56,6 +59,8 @@ export default async function NewsPage({ searchParams }: Props) {
   const filtered = hasNewsFilters(state);
   const shown = feed.items.length;
   const heading = newsViewMeta(state, industryName).title;
+  // Is there any post at all? A filtered view with no match asks the unfiltered feed once.
+  const anyPosts = feed.total > 0 || (filtered && (await getNewsFeed({})).total > 0);
 
   return (
     <>
@@ -66,19 +71,25 @@ export default async function NewsPage({ searchParams }: Props) {
           title="News from local employers"
           intro="Openings, updates and events from member employers in Ventura County, in their own words."
         />
-        <NewsFilters
-          type={state.type}
-          industry={state.industry}
-          industries={industries.map((i) => ({ slug: i.slug, name: i.name }))}
-        />
+        {anyPosts ? (
+          <NewsFilters
+            type={state.type}
+            industry={state.industry}
+            industries={industries.map((i) => ({ slug: i.slug, name: i.name }))}
+          />
+        ) : null}
       </Band>
 
       <Band tone="warm" aria-label={heading} containerClassName="flex flex-col gap-6">
-        <p aria-live="polite" className="type-body-sm text-ink-muted">
-          {feedCountLine(shown, feed.total)}
-        </p>
-        {shown === 0 ? (
-          <NewsFeedEmpty filtered={filtered} />
+        {anyPosts ? (
+          <p aria-live="polite" className="type-body-sm text-ink-muted">
+            {feedCountLine(shown, feed.total)}
+          </p>
+        ) : null}
+        {!anyPosts ? (
+          <NewsStartsSoon />
+        ) : shown === 0 ? (
+          <NewsFeedEmpty />
         ) : (
           <>
             <NewsGrid items={feed.items.map(toNewsCardData)} headingLevel={2} numbered />

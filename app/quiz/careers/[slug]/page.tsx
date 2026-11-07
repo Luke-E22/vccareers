@@ -170,7 +170,7 @@ export default async function CareerTypePage({ params }: Props) {
           id="who-hires"
           eyebrow="Local employers"
           title="Who hires for this here"
-          intro="Employers in our directory that hire for this career. Members keep their listing up to date."
+          intro="Employers in Ventura County that hire for this career."
         />
         <CareerEmployers careerTypeSlug={ct.slug} employers={employers} />
       </Band>

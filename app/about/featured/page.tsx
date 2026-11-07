@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Band } from "@/components/layout/Band";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -31,10 +32,14 @@ interface Rule {
   body: ReactNode;
 }
 
+/** The founding partner section's id; lib/site.ts foundingPartner.aboutHref points here. */
+const FOUNDING_PARTNER_ID = "founding-partner";
+
 /**
  * /about/featured (SPEC 9.2 "Disclosure", 9.4, 9.5): how featured results work in plain words, then
  * every active featured employer, read from getActiveFeaturedPlacements (never typed here), each
- * linking to its profile. Every results page links here.
+ * linking to its profile, then what "founding partner" means (audit A3). Every results page links
+ * here.
  */
 export default async function FeaturedPage() {
   const [placements, careerTypes] = await Promise.all([getActiveFeaturedPlacements(), getCareerTypes()]);
@@ -45,7 +50,18 @@ export default async function FeaturedPage() {
     {
       title: "Who can buy it",
       // [CONFIRM: which tiers can buy the featured add-on (SPEC 10.1, 15 item 1)]
-      body: `Employers who are members on the ${addOnTierList()} tiers can add a featured placement. Being a member does not make an employer featured.`,
+      // The last sentence points to the founding partner's placement (audit A3): the seed made it
+      // (data/featured.json, "agreed outside Stripe" in /admin/featured), so the rule above would
+      // otherwise suggest Curri bought it. Whether it is billed is still [CONFIRM] (SPEC 15 item 2).
+      body: (
+        <>
+          {`Employers who are members on the ${addOnTierList()} tiers can add a featured placement. Being a member does not make an employer featured. ${site.foundingPartner.name}'s placement as our founding partner is explained below, under `}
+          <Link href={`#${FOUNDING_PARTNER_ID}`} className="vcc-link">
+            Our founding partner
+          </Link>
+          .
+        </>
+      ),
     },
     {
       title: "Only when it fits you",
@@ -133,7 +149,35 @@ export default async function FeaturedPage() {
         <FeaturedList items={items} />
       </Band>
 
-      <Band tone="warm" aria-labelledby="employers-featured-title">
+      {/*
+        Audit A3: what "Founding partner" means, using only what SPEC 9.3 states and the rules the
+        code enforces (lib/quiz/featured.ts: passesFitGate needs one of the taker's top five career
+        types; selectFeatured returns one employer at most; the results page renders it as an
+        EmployerCard with the Featured employer Tag).
+        [CONFIRM: what Curri provides as founding partner and whether its placement is billed (SPEC 9.3,
+        15 item 2)] Nothing about payment or support is said here until Luke confirms it.
+      */}
+      <Band tone="warm" id={FOUNDING_PARTNER_ID} aria-labelledby="founding-partner-title">
+        <SectionHeader
+          id="founding-partner-title"
+          eyebrow="Founding partner"
+          title="Our founding partner"
+          flush
+          intro={
+            <>
+              <Link href={site.foundingPartner.href} className="vcc-link">
+                {site.foundingPartner.name}
+              </Link>{" "}
+              is our founding partner and the first featured employer. Its featured card follows the same rules as every
+              featured employer: it is labeled {FEATURED_EMPLOYER_LABEL}, it appears only when{" "}
+              {site.foundingPartner.name} hires for one of your top five career types, and a results page never shows
+              more than one featured employer.
+            </>
+          }
+        />
+      </Band>
+
+      <Band tone="surface" aria-labelledby="employers-featured-title">
         <SectionHeader
           id="employers-featured-title"
           eyebrow="For employers"

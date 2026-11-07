@@ -9,11 +9,13 @@ export const HOME_NEWS_COUNT = 3;
 
 /**
  * Home band 5 (brand patterns.md "Home" 4): the three newest posts from the public feed as
- * NewsCards, or a plain empty state before the first post, and a ghost Button `All news`. The feed
- * already hides past events and posts from lapsed memberships (SPEC 10.3).
+ * NewsCards and a ghost Button `All news`. The feed already hides past events and posts from lapsed
+ * memberships (SPEC 10.3). Before the first post the band is left out (audit Q14/G9: an empty band
+ * reads as "new and unused"); app/page.tsx re-counts the band tones without it.
  */
 export function HomeNews({ tone, posts }: { tone: BandTone; posts: readonly NewsCardData[] }) {
   const shown = posts.slice(0, HOME_NEWS_COUNT);
+  if (shown.length === 0) return null;
   return (
     <Band tone={tone} id="latest-news" aria-labelledby="latest-news-title">
       <SectionHeader
@@ -27,13 +29,7 @@ export function HomeNews({ tone, posts }: { tone: BandTone; posts: readonly News
           </Button>
         }
       />
-      {shown.length > 0 ? (
-        <NewsGrid items={shown} headingLevel={3} />
-      ) : (
-        <p className="type-body max-w-measure text-ink-muted" data-testid="home-news-empty">
-          No news yet. When member employers post openings, updates or events, the newest three show here.
-        </p>
-      )}
+      <NewsGrid items={shown} headingLevel={3} />
     </Band>
   );
 }

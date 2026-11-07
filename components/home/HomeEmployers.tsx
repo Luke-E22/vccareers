@@ -30,7 +30,7 @@ export function HomeEmployers({ tone, employers }: { tone: BandTone; employers: 
         id="employers-title"
         eyebrow="Directory"
         title="Employers hiring here"
-        intro="Public and private employers across the county. Members keep their profile current and post news."
+        intro="Public and private employers across the county. Open one to see its careers page."
         action={
           <Button href="/directory" variant="ghost">
             See the whole directory

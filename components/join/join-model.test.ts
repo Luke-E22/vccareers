@@ -7,6 +7,7 @@ import {
   claimHref,
   formatInterval,
   formatPrice,
+  joinStatTiles,
   parseQueryParam,
   parseSlugParam,
   tierCards,
@@ -16,10 +17,11 @@ import {
 const ORIGIN = "http://localhost:3451";
 
 describe("tierCards", () => {
-  it("shows the four tiers in order with Monthly popular and no price without Stripe", () => {
+  it("shows the four tiers in order, none marked popular (audit G16), and no price without Stripe", () => {
     const cards = tierCards({ prices: null, origin: ORIGIN, employerSlug: null });
     expect(cards.map((c) => c.name)).toEqual(["Annual", "Quarterly", "Monthly", "Weekly"]);
-    expect(cards.filter((c) => c.popular).map((c) => c.name)).toEqual(["Monthly"]);
+    expect(cards.filter((c) => c.popular)).toEqual([]);
+    expect(TIERS.some((t) => t.popular)).toBe(false);
     expect(cards.every((c) => c.price === null && c.period === undefined)).toBe(true);
     expect(cards.map((c) => c.cadence)).toEqual([
       "1 news post per year",
@@ -100,5 +102,35 @@ describe("price formatting", () => {
 
   it("lists the add-on tiers from TIERS", () => {
     expect(addOnTierList()).toBe("Quarterly, Monthly and Weekly");
+  });
+});
+
+describe("joinStatTiles", () => {
+  it("shows every live count, in order, formatted", () => {
+    expect(joinStatTiles({ quizzesTaken: 3412, employersListed: 20, careerTypes: 18 })).toEqual([
+      { value: "3,412", label: "Quizzes taken" },
+      { value: "20", label: "Employers listed" },
+      { value: "18", label: "Career types in the quiz" },
+    ]);
+  });
+
+  it("leaves out a null or 0 count, and a quiz count under the threshold (audit Q4/G7)", () => {
+    expect(joinStatTiles({ quizzesTaken: null, employersListed: 20, careerTypes: 18 }).map((t) => t.label)).toEqual([
+      "Employers listed",
+      "Career types in the quiz",
+    ]);
+    expect(joinStatTiles({ quizzesTaken: 0, employersListed: 20, careerTypes: 18 }).map((t) => t.label)).not.toContain("Quizzes taken");
+    expect(joinStatTiles({ quizzesTaken: 99, employersListed: 20, careerTypes: 18 }).map((t) => t.label)).not.toContain("Quizzes taken");
+    expect(joinStatTiles({ quizzesTaken: 100, employersListed: 20, careerTypes: 18 })[0]).toEqual({ value: "100", label: "Quizzes taken" });
+    expect(joinStatTiles({ quizzesTaken: 500, employersListed: 0, careerTypes: 18 }).map((t) => t.label)).toEqual([
+      "Quizzes taken",
+      "Career types in the quiz",
+    ]);
+  });
+
+  it("drops the whole row when fewer than two tiles are left", () => {
+    expect(joinStatTiles({ quizzesTaken: 12, employersListed: 20, careerTypes: 0 })).toEqual([]);
+    expect(joinStatTiles({ quizzesTaken: null, employersListed: null, careerTypes: 18 })).toEqual([]);
+    expect(joinStatTiles({ quizzesTaken: null, employersListed: null, careerTypes: null })).toEqual([]);
   });
 });

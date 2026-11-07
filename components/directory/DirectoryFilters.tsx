@@ -44,9 +44,15 @@ export interface DirectoryIndustryOption {
 }
 
 export interface DirectoryFiltersProps {
+  /** The industry chips to show (the page leaves out industries with no employers, audit D10). */
   industries: readonly DirectoryIndustryOption[];
   /** Title of the career type in the URL (the quiz links here), for the removable chip. */
   careerTypeTitle: string | null;
+  /**
+   * Show the Hiring now chip and its caption. The page turns it off while no employer has a
+   * current opening post (audit D10). Default true.
+   */
+  showHiringNow?: boolean;
 }
 
 function FilterRow({ label, groupLabel, children }: { label: string; groupLabel?: string; children: ReactNode }) {
@@ -67,9 +73,9 @@ function FilterRow({ label, groupLabel, children }: { label: string; groupLabel?
  * Directory filter Tags (brand patterns.md "Directory"): industry, city, size, Hiring now and
  * Members only, plus a removable `Hiring for {career type}` chip when the URL names one. Each Tag
  * is a link to the URL with that param toggled; `aria-pressed` shows its state with or without
- * JavaScript.
+ * JavaScript. Hiring now is left out while `showHiringNow` is false.
  */
-export function DirectoryFilters({ industries, careerTypeTitle }: DirectoryFiltersProps) {
+export function DirectoryFilters({ industries, careerTypeTitle, showHiringNow = true }: DirectoryFiltersProps) {
   const { query, serverQuery } = useDirectory();
   const ref = useRef<HTMLElement>(null);
   const lastPressed = useRef(new Map<string, string>());
@@ -164,10 +170,12 @@ export function DirectoryFilters({ industries, careerTypeTitle }: DirectoryFilte
 
       <div className="flex flex-col gap-2">
         <FilterRow label="Show only">
-          {flag("hiringNow", "Hiring now")}
+          {showHiringNow ? flag("hiringNow", "Hiring now") : null}
           {flag("membersOnly", "Members only")}
         </FilterRow>
-        <p className="type-caption text-ink-muted md:pl-28">Hiring now means an opening posted in the last 30 days.</p>
+        {showHiringNow ? (
+          <p className="type-caption text-ink-muted md:pl-28">Hiring now means an opening posted in the last 30 days.</p>
+        ) : null}
       </div>
 
       {hasDirectoryFilters(query) ? (

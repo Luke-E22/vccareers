@@ -12,6 +12,17 @@ function employersWord(n: number): string {
   return n === 1 ? "1 employer" : `${n} employers`;
 }
 
+/**
+ * The band's intro, true for every industry and every listing status (audit D7 replaced "Members
+ * keep their listing current and post news."): "Employers in healthcare that hire here. Open one to
+ * see its careers page.", after "Members first." when a member is shown.
+ */
+export function industryEmployersIntro(industryName: string, members: boolean): string {
+  const industry = `${industryName.charAt(0).toLowerCase()}${industryName.slice(1)}`;
+  const line = `Employers in ${industry} that hire here. Open one to see its careers page.`;
+  return members ? `Members first. ${line}` : line;
+}
+
 export interface IndustryEmployersProps {
   industrySlug: string;
   industryName: string;
@@ -35,14 +46,9 @@ export function IndustryEmployers({ industrySlug, industryName, employers, total
         as="h2"
         id="employers-heading"
         title="Employers"
-        eyebrow={employersWord(total)}
-        intro={
-          total > 0
-            ? members
-              ? "Members first. Members keep their listing current and post news."
-              : "Members keep their listing current and post news. Work at one of these? Claim its listing."
-            : undefined
-        }
+        // No "0 employers" eyebrow (audit D10); the empty state below says it in words.
+        eyebrow={total > 0 ? employersWord(total) : undefined}
+        intro={total > 0 ? industryEmployersIntro(industryName, members) : undefined}
       />
       {shown.length === 0 ? (
         <div className="flex max-w-measure flex-col items-start gap-4">

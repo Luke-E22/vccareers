@@ -103,7 +103,8 @@ test.describe("directory index", () => {
       await expect(filter(page, "Industry", "All")).toHaveAttribute("aria-pressed", "false");
       await expect(filter(page, "City", "Ventura")).toHaveAttribute("aria-pressed", "true");
       await expect(filter(page, "Show only", "Members only")).toHaveAttribute("aria-pressed", "true");
-      await expect(filter(page, "Show only", "Hiring now")).toHaveAttribute("aria-pressed", "false");
+      // Seed mode has no opening posts, so Hiring now is left out (audit D10).
+      await expect(filter(page, "Show only", "Hiring now")).toHaveCount(0);
       expect(await settledNames(page)).toEqual(applied);
     };
     await expectApplied();
@@ -335,8 +336,9 @@ test.describe("directory index", () => {
   test("Clear filters lines up with the filter Tags", async ({ page }) => {
     await open(page, "/directory?industry=healthcare");
     const clear = page.getByRole("link", { name: "Clear filters" });
-    // Show only never scrolls sideways (two Tags), so its first Tag marks the column's edge at every width.
-    const firstTag = filter(page, "Show only", "Hiring now");
+    // Show only never scrolls sideways (one or two Tags), so its first Tag marks the column's edge at
+    // every width. Seed mode has no opening posts, so that is Members only (Hiring now is left out).
+    const firstTag = group(page, "Show only").getByRole("button").first();
     const [clearBox, tagBox] = [await clear.boundingBox(), await firstTag.boundingBox()];
     expect(clearBox && tagBox).toBeTruthy();
     // The ghost Button's text (16px padding, 2px border in) sits within 4px of the Tag column's edge.
@@ -354,6 +356,57 @@ test.describe("directory index", () => {
       await open(page, url);
       await expectAxeClean(page);
     }
+  });
+});
+
+test.describe("directory index: counts and zeros (audit D7, D10)", () => {
+  test("the intro carries the live employer count and names listed employers, not 'every employer'", async ({ page }) => {
+    await open(page, "/directory");
+    const placeholder = await page.getByRole("searchbox", { name: "Search employers" }).getAttribute("placeholder");
+    const listed = Number(placeholder!.match(/\d+/)![0]);
+    const intro = page.locator("#directory-heading + p");
+    await expect(intro).toHaveText(
+      `${listed} Ventura County employers to start, public and private, from Amgen and Haas Automation to the County and the Port of Hueneme. More are on the way.`,
+    );
+    await expect(page.getByRole("main")).not.toContainText(/every employer/i);
+    await expect(page.getByRole("main")).not.toContainText("Members keep");
+    // Every employer the intro names is a listing a search finds.
+    for (const name of ["Amgen", "Haas Automation", "County of Ventura", "Port of Hueneme"]) {
+      await open(page, `/directory?q=${encodeURIComponent(name)}`);
+      await expect(list(page).getByRole("heading", { name, level: 3 })).toBeVisible();
+    }
+  });
+
+  test("every industry chip returns employers, and Hiring now is left out before the first opening post", async ({ page }) => {
+    await open(page, "/directory");
+    await expect(filter(page, "Show only", "Hiring now")).toHaveCount(0);
+    await expect(page.getByText("Hiring now means an opening posted in the last 30 days.")).toHaveCount(0);
+    await expect(filter(page, "Show only", "Members only")).toBeVisible();
+    // Aerospace and defense has no employer in the seed data.
+    await expect(filter(page, "Industry", "Aerospace and defense")).toHaveCount(0);
+    const chips = group(page, "Industry").getByRole("button");
+    const hrefs = (await chips.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).slice(1);
+    expect(hrefs.length).toBeGreaterThan(1);
+    for (const href of hrefs) {
+      await open(page, href!);
+      expect((await settledNames(page)).length, href!).toBeGreaterThan(0);
+    }
+  });
+
+  test("a URL with a hidden filter still works: its chip shows pressed, with the empty state", async ({ page }) => {
+    await open(page, "/directory?industry=aerospace-defense");
+    await expect(page).toHaveTitle("Employers in Ventura County: Aerospace and defense | VC Careers");
+    await expect(filter(page, "Industry", "Aerospace and defense")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText(EMPTY_STATE, { exact: true })).toBeVisible();
+    await expect(countLine(page)).toHaveText("0 employers match");
+
+    await open(page, "/directory?hiring=1");
+    await expect(filter(page, "Show only", "Hiring now")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText(EMPTY_STATE, { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Clear filters" }).first().click();
+    await expect(page).toHaveURL(/\/directory$/);
+    await expect(filter(page, "Show only", "Hiring now")).toHaveCount(0);
+    expect((await settledNames(page)).length).toBeGreaterThan(0);
   });
 });
 

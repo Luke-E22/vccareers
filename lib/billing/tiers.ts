@@ -16,13 +16,18 @@ export interface TierInfo {
   postsPerYear: number;
   /** Featured placement add-on available on Quarterly and above. [CONFIRM: which tiers can buy it] */
   featuredAddOn: boolean;
+  /**
+   * Shows the "Most popular" flag. SPEC 10.2 and brand patterns.md mark Monthly popular; audit fix
+   * G16 (Luke, 2026-11-07) removed it while no tier has been bought, so no tier is popular until
+   * there is purchase data to say which one is.
+   */
   popular: boolean;
 }
 
 export const TIERS: readonly TierInfo[] = [
   { tier: "annual", name: "Annual", cadence: "year", cadenceLine: "1 post per year", postsPerYear: 1, featuredAddOn: false, popular: false },
   { tier: "quarterly", name: "Quarterly", cadence: "quarter", cadenceLine: "1 post per quarter", postsPerYear: 4, featuredAddOn: true, popular: false },
-  { tier: "monthly", name: "Monthly", cadence: "month", cadenceLine: "1 post per month", postsPerYear: 12, featuredAddOn: true, popular: true },
+  { tier: "monthly", name: "Monthly", cadence: "month", cadenceLine: "1 post per month", postsPerYear: 12, featuredAddOn: true, popular: false },
   { tier: "weekly", name: "Weekly", cadence: "week", cadenceLine: "1 post per week", postsPerYear: 52, featuredAddOn: true, popular: false },
 ];
 

@@ -17,6 +17,7 @@ vi.mock("@/lib/analytics", () => ({ track: vi.fn() }));
 const sendPostEvent = vi.fn();
 vi.mock("@/components/news/beacon", () => ({ sendPostEvent: (e: unknown) => sendPostEvent(e) }));
 vi.mock("./[slug]/actions", () => ({ reportNewsPost: vi.fn(async () => ({ status: "done", message: "Thanks." })) }));
+vi.mock("@/app/newsletter/actions", () => ({ subscribeToNewsletter: vi.fn() }));
 
 const feed = vi.fn();
 const post = vi.fn();
@@ -111,11 +112,47 @@ describe("/news", () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it("shows the empty state when there are no posts (seed mode)", async () => {
+  it("before the first post shows no filters, only the starts-soon card (seed mode, audit Q14/G9)", async () => {
     feed.mockResolvedValue({ items: [], total: 0, pages: 1, perPage: 24, hasMore: false });
     render(await NewsPage(sp()));
-    expect(screen.getByRole("heading", { name: "No news yet" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "News from local employers" })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Type" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Industry" })).toBeNull();
+    expect(screen.queryByText("No posts")).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Employer news starts soon" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Take the career quiz" })).toHaveAttribute("href", "/quiz");
+    expect(screen.queryByRole("link", { name: "Post news as an employer" })).toBeNull();
+    expect(document.querySelector('main a[href^="/join"], a[href="/join"]')).toBeNull();
+    // Unfiltered: one feed read is enough to know there are no posts.
+    expect(feed).toHaveBeenCalledTimes(1);
+  });
+
+  it("a filtered URL before the first post shows the starts-soon card too, not No posts match", async () => {
+    feed.mockResolvedValue({ items: [], total: 0, pages: 1, perPage: 24, hasMore: false });
+    render(await NewsPage(sp({ type: "event" })));
+    expect(feed).toHaveBeenNthCalledWith(1, { type: "event", industry: undefined, pages: 1 });
+    expect(feed).toHaveBeenNthCalledWith(2, {});
+    expect(screen.getByRole("heading", { name: "Employer news starts soon" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "No posts match these filters" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Type" })).toBeNull();
+  });
+
+  it("a filter that matches nothing while other posts exist keeps the filters and offers to clear them", async () => {
+    feed
+      .mockResolvedValueOnce({ items: [], total: 0, pages: 1, perPage: 24, hasMore: false })
+      .mockResolvedValueOnce({ items: [OPENING], total: 1, pages: 1, perPage: 24, hasMore: false });
+    render(await NewsPage(sp({ type: "event" })));
+    expect(screen.getByRole("group", { name: "Type" })).toBeInTheDocument();
     expect(screen.getByText("No posts")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No posts match these filters" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Employer news starts soon" })).toBeNull();
+  });
+
+  it("the starts-soon page has no axe violations", async () => {
+    vi.useRealTimers();
+    feed.mockResolvedValue({ items: [], total: 0, pages: 1, perPage: 24, hasMore: false });
+    const { container } = render(<main>{await NewsPage(sp())}</main>);
+    expect(await axeViolations(container)).toEqual([]);
   });
 
   it("has unique metadata per filter view, canonical without Load more pages", async () => {

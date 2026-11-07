@@ -24,12 +24,12 @@ const industries = [
   { slug: "manufacturing", name: "Manufacturing" },
 ];
 
-function renderFilters(query: Partial<DirectoryQuery> = {}, careerTypeTitle: string | null = null) {
+function renderFilters(query: Partial<DirectoryQuery> = {}, careerTypeTitle: string | null = null, showHiringNow?: boolean) {
   const q = { ...EMPTY_DIRECTORY_QUERY, ...query };
   return render(
     <DirectoryProvider query={q}>
       <DirectorySearch listed={20} total={20} />
-      <DirectoryFilters industries={industries} careerTypeTitle={careerTypeTitle} />
+      <DirectoryFilters industries={industries} careerTypeTitle={careerTypeTitle} showHiringNow={showHiringNow} />
     </DirectoryProvider>,
   );
 }
@@ -37,6 +37,19 @@ function renderFilters(query: Partial<DirectoryQuery> = {}, careerTypeTitle: str
 const group = (name: string) => screen.getByRole("group", { name });
 
 describe("DirectoryFilters", () => {
+  it("leaves out Hiring now and its caption when told to (audit D10), keeping Members only", () => {
+    renderFilters({}, null, false);
+    const showOnly = group("Show only");
+    expect(within(showOnly).getAllByRole("button").map((b) => b.textContent)).toEqual(["Members only"]);
+    expect(screen.queryByText("Hiring now means an opening posted in the last 30 days.")).toBeNull();
+  });
+
+  it("shows Hiring now and its caption by default", () => {
+    renderFilters();
+    expect(within(group("Show only")).getAllByRole("button").map((b) => b.textContent)).toEqual(["Hiring now", "Members only"]);
+    expect(screen.getByText("Hiring now means an opening posted in the last 30 days.")).toBeInTheDocument();
+  });
+
   it("renders every filter as a pressable link to its URL", () => {
     renderFilters({ industry: "healthcare", city: "Oxnard", page: 3 });
     const healthcare = within(group("Industry")).getByRole("button", { name: "Healthcare" });

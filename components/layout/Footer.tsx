@@ -46,7 +46,14 @@ export function Footer() {
           <p className="type-body-lg text-ink-on-dark">{site.footerLine}</p>
           <p className="type-body-sm text-ink-muted-on-dark">
             {/* [CONFIRM: Curri logo files and approval] Until then the partner is named in text. */}
-            Founding partner:{" "}
+            {/* "Founding partner" links to what it means (audit A3); the name links to Curri's profile. */}
+            <Link
+              href={site.foundingPartner.aboutHref}
+              className="inline-flex min-h-11 items-center rounded-md text-ink-muted-on-dark underline underline-offset-2 hover:no-underline"
+            >
+              Founding partner
+            </Link>
+            :{" "}
             <Link
               href={site.foundingPartner.href}
               className="inline-flex min-h-11 items-center rounded-md text-ink-on-dark underline underline-offset-2 hover:no-underline"

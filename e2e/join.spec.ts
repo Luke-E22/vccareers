@@ -18,17 +18,21 @@ test.describe("/join", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Hire local. Get in front of the next class." })).toBeVisible();
     await expect(page.getByText("For employers", { exact: true })).toBeVisible();
 
-    // Live counts only: employers and career types from seed; quizzes taken is null in seed mode, so hidden.
+    // Live counts only: employers and career types from seed; quizzes taken is null in seed mode, so
+    // hidden, and no tile reads 0 (audit Q4/G7). Two tiles are left, so the row stays.
     await expect(page.getByText("Employers listed")).toBeVisible();
+    await expect(page.getByText("Career types in the quiz")).toBeVisible();
     await expect(page.getByText("Quizzes taken")).toHaveCount(0);
+    await expect(page.locator("main dl dd").filter({ hasText: /^0$/ })).toHaveCount(0);
 
     const tiers = page.getByRole("list", { name: "Membership tiers" });
     // Direct children only: each tier also has its own feature list.
     await expect(tiers.locator(":scope > li")).toHaveCount(4);
     await expect(tiers.getByRole("heading", { level: 3 })).toHaveText(["Annual", "Quarterly", "Monthly", "Weekly"]);
     await expect(tiers.getByText("Price coming soon")).toHaveCount(4);
-    await expect(tiers.getByText("Most popular")).toHaveCount(1);
-    await expect(tiers.locator(":scope > li").filter({ hasText: "Most popular" })).toContainText("Monthly");
+    // No tier is flagged popular while nobody can buy one (audit G16).
+    await expect(tiers.getByText("Most popular")).toHaveCount(0);
+    await expect(tiers.locator(".vcc-tier--popular")).toHaveCount(0);
 
     // PricingTier appends the tier name as hidden text; the flex layout puts a space before the colon.
     const monthly = tiers.getByRole("link", { name: /^Join at this level ?: Monthly$/ });

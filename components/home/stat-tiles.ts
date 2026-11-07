@@ -2,6 +2,8 @@
  * Home stat tiles (brand patterns.md "Home" 1; SPEC 14 Phase 6 "home stats are live counts"). Pure:
  * every number comes from the inputs, which the page reads live from lib/data. A count that is
  * null (not available, or its read failed) leaves its tile out; nothing here makes up a number.
+ * A count of 0 leaves its tile out too, and so does a quiz count under QUIZ_TILE_MIN (audit Q4/G7:
+ * "0 Quizzes taken" told readers nobody uses the site).
  */
 import type { GovAgency } from "@/lib/data/gov-types";
 import { formatCount } from "@/lib/format";
@@ -34,9 +36,29 @@ export interface HomeStatTile {
   source: string;
 }
 
+/**
+ * The fewest finished quizzes the "Quizzes taken" tile shows (home and Join). Below it the tile is
+ * left out, so a small early number does not read as "nobody uses this".
+ * [CONFIRM: quiz count threshold. 100 is a placeholder (audit Q4/G7, Luke 2026-11-07), not a SPEC number.]
+ */
+export const QUIZ_TILE_MIN = 100;
+
 /** A usable count: a finite, non-negative whole number. Anything else is treated as not available. */
 function usable(n: number | null | undefined): n is number {
   return typeof n === "number" && Number.isFinite(n) && n >= 0 && Number.isInteger(n);
+}
+
+/**
+ * A count worth a stat tile: usable and above 0 (audit Q4/G7: a 0 tile advertises emptiness). Home
+ * and Join both use it, so the two rows follow one rule.
+ */
+export function tileCount(n: number | null | undefined): n is number {
+  return usable(n) && n > 0;
+}
+
+/** The quiz count is shown only from QUIZ_TILE_MIN up. */
+export function quizTileCount(n: number | null | undefined): n is number {
+  return tileCount(n) && n >= QUIZ_TILE_MIN;
 }
 
 /**
@@ -71,24 +93,25 @@ function tile(id: HomeStatTileId, count: number, label: string, source: string):
 
 /**
  * The tiles, in display order: employers listed, career types, City and County jobs with pay,
- * quizzes taken. A tile whose count is null (or not a whole number) is left out.
+ * quizzes taken. A tile whose count is null, 0 or not a whole number is left out, and the quizzes
+ * tile under QUIZ_TILE_MIN.
  */
 export function homeStatTiles(counts: HomeCounts): HomeStatTile[] {
   const tiles: HomeStatTile[] = [];
-  if (usable(counts.employersListed)) {
+  if (tileCount(counts.employersListed)) {
     const n = counts.employersListed;
     tiles.push(
       tile("employers", n, plural(n, "Employer listed", "Employers listed"), "Public and private, in our directory"),
     );
   }
-  if (usable(counts.careerTypes)) {
+  if (tileCount(counts.careerTypes)) {
     const n = counts.careerTypes;
     // Phase 2 seed tests: every published career type has 3 or more pathway steps.
     tiles.push(
       tile("career-types", n, plural(n, "Career type in the quiz", "Career types in the quiz"), "Each with the steps to get there"),
     );
   }
-  if (usable(counts.govJobsWithPay)) {
+  if (tileCount(counts.govJobsWithPay)) {
     const n = counts.govJobsWithPay;
     const agencies = usable(counts.govAgencies) && counts.govAgencies > 0 ? counts.govAgencies : null;
     const source =
@@ -97,7 +120,7 @@ export function homeStatTiles(counts: HomeCounts): HomeStatTile[] {
         : `From the pay schedules of ${agencies} ${plural(agencies, "agency", "agencies")}`;
     tiles.push(tile("gov-jobs", n, plural(n, "City and County job with pay", "City and County jobs with pay"), source));
   }
-  if (usable(counts.quizzesTaken)) {
+  if (quizTileCount(counts.quizzesTaken)) {
     const n = counts.quizzesTaken;
     tiles.push(tile("quizzes", n, plural(n, "Quiz taken", "Quizzes taken"), "Finished quizzes, with no names kept"));
   }

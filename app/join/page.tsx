@@ -7,12 +7,13 @@ import { Callout } from "@/components/ui/Callout";
 import { ClaimSearch } from "@/components/join/ClaimSearch";
 import { JoinAnalytics } from "@/components/join/JoinAnalytics";
 import { JoinFaq } from "@/components/join/JoinFaq";
-import { StatTiles, type StatTile } from "@/components/join/StatTiles";
+import { StatTiles } from "@/components/join/StatTiles";
 import { TierGrid } from "@/components/join/TierGrid";
 import {
   addOnTierList,
   formatInterval,
   formatPrice,
+  joinStatTiles,
   parseQueryParam,
   parseSlugParam,
   tierCards,
@@ -24,7 +25,6 @@ import { getSiteCounts } from "@/lib/data/counts";
 import { getEmployer, searchEmployers } from "@/lib/data/employers";
 import { getQuizSessionCount } from "@/lib/data/memberships";
 import type { EmployerCardData } from "@/lib/data/types";
-import { formatCount } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -138,12 +138,13 @@ export default async function JoinPage({ searchParams }: { searchParams: SearchP
   const claimSlug = preselect.kind === "claim" ? preselect.target.slug : null;
   const tiers = tierCards({ prices: tierPrices, origin, employerSlug: claimSlug });
 
-  // Live counts only; a tile whose count is null is left out, never shown as a made-up number.
-  const tiles: StatTile[] = [
-    { value: formatCount(quizSessions), label: "Quizzes taken" },
-    { value: formatCount(counts.employersListed), label: "Employers listed" },
-    { value: formatCount(counts.careerTypes), label: "Career types in the quiz" },
-  ].filter((t): t is StatTile => t.value !== null);
+  // Live counts only: a null or 0 count, or a quiz count under QUIZ_TILE_MIN, leaves its tile out,
+  // and with fewer than two tiles left the row is dropped (audit Q4/G7).
+  const tiles = joinStatTiles({
+    quizzesTaken: quizSessions,
+    employersListed: counts.employersListed,
+    careerTypes: counts.careerTypes,
+  });
 
   return (
     <>

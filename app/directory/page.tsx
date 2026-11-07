@@ -9,6 +9,7 @@ import { DirectoryGrid } from "@/components/directory/DirectoryGrid";
 import { breadcrumbs } from "@/lib/seo/jsonld";
 import { JsonLdScript } from "@/lib/seo/JsonLdScript";
 import { directoryPageMetadata } from "@/components/directory/directoryMetadata";
+import { directoryIntro, showHiringNowChip, visibleIndustryChips } from "@/components/directory/directory-intro";
 import { DIRECTORY_RESULTS_HEADING_ID } from "@/components/directory/DirectoryIds";
 import { DirectoryLoadMore } from "@/components/directory/DirectoryLoadMore";
 import { DirectoryProvider } from "@/components/directory/DirectoryProvider";
@@ -29,14 +30,14 @@ import {
   parseDirectoryParams,
   toEmployerSearchParams,
 } from "@/lib/data/directory";
-import { searchEmployers } from "@/lib/data/employers";
+import { getEmployerCountsByIndustry, searchEmployers } from "@/lib/data/employers";
 import { getIndustries } from "@/lib/data/industries";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const TITLE = "Employers in Ventura County";
 const DESCRIPTION =
-  "Every employer we could find in Ventura County, public and private. Search by name, city or role, and filter by industry, city and size.";
+  "Ventura County employers, public and private, with links to their careers pages. Search by name, city or role, and filter by industry, city and size.";
 
 /** Industries and career types, read once per request for both the metadata and the page. */
 const loadVocabulary = cache(async () => {
@@ -77,19 +78,29 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 /**
  * /directory (SPEC 6: server-rendered from URL params; brand patterns.md "Directory"). Search,
  * filters and Load more are links and a GET form, so every state is a URL that works with no
- * JavaScript; DirectoryProvider makes them update in place when JavaScript runs.
+ * JavaScript; DirectoryProvider makes them update in place when JavaScript runs. The intro carries
+ * the live employer count (audit D7), and filter chips that could only return the empty state are
+ * left out (audit D10): industries with no employers, and Hiring now before the first opening post.
+ * A URL that still names one of them works: its chip shows pressed, with the empty state.
  */
 export default async function DirectoryPage({ searchParams }: { searchParams: SearchParams }) {
   const { query, industries, careerTypeTitle } = await readQuery(searchParams);
   const search = toEmployerSearchParams(query);
-  const [results, counts] = await Promise.all([
+  const [results, counts, industryCounts, hiringNow] = await Promise.all([
     fetchDirectoryPages((page, perPage) => searchEmployers({ ...search, page, perPage }), query.page),
     getSiteCounts(),
+    getEmployerCountsByIndustry(industries.map((i) => i.slug)),
+    searchEmployers({ hiringNow: true, page: 1, perPage: 1 }),
   ]);
   // A page past the end (a stale shared link, a hand-typed ?page=999) goes to the last page there is,
   // so the URL, the title and the cards agree.
   if (results.pagesShown < query.page) redirect(directoryHref({ ...query, page: results.pagesShown }));
   const filtered = Boolean(query.q) || hasDirectoryFilters(query);
+  const industryChips = visibleIndustryChips(
+    industries.map((i) => ({ slug: i.slug, name: i.name })),
+    new Map(industryCounts.map((c) => [c.industrySlug, c.employers])),
+    query.industry,
+  );
 
   return (
     <DirectoryProvider query={query}>
@@ -101,14 +112,13 @@ export default async function DirectoryPage({ searchParams }: { searchParams: Se
             <h1 id="directory-heading" className="type-h1 text-ink">
               Employers in <span className="vcc-highlight">Ventura County</span>
             </h1>
-            <p className="type-body-lg text-ink-muted">
-              Every employer we could find, public and private. Members keep their listing current and post news.
-            </p>
+            <p className="type-body-lg text-ink-muted">{directoryIntro(counts.employersListed)}</p>
           </div>
           <DirectorySearch listed={counts.employersListed} total={results.total} />
           <DirectoryFilters
-            industries={industries.map((i) => ({ slug: i.slug, name: i.name }))}
+            industries={industryChips}
             careerTypeTitle={careerTypeTitle}
+            showHiringNow={showHiringNowChip(hiringNow.total, query.hiringNow)}
           />
           {/* Every industry page is one crawlable click from here (SPEC 13.1). */}
           <div className="flex flex-wrap gap-x-4">

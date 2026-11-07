@@ -15,13 +15,16 @@ test.describe.configure({ timeout: 90_000 });
 
 const DATA = path.join(process.cwd(), "data");
 
+/**
+ * Seed mode has no news posts, so Latest news is left out (audit Q14/G9) and the tones re-count:
+ * Schools is surface. components/home/home.test.tsx covers the order with news.
+ */
 const BANDS = [
   { id: "home-hero", tone: "surface" },
   { id: "how-it-works", tone: "warm" },
   { id: "employers", tone: "surface" },
   { id: "city-and-county", tone: "warm" },
-  { id: "latest-news", tone: "surface" },
-  { id: "schools", tone: "warm" },
+  { id: "schools", tone: "surface" },
   { id: "join-cta", tone: "ink" },
 ];
 
@@ -120,9 +123,9 @@ test.describe("home", () => {
       "/directory/government",
     );
 
-    // Seed mode has no news posts.
-    await expect(page.getByTestId("home-news-empty")).toHaveText(/^No news yet\./);
-    await expect(page.locator("#latest-news").getByRole("link", { name: "All news" })).toHaveAttribute("href", "/news");
+    // Seed mode has no news posts, so there is no empty news band.
+    await expect(page.locator("#latest-news")).toHaveCount(0);
+    await expect(page.getByRole("main")).not.toContainText("No news yet");
 
     await expect(page.locator("#schools .vcc-callout--brand")).toBeVisible();
     await expect(page.locator("#schools").getByRole("link", { name: "Read the plan for schools" })).toHaveAttribute(
@@ -195,9 +198,11 @@ test.describe("home", () => {
     await expect(jobs.tile).toContainText(`From the pay schedules of ${gov.agencies} agencies`);
     await expect(jobs.tile.locator("dd").first()).toHaveText(gov.total.toLocaleString("en-US"));
 
-    // The quiz count is null in seed mode, so its tile is left out rather than shown as 0.
+    // The quiz count is null in seed mode, so its tile is left out rather than shown as 0; no tile
+    // ever reads 0 (audit Q4/G7).
     await expect(stats.locator('[data-stat="quizzes"]')).toHaveCount(0);
     await expect(stats).not.toContainText("Quizzes taken");
+    await expect(stats.locator('[data-count="0"]')).toHaveCount(0);
     await expect(stats).toContainText(/Live counts as of [A-Z][a-z]{2} \d{1,2}, \d{4}\./);
   });
 
@@ -235,12 +240,15 @@ test.describe("404", () => {
   test("an unknown URL returns 404 with the not-found page", async ({ page }) => {
     const response = await open(page, "/no-such-page-here");
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is not here");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is not here. Start again below.");
+    // The highlight is on the promise, not on "not here" (audit Q23).
     await expect(page.locator(".vcc-highlight")).toHaveCount(1);
+    await expect(page.locator("h1 .vcc-highlight")).toHaveText("Start again below.");
     const nav = page.getByRole("navigation", { name: "Try one of these" });
     await expect(nav.getByRole("link", { name: "Take the quiz" })).toHaveAttribute("href", "/quiz");
     await expect(nav.getByRole("link", { name: "Browse the directory" })).toHaveAttribute("href", "/directory");
-    await expect(nav.getByRole("link", { name: "Read the news" })).toHaveAttribute("href", "/news");
+    await expect(nav.getByRole("link", { name: "See City and County careers" })).toHaveAttribute("href", "/directory/government");
+    await expect(nav.locator('a[href="/news"]')).toHaveCount(0);
     await expect(page).toHaveTitle("Page not found | VC Careers");
     const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((el) => el.getAttribute("content")));
     expect(robots.length).toBeGreaterThan(0);

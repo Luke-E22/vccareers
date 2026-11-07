@@ -79,11 +79,35 @@ test.describe("/about", () => {
   test("has the founding partner line, both how-it-works columns and the contact link", async ({ page }) => {
     await open(page, "/about");
     await expect(page.getByRole("main").getByRole("link", { name: "Curri", exact: true })).toHaveAttribute("href", "/directory/curri");
+    // "Founding partner" explains itself (audit A3), in the hero and in the footer.
+    await expect(page.getByRole("main").getByRole("link", { name: "Founding partner", exact: true })).toHaveAttribute(
+      "href",
+      "/about/featured#founding-partner",
+    );
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Founding partner", exact: true })).toHaveAttribute(
+      "href",
+      "/about/featured#founding-partner",
+    );
     await expect(page.getByRole("list", { name: "How it works for students" }).getByRole("listitem")).toHaveCount(3);
     await expect(page.getByRole("list", { name: "How it works for employers" }).getByRole("listitem")).toHaveCount(3);
     await expect(page.getByRole("main").getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact");
     await expect(page.getByRole("main").getByRole("link", { name: /How featured results work/ })).toHaveAttribute("href", "/about/featured");
     await expect(page.getByRole("main").getByRole("link", { name: /Data and sources/ })).toHaveAttribute("href", "/about/data");
+  });
+});
+
+test.describe("/about: employer listing copy (audit A12)", () => {
+  test("says how many employers are listed so far, from the live count, not 'every employer'", async ({ page }) => {
+    await open(page, "/directory");
+    const placeholder = await page.getByRole("searchbox", { name: "Search employers" }).getAttribute("placeholder");
+    const listed = Number(placeholder!.match(/\d+/)![0]);
+    expect(listed).toBeGreaterThan(0);
+    await open(page, "/about");
+    const employers = page.getByRole("list", { name: "How it works for employers" });
+    await expect(employers).toContainText(
+      `We are listing employers across the county from public sources, ${listed} so far, and adding more.`,
+    );
+    await expect(page.getByRole("main")).not.toContainText(/every employer/i);
   });
 });
 
@@ -99,6 +123,21 @@ test.describe("/about/featured", () => {
     await expect(curri).toContainText("Can appear for these career types:");
     // The rules explain the fit gate in plain words.
     await expect(page.getByTestId("featured-rules")).toContainText("top five career types");
+  });
+
+  test("explains the founding partner at #founding-partner, and Who can buy it points there (audit A3)", async ({ page }) => {
+    await open(page, "/about/featured#founding-partner");
+    const section = page.locator("#founding-partner");
+    await expect(section.getByRole("heading", { level: 2, name: "Our founding partner" })).toBeVisible();
+    await expect(section).toContainText(
+      "Curri is our founding partner and the first featured employer. Its featured card follows the same rules as every featured employer: it is labeled Featured employer, it appears only when Curri hires for one of your top five career types, and a results page never shows more than one featured employer.",
+    );
+    await expect(section.getByRole("link", { name: "Curri", exact: true })).toHaveAttribute("href", "/directory/curri");
+    // Nothing about payment or support until Luke confirms it.
+    await expect(section).not.toContainText(/\b(pay|pays|paid|billed|sponsor)/i);
+    const buy = page.getByTestId("featured-rules").locator("dd").first();
+    await expect(buy).toContainText("Curri's placement as our founding partner is explained below, under Our founding partner.");
+    await expect(buy.getByRole("link", { name: "Our founding partner" })).toHaveAttribute("href", "#founding-partner");
   });
 });
 

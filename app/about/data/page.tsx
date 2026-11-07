@@ -274,8 +274,7 @@ export default async function DataPage() {
           <div className="flex flex-col gap-1">
             <dt className="type-label text-ink">Employer listings</dt>
             <dd className="type-body text-ink">
-              Members keep their own listings current. Basic listings come from public sources, and each one names its
-              source.
+              Members edit their own listings. Basic listings come from public sources, and each one names its source.
             </dd>
           </div>
         </dl>

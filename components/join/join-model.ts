@@ -4,8 +4,10 @@
  * Price object (lib/billing/prices.ts) or is null, and null shows "Price coming soon".
  * [CONFIRM: prices for each tier and the featured add-on (SPEC 15 item 1)]
  */
+import { quizTileCount, tileCount } from "@/components/home/stat-tiles";
 import type { PricingTierProps } from "@/components/ui/PricingTier";
 import { TIERS, isTier, type Tier, type TierInfo } from "@/lib/billing/tiers";
+import { formatCount } from "@/lib/format";
 
 /** The shape lib/billing/prices.ts returns for one Stripe Price. `amount` is in the currency's minor unit (cents), as Stripe gives it. */
 export interface DisplayPrice {
@@ -100,7 +102,7 @@ export function tierFeatures(info: TierInfo): PricingTierProps["features"] {
 
 export type TierPrices = Record<Tier, DisplayPrice | null>;
 
-/** The four PricingTier props in TIERS order (Annual, Quarterly, Monthly, Weekly; Monthly is popular). */
+/** The four PricingTier props in TIERS order (Annual, Quarterly, Monthly, Weekly); none is popular (audit G16). */
 export function tierCards(opts: {
   prices: Partial<TierPrices> | null;
   origin: string;
@@ -139,4 +141,30 @@ export function checkoutEventFromHref(href: string): { tier: Tier; add_on: boole
   const tier = url.searchParams.get("tier");
   if (!isTier(tier)) return null;
   return { tier, add_on: url.searchParams.get("featured") === "1" };
+}
+
+/** One Join hero stat tile: a live count, formatted, and its caption label. */
+export interface JoinStatTile {
+  value: string;
+  label: string;
+}
+
+/** The fewest tiles the Join hero shows as a row; with fewer, the row is left out (audit Q4/G7). */
+export const JOIN_STAT_ROW_MIN = 2;
+
+/**
+ * The Join hero tiles from live counts, in order: quizzes taken, employers listed, career types.
+ * The home rules apply (components/home/stat-tiles.ts): null or 0 leaves a tile out, and the quiz
+ * tile needs QUIZ_TILE_MIN. Fewer than JOIN_STAT_ROW_MIN tiles left means no row at all.
+ */
+export function joinStatTiles(counts: {
+  quizzesTaken: number | null;
+  employersListed: number | null;
+  careerTypes: number | null;
+}): JoinStatTile[] {
+  const tiles: JoinStatTile[] = [];
+  if (quizTileCount(counts.quizzesTaken)) tiles.push({ value: formatCount(counts.quizzesTaken)!, label: "Quizzes taken" });
+  if (tileCount(counts.employersListed)) tiles.push({ value: formatCount(counts.employersListed)!, label: "Employers listed" });
+  if (tileCount(counts.careerTypes)) tiles.push({ value: formatCount(counts.careerTypes)!, label: "Career types in the quiz" });
+  return tiles.length >= JOIN_STAT_ROW_MIN ? tiles : [];
 }

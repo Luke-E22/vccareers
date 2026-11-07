@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { Callout } from "@/components/ui/Callout";
 import { Pathway, PathwayStep } from "@/components/ui/PathwayStep";
 import { ResourceRow } from "@/components/ui/ResourceRow";
+import { employerListingLine } from "@/components/about/employer-listing";
+import { getSiteCounts } from "@/lib/data/counts";
 import { breadcrumbs } from "@/lib/seo/jsonld";
 import { JsonLdScript } from "@/lib/seo/JsonLdScript";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -26,13 +28,27 @@ export const metadata: Metadata = pageMetadata({
  */
 const STARTUP_VENTURA_URL = "https://startupventura.com/";
 
+/** The employer count can change with each import; re-read it every 10 minutes like the directory pages. */
+export const revalidate = 600;
+
+/** The live employer count, or null when the read fails (the page still renders). */
+async function listedEmployers(): Promise<number | null> {
+  try {
+    return (await getSiteCounts()).employersListed;
+  } catch (err) {
+    console.error(`[about] getSiteCounts: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
+}
+
 /**
  * /about (SPEC 6 static; SPEC 12; brand patterns.md "About"): the mission band with the founding
  * partner line, how it works for students and for employers (two columns of PathwaySteps), the
- * schools pitch in short, the disclosure and data pages, and who is behind this. No biography and
- * no numbers: everything here is how the site works today.
+ * schools pitch in short, the disclosure and data pages, and who is behind this. No biography; the
+ * one number is the live employer count: everything here is how the site works today.
  */
-export default function AboutPage() {
+export default async function AboutPage() {
+  const listed = await listedEmployers();
   return (
     <>
       <JsonLdScript
@@ -59,7 +75,11 @@ export default function AboutPage() {
           />
           <p className="type-caption text-ink-muted">
             {/* [CONFIRM: Curri founding partner wording, logo files and approval (SPEC 4, 15 item 2)] Named in text until the logo is approved. */}
-            Founding partner:{" "}
+            {/* "Founding partner" links to what it means (audit A3); the name links to Curri's profile. */}
+            <Link href={site.foundingPartner.aboutHref} className="vcc-link inline-flex min-h-11 items-center">
+              Founding partner
+            </Link>
+            :{" "}
             <Link href={site.foundingPartner.href} className="vcc-link inline-flex min-h-11 items-center">
               {site.foundingPartner.name}
             </Link>
@@ -115,7 +135,7 @@ export default function AboutPage() {
                 number={1}
                 titleAs="h4"
                 title="Find your listing"
-                body="We list every employer we can find in the county. If yours is here, claim it. If not, join and we add you."
+                body={`${employerListingLine(listed)} If yours is here, claim it. If not, join and we add you.`}
               />
               <PathwayStep
                 number={2}

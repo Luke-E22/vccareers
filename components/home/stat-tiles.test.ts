@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { countsAsOf, govAgenciesInCatalog, govJobsWithPay, homeStatTiles, type HomeCounts } from "./stat-tiles";
+import {
+  QUIZ_TILE_MIN,
+  countsAsOf,
+  govAgenciesInCatalog,
+  govJobsWithPay,
+  homeStatTiles,
+  quizTileCount,
+  tileCount,
+  type HomeCounts,
+} from "./stat-tiles";
 
 const ALL: HomeCounts = {
   employersListed: 20,
@@ -24,12 +33,12 @@ describe("homeStatTiles", () => {
   });
 
   it("follows the inputs when they change, so no number is fixed in the code", () => {
-    const tiles = homeStatTiles({ employersListed: 437, careerTypes: 45, govJobsWithPay: 2611, govAgencies: 11, quizzesTaken: 0 });
+    const tiles = homeStatTiles({ employersListed: 437, careerTypes: 45, govJobsWithPay: 2611, govAgencies: 11, quizzesTaken: 250 });
     expect(Object.fromEntries(tiles.map((t) => [t.id, t.value]))).toEqual({
       employers: "437",
       "career-types": "45",
       "gov-jobs": "2,611",
-      quizzes: "0",
+      quizzes: "250",
     });
     expect(tiles.find((t) => t.id === "gov-jobs")?.source).toBe("From the pay schedules of 11 agencies");
   });
@@ -43,6 +52,28 @@ describe("homeStatTiles", () => {
     const tiles = homeStatTiles({ ...ALL, [key]: null });
     expect(tiles.map((t) => t.id)).not.toContain(id);
     expect(tiles).toHaveLength(3);
+  });
+
+  it.each([
+    ["employersListed", "employers"],
+    ["careerTypes", "career-types"],
+    ["govJobsWithPay", "gov-jobs"],
+    ["quizzesTaken", "quizzes"],
+  ] as const)("hides the tile when %s is 0, so no tile reads 0 (audit Q4/G7)", (key, id) => {
+    const tiles = homeStatTiles({ ...ALL, [key]: 0 });
+    expect(tiles.map((t) => t.id)).not.toContain(id);
+    expect(tiles.map((t) => t.value)).not.toContain("0");
+    expect(tiles).toHaveLength(3);
+  });
+
+  it("hides the quizzes tile below QUIZ_TILE_MIN and shows it from there up", () => {
+    expect(QUIZ_TILE_MIN).toBe(100);
+    for (const n of [1, 12, QUIZ_TILE_MIN - 1]) {
+      expect(homeStatTiles({ ...ALL, quizzesTaken: n }).map((t) => t.id)).not.toContain("quizzes");
+    }
+    const at = homeStatTiles({ ...ALL, quizzesTaken: QUIZ_TILE_MIN }).find((t) => t.id === "quizzes");
+    expect(at?.value).toBe(String(QUIZ_TILE_MIN));
+    expect(at?.label).toBe("Quizzes taken");
   });
 
   it("shows no tiles when no count is available (seed mode with every read failing)", () => {
@@ -61,14 +92,9 @@ describe("homeStatTiles", () => {
     expect(tiles).toEqual([]);
   });
 
-  it("uses the singular label for a count of one", () => {
+  it("uses the singular label for a count of one (the quiz count is under its threshold there)", () => {
     const tiles = homeStatTiles({ employersListed: 1, careerTypes: 1, govJobsWithPay: 1, govAgencies: 1, quizzesTaken: 1 });
-    expect(tiles.map((t) => t.label)).toEqual([
-      "Employer listed",
-      "Career type in the quiz",
-      "City and County job with pay",
-      "Quiz taken",
-    ]);
+    expect(tiles.map((t) => t.label)).toEqual(["Employer listed", "Career type in the quiz", "City and County job with pay"]);
     expect(tiles.find((t) => t.id === "gov-jobs")?.source).toBe("From the pay schedules of 1 agency");
   });
 
@@ -77,6 +103,14 @@ describe("homeStatTiles", () => {
     // Without an agency count the jobs tile still names its source, without a number.
     const tiles = homeStatTiles({ ...ALL, govAgencies: null });
     expect(tiles.find((t) => t.id === "gov-jobs")?.source).toBe("From each agency's own pay schedule");
+  });
+});
+
+describe("tileCount and quizTileCount", () => {
+  it("accept whole counts above 0, and the quiz count from QUIZ_TILE_MIN", () => {
+    expect([null, undefined, 0, -1, 2.5, Number.NaN].map(tileCount)).toEqual([false, false, false, false, false, false]);
+    expect([1, 20].map(tileCount)).toEqual([true, true]);
+    expect([0, 99, 100, 3412].map(quizTileCount)).toEqual([false, false, true, true]);
   });
 });
 
