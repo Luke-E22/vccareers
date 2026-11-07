@@ -1,5 +1,6 @@
 import { Band, type BandTone } from "@/components/layout/Band";
 import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Button } from "@/components/ui/Button";
 import { Pathway, PathwayStep } from "@/components/ui/PathwayStep";
 
 /**
@@ -26,7 +27,9 @@ export const HOW_IT_WORKS_STEPS = [
 
 /**
  * Home band 2 (brand patterns.md "Home" 2): three PathwaySteps as columns. Every step is `upcoming`:
- * the current-step accent circle would be a second loud accent on the page.
+ * the current-step accent circle would be a second loud accent on the page. Under the steps, a
+ * primary (brand, not accent) `Take the quiz`, so a phone reader who scrolled past the hero can act
+ * here (audit Q5); the hero keeps the page's one accent Button.
  */
 export function HowItWorks({ tone }: { tone: BandTone }) {
   return (
@@ -41,6 +44,11 @@ export function HowItWorks({ tone }: { tone: BandTone }) {
           <PathwayStep key={step.title} number={i + 1} title={step.title} body={step.body} meta={step.meta} />
         ))}
       </Pathway>
+      <div className="mt-8 md:mt-10">
+        <Button href="/quiz" variant="primary">
+          Take the quiz
+        </Button>
+      </div>
     </Band>
   );
 }

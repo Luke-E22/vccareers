@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { CareerCard } from "@/components/ui/CareerCard";
 import { Breadcrumbs, type Crumb } from "@/components/careers/Breadcrumbs";
 import { careerCardProps, groupByIndustry } from "@/components/careers/career-card";
+import { CareersQuizBand, toneAfter } from "@/components/careers/CareersQuizBand";
 import { OnetAttribution } from "@/components/careers/OnetAttribution";
 import { getCareerTypes } from "@/lib/data/careers";
 import { getIndustries } from "@/lib/data/industries";
@@ -111,8 +112,12 @@ export default async function CareerTypesIndexPage() {
             </section>
           ))
         )}
-        <OnetAttribution />
       </Band>
+
+      {/* Closes the page with the quiz (audit Q5); the O*NET credit stays last. */}
+      <CareersQuizBand tone={toneAfter("warm")}>
+        <OnetAttribution className="mt-12" />
+      </CareersQuizBand>
     </>
   );
 }

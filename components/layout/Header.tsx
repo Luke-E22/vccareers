@@ -19,8 +19,10 @@ export type HeaderProps = {
 /**
  * The site header on `surface`: the logo (the mark alone at 28px under 480px, the no-tagline
  * lockup at 36px above, SPEC section 4), the five-section primary nav with the current section
- * marked, and the accent `Take the quiz` Button on the right. Under 768px the nav and the Button
- * move into MobileDrawer behind a `Menu` button.
+ * marked, and the accent `Take the quiz` Button on the right. Under 768px the nav moves into
+ * MobileDrawer behind a `Menu` button and the quiz Button stays in the bar, compact, beside it
+ * (audit Q5: the quiz is the main action and most students are on phones). The Button is left out
+ * on home, the quiz and results (HeaderQuizCta).
  */
 export function Header({ signedIn = false }: HeaderProps) {
   return (
@@ -52,8 +54,8 @@ export function Header({ signedIn = false }: HeaderProps) {
               Dashboard
             </Link>
           ) : <DashboardLink />}
-          {/* With Dashboard in the bar, the CTA waits for 1024px so the row never overflows at 768px. */}
-          <HeaderQuizCta className={`hidden min-h-11 ${signedIn ? "lg:inline-flex" : "md:inline-flex"}`} />
+          {/* At every width, beside Menu on phones; it steps aside where Dashboard would overflow the row. */}
+          <HeaderQuizCta signedIn={signedIn} />
           <MobileDrawer signedIn={signedIn} />
         </div>
       </Container>

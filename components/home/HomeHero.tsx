@@ -30,8 +30,8 @@ export function HomeHero({ tiles, asOf }: HomeHeroProps) {
             Find the job you want. <span className="vcc-highlight">Right here.</span>
           </h1>
           <p className="type-body-lg max-w-measure text-ink-muted">
-            Take a free career quiz. See what each job takes and who hires for it in Ventura County, from Oxnard to Simi
-            Valley. No account, no email.
+            A free 6-minute career quiz for Ventura County students. See which jobs fit you, what they pay here and who hires
+            for them, from Oxnard to Simi Valley. No account, no email.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href="/quiz" variant="accent" size="lg">

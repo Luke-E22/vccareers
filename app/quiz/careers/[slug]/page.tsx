@@ -12,6 +12,7 @@ import { CareerEmployers } from "@/components/careers/CareerEmployers";
 import { CareerPathway } from "@/components/careers/CareerPathway";
 import { CareerStats } from "@/components/careers/CareerStats";
 import { CareerTypeView } from "@/components/careers/CareerTypeView";
+import { CareersQuizBand, toneAfter } from "@/components/careers/CareersQuizBand";
 import { becomePhrase, careerMetaDescription, educationLabel, howToBecomeTitle } from "@/components/careers/format";
 import { OnetAttribution } from "@/components/careers/OnetAttribution";
 import { PublicJobs } from "@/components/careers/PublicJobs";
@@ -75,7 +76,8 @@ export default async function CareerTypePage({ params }: Props) {
   const showPublicJobs = publicJobs.length > 0;
   const showRelated = related.length > 0;
   const relatedTone: BandTone = showPublicJobs ? "surface" : "warm";
-  const last = showRelated ? "related" : showPublicJobs ? "public" : "employers";
+  // The closing quiz band follows whichever band is last (audit Q5), on the other ground.
+  const lastTone: BandTone = showRelated ? relatedTone : showPublicJobs ? "warm" : "surface";
 
   return (
     <>
@@ -171,7 +173,6 @@ export default async function CareerTypePage({ params }: Props) {
           intro="Employers in our directory that hire for this career. Members keep their listing up to date."
         />
         <CareerEmployers careerTypeSlug={ct.slug} employers={employers} />
-        {last === "employers" ? <OnetAttribution className="mt-12" /> : null}
       </Band>
 
       {showPublicJobs ? (
@@ -183,7 +184,6 @@ export default async function CareerTypePage({ params }: Props) {
             intro="Government jobs that use the same skills. Pay comes from each agency's own pay schedule."
           />
           <PublicJobs jobs={publicJobs} />
-          {last === "public" ? <OnetAttribution className="mt-12" /> : null}
         </Band>
       ) : null}
 
@@ -197,9 +197,13 @@ export default async function CareerTypePage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <OnetAttribution className="mt-12" />
         </Band>
       ) : null}
+
+      {/* Closes the page with the quiz; the O*NET credit stays last. */}
+      <CareersQuizBand tone={toneAfter(lastTone)}>
+        <OnetAttribution className="mt-12" />
+      </CareersQuizBand>
     </>
   );
 }

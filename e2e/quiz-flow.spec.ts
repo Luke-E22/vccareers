@@ -21,6 +21,14 @@ function interstitialHeading(page: Page, blockIndex: number) {
   return page.getByRole("heading", { level: 2, name: BLOCKS[blockIndex]!.interstitial!, exact: true });
 }
 
+/**
+ * A question ignores answers for its first 300ms (QuestionScreen ANSWER_GUARD_MS, audit Q18), then
+ * marks its screen with data-answers-ready. Wait for that before answering by key or arrow.
+ */
+async function answersReady(page: Page, index: number) {
+  await expect(page.locator("[data-answers-ready]").filter({ has: questionHeading(page, index) })).toHaveCount(1);
+}
+
 function likertRadio(page: Page, value: number) {
   const label = LIKERT_LABELS[value - 1]!;
   return page.getByRole("radio", { name: `${value}, ${label}`, exact: true });
@@ -99,6 +107,7 @@ test.describe("quiz flow", () => {
       const q = QUESTIONS[i]!;
       await expect(questionHeading(page, i)).toBeFocused();
       await expect(page.getByText(`Question ${i + 1} of 40`, { exact: true })).toBeVisible();
+      await answersReady(page, i);
 
       // Likert: digits 1 to 5. Choice: letters on even questions, digits (1 = A) on odd ones.
       let key: string;
@@ -135,6 +144,7 @@ test.describe("quiz flow", () => {
     const picks = [4, 2, 5, 1, 3];
     for (let i = 0; i < picks.length; i++) {
       await expect(questionHeading(page, i)).toBeFocused();
+      await answersReady(page, i);
       await page.keyboard.press(String(picks[i]));
     }
     await expect(questionHeading(page, 5)).toBeVisible();
@@ -154,8 +164,10 @@ test.describe("quiz flow", () => {
 
   test("Back returns to the previous answer", async ({ page }) => {
     await startQuiz(page);
+    await answersReady(page, 0);
     await page.keyboard.press("2");
     await expect(questionHeading(page, 1)).toBeFocused();
+    await answersReady(page, 1);
     await page.keyboard.press("4");
     await expect(questionHeading(page, 2)).toBeFocused();
 
@@ -172,6 +184,7 @@ test.describe("quiz flow", () => {
     await expect(likertRadio(page, 2)).toHaveAttribute("aria-checked", "true");
 
     // Changing an answer moves on and keeps the later answer.
+    await answersReady(page, 0);
     await page.keyboard.press("5");
     await expect(questionHeading(page, 1)).toBeFocused();
     await expect(likertRadio(page, 4)).toHaveAttribute("aria-checked", "true");
@@ -184,6 +197,7 @@ test.describe("quiz flow", () => {
 
   test("arrow keys move the selection without moving on; Enter confirms", async ({ page }) => {
     await startQuiz(page);
+    await answersReady(page, 0);
     await page.keyboard.press("Tab");
     await expect(likertRadio(page, 1)).toBeFocused();
     await page.keyboard.press("ArrowRight");
@@ -199,12 +213,14 @@ test.describe("quiz flow", () => {
     // Screens: questions 1 to 24 are 0 to 23, the first interstitial is 24, questions 25 to 32 are 25 to 32.
     await resumeAt(page, neutralAnswers(23), 23);
     await expect(questionHeading(page, 23)).toBeVisible();
+    await answersReady(page, 23);
     await page.keyboard.press("3");
     await expect(interstitialHeading(page, 1)).toBeFocused();
     await expect(page.getByText("Part 2 of 3", { exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Back", exact: true }).click();
     await expect(questionHeading(page, 23)).toBeFocused();
+    await answersReady(page, 23);
     await page.keyboard.press("3");
     await expect(interstitialHeading(page, 1)).toBeFocused();
     await page.getByRole("button", { name: "Keep going", exact: true }).click();
@@ -216,12 +232,52 @@ test.describe("quiz flow", () => {
 
     await resumeAt(page, neutralAnswers(31), 32);
     await expect(questionHeading(page, 31)).toBeVisible();
+    await answersReady(page, 31);
     await page.keyboard.press("4");
     await expect(interstitialHeading(page, 2)).toBeFocused();
     await page.getByRole("button", { name: "Keep going", exact: true }).click();
     await expect(questionHeading(page, 32)).toBeFocused();
     await expect(page.getByRole("radiogroup", { name: headingName(QUESTIONS[32]!) })).toBeVisible();
     await expect(page.getByText("Practical", { exact: true })).toBeVisible();
+  });
+
+  test("the intro says what you get and links privacy; a double tap on Start answers nothing", async ({ page }) => {
+    await open(page, "/quiz");
+    await waitForQuiz(page);
+    await expect(
+      page.getByText("You'll see your top 3 career types, what they pay in Ventura County, and local employers who hire for them.", {
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(page.getByTestId("quiz-privacy-caption")).toHaveText(
+      "We never ask your name. Your results get their own link you can share with a counselor.",
+    );
+    await expect(page.getByRole("link", { name: "We never ask your name", exact: true })).toHaveAttribute("href", "/privacy");
+
+    // A double tap: Start, then option 3 of question 1 one frame later, as soon as it has rendered.
+    const secondTapLanded = await page.evaluate(async () => {
+      const start = [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Start");
+      start?.click();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const option = document.querySelector<HTMLButtonElement>('[role="radio"][aria-label="3, Maybe"]');
+      option?.click();
+      return option !== null;
+    });
+    expect(secondTapLanded).toBe(true);
+    await expect(questionHeading(page, 0)).toBeVisible();
+    await expect(page.getByText("How does this sound?", { exact: true })).toBeVisible();
+    await page.waitForTimeout(700);
+    await expect(questionHeading(page, 0)).toBeVisible();
+    await expect(page.locator('[role="radio"][aria-checked="true"]')).toHaveCount(0);
+
+    // After the guard, the same tap answers and moves on. Work style statements have no stem.
+    await answersReady(page, 0);
+    await likertRadio(page, 3).click();
+    await expect(questionHeading(page, 1)).toBeFocused();
+    await expect(page.getByText("How does this sound?", { exact: true })).toBeVisible();
+    await resumeAt(page, neutralAnswers(24), 25);
+    await expect(questionHeading(page, 24)).toBeVisible();
+    await expect(page.getByText("How does this sound?", { exact: true })).toHaveCount(0);
   });
 
   test("quiz screens have no axe violations", async ({ page }) => {
@@ -234,6 +290,7 @@ test.describe("quiz flow", () => {
 
     await resumeAt(page, neutralAnswers(23), 23);
     await expect(questionHeading(page, 23)).toBeVisible();
+    await answersReady(page, 23);
     await page.keyboard.press("3");
     await expect(interstitialHeading(page, 1)).toBeVisible();
     expect((await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations).toEqual([]);

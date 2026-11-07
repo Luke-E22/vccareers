@@ -68,6 +68,31 @@ test.describe("City and County careers", () => {
     await expect(page.getByRole("heading", { name: "How to read these pages" })).toBeVisible();
   });
 
+  test("the landing offers the quiz under the search and after Good first jobs, in brand, not accent", async ({ page }) => {
+    await page.goto(LANDING);
+    await expect(page.getByTestId("gov-quiz-link")).toHaveText("Not sure what you'd like to do? Take the 6-minute quiz first");
+    const link = page.getByRole("link", { name: "Take the 6-minute quiz first", exact: true });
+    await expect(link).toHaveAttribute("href", "/quiz");
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+    const starterBand = page.getByRole("region", { name: "Good first jobs in government" });
+    const callout = starterBand.getByTestId("gov-quiz-callout");
+    await expect(callout).toHaveClass(/\bvcc-callout--brand\b/);
+    await expect(callout.getByRole("heading", { name: "Not sure which of these fits you?" })).toBeVisible();
+    await expect(callout).toContainText(
+      "Take the free career quiz: 40 quick questions, about 6 minutes, no account. Then search here for jobs on your top career types.",
+    );
+    const button = callout.getByRole("link", { name: "Take the quiz", exact: true });
+    await expect(button).toHaveAttribute("href", "/quiz");
+    await expect(button).toHaveClass(/\bvcc-btn--primary\b/);
+
+    // One accent Button on the page: the header's. Bands still alternate.
+    await expect(page.locator("main .vcc-btn--accent")).toHaveCount(0);
+    await expect(page.getByRole("banner").locator(".vcc-btn--accent")).toHaveCount(1);
+    const tones = await page.locator("main > section").evaluateAll((els) => els.map((el) => el.getAttribute("data-tone")));
+    expect(tones).toEqual(["surface", "warm", "surface"]);
+  });
+
   test("starter cards leave out below-minimum-wage and proposed starting pay", async ({ page }) => {
     await page.goto(LANDING);
     // Santa Paula's $16.50 Recreation Leader I, Mechanic Helper and City Intern and Port Hueneme's $16.64 Intern ($34k a year)

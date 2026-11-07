@@ -26,6 +26,27 @@ async function careerTypeLinks(page: Page): Promise<string[]> {
   return [...new Set(hrefs)];
 }
 
+/**
+ * The closing band (audit Q5): last on the page, on the other ground from the band before it, with a
+ * primary Take the quiz and the O*NET credit after it. No accent Button in the page body.
+ */
+async function expectClosingQuizBand(page: Page, href: string) {
+  const bands = await page.locator("main > section").evaluateAll((els) => els.map((el) => ({ id: el.id, tone: el.getAttribute("data-tone") })));
+  expect(bands.at(-1)?.id, href).toBe("careers-quiz");
+  for (let i = 1; i < bands.length; i++) {
+    if (bands[i]!.tone === "warm") expect(bands[i - 1]!.tone, `${href}: two warm bands in a row`).not.toBe("warm");
+  }
+  expect(bands.at(-1)?.tone, href).not.toBe(bands.at(-2)?.tone);
+  const closing = page.locator("#careers-quiz");
+  await expect(closing.getByText("Not sure yet", { exact: true }), href).toBeVisible();
+  await expect(closing.getByRole("heading", { level: 2, name: "See which careers fit you" }), href).toBeVisible();
+  const button = closing.getByRole("link", { name: "Take the quiz", exact: true });
+  await expect(button, href).toHaveAttribute("href", "/quiz");
+  await expect(button, href).toHaveClass(/\bvcc-btn--primary\b/);
+  await expect(closing.getByTestId("onet-attribution"), href).toHaveCount(1);
+  await expect(page.locator("main .vcc-btn--accent"), href).toHaveCount(0);
+}
+
 async function jsonLdTypes(page: Page): Promise<string[]> {
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   return blocks.flatMap((text) => {
@@ -39,9 +60,12 @@ test("the index lists all 20 career types grouped by industry, with a link to th
   expect(links).toHaveLength(20);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Careers you can start right here");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: "Take the quiz" })).toHaveAttribute("href", "/quiz");
+  const quizLinks = main.getByRole("link", { name: "Take the quiz", exact: true });
+  await expect(quizLinks).toHaveCount(2);
+  for (const href of await quizLinks.evaluateAll((els) => els.map((el) => el.getAttribute("href")))) expect(href).toBe("/quiz");
   await expect(main.getByRole("heading", { level: 2, name: "Healthcare" })).toBeVisible();
   await expect(page.getByTestId("onet-attribution")).toContainText("O*NET 31.0 Database");
+  await expectClosingQuizBand(page, "/quiz/careers");
   expect(await jsonLdTypes(page)).toContain("BreadcrumbList");
 });
 
@@ -76,6 +100,7 @@ test("every career type page renders its header, stats, pathway and Occupation J
     expect(types, href).toContain("Occupation");
     expect(types, href).toContain("BreadcrumbList");
     await expect(page.getByTestId("onet-attribution"), href).toHaveCount(1);
+    await expectClosingQuizBand(page, href);
   }
 });
 

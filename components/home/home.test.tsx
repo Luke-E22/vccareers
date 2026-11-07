@@ -103,6 +103,15 @@ describe("HomeHero", () => {
     expect(screen.getByRole("link", { name: "Curri" })).toHaveAttribute("href", "/directory/curri");
     expect(screen.getByRole("img", { name: "VC Careers logo" })).toBeInTheDocument();
   });
+
+  it("says who the quiz is for and how long it takes (audit Q11)", () => {
+    render(<HomeHero tiles={[]} asOf="Oct 28, 2026" />);
+    expect(
+      screen.getByText(
+        "A free 6-minute career quiz for Ventura County students. See which jobs fit you, what they pay here and who hires for them, from Oxnard to Simi Valley. No account, no email.",
+      ),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("HowItWorks", () => {
@@ -115,6 +124,16 @@ describe("HowItWorks", () => {
       "Meet the employers hiring for them",
     ]);
     expect(container.querySelector(".vcc-step--current")).toBeNull();
+  });
+
+  it("offers the quiz again under the steps with a primary, not accent, Button (audit Q5)", () => {
+    const { container } = render(<HowItWorks tone="warm" />);
+    const button = screen.getByRole("link", { name: "Take the quiz" });
+    expect(button).toHaveAttribute("href", "/quiz");
+    expect(button).toHaveClass("vcc-btn", "vcc-btn--primary");
+    expect(container.querySelector(".vcc-btn--accent")).toBeNull();
+    const steps = screen.getByRole("list");
+    expect(steps.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
 

@@ -1488,6 +1488,7 @@ No new items. PricingTier (prices, item 1) and Footer (Curri logo files, item 2)
 - Next.js 15 because SPEC section 5 names it (15.5.28 is the maintained `backport` line; 16.4 is npm `latest`).
 - Locally Playwright drives the installed Google Chrome (`channel: "chrome"`), so no browser download is needed; CI installs Playwright Chromium.
 - brand/components/EmployerCard/README.md says basic cards link to Join; superseded by audit fix Q1 (Luke, 2026-11-07): every card links to its profile; the claim offer lives on the profile.
+- Audit fix 4 (Q5/D2/G2/A13, Q6, Q7, Q11, Q18; Luke, 2026-11-07): the header's accent `Take the quiz` shows at every width, compact beside `Menu` under 768px, still left out on /, /quiz and results; a signed-in employer's `Dashboard` keeps its phone slot (HeaderQuizCta). Primary (never accent) quiz Buttons: under How it works on home (brand/patterns.md Home 2 lists only the steps), in a closing `CareersQuizBand` before the O*NET credit on the careers index and every career type page, and in a brand Callout closing the City and County "Good first jobs" band, plus a text link under that page's search. The quiz intro says what you get and links "We never ask your name" to /privacy; Interests statements get "How does this sound?"; a question ignores answers for its first 300ms (`ANSWER_GUARD_MS`), so a double tap cannot answer it.
 
 ## Open [CONFIRM] items
 

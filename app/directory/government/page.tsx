@@ -5,6 +5,7 @@ import { AgencyList } from "@/components/gov/AgencyList";
 import { GovBreadcrumbJsonLd, GovBreadcrumbs, govTrail } from "@/components/gov/GovBreadcrumbs";
 import { GovSearchForm } from "@/components/gov/GovSearchForm";
 import { HowToRead } from "@/components/gov/GoodToKnow";
+import { GovQuizCallout, GovQuizLink } from "@/components/gov/GovQuizPrompts";
 import { SearchParamsForward } from "@/components/gov/SearchParamsForward";
 import { StarterSeriesGrid } from "@/components/gov/StarterSeriesGrid";
 import { GOV_SEARCH_PATH, formatCount } from "@/components/gov/format";
@@ -64,9 +65,12 @@ export default async function GovernmentPage() {
             agencies={available.map((a) => ({ value: a.slug, label: a.name }))}
             series_options={starters.map((s) => ({ value: s.slug, label: s.name }))}
           />
-          <p className="type-body-sm text-ink-muted">
-            {`${formatCount(total)} jobs at ${available.length} agencies, with pay from each agency's own schedule.`}
-          </p>
+          <div className="flex flex-col gap-2">
+            <p className="type-body-sm text-ink-muted">
+              {`${formatCount(total)} jobs at ${available.length} agencies, with pay from each agency's own schedule.`}
+            </p>
+            <GovQuizLink />
+          </div>
         </div>
       </Band>
 
@@ -78,6 +82,7 @@ export default async function GovernmentPage() {
           intro="These job families are at three or more agencies here. Each card shows where you can find it and what its entry job starts at."
         />
         <StarterSeriesGrid series={starters} />
+        <GovQuizCallout className="mt-10" />
       </Band>
 
       <Band tone="surface" aria-labelledby="agencies-heading">

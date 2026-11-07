@@ -97,8 +97,16 @@ test.describe("home", () => {
     await expect(page.locator("#home-hero h1 .vcc-highlight")).toHaveText("Right here.");
     await expect(page.getByTestId("founding-partner")).toHaveText("Founding partner: Curri");
 
+    await expect(page.locator("#home-hero")).toContainText(
+      "A free 6-minute career quiz for Ventura County students. See which jobs fit you, what they pay here and who hires for them, from Oxnard to Simi Valley. No account, no email.",
+    );
+
     await expect(page.locator("#how-it-works .vcc-step")).toHaveCount(3);
     await expect(page.locator("#how-it-works .vcc-step--current")).toHaveCount(0);
+    // A second way into the quiz after the hero (audit Q5): primary, so the hero keeps the one accent.
+    const howQuiz = page.locator("#how-it-works").getByRole("link", { name: "Take the quiz", exact: true });
+    await expect(howQuiz).toHaveAttribute("href", "/quiz");
+    await expect(howQuiz).toHaveClass(/\bvcc-btn--primary\b/);
 
     const employers = page.getByTestId("home-employers").locator(":scope > li");
     await expect(employers).toHaveCount(6);
