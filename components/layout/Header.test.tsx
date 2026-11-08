@@ -110,10 +110,8 @@ describe("Footer", () => {
     render(<Footer />);
     const footer = screen.getByRole("contentinfo");
     expect(footer).toHaveTextContent("Keeping Ventura County talent in Ventura County.");
-    expect(footer).toHaveTextContent("Founding partner: Curri");
-    // "Founding partner" explains itself on the featured disclosure (audit A3); the name opens Curri's profile.
-    expect(within(footer).getByRole("link", { name: "Founding partner" })).toHaveAttribute("href", "/about/featured#founding-partner");
-    expect(within(footer).getByRole("link", { name: "Curri" })).toHaveAttribute("href", "/directory/curri");
+    // No employer is named in the footer (Luke, 2026-11-07).
+    expect(footer).not.toHaveTextContent(/founding partner|curri/i);
     expect(within(footer).getByRole("img", { name: "VC Careers" })).toHaveAttribute(
       "src",
       expect.stringContaining("reverse"),

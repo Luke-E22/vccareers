@@ -26,7 +26,6 @@ export function FeaturedList({ items }: { items: readonly FeaturedListItem[] }) 
               </Link>
             </h3>
             <Tag variant="highlight">{FEATURED_EMPLOYER_LABEL}</Tag>
-            {item.foundingPartner ? <Tag variant="muted">Founding partner</Tag> : null}
           </div>
           {item.careerTypes.length > 0 ? (
             <p className="type-body-sm text-ink-muted">

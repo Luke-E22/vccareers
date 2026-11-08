@@ -308,12 +308,11 @@ Admin:
 - The start counter allows 120 starts per hashed IP per 10 minutes, so a class behind one school network still counts.
 - Admin forms have zod and the admin check but no honeypot or rate limit (sign-in required).
 - Featured appearances count saved sessions only; quizzes saved under a local id are not counted.
-- Which featured placement notes, if any, show publicly (today only "Founding partner").
+- Which featured placement notes, if any, show publicly (none today; "Founding partner" stays admin text).
 
 Content:
 
 - The "jobs with pay" home tile (1,528) includes 20 classes whose pay the pages withhold (single-incumbent offices and court positions): subtract them?
-- Curri founding partner wording, logo files and approval (named in text in the hero caption, /about and the footer until then).
 - Luke's own voice for the /about mission text.
 - Exact wording of the Startup Ventura connection, and whether to name people.
 - Update cadence for each dataset (the /about/data list is a plan, not a schedule anyone runs yet); how often to take a new O*NET release.
@@ -1375,11 +1374,10 @@ Each link in `employer-career-types.csv` names, in `evidence`, the posting or jo
 - `supabase/migrations/20261027000200_tables.sql` (one post per period): [CONFIRM: does a hidden post use up the period's post?] Deleting a published post frees its period; Phase 5 decides whether employers may delete published posts.
 - `lib/data/employers.ts` (`getActiveFeaturedPlacements`): [CONFIRM: add a narrow anon policy on featured_placements (active rows: employer_id, weight, notes) so this can use the anon client like every other public read (SPEC 5)?]
 
-#### Curri items carried in code (3)
+#### Curri items carried in code (1)
 
 - `supabase/migrations/20261027000200_tables.sql` (`featured_placements.notes`): [CONFIRM: term and whether billed] (same question as `featured.json`; SPEC 15 item 2)
-- `lib/site.ts`: [CONFIRM: Curri founding partner wording, logo files and approval]
-- `components/layout/Footer.tsx`: [CONFIRM: Curri logo files and approval]
+- The `lib/site.ts` and `components/layout/Footer.tsx` founding partner items are closed: no founding partner is named in site copy (Luke, 2026-11-07).
 
 #### Product, legal and launch (carried in code from earlier phases; SPEC section 15)
 
@@ -1498,7 +1496,7 @@ No new items. PricingTier (prices, item 1) and Footer (Curri logo files, item 2)
 From SPEC section 15, still open:
 
 1. Prices for Annual, Quarterly, Monthly, Weekly and the featured add-on; which tiers can buy the add-on; whether public agencies list free.
-2. Curri: founding partner wording, whether the featured placement is billed, logo files and approval (the footer shows the name only until then), the career types Curri hires for.
+2. Curri: whether the featured placement is billed, the career types Curri hires for. (Founding partner wording and logo are moot: the site names no founding partner, Luke, 2026-11-07.)
 3. Attorney review: featured-placement disclosure, SOPIPA/COPPA posture for school sessions, Privacy, Terms, Employer terms.
 4. Legal name and tax line for footer and About.
 5. Email provider (Resend?) and the notification address.
@@ -1529,6 +1527,20 @@ Not changed here: `components/dashboard/BillingPanel.tsx` still says "Members ke
 ### Open [CONFIRM] items (audit fix 5)
 
 - `components/home/stat-tiles.ts` `QUIZ_TILE_MIN`: [CONFIRM: quiz count threshold. At how many finished quizzes should "Quizzes taken" show on home and Join? 100 is a placeholder.]
-- `app/about/featured/page.tsx`: [CONFIRM: what Curri provides as founding partner and whether its placement is billed] Until answered the page says nothing about payment or support.
+- `app/about/featured/page.tsx`, what Curri provides as founding partner: closed, the section is gone (see the next section). Whether its placement is billed stays open as SPEC 15 item 2.
 - Audit A2: [CONFIRM: Which career types should Curri's featured placement cover? It lists 14 today while members are capped at 10, and 10 of the 14 have no current Curri posting in Ventura County; should it be trimmed to the ones Curri confirms in writing, and should the cap be enforced in featured selection?] Not changed here (needs Luke).
 - Audit A4: [CONFIRM: What public contact email (and mailing address, and reply time) should the contact page, footer and legal pages show? `PUBLIC_CONTACT_EMAIL` and `MAILING_ADDRESS` are null.] Not changed here; no address is invented.
+
+## No founding partner named in site copy (Luke, 2026-11-07)
+
+Luke: "remove curri direct mention". Removed:
+
+- The home hero caption "Founding partner: Curri", the same line in the footer and on /about.
+- /about/featured: the `#founding-partner` "Our founding partner" section (audit fix 5, A3), the "Who can buy it" pointer to it, and the "Founding partner" Tag in the featured list. "Who can buy it" now reads only "Employers who are members on the … tiers can add a featured placement. Being a member does not make an employer featured."
+- /employer-terms: the "Our founding partner" section.
+- Sign-in demo copy (previews only): "Curri's listing" is now "a sample listing".
+- `lib/site.ts` `foundingPartner`, and `slugFromProfileHref` and `FeaturedListItem.foundingPartner` in `components/about/featured.ts`.
+
+Kept, because they come from the data rather than copy: Curri's directory listing and profile, its featured card in quiz results (labeled Featured employer, fit-gated) and its row in the /about/featured list, which SPEC 9.2 requires for every active featured employer. Also kept: the admin's "Founding partner" placement note (admin only) and Curri as the sample employer on /styleguide (a 404 in production) and in the read-only demo dashboard (previews only).
+
+Tests: `components/home/home.test.tsx`, `components/layout/Header.test.tsx`, `e2e/home.spec.ts` and `e2e/about.spec.ts` check that the hero, footer, /about, /about/featured outside its list, and /employer-terms say neither "founding partner" nor "Curri".

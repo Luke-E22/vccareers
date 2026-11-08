@@ -101,7 +101,7 @@ describe("HomeStatTiles", () => {
 });
 
 describe("HomeHero", () => {
-  it("has the page h1 with one highlighted phrase, one accent Button and the founding partner caption", () => {
+  it("has the page h1 with one highlighted phrase and one accent Button, and names no founding partner", () => {
     const { container } = render(<HomeHero tiles={[]} asOf="Oct 28, 2026" />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1).toHaveTextContent("Find the job you want. Right here.");
@@ -109,8 +109,8 @@ describe("HomeHero", () => {
     expect(container.querySelectorAll(".vcc-btn--accent")).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Take the quiz" })).toHaveAttribute("href", "/quiz");
     expect(screen.getByRole("link", { name: "Browse the directory" })).toHaveClass("vcc-btn--secondary");
-    expect(screen.getByTestId("founding-partner")).toHaveTextContent("Founding partner: Curri");
-    expect(screen.getByRole("link", { name: "Curri" })).toHaveAttribute("href", "/directory/curri");
+    // No employer is named in the hero (Luke, 2026-11-07).
+    expect(container).not.toHaveTextContent(/founding partner|curri/i);
     expect(screen.getByRole("img", { name: "VC Careers logo" })).toBeInTheDocument();
   });
 

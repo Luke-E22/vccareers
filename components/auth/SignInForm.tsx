@@ -111,7 +111,7 @@ export function SignInForm({ action, next }: SignInFormProps) {
       <div aria-live="polite">
         {state.status === "demo" ? (
           <AuthMessage tone="info" title="Sign-in is off in this preview">
-            {SIGN_IN_MESSAGES.demo} <Link href="/dashboard">Open the demo dashboard</Link> to see Curri&apos;s listing.
+            {SIGN_IN_MESSAGES.demo} <Link href="/dashboard">Open the demo dashboard</Link> to see a sample listing.
           </AuthMessage>
         ) : null}
       </div>

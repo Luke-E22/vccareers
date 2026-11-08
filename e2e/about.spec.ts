@@ -76,18 +76,11 @@ test.describe("About pages", () => {
 });
 
 test.describe("/about", () => {
-  test("has the founding partner line, both how-it-works columns and the contact link", async ({ page }) => {
+  test("names no founding partner, and has both how-it-works columns and the contact link", async ({ page }) => {
     await open(page, "/about");
-    await expect(page.getByRole("main").getByRole("link", { name: "Curri", exact: true })).toHaveAttribute("href", "/directory/curri");
-    // "Founding partner" explains itself (audit A3), in the hero and in the footer.
-    await expect(page.getByRole("main").getByRole("link", { name: "Founding partner", exact: true })).toHaveAttribute(
-      "href",
-      "/about/featured#founding-partner",
-    );
-    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Founding partner", exact: true })).toHaveAttribute(
-      "href",
-      "/about/featured#founding-partner",
-    );
+    // No employer is named on /about or in the footer (Luke, 2026-11-07).
+    await expect(page.getByRole("main")).not.toContainText(/founding partner|curri/i);
+    await expect(page.getByRole("contentinfo")).not.toContainText(/founding partner|curri/i);
     await expect(page.getByRole("list", { name: "How it works for students" }).getByRole("listitem")).toHaveCount(3);
     await expect(page.getByRole("list", { name: "How it works for employers" }).getByRole("listitem")).toHaveCount(3);
     await expect(page.getByRole("main").getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact");
@@ -119,25 +112,30 @@ test.describe("/about/featured", () => {
     await expect(curri).toHaveCount(1);
     await expect(curri.getByText("Featured employer", { exact: true })).toBeVisible();
     await expect(curri.getByRole("link", { name: "Curri", exact: true })).toHaveAttribute("href", "/directory/curri");
-    await expect(curri).toContainText("Founding partner");
+    // The list carries the label only: no "Founding partner" tag (Luke, 2026-11-07).
+    await expect(curri).not.toContainText("Founding partner");
     await expect(curri).toContainText("Can appear for these career types:");
     // The rules explain the fit gate in plain words.
     await expect(page.getByTestId("featured-rules")).toContainText("top five career types");
   });
 
-  test("explains the founding partner at #founding-partner, and Who can buy it points there (audit A3)", async ({ page }) => {
-    await open(page, "/about/featured#founding-partner");
-    const section = page.locator("#founding-partner");
-    await expect(section.getByRole("heading", { level: 2, name: "Our founding partner" })).toBeVisible();
-    await expect(section).toContainText(
-      "Curri is our founding partner and the first featured employer. Its featured card follows the same rules as every featured employer: it is labeled Featured employer, it appears only when Curri hires for one of your top five career types, and a results page never shows more than one featured employer.",
-    );
-    await expect(section.getByRole("link", { name: "Curri", exact: true })).toHaveAttribute("href", "/directory/curri");
-    // Nothing about payment or support until Luke confirms it.
-    await expect(section).not.toContainText(/\b(pay|pays|paid|billed|sponsor)/i);
+  test("names an employer only in the featured list, never in the copy (Luke, 2026-11-07)", async ({ page }) => {
+    await open(page, "/about/featured");
+    await expect(page.locator("#founding-partner")).toHaveCount(0);
+    const main = page.getByRole("main");
+    await expect(main).not.toContainText(/founding partner/i);
+    // Curri shows once: its row in the list, which comes from the data (SPEC 9.2).
+    const outsideList = await main.evaluate((el) => {
+      const copy = el.cloneNode(true) as HTMLElement;
+      copy.querySelector("[data-testid=featured-list]")?.remove();
+      return copy.textContent ?? "";
+    });
+    expect(outsideList).not.toMatch(/curri/i);
     const buy = page.getByTestId("featured-rules").locator("dd").first();
-    await expect(buy).toContainText("Curri's placement as our founding partner is explained below, under Our founding partner.");
-    await expect(buy.getByRole("link", { name: "Our founding partner" })).toHaveAttribute("href", "#founding-partner");
+    await expect(buy).toHaveText(/^Employers who are members on the .+ tiers can add a featured placement\. Being a member does not make an employer featured\.$/);
+
+    await open(page, "/employer-terms");
+    await expect(page.getByRole("main")).not.toContainText(/founding partner|curri/i);
   });
 });
 

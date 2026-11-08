@@ -117,7 +117,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           <Callout
             variant="brand"
             title="This preview has no account system"
-            body="Sign-in is off here. The dashboard opens in demo mode with Curri's listing, and nothing you change is saved."
+            body="Sign-in is off here. The dashboard opens in demo mode with a sample listing, and nothing you change is saved."
             actions={
               <Link href="/dashboard" className={buttonClasses({ variant: "secondary" })}>
                 Open the demo dashboard

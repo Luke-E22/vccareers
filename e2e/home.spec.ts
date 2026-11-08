@@ -98,7 +98,8 @@ test.describe("home", () => {
     await expect(page.locator("#home-hero h1")).toHaveText("Find the job you want. Right here.");
     await expect(page.locator(".vcc-highlight")).toHaveCount(1);
     await expect(page.locator("#home-hero h1 .vcc-highlight")).toHaveText("Right here.");
-    await expect(page.getByTestId("founding-partner")).toHaveText("Founding partner: Curri");
+    // No employer is named in the hero (Luke, 2026-11-07).
+    await expect(page.locator("#home-hero")).not.toContainText(/founding partner|curri/i);
 
     await expect(page.locator("#home-hero")).toContainText(
       "A free 6-minute career quiz for Ventura County students. See which jobs fit you, what they pay here and who hires for them, from Oxnard to Simi Valley. No account, no email.",

@@ -11,8 +11,6 @@ export interface FeaturedListItem {
   name: string;
   /** The employer's directory profile. */
   href: string;
-  /** True for the founding partner named in lib/site.ts. */
-  foundingPartner: boolean;
   /** Titles of the career types the employer hires for: the fit gate. */
   careerTypes: string[];
 }
@@ -20,13 +18,11 @@ export interface FeaturedListItem {
 /**
  * One row per active placement of a public member employer, A to Z by name. Career type slugs
  * become titles; a slug with no published career type is left out (it can never pass the gate).
- * Placement notes are admin text and are never shown: only the founding partner line, which the
- * site already says in the footer. [CONFIRM: show any other placement notes publicly?]
+ * Placement notes are admin text and are never shown.
  */
 export function toFeaturedListItems(
   placements: readonly FeaturedPlacement[],
   careerTypeTitles: ReadonlyMap<string, string>,
-  foundingPartnerSlug: string | null,
 ): FeaturedListItem[] {
   const seen = new Set<string>();
   const items: FeaturedListItem[] = [];
@@ -37,17 +33,10 @@ export function toFeaturedListItems(
       slug: p.employerSlug,
       name: p.employerName,
       href: employerProfilePath(p.employerSlug),
-      foundingPartner: p.employerSlug === foundingPartnerSlug,
       careerTypes: p.careerTypeSlugs.map((slug) => careerTypeTitles.get(slug)).filter((t): t is string => Boolean(t)),
     });
   }
   return items.sort((a, b) => a.name.localeCompare(b.name));
-}
-
-/** The slug in a "/directory/<slug>" href, or null. */
-export function slugFromProfileHref(href: string): string | null {
-  const match = /^\/directory\/([a-z0-9-]+)$/.exec(href);
-  return match ? match[1]! : null;
 }
 
 /**

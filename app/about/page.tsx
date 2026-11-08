@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BadgeCheck, Database, School } from "lucide-react";
 import { Band } from "@/components/layout/Band";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -73,17 +72,6 @@ export default async function AboutPage() {
             intro="Too many students in Ventura County pick a career by accident, then leave the county to find work. Employers here have a hard time finding them. We built VC Careers to connect the two: a free quiz that shows you which kinds of work fit you, and a directory of the local employers who hire for them."
             flush
           />
-          <p className="type-caption text-ink-muted">
-            {/* [CONFIRM: Curri founding partner wording, logo files and approval (SPEC 4, 15 item 2)] Named in text until the logo is approved. */}
-            {/* "Founding partner" links to what it means (audit A3); the name links to Curri's profile. */}
-            <Link href={site.foundingPartner.aboutHref} className="vcc-link inline-flex min-h-11 items-center">
-              Founding partner
-            </Link>
-            :{" "}
-            <Link href={site.foundingPartner.href} className="vcc-link inline-flex min-h-11 items-center">
-              {site.foundingPartner.name}
-            </Link>
-          </p>
         </div>
       </Band>
 

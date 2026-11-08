@@ -299,18 +299,6 @@ export function employerTermsSections({ featuredInSchoolSessions }: EmployerTerm
       ),
     },
     {
-      // SPEC 9.3, lib/site.ts foundingPartner
-      id: "founding-partner",
-      title: "Our founding partner",
-      body: (
-        // [CONFIRM: Curri's terms, founding partner wording, and whether its featured placement is billed (SPEC 15 item 2)]
-        <P>
-          Curri is our founding partner. When Curri is featured in quiz results, its card follows the same label and the same
-          fit rules as every other featured employer.
-        </P>
-      ),
-    },
-    {
       id: "changes",
       title: "Changes to these terms",
       body: (

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Band } from "@/components/layout/Band";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/site";
@@ -16,8 +15,7 @@ export interface HomeHeroProps {
 /**
  * Home band 1 on `surface` (brand patterns.md "Home" 1): the display-xl headline with the page's one
  * `.vcc-highlight` phrase, a body-lg line, the page's one accent Button (`Take the quiz`; the header
- * hides its own on "/") beside the secondary `Browse the directory`, and the founding partner
- * caption. Right column from 1024px: the stacked logo on a brand-tint panel, until real photos
+ * hides its own on "/") beside the secondary `Browse the directory`. Right column from 1024px: the stacked logo on a brand-tint panel, until real photos
  * exist (brand README "Imagery"). Under it, the live-count stat tiles.
  */
 export function HomeHero({ tiles, asOf }: HomeHeroProps) {
@@ -41,16 +39,6 @@ export function HomeHero({ tiles, asOf }: HomeHeroProps) {
               Browse the directory
             </Button>
           </div>
-          {/* [CONFIRM: Curri logo files and approval (SPEC 4, 15 item 2)] Until then the partner is named in text. */}
-          <p className="type-caption text-ink-muted" data-testid="founding-partner">
-            Founding partner:{" "}
-            <Link
-              href={site.foundingPartner.href}
-              className="inline-flex min-h-11 items-center rounded-md text-link underline underline-offset-2 hover:no-underline"
-            >
-              {site.foundingPartner.name}
-            </Link>
-          </p>
         </div>
         <div className="hidden aspect-[4/3] items-center justify-center rounded-xl bg-brand-tint p-10 lg:flex">
           <Image
