@@ -1617,6 +1617,8 @@ Next in line, not in the plan: construction laborer (47-2061), maintenance techn
 
 **Quiz effect, simulated on the final data** (20,000 random answer sets): the top match has no employer other than Curri in 0.4% of runs, and at least one of the top three has none in 2.4%. Going from 20 careers to 41 changes who sees what: the share of takers with a Curri career in their top five, which is the fit gate for its featured card, falls from 99.8% to 67.3%, and truck driver in the top three falls from 5.0% to 0.1%.
 
+**Curri's 14 career types (Luke, 2026-11-10): keep all 14.** Only 4 have a posting on record (customer support, software developer, recruiter, logistics coordinator). The other 10 come from SPEC 9.3. In the simulation those 10 are the only reason the featured card shows for about 39% of takers: it shows for 67.3% with all 14, and would show for 28.3% with the four posted roles alone. The 10 [CONFIRM: with Curri] items stay open in `employer-career-types.csv`.
+
 **Open [CONFIRM] items.**
 - [CONFIRM: Which local program should the vocational nursing page lead with? None was confirmed as a public program running on 2026-11-09. Ventura Training Institute is private ($38,830), and a 2026 job posting says Simi Institute is bringing its course back.]
 - [CONFIRM: Change quiz scoring so single interests count? With all 41 careers, auto technician, vocational nurse and dental hygienist reach about 2% of 30,000 simulated takers and truck driver falls from about 10% to under 1%, because scoring uses broad interest areas and favors paid training.]
