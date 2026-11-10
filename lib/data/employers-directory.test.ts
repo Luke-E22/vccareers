@@ -15,10 +15,22 @@ import {
 } from "@/lib/data/employers";
 import { getIndustries } from "@/lib/data/industries";
 
+/** The whole directory, across pages: searchEmployers serves at most 100 rows at a time. */
+async function wholeDirectory() {
+  const first = await searchEmployers({ page: 1, perPage: 100 });
+  const items = [...first.items];
+  for (let page = 2; items.length < first.total; page += 1) {
+    const next = await searchEmployers({ page, perPage: 100 });
+    if (next.items.length === 0) break;
+    items.push(...next.items);
+  }
+  return { items, total: first.total };
+}
+
 describe("getPublishedEmployerSlugs", () => {
   it("returns every public employer once, sorted, matching the directory", async () => {
     const slugs = await getPublishedEmployerSlugs();
-    const directory = await searchEmployers({ perPage: 100 });
+    const directory = await wholeDirectory();
     expect(slugs).toEqual([...slugs].sort());
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs.length).toBe(directory.total);
@@ -40,7 +52,7 @@ describe("getEmployersInIndustry", () => {
       const lastMember = employers.map((e) => e.status).lastIndexOf("member");
       if (firstBasic >= 0 && lastMember >= 0) expect(lastMember).toBeLessThan(firstBasic);
     }
-    const withIndustry = (await searchEmployers({ perPage: 100 })).items.filter((e) => e.industrySlug);
+    const withIndustry = (await wholeDirectory()).items.filter((e) => e.industrySlug);
     expect(all.size).toBe(withIndustry.length);
   });
 
@@ -58,7 +70,7 @@ describe("getEmployerCountsByIndustry", () => {
     for (const { industrySlug, employers } of counts) {
       expect(employers).toBe((await getEmployersInIndustry(industrySlug)).length);
     }
-    const withIndustry = (await searchEmployers({ perPage: 100 })).items.filter((e) => e.industrySlug).length;
+    const withIndustry = (await wholeDirectory()).items.filter((e) => e.industrySlug).length;
     expect(counts.reduce((sum, c) => sum + c.employers, 0)).toBe(withIndustry);
   });
 

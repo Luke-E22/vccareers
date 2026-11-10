@@ -1,0 +1,310 @@
+{
+  "slug": "environmental-scientist",
+  "title": "Environmental scientist",
+  "industry": "life-sciences",
+  "summary": "Environmental scientists study air, water and land to protect people and nature. Local colleges can lead you to a degree at CSU Channel Islands.",
+  "description": "Environmental scientists study air, water and land to find out how pollution and other changes affect people and nature. They collect samples, study the data and write reports that help cities, companies and the public make choices. Some inspect sites and check that they follow the rules.\n\nMost jobs start with a bachelor's degree in a natural science. You can start at Moorpark, Ventura or Oxnard College with an Environmental Science transfer degree and finish at CSU Channel Islands or California Lutheran University.\n\nThe work mixes office, lab and field time, and field days can be hard work in any weather. An internship or volunteer work during school can help you get experience.",
+  "day_in_life": [
+    "Collect water or soil samples at a river or field site",
+    "Test samples in a lab and record the results",
+    "Map pollution data on a computer",
+    "Write a report that explains what the data shows",
+    "Inspect a site to see if it follows environmental rules"
+  ],
+  "skills": [
+    "Collecting and testing field samples",
+    "Working with numbers and data",
+    "Writing clear reports",
+    "Using maps and computer tools",
+    "Explaining science to people who are not scientists"
+  ],
+  "onet_codes": [
+    "19-2041.00"
+  ],
+  "riasec": {
+    "r": 4.76,
+    "i": 7,
+    "a": 1.87,
+    "s": 2.75,
+    "e": 2.56,
+    "c": 4.32
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 19-2041.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 4.5,
+  "paid_training": false,
+  "setting": "mixed",
+  "schedule": "regular",
+  "median_pay_annual": 113346,
+  "entry_pay_annual": 84172,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 19-2041 Environmental Scientists and Specialists, Including Health; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 19,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 19-2041 Environmental Scientists and Specialists, Including Health",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +5% growth vs +5.96% for all jobs (below); 19 openings a year (190 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "biotech-lab-technician",
+    "data-analyst",
+    "farm-supervisor"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn an Environmental Science transfer degree at Ventura, Oxnard or Moorpark College",
+      "body": "This associate degree for transfer covers general education and the core science classes a bachelor's program needs. If you meet the CSU minimums, it guarantees you a place in the CSU system, but not at a particular campus or major.",
+      "duration_text": "63 units over 5 terms in Ventura College's 2026-2027 catalog",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 63 units come to $2,898 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/environmental-science-2/",
+      "source_url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Transfer to CSU Channel Islands for a B.S. in Environmental Science",
+      "body": "CSUCI's Environmental Science & Resource Management major lets you choose an emphasis in Marine and Coastal Systems or Earth Systems and spend your senior year on an independent research project. It also lists an Environmental Science B.S. just for students with the AS-T, and it posts two-year transfer and four-year freshman roadmaps.",
+      "duration_text": "120 units on the B.S. listed for AS-T students; CSUCI posts 2-year transfer and 4-year freshman roadmaps",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/major.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    },
+    {
+      "position": 3,
+      "title": "Add the Environmental Technologies certificate at CSU Channel Islands",
+      "body": "This optional certificate adds drone and mapping (GIS) skills for students who want to work in environmental consulting or monitoring. It is six courses over about one year.",
+      "duration_text": "18 units, about 1 year",
+      "cost_text": "$330 per unit through CSUCI's Extended University, so 18 units come to $5,940 by our math; certificate programs do not qualify for financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/major.html",
+      "source_url": "https://ext.csuci.edu/programs/certificates/esrm/index.htm"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.S. in Environmental Science at California Lutheran University",
+      "body": "This private university's major mixes science and humanities courses and includes research with professors. It ends with an Environmental Science Capstone class on professional skills such as mapping with GIS.",
+      "duration_text": "124 credits to graduate, including 45 in this major (catalog)",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/environmental-science/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 19-2041.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 19-2041.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Environmental Scientists and Specialists, Including Health (19-2041): median $113,346 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Environmental Scientists and Specialists, Including Health (19-2041): 25th percentile $84,172 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 19-2041: 190 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +5% growth is below the +5.96% all-occupations rate and 19 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Bachelor's degree' (BLS category), mapped to bachelor by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Environmental Scientists and Specialists (last modified 2026-08-27): typically need a bachelor's degree in a natural science; typically work in office settings and laboratories but may spend time in the field; fieldwork can be physically demanding in all types of weather; an internship or volunteering may help students gain practical experience",
+      "url": "https://www.bls.gov/ooh/life-physical-and-social-science/environmental-scientists-and-specialists.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "CSU Channel Islands ESRM Roadmaps: lists a Roadmap Freshman - 4 year for the B.S.",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/roadmaps.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College's 2026-2027 AS-T map runs 5 terms (2.5 years); CSUCI lists a Roadmap Transfer - 2 year; 2.5 plus 2 is 4.5 years (our math)",
+      "url": "https://programmap.venturacollege.edu/program/environmental-science-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 19-2041.00: Indoors, Environmentally Controlled every day 58.49%, never 33.73%; Outdoors, Exposed to All Weather Conditions once a week or more 23.14%, once a month or more 22.59%; Spend Time Sitting continually or almost continually 50.36%. BLS: office settings and laboratories, with time in the field. Judged mixed",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 19-2041.00: Work Schedules regular 96.41%, irregular 3.59%; Duration of Typical Work Week 40 hours 82.2%. Judged regular",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Environmental Science Associate in Arts for Transfer: 63 units; five terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/environmental-science-resource-management/environmental-science-aa-t/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College program map, catalog year 2025-2026: Environmental Science AS-T, 70 to 73 units or 67 to 69 units over 5 terms; guaranteed admission with junior standing to the CSU system, but not to a particular campus or major",
+      "url": "https://oxnard.programmapper.org/program/environmental-science/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Environmental Science department page: offers the AS-T in Environmental Science; ESRM R100 is strongly recommended for students transferring to CSUCI",
+      "url": "https://www.oxnardcollege.edu/departments/academic/environmental-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College program map, catalog year 2026-2027: Associate in Science in Environmental Science for Transfer (no detailed pathway posted)",
+      "url": "https://programmap.moorparkcollege.edu/program/environmental-science/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College Environmental Science department page: AA in Environmental Studies, AS in Environmental Science and Certificate of Achievement in Environmental Science; Associate Degree for Transfer listed",
+      "url": "https://www.moorparkcollege.edu/departments/academic/environmental-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands, ESRM Major page: Environmental Science & Resource Management, B.S.; separately listed for AA/AS-T transfer students: Environmental Science, B.S. for the AS-T (Transfer Model Curriculum) Degree Only, 120 units",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/major.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands, ESRM Careers page: emphasis in either Marine and Coastal Systems or Earth Systems; graduates can expect to work on environmental problems in industry, government and non-profit organizations",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/about/careers.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands, ESRM Programs page: Senior Capstone, an entire academic year developing and executing an independent research project",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/index.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands, ESRM Roadmaps: Roadmap Transfer - 2 year and Roadmap Freshman - 4 year for the B.S.",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/roadmaps.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "CSU Channel Islands Financial Aid, Cost of Attendance: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (California residents, nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/financial-aid/cost-of-attendance.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, ESRM Major page: optional Environmental Technologies certificate, 18 units, for students entering the environmental consulting or monitoring industries (geospatial, drone, remotely operated vehicle and remote sensing skills)",
+      "url": "https://www.csuci.edu/arts-sciences/environmental-science/programs/major.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Extended University, Environmental Technologies Certificate: 6 courses, 1 year, $330 per unit; drone and GIS focus; certificate programs do not qualify for financial aid",
+      "url": "https://ext.csuci.edu/programs/certificates/esrm/index.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Environmental Science (Bachelor of Science): interdisciplinary science and humanities courses, research with faculty; EES 485 Environmental Science Capstone covers professional skills including an introduction to GIS",
+      "url": "https://www.callutheran.edu/academics/majors/environmental-science/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Bachelor of Science - Environmental Science: total credits 45 (18 credits upper division)",
+      "url": "https://catalog.callutheran.edu/programs/UG.BS.ENSC",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Graduation Requirements: students must complete 124 semester credits to earn a degree",
+      "url": "https://catalog.callutheran.edu/undergraduate/graduation-requirements",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Environmental Science Associate in Science for Transfer: 63 units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/environmental-science/environmental-science-ast/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College 2026-2027 catalog, Environmental Science Associate in Science for Transfer: 60 units",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/environmental-science/environmental-science-ast/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Oxnard College's program maps are still dated 2025-2026 (no 2026-2027 map). Re-check the AS-T when the new maps are posted.]",
+    "[CONFIRM: catalog.csuci.edu blocked automated reading, so step 2 uses CSUCI's department pages. The 120 units are from the AS-T pathway listing; the regular B.S. page has no unit total we could read. Add it from the catalog?]",
+    "[CONFIRM: Extended University's $330 per unit for the Environmental Technologies certificate: is it current, and do students already enrolled at CSUCI pay it or regular tuition?]",
+    "[CONFIRM: setting 'mixed': O*NET shows 58.49% indoors every day but also 46.89% outdoors at least monthly; BLS says office, lab and field. OK, or 'office'?]",
+    "[CONFIRM: training_years 4 to 4.5: 4 is CSUCI's four-year freshman roadmap and 4.5 is Ventura College's 5-term AS-T map plus CSUCI's two-year transfer roadmap. OK?]"
+  ]
+}

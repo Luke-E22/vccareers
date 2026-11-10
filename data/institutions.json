@@ -110,5 +110,77 @@
     "city": "Camarillo",
     "url": "https://www.csuci.edu/",
     "source_url": "https://www.csuci.edu/about/facts-history/index.html"
+  },
+  {
+    "slug": "career-care-institute-oxnard",
+    "name": "Career Care Institute, Oxnard",
+    "type": "training_provider",
+    "city": "Oxnard",
+    "url": "https://www.ccicolleges.edu/campuses/oxnard/",
+    "source_url": "https://www.ccicolleges.edu/contact/"
+  },
+  {
+    "slug": "professional-medical-careers-institute",
+    "name": "Professional Medical Careers Institute",
+    "type": "training_provider",
+    "city": "Westlake Village",
+    "url": "https://www.pmcicareers.com/",
+    "source_url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Certified-Nurse-Assistant-Training-Programs.aspx"
+  },
+  {
+    "slug": "ventura-training-institute",
+    "name": "Ventura Training Institute",
+    "type": "training_provider",
+    "city": "Camarillo",
+    "url": "https://venturatraininginstitute.com/",
+    "source_url": "https://venturatraininginstitute.com/programs/"
+  },
+  {
+    "slug": "western-states-carpenters-training-fund",
+    "name": "Western States Carpenters Training Fund",
+    "type": "apprenticeship",
+    "city": "Sylmar",
+    "url": "https://www.wsctf.org/",
+    "source_url": "https://www.wsctf.org/centers/"
+  },
+  {
+    "slug": "vc-buildforward",
+    "name": "VC BuildForward",
+    "type": "training_provider",
+    "city": null,
+    "url": "https://www.vcbuildforward.org/",
+    "source_url": "https://www.vcbuildforward.org/"
+  },
+  {
+    "slug": "ua-local-484",
+    "name": "UA Local 484",
+    "type": "apprenticeship",
+    "city": "Ventura",
+    "url": "https://www.ualocal484.org/",
+    "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=529"
+  },
+  {
+    "slug": "abc-southern-california-apprenticeship",
+    "name": "ABC Southern California Apprenticeship Program",
+    "type": "apprenticeship",
+    "city": "San Fernando",
+    "url": "https://abcsocal.org/education-training/apprenticeship-program/",
+    "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=2262"
+  },
+  {
+    "slug": "tri-counties-sheet-metal-apprenticeship",
+    "name": "Tri-Counties Sheet Metal Apprenticeship",
+    "type": "apprenticeship",
+    "city": "Ventura",
+    "url": "https://tcjatc.org/",
+    "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=587"
+  },
+  {
+    "slug": "csu-northridge",
+    "name": "California State University, Northridge",
+    "type": "university",
+    "city": "Northridge",
+    "url": "https://www.csun.edu/",
+    "source_url": "https://catalog.csun.edu/academics/me/programs/bs-mechanical-engineering/"
   }
 ]

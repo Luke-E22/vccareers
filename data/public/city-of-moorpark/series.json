@@ -14,7 +14,7 @@
     "series": 19,
     "classes_in_series": 45,
     "edges": 26,
-    "class_career_types": 2
+    "class_career_types": 9
   },
   "series": [
     {
@@ -268,7 +268,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "administrative-assistant-1",
+            "administrative-assistant-2"
+          ]
+        }
+      ]
     },
     {
       "slug": "city-engineer",
@@ -538,7 +549,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "it-support-specialist",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "it-support-specialist",
+          "class_keys": [
+            "information-systems-technician-1",
+            "information-systems-technician-2"
+          ]
+        }
+      ]
     },
     {
       "slug": "maintenance-worker",
@@ -724,7 +746,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "office-assistant-1",
+            "office-assistant-2",
+            "office-assistant-3"
+          ]
+        }
+      ]
     },
     {
       "slug": "planner",
@@ -1721,6 +1755,55 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "administrative-assistant-1",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "administrative-assistant-2",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "information-systems-technician-1",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "information-systems-technician-2",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "office-assistant-1",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "office-assistant-2",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "office-assistant-3",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
     }
   ],
   "unmapped_top": [
@@ -1740,11 +1823,6 @@
       "class_count": 3
     },
     {
-      "slug": "office-assistant",
-      "name": "Office Assistant",
-      "class_count": 3
-    },
-    {
       "slug": "account-clerk",
       "name": "Account Clerk",
       "class_count": 2
@@ -1752,11 +1830,6 @@
     {
       "slug": "active-adult-center-coordinator",
       "name": "Active Adult Center Coordinator",
-      "class_count": 2
-    },
-    {
-      "slug": "administrative-assistant",
-      "name": "Administrative Assistant",
       "class_count": 2
     },
     {
@@ -1782,11 +1855,6 @@
     {
       "slug": "information-systems-administrator",
       "name": "Information Systems Administrator",
-      "class_count": 2
-    },
-    {
-      "slug": "information-systems-technician",
-      "name": "Information Systems Technician",
       "class_count": 2
     },
     {

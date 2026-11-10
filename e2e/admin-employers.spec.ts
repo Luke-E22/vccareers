@@ -73,7 +73,7 @@ test.describe("/admin (demo mode)", () => {
 });
 
 test.describe("/admin/employers (demo mode)", () => {
-  test("lists every seed employer with the outreach columns", async ({ page }) => {
+  test("lists the seed employers with the outreach columns", async ({ page }) => {
     await open(page, "/admin/employers");
     await expectAdminChrome(page, "Admin: employers");
     await expect(page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name: "Employers" })).toHaveAttribute("aria-current", "page");
@@ -82,12 +82,16 @@ test.describe("/admin/employers (demo mode)", () => {
     for (const name of ["Employer", "Status", "Published", "Outreach", "Priority", "Contact", "Last contacted", "Next follow-up", "Hiring for"]) {
       await expect(table.getByRole("columnheader", { name, exact: true })).toBeVisible();
     }
-    const curri = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Curri/ }) });
-    await expect(curri.getByText("Member", { exact: true })).toBeVisible();
-    await expect(table.getByRole("rowheader", { name: /Haas Automation/ })).toBeVisible();
     // The wide table scrolls inside its own region; the page never scrolls sideways.
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     await expectNoAxeViolations(page);
+
+    // The list shows 50 rows a page, so find the rows this test names by searching.
+    await open(page, "/admin/employers?q=curri");
+    const curri = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /Curri/ }) });
+    await expect(curri.getByText("Member", { exact: true })).toBeVisible();
+    await open(page, "/admin/employers?q=haas");
+    await expect(table.getByRole("rowheader", { name: /Haas Automation/ })).toBeVisible();
   });
 
   test("filters round-trip through the URL: apply, reload, Back", async ({ page }) => {

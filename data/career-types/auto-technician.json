@@ -1,0 +1,354 @@
+{
+  "slug": "auto-technician",
+  "title": "Auto technician",
+  "industry": "transportation-logistics",
+  "summary": "Auto technicians find and fix problems in cars and trucks. In Ventura County you can train in high school or earn a certificate at Oxnard or Ventura College.",
+  "description": "Auto technicians inspect cars and trucks, find what is wrong and make repairs. They work on brakes, steering, engines and fuel systems, and they do routine service like oil changes and tune-ups. They test each repair to make sure it works.\n\nMost of the day is spent in a repair shop, on your feet, using tools, test equipment and alignment machines. Many technicians work more than 40 hours a week.\n\nYou can start in high school at the VCOE Career Education Center, then earn a certificate at Oxnard College or Ventura College. After that, you can take ASE certification tests to show what you know. California also offers a Smog Check inspector license.",
+  "day_in_life": [
+    "Walk around a car and check its brakes, belts and hoses",
+    "Change the oil and rotate the tires",
+    "Plug in a scan tool to find why a warning light is on",
+    "Replace worn brake pads and test the car",
+    "Line up a car's wheels on an alignment machine"
+  ],
+  "skills": [
+    "Finding the cause of car problems",
+    "Using hand tools and scan tools safely",
+    "Reading repair information and manuals",
+    "Following checklists carefully",
+    "Explaining repairs to customers"
+  ],
+  "onet_codes": [
+    "49-3023.00"
+  ],
+  "riasec": {
+    "r": 7,
+    "i": 3.58,
+    "a": 1,
+    "s": 1.45,
+    "e": 1.6,
+    "c": 4.31
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 49-3023.00",
+  "education_level": "certificate",
+  "training_years_min": 0.5,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "workshop_lab",
+  "schedule": "regular",
+  "median_pay_annual": 67002,
+  "entry_pay_annual": 44915,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 49-3023 Automotive Service Technicians and Mechanics; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 125,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 49-3023 Automotive Service Technicians and Mechanics",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: -1.28% growth vs +5.96% for all jobs (below); 125 openings a year (1,250 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "hvac-technician",
+    "cnc-machinist",
+    "truck-driver-cdl"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take ROP Introduction to Automotive Technology at the VCOE Career Education Center",
+      "body": "Juniors and seniors spend a school year learning engine basics, suspension, steering, brakes and maintenance, with a possible internship in a repair shop. Adults 18 and older who are out of high school can take an evening Auto Technology class there instead, on Tuesdays and Thursdays from January to June 2027.",
+      "duration_text": "One school year (grades 11 and 12); adult evening class January 5 to June 3, 2027",
+      "cost_text": "Adult evening class: $800, with half due at registration; the high school class fee is not listed",
+      "institution": "vcoe-career-education-center",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Auto-Technology-Program",
+      "source_url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Auto%20Tech.pdf"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Automotive Technology certificate at Oxnard College",
+      "body": "This 33-unit certificate combines classroom time and shop work on engines, electrical systems, steering, suspension and brakes, taught by ASE-certified instructors. It prepares you for ASE tests, and you can go on to an Associate in Science degree.",
+      "duration_text": "Three semesters (33 units)",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 33 units come to $1,518 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/auto-tech",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/automotive-technology/automotive-technology-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Compare Automotive Career Education certificates at Ventura College",
+      "body": "The 11-unit Automotive Maintenance Technician certificate takes one term, and you can add classes toward the 52-unit Expert Technician certificate, which includes 9 units of work experience, or an Associate in Science degree. The program is ASE Master Certified and also offers the Toyota T-TEN factory training track.",
+      "duration_text": "One term (11 units) to four semesters (52 units) in the 2026-2027 catalog",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 11 units come to $506 and 52 units to $2,392 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/automotive",
+      "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/automotive-career-education/automotive-career-education-expert-technician-coa/"
+    },
+    {
+      "position": 4,
+      "title": "Pass ASE certification tests from the National Institute for Automotive Service Excellence",
+      "body": "You can take the tests before you have the experience, but ASE certifies repair technicians only after 1, 2 or 3 years of full-time, hands-on work, and formal training can count toward part of it. Oxnard College says its certificate prepares you for tests such as Brakes, Engine Repair and General Service Technician, and credentials last five years.",
+      "duration_text": null,
+      "cost_text": "$34 registration fee per order plus $62 per test for general tests (ASE's 2026 fees)",
+      "institution": null,
+      "url": "https://ase.com/tests/work-experience/",
+      "source_url": "https://ase.com/tests/register-now/"
+    },
+    {
+      "position": 5,
+      "title": "Get EPA Section 609 certification to work on car air conditioning",
+      "body": "Federal rules say anyone paid to repair or service a vehicle's air conditioning must be trained and certified through an EPA-approved program. To be certified you finish the training and pass a test, and the EPA lists the approved programs on its website.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.epa.gov/mvac/section-609-technician-training-and-certification-programs",
+      "source_url": null
+    },
+    {
+      "position": 6,
+      "title": "Get a Smog Check inspector license from the California Bureau of Automotive Repair",
+      "body": "This license is optional and lets you do California Smog Check inspections, which require recent Smog Check (Level 2) training plus one of several training, certification, education or experience options. After the state approves your application you must pass an exam, then finish biometric enrollment before you inspect.",
+      "duration_text": null,
+      "cost_text": "$20 application fee plus a $56.27 exam fee per attempt paid to the testing company (PSI bulletin dated February 2023); renewal is $20 every two years",
+      "institution": null,
+      "url": "https://www.bar.ca.gov/apply",
+      "source_url": "https://www.bar.ca.gov/get-licensed"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 49-3023.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 49-3023.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Automotive Service Technicians and Mechanics (49-3023): median $67,002 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Automotive Service Technicians and Mechanics (49-3023): 25th percentile $44,915 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 49-3023: 1,250 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: -1.28% growth is below the +5.96% all-occupations rate and 125 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Postsecondary non-degree award' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Short-term on-the-job training', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura College program map, 2026-2027 catalog year, Automotive Maintenance Technician Certificate of Achievement: 11 units, 1 term",
+      "url": "https://programmap.venturacollege.edu/program/automotive-maintenance-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College 2026-2027 catalog, Automotive Expert Technician Certificate of Achievement: 52 units over four semesters in the plan of study (about two years)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/automotive-career-education/automotive-career-education-expert-technician-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 49-3023.00: Indoors, Environmentally Controlled every day 68.42%; Outdoors, Exposed to All Weather Conditions every day 29.34% and never 29.86%; Spend Time Sitting never or less than half the time 78.37%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 49-3023.00: Work Schedules regular 95.62%, seasonal 4.38%; Duration of Typical Work Week more than 40 hours 52.21%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Work Context, 49-3023.00: Duration of Typical Work Week more than 40 hours 52.21% (the 'more than 40 hours' sentence)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Auto Technology (ROP Introduction to Automotive Technology, grades 11 and 12, one year, no prerequisite, possible internship in an automotive repair shop, S/P2 safety training, ROP Certificate of Proficiency, M/W or T/TH 2:30 to 6:30 PM, August 2026 to June 2027); updated 1.21.26",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Auto%20Tech.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center, High School Programs, Auto Technology Program page linking the 2026-2027 printable flyer",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Auto-Technology-Program",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center, Career Training for Adults: Auto Technology, Tuesdays and Thursdays 7 pm to 9 pm, January 5, 2027 to June 3, 2027, enrollment fee $800, down payment $400; programs for adult students 18 or older and out of high school",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Training-Adults",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College program map, 2024-2025 catalog year, Automotive Technology Certificate of Achievement: 33.0 units (Fall 12.0, Spring 9.0, Fall 12.0); prepares students to pass ASE tests including A1 Engine Repair, A4 Suspension and Steering, A5 Brakes, A6 Electrical/Electronic Systems, A8 Engine Performance and G1 General Service Technician",
+      "url": "https://oxnard.programmapper.com/academics/interest-clusters/6b6bde82-7d2b-46b7-9c20-7a929f2d372c/programs/a42d19f7-4cff-c447-5ea0-fef9edd8fd97",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College, Auto Tech department page: Associate of Science or Certificate of Achievement; all courses taught by Automotive Service Excellence certified instructors",
+      "url": "https://www.oxnardcollege.edu/departments/academic/auto-tech",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College, Fees: Enrollment Fee $46.00 per unit; California residents meeting certain criteria may be eligible for a California College Promise Grant",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College program map, 2026-2027 catalog year, Automotive Maintenance Technician Certificate of Achievement: 11 units, 1 term",
+      "url": "https://programmap.venturacollege.edu/program/automotive-maintenance-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Automotive Expert Technician Certificate of Achievement: 52 units over four semesters, including 9 units of ACE V96 Work Experience Education (52 x $46 = $2,392 is our math)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/automotive-career-education/automotive-career-education-expert-technician-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College program map, 2026-2027 catalog year, Automotive Career Education Associate in Science: 68 units, 5 terms",
+      "url": "https://programmap.venturacollege.edu/program/automotive-career-education",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College, Automotive Career Education department page: Master Certified ASE program; degrees and certificates offered; Toyota Technical Education Network program",
+      "url": "https://www.venturacollege.edu/departments/academic/automotive",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "T-TEN school page, Ventura College: Toyota & Lexus T-TEN program with two years of factory certification training",
+      "url": "https://www.t-ten.com/school/33",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ASE, Work Experience Requirements: certification needs passing a test plus relevant hands-on work experience (Repair Technician 1, 2 or 3 years; Parts Specialist, Collision Damage Estimator and Service Consultant 2 years); you may take tests (except X1) before you have the experience, but no certificate until the requirement is met; formal training may substitute for part of it",
+      "url": "https://ase.com/tests/work-experience/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ASE, FAQs: must pass a test and have full-time, hands-on work experience; certification credentials are valid for five years; experience form need not be submitted before testing",
+      "url": "https://ase.com/faqs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ASE, Register Now - Registration Dates and Fees: $34 registration fee per order, $62 per general test, $124 per advanced test (L1 to L4); 2026 registration windows",
+      "url": "https://ase.com/tests/register-now/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College program map, 2024-2025 catalog year, Automotive Technology Certificate of Achievement: prepares students to pass ASE tests including A1 Engine Repair, A5 Brakes and G1 General Service Technician",
+      "url": "https://oxnard.programmapper.com/academics/interest-clusters/6b6bde82-7d2b-46b7-9c20-7a929f2d372c/programs/a42d19f7-4cff-c447-5ea0-fef9edd8fd97",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "U.S. EPA, Section 609 Technician Training and Certification Programs: any person who repairs or services a motor vehicle air conditioning system for payment or bartering must be trained and certified by an EPA-approved program; technicians must be trained and pass a test; the page lists approved programs (last updated November 2, 2026)",
+      "url": "https://www.epa.gov/mvac/section-609-technician-training-and-certification-programs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[6]",
+      "label": "California Bureau of Automotive Repair, Apply for a license: Smog Check inspector qualifications (Level 2 training within two years plus one of Level 1 training, ASE A6, A8 and L1, a degree or certificate with experience, or experience with BAR training, or military); exam required; application fee $20; renewal $20 every 2 years",
+      "url": "https://www.bar.ca.gov/apply",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[6]",
+      "label": "PSI, Bureau of Automotive Repair Smog Check Inspector and Repair Technician Candidate Information Bulletin, linked from the BAR page: $20 application fee; a separate $56.27 examination fee paid to PSI for each examination attempt; bulletin copyright 2023, dated 2/3/2023",
+      "url": "https://test-takers.psiexams.com/api/content/bulletin/2967",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[6]",
+      "label": "California Bureau of Automotive Repair, How to get licensed: submit application and fee, pass the exam scheduled by the exam contractor, license issued, biometric enrollment for inspectors",
+      "url": "https://www.bar.ca.gov/get-licensed",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Automotive Maintenance Technician Certificate of Achievement: 11 units",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/automotive-career-education/automotive-maintenance-technician-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College 2026-2027 catalog, Automotive Technology Certificate of Achievement: 33 units over three semesters in the plan of study",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/automotive-technology/automotive-technology-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The VCOE flyer lists no fee for the high school ROP Auto Technology course, so cost is null for high schoolers. Is it free to students?]",
+    "[CONFIRM: ASE lists 1, 2 or 3 years of work experience for repair technician tests but sends readers to a Work Substitution Details page for how training counts. We did not read that page. Should step 4 add how many years each test needs?]",
+    "[CONFIRM: The $56.27 Smog Check exam fee comes from a PSI candidate bulletin dated February 3, 2023, linked from the BAR site. Re-check before publishing.]",
+    "[CONFIRM: Step 5 is new: EPA Section 609 certification is required for anyone paid to service vehicle air conditioning. We did not find whether Oxnard or Ventura College courses include it. Worth asking the programs?]",
+    "[CONFIRM: Step 3 names Toyota T-TEN, a factory program run with Ventura College. OK under the no-named-employer rule?]"
+  ]
+}

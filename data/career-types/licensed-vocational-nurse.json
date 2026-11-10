@@ -1,0 +1,413 @@
+{
+  "slug": "licensed-vocational-nurse",
+  "title": "Licensed vocational nurse",
+  "industry": "healthcare",
+  "summary": "LVNs check patients, give medicine and chart their care. Local programs take 12 to 18 months, but they are private and cost more than $30,000.",
+  "description": "Licensed vocational nurses, or LVNs, care for patients under the direction of registered nurses and doctors. They check vital signs, give medicine, change bandages and chart how each patient is doing. They also answer patient calls and supervise nursing assistants.\n\nLVNs work in places like nursing homes, clinics, hospitals and patients' homes. Medical care happens at all hours, so some LVNs work nights, weekends or holidays.\n\nIn California the usual path is a state-approved program and a passing score on the national licensing exam. The local programs we found are at private schools and cost more than $30,000, so compare them before you borrow. LVNs can later apply to move into a registered nursing program at a local college.",
+  "day_in_life": [
+    "Check a patient's temperature, pulse and blood pressure",
+    "Give medicine and note the time and dose on the chart",
+    "Clean and bandage a wound",
+    "Answer a patient's call and decide how to help",
+    "Guide a nursing assistant on the day's tasks"
+  ],
+  "skills": [
+    "Giving medicine carefully and on time",
+    "Watching patients for changes",
+    "Keeping clear, exact charts",
+    "Caring for people with patience",
+    "Directing nursing assistants on a team"
+  ],
+  "onet_codes": [
+    "29-2061.00"
+  ],
+  "riasec": {
+    "r": 4.58,
+    "i": 3.67,
+    "a": 1.05,
+    "s": 5.5,
+    "e": 2.13,
+    "c": 4.58
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 29-2061.00",
+  "education_level": "certificate",
+  "training_years_min": 1,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "clinic_classroom",
+  "schedule": "shifts",
+  "median_pay_annual": 81232,
+  "entry_pay_annual": 77202,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 29-2061 Licensed Practical and Licensed Vocational Nurses; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 95,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 29-2061 Licensed Practical and Licensed Vocational Nurses",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +4.46% growth vs +5.96% for all jobs (below); 95 openings a year (950 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "nursing-assistant",
+    "registered-nurse",
+    "medical-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Get a nursing assistant (CNA) certificate at the VCOE Career Education Center or Ventura College",
+      "body": "Some nursing schools want this first: Ventura Training Institute and Santa Barbara City College require it, and Professional Medical Careers Institute gives CNAs priority. Juniors and seniors can train at the VCOE Career Education Center, and adults 18 and older at Ventura College.",
+      "duration_text": "One semester (or a full school year at the VCOE Career Education Center)",
+      "cost_text": "No fee is listed for the high school course; Ventura College estimates about $884 in all for its adult CNA course, including a $120 to $150 state exam",
+      "institution": "vcoe-career-education-center",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Semester-Certified-Nurse-Assistant-Program",
+      "source_url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/application-process"
+    },
+    {
+      "position": 2,
+      "title": "Complete vocational nursing at Career Care Institute, Professional Medical Careers Institute or Ventura Training Institute",
+      "body": "We found no public college or adult school in Ventura County running this program today, so the local choices are private schools in Oxnard, Westlake Village and Camarillo. Compare total cost first and ask about financial aid, because Professional Medical Careers Institute says its students cannot use federal student loans.",
+      "duration_text": "14 months at Career Care Institute, 16 to 18 months at Professional Medical Careers Institute (its website says 16, its state fact sheet 18) and 12 months at Ventura Training Institute, whose site lists an October 5, 2026 start and calls the details planned",
+      "cost_text": "$36,450 at Career Care Institute (2026 to 2027 fact sheet), $34,810 for on-time 2024 graduates at Professional Medical Careers Institute (state fact sheet) and $38,830 at Ventura Training Institute; fees for background checks and other items can be extra",
+      "institution": "career-care-institute-oxnard",
+      "url": "https://www.ccicolleges.edu/vocational-nursing-program/",
+      "source_url": "https://venturatraininginstitute.com/programs/"
+    },
+    {
+      "position": 3,
+      "title": "Compare the public program at Santa Barbara City College and Simi Institute's planned course",
+      "body": "Santa Barbara City College, outside the county, runs a 3-semester public program for far less, with seats filled in the order complete applications arrive, starting March 1, 2027, for a class that begins in January 2028. Simi Institute in Simi Valley posted in April 2026 that it is bringing back its LVN course after 10 years, but it has not published a start date or price.",
+      "duration_text": "3 semesters with a summer break at Santa Barbara City College",
+      "cost_text": "About $5,035 for the three semesters at Santa Barbara City College by our math, plus licensing costs",
+      "institution": null,
+      "url": "https://www.sbcc.edu/nursing/vn/",
+      "source_url": "https://www.sbcc.edu/nursing/vn/programcosts.php"
+    },
+    {
+      "position": 4,
+      "title": "Pass the NCLEX-PN and get licensed by the California Board of Vocational Nursing and Psychiatric Technicians",
+      "body": "After you graduate from a California-approved program, you apply to the board, submit fingerprints and pass the NCLEX-PN national exam. The board says it takes 4 to 6 weeks to process a license once the requirements are met.",
+      "duration_text": "4 to 6 weeks to process the license after you pass",
+      "cost_text": "$300 board application fee for California graduates, a $300 initial license fee and a $200 NCLEX registration fee (rising to $350 on February 1, 2027)",
+      "institution": null,
+      "url": "https://www.bvnpt.ca.gov/applicants/summary_vn.shtml",
+      "source_url": "https://www.bvnpt.ca.gov/licensees/fees.shtml"
+    },
+    {
+      "position": 5,
+      "title": "Apply to become a registered nurse at Ventura College or Moorpark College",
+      "body": "Both colleges can place licensed vocational nurses in the second or third semester of their nursing programs when space is open, if you meet the same prerequisites as other applicants, including a 2.5 GPA. Both also have a 30-unit option that does not lead to a degree.",
+      "duration_text": "Enter at the second or third semester of the college's nursing program",
+      "cost_text": "$46 per unit enrollment fee; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/nursing-science/advanced-placement",
+      "source_url": "https://www.moorparkcollege.edu/departments/academic/nursing-science/advanced-placement"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 29-2061.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 29-2061.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Licensed Practical and Licensed Vocational Nurses (29-2061): median $81,232 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Licensed Practical and Licensed Vocational Nurses (29-2061): 25th percentile $77,202 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 29-2061: 950 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +4.46% growth is below the +5.96% all-occupations rate and 95 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Postsecondary non-degree award' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Career Care Institute 2026 Vocational Nursing Quick Facts (Oxnard): LVNs work under the supervision of an RN, NP, PA or physician",
+      "url": "https://ccicolleges.edu/documents/vn-quickfacts-oxnard-2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Santa Barbara City College Vocational Nursing Program: graduates work in settings including skilled nursing facilities, home health agencies, clinics and hospitals",
+      "url": "https://www.sbcc.edu/nursing/vn/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Licensed Practical and Licensed Vocational Nurses, Work Environment (modified 2026-09-14): some work nights, weekends and holidays because medical care takes place at all hours",
+      "url": "https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "description",
+      "label": "California BVNPT, Summary of Requirements for Licensure as a Vocational Nurse: California approved program and the NCLEX examination",
+      "url": "https://www.bvnpt.ca.gov/applicants/summary_vn.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Local private program totals: $36,450 (Career Care Institute 2026 Quick Facts), $34,810 (Professional Medical Careers Institute fact sheet, 2024 on-time graduates) and $38,830 (Ventura Training Institute); see pathway_steps[2]",
+      "url": "https://ccicolleges.edu/documents/vn-quickfacts-oxnard-2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "summary",
+      "label": "Ventura Training Institute, Programs: 12-month Vocational Nurse program, published total cost $38,830; Professional Medical Careers Institute fact sheet: Licensed Vocational Nurse Program, 18 months",
+      "url": "https://venturatraininginstitute.com/programs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "1 by our judgment: Ventura Training Institute's Vocational Nurse program is published as 12 months; requires a CNA certificate first, so 1 is the minimum for someone already holding one",
+      "url": "https://venturatraininginstitute.com/programs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "2 by our math: one semester of CNA training (Ventura College) plus the 16-to-18-month program at Professional Medical Careers Institute (18 months on its state fact sheet)",
+      "url": "https://bppe.ca.gov/webapplications/annualReports/2024/document/2ba3cc44-6428-4c32-9d00-d29fbf02fa01",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 29-2061.00: Indoors, Environmentally Controlled every day 78.58%; Outdoors, Exposed to All Weather Conditions never 86.21%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 29-2061.00: Work Schedules regular 91.33%, irregular 8.67%; Duration of Typical Work Week 40 hours 53.51%, more than 40 hours 15.16%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "BLS Occupational Outlook Handbook, Licensed Practical and Licensed Vocational Nurses, Work Environment (modified 2026-09-14): some work nights, weekends and holidays; they may work shifts longer than 8 hours",
+      "url": "https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: Semester Option (updated 1.20.26): juniors and seniors with a B or higher in Intro to Patient Care or Anatomy/Physiology; no fee listed",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Semester.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: Year Option (updated 1.20.26): one year, Tuesdays",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Year.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College CNA Application Process: one semester, 6 units; must be 18 by January 1 for spring or August 1 for fall",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/application-process",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College CNA Program Fees: approximate total $884, including a $120 to $150 state exam",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/cna-program-fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura Training Institute, Programs, Vocational Nurse admissions: complete a CNA program and hold a current CNA state certification; Anatomy and Physiology prerequisites; ATI TEAS; Basic Math for Nursing test",
+      "url": "https://venturatraininginstitute.com/programs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Professional Medical Careers Institute, LVN: CNA graduates get priority placement into the LVN program",
+      "url": "https://pmcicareers.com/lvn",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Santa Barbara City College Vocational Nursing, Program Requirements: an active California CNA license",
+      "url": "https://www.sbcc.edu/nursing/vn/programrequirements.php",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Career Care Institute 2026 Vocational Nursing Quick Facts (Oxnard, effective 2026 to 2027): 14 months, 60 weeks, 1,530 hours; total $36,450, with background check and similar items listed as not included",
+      "url": "https://ccicolleges.edu/documents/vn-quickfacts-oxnard-2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Career Care Institute, Vocational Nursing Program: approximately 14 months, offered in Lancaster, Moreno Valley and Oxnard; effective 2026 to 2027 Quick Facts listed by campus",
+      "url": "https://www.ccicolleges.edu/vocational-nursing-program/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura Training Institute, Programs: Vocational Nurse 1,530 hours, 12 months, published total cost $38,830; main campus and training in Camarillo; page lists 'LVN 1 Starts Oct 5, 2026' (whether that class started is not shown); admissions requirements",
+      "url": "https://venturatraininginstitute.com/programs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura Training Institute, VN Program: 'Coming Soon', next class begins October 5, 2026 with last day to register May 6, 2026; full-time 12-month pathway, 4 terms, 1,530 hours (576 theory and 954 clinical); regulated by BVNPT; details planned and may change",
+      "url": "https://venturatraininginstitute.com/vn-program/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Professional Medical Careers Institute, LVN: Vocational Nursing Program length 16 months, four semesters",
+      "url": "https://pmcicareers.com/lvn",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Professional Medical Careers Institute, School Performance Fact Sheet (revised December 1, 2025) filed with the California Bureau for Private Postsecondary Education: Licensed Vocational Nurse Program, 18 months; total charges for on-time students in 2024 $34,810; students are not eligible for federal student loans",
+      "url": "https://bppe.ca.gov/webapplications/annualReports/2024/document/2ba3cc44-6428-4c32-9d00-d29fbf02fa01",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California BVNPT, Executive Officer program decisions, October 28, 2025 to January 6, 2026 (agenda item 7.A.I, February 6, 2026): Career Care Institute, Oxnard, request to admit students approved",
+      "url": "https://www.bvnpt.ca.gov/about_us/meetings/materials/20260206_7ai.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California BVNPT, Executive Officer program decisions (agenda item 7.A.I, February 7, 2025): Ventura Training Institute Vocational Nursing Program, request approved for initial approval for a four-year period beginning November 26, 2024, with a 47-week, 1,530-hour curriculum",
+      "url": "https://bvnpt.ca.gov/about_us/meetings/materials/20250207_7ai.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California BVNPT, program list with approximate tuition: Career Care Institute, Oxnard (formerly Ventura), $32,499, and Professional Medical Careers Institute, $33,424, both continued approval (undated table)",
+      "url": "https://www.bvnpt.ca.gov/education/school_fees.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California BVNPT, NCLEX-PN pass rates by program, 2021 to 2025: Career Care Institute, Oxnard and Professional Medical Careers Institute listed (used only to confirm active programs)",
+      "url": "https://www.bvnpt.ca.gov/pdf/vn_pass_rates.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Santa Barbara City College Vocational Nursing Program: full-time 3-semester program (50 units), new cohort of 40 every 18 months, next application cycle March 1, 2027, next cohort January 2028, seats offered in the order complete applications are received",
+      "url": "https://www.sbcc.edu/nursing/vn/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Santa Barbara City College Vocational Nursing, Estimated Program Costs: semesters of about $2,235, $1,400 and $1,400 plus licensing costs ($5,035 is our math)",
+      "url": "https://www.sbcc.edu/nursing/vn/programcosts.php",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Simi Institute, Medical Careers program list: shows Certified Nurse Assistant and other courses but no LVN course, start date or price",
+      "url": "https://www.simiinstitute.org/programs/medical-careers",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Simi Valley Unified School District job posting on EDJOIN, Adult Education Licensed Vocational Nurse (LVN) Instructor, Part Time (posted April 5, 2026, application deadline August 1, 2026; the expired page still shows the text but returns HTTP 410): Simi Institute is bringing back its LVN course after a 10-year hiatus and seeks help with program re-design and accreditation",
+      "url": "https://www.edjoin.org/Home/JobPosting/2099462",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California BVNPT, Summary of Requirements for Licensure as a Vocational Nurse: minimum age 17, 12th grade or equivalent, application, DOJ and FBI fingerprints, nonrefundable fee, NCLEX, then an initial license fee; 4 to 6 weeks to process the license",
+      "url": "https://www.bvnpt.ca.gov/applicants/summary_vn.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California BVNPT, Fees: Exam, California School Graduate $300 (does not include the NCLEX registration fee); Initial License $300",
+      "url": "https://www.bvnpt.ca.gov/licensees/fees.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California BVNPT, NCLEX Fee Increase: effective February 1, 2027, the NCLEX registration fee will be $350 in the United States; the current fee is $200",
+      "url": "https://www.bvnpt.ca.gov/fee_increase.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Nursing Science, Advanced Placement: LVNs may be accepted into the second or third semester, based on available space; 2.5 GPA and other prerequisites; 30-unit option does not lead to an Associate Degree in Nursing",
+      "url": "https://www.venturacollege.edu/departments/academic/nursing-science/advanced-placement",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College Nursing Science, Advanced Placement: LVNs may be accepted into the second or third semester based on available space; applicants must meet ADN prerequisites including a 2.5 GPA",
+      "url": "https://www.moorparkcollege.edu/departments/academic/nursing-science/advanced-placement",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Nursing: LVN-RN Advanced Placement Program; 'An additional 30-unit option is available to LVNs'",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/nursing-science/nursing-as/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Nursing Science: advanced placement for LVNs based on space available, not into the last semester, and an LVN to RN Thirty-Unit Option that does not award a degree",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/nursing-science/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Which program should the page lead with? Step 2 lists the three private schools in alphabetical order and points its link at Career Care Institute only because it comes first. All three are private and cost roughly $35,000 to $39,000.]",
+    "[CONFIRM: The official approved-program list lives in the DCA License Search, which has an automated-traffic check we did not bypass. Please confirm Career Care Institute (Oxnard), Professional Medical Careers Institute and Ventura Training Institute are listed. Our evidence is BVNPT's own board reports, fee table and pass-rate table.]",
+    "[CONFIRM: Ventura Training Institute's page shows 'LVN 1 starts Oct 5, 2026' and calls details 'planned'; BVNPT granted initial approval in November 2024. Is the program running, and when is the next class?]",
+    "[CONFIRM: Professional Medical Careers Institute's website says 16 months and its December 2025 state fact sheet says 18 months; BVNPT's undated list shows about $33,424 while the fact sheet shows $34,810 for 2024 on-time graduates. Which should the page show? Step 2 shows the fact sheet total and both lengths.]",
+    "[CONFIRM: Simi Institute's EDJOIN posting (April 5, 2026, closed August 1, 2026, and the expired page now returns HTTP 410 though its text still shows) says it is bringing its LVN course back after 10 years and is working on program re-design and accreditation. Simi Institute's own Medical Careers list shows no LVN course. Has it set a start date, price or BVNPT approval? Re-check before launch.]",
+    "[CONFIRM: Step 3 names Santa Barbara City College, which is outside Ventura County, because it is a public alternative. Keep it, or limit the page to county programs?]",
+    "[CONFIRM: schedule 'shifts' rests on BLS (some LVNs work nights, weekends and holidays and shifts longer than 8 hours); O*NET Work Schedules shows 91.33% regular, based on 2021 data. OK, or use 'regular'?]",
+    "[CONFIRM: The statement that no public Ventura County college or adult school runs vocational nursing today comes from checking the colleges' department lists and BVNPT's program table. Is that still true at launch?]"
+  ]
+}

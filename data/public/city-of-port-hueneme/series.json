@@ -14,7 +14,7 @@
     "series": 22,
     "classes_in_series": 61,
     "edges": 35,
-    "class_career_types": 4
+    "class_career_types": 8
   },
   "series": [
     {
@@ -946,7 +946,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "police-officer",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "police-officer",
+          "class_keys": [
+            "police-officer",
+            "police-officer-trainee",
+            "senior-police-officer"
+          ]
+        }
+      ]
     },
     {
       "slug": "public-safety-dispatcher",
@@ -2274,19 +2286,42 @@
       "rule": "customer-support-specialist"
     },
     {
+      "class_key": "information-technology-technician",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "police-officer",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
+      "class_key": "police-officer-trainee",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
       "class_key": "senior-accountant",
       "career_type": "accountant",
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "senior-police-officer",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
     }
   ],
   "unmapped_top": [
-    {
-      "slug": "police-officer",
-      "name": "Police Officer",
-      "class_count": 5
-    },
     {
       "slug": "water-utility-operator",
       "name": "Water Utility Operator",

@@ -1,0 +1,286 @@
+{
+  "slug": "dental-hygienist",
+  "title": "Dental hygienist",
+  "industry": "healthcare",
+  "summary": "Dental hygienists clean teeth and check gums for disease. In Ventura County the path runs through Oxnard College and takes about four years of college in all.",
+  "description": "Dental hygienists help people keep their teeth and gums healthy. They look over a patient's health history and check the gums for sores and signs of disease. They clean hard buildup off the teeth with small tools. They also take X-rays and show patients how to care for their mouths at home.\n\nThe work is close-up and careful, and it happens indoors in a dental office. Hygienists write down what they find so the dentist can plan treatment. Many work fewer than 40 hours a week.\n\nThe path here is long and competitive. You first earn an associate degree, then apply to Oxnard College's two-year program. It is the only dental hygiene program in Ventura County on the state board's list. Expect about four years of college in all, and know that the program takes only 20 students a year. After that you need a license from the Dental Hygiene Board of California.",
+  "day_in_life": [
+    "Review a patient's health history before you start",
+    "Check the gums for sores and signs of disease",
+    "Scrape hard buildup off teeth with small hand tools",
+    "Take X-rays and chart what you find for the dentist",
+    "Show a patient how to brush and floss better"
+  ],
+  "skills": [
+    "Steady hands for small, careful work",
+    "Talking calmly with nervous patients",
+    "Noticing small changes in teeth and gums",
+    "Keeping tools and work areas germ free",
+    "Learning science like anatomy and chemistry"
+  ],
+  "onet_codes": [
+    "29-1292.00"
+  ],
+  "riasec": {
+    "r": 5.27,
+    "i": 4.52,
+    "a": 1.12,
+    "s": 5.35,
+    "e": 1.73,
+    "c": 4.31
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 29-1292.00",
+  "education_level": "associate",
+  "training_years_min": 4,
+  "training_years_max": 5,
+  "paid_training": false,
+  "setting": "clinic_classroom",
+  "schedule": "regular",
+  "median_pay_annual": 130072,
+  "entry_pay_annual": 126782,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 29-1292 Dental Hygienists; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 44,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 29-1292 Dental Hygienists",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +10.91% growth vs +5.96% for all jobs (meets); 44 openings a year (440 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "medical-assistant",
+    "registered-nurse",
+    "veterinary-technician"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn an associate degree and finish the prerequisites at Oxnard College",
+      "body": "You need an associate degree or higher with at least 60 units, one of three general education patterns and required classes like anatomy, chemistry and microbiology, with a 3.0 GPA overall and in science. Science classes must be within five years of applying, Ventura and Moorpark College classes can count, and a one-unit Pre-Dental Hygiene class is listed only at Oxnard College.",
+      "duration_text": "At least 60 units, about 2 years full time by our math (15 units a semester)",
+      "cost_text": "$46 per unit enrollment fee; 60 units come to $2,760 by our math. The California College Promise Grant waives the fee for eligible California residents.",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "source_url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees"
+    },
+    {
+      "position": 2,
+      "title": "Apply to the Oxnard College Dental Hygiene Program",
+      "body": "Send a paper application by mid-March 2027, with a CPR card, transcripts and a log of 10 hours watching a licensed hygienist. A lottery picks 40 qualified applicants, favoring students who took 32 prerequisite units, 14 in science, at Oxnard College, and only 20 are admitted after scoring and interviews, so the rest must reapply.",
+      "duration_text": "Applications open January 1, 2027. Turn yours in by March 15 to be safe: the college's web page says March 19, but its program PDF and brochure say March 15",
+      "cost_text": null,
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "source_url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf"
+    },
+    {
+      "position": 3,
+      "title": "Complete the Bachelor of Science in Dental Hygiene at Oxnard College",
+      "body": "This two-year, full-time program mixes classes with hands-on practice on patients in the college's on-campus dental clinic, and it may include evening and weekend classes and activities. It is accredited by the Commission on Dental Accreditation, and your final semester prepares you for the national written exam.",
+      "duration_text": "2 years in a set four-semester sequence (64.5 units)",
+      "cost_text": "About $23,000 in all by our math for California residents: the college estimates about $17,000 the first year and $6,000 the second, with books, fees, instruments and licensing exam fees. The enrollment fee is $130 per unit.",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "source_url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf"
+    },
+    {
+      "position": 4,
+      "title": "Pass your exams and get your license from the Dental Hygiene Board of California",
+      "body": "You need a National Board Dental Hygiene Examination score, a state application with CPR and radiation safety proof and fingerprints, and then a pass on the California Law and Ethics exam. The board says graduates of approved California programs who apply within three years of graduating do not need a separate clinical exam.",
+      "duration_text": null,
+      "cost_text": "$200 application fee and $32.07 Law and Ethics exam fee (the National Board exam has its own fee, not listed here)",
+      "institution": null,
+      "url": "https://www.dhbc.ca.gov/applicants/index.shtml",
+      "source_url": "https://www.dhbc.ca.gov/applicants/rdh_clincial.shtml"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 29-1292.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 29-1292.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Dental Hygienists (29-1292): median $130,072 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Dental Hygienists (29-1292): 25th percentile $126,782 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 29-1292: 440 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +10.91% growth meets the +5.96% all-occupations rate and 44 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Associate's degree' (BLS category), mapped to associate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Dental Hygiene Board of California, Information for Applicants to Become Licensed: it is a criminal offense to practice dental hygiene in California without an RDH license",
+      "url": "https://www.dhbc.ca.gov/applicants/index.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Dental Hygiene Board of California, Educational Programs by region (RDH and RDHAP programs): Oxnard College is the only listed dental hygiene program in Ventura County",
+      "url": "https://www.dhbc.ca.gov/formspubs/rdh_rdhap_edu.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Oxnard College Dental Hygiene: associate degree required for admission, only 20 students admitted each year, program is two years; O*NET 31.0 Work Context, 29-1292.00: Duration of Typical Work Week less than 40 hours 57.55%",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Oxnard College Dental Hygiene: associate degree of at least 60 semester units (about 2 years at 15 units a semester by our math) plus the 2-year Bachelor of Science sequence, 4 years in all",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Oxnard College Dental Hygiene: students not selected must reapply each year and all prerequisites must be finished before applying; 5 years allows one extra year for prerequisites or a second application round (our judgment)",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 29-1292.00: Indoors, Environmentally Controlled every day 100%; Outdoors, Exposed to All Weather Conditions never 100%; Spend Time Sitting continually or almost continually 43.62%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 29-1292.00: Work Schedules regular 100%; Duration of Typical Work Week less than 40 hours 57.55%, 40 hours 38.85%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Dental Hygiene, Eligibility and Required Coursework: associate degree or higher, minimum 60 semester units, Cal-GETC, IGETC or CSU GE; prerequisite table totaling at least 50 units including DH R001; 3.0 cumulative and 3.0 biomedical science GPA; five-year recency for biomedical science courses",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College 2026-2027 Dental Hygiene Information (revised 7/2026): prerequisite table lists DH R001 Pre-Dental Hygiene at Oxnard College only; high school algebra, biology and chemistry recommended",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College FAQ - Dental Hygiene: courses at Ventura College and Moorpark College are articulated within the district to count towards Oxnard College courses",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene/faq-dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Fees: enrollment fee $46.00 per unit; the California College Promise Grant waives enrollment fees for eligible California residents (60 x $46 = $2,760 is our math)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College Dental Hygiene, Applying to the Program and Program Selection: applications January 1 to March 19, 2027, hard copy only; 10-hour RDH observation log; BLS card; prioritized lottery, first 40 candidates evaluated with a rubric and interview, 20 admitted, first pool is students with 32 prerequisite units including 14 science units at Oxnard College; no wait list, reapply each year",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College 2026-2027 Dental Hygiene Information (revised 7/2026): qualified applicants, prioritized lottery, first 40 evaluated with a structured point-based system and interview, twenty students selected, no wait list (this PDF gives the deadline as March 15; see confirm)",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College Dental Hygiene brochure: applications accepted from January 1st to March 15st (as printed) of the year entrance is desired",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/Dental%20Hygiene%20Brochure--Trifold%20Version%20.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Dental Hygiene: Bachelor of Science degree with an on-campus clinic; accredited by the Commission on Dental Accreditation; students prepared for the National Board exam in their final semester; estimated resident expenses about $17,000 first year and $6,000 second year; $130 per unit baccalaureate enrollment fee ($17,000 + $6,000 = $23,000 is our math)",
+      "url": "https://www.oxnardcollege.edu/departments/academic/dental-hygiene",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 Dental Hygiene Information (revised 7/2026): two-year course sequence of 55.5 dental hygiene units and 9 upper division general education units (64.5 units); normal expenses about $11,000 plus approximately $12,000 for instruments, equipment, uniforms, supplies, licensure examination fees, professional dues and course expenses ($23,000 by our math)",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/2026-2027%20OC%20Dental%20Hygiene%20Information_0.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Dental Hygiene brochure: program begins each fall with one cohort; full-time commitment that may include evening and weekend classes and activities; 64.5 units",
+      "url": "https://www.oxnardcollege.edu/sites/default/files/media/pdf_document/2026/Dental%20Hygiene%20Brochure--Trifold%20Version%20.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Fees: Upper Division Enrollment Fee $84.00 per unit additional for specific baccalaureate courses ($46 + $84 = $130)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Dental Hygiene Board of California, RDH Licensure: effective January 1, 2024, graduation from an approved California program within the preceding three years satisfies the clinical examination requirement; apply within three years of graduation",
+      "url": "https://www.dhbc.ca.gov/applicants/rdh_clincial.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Dental Hygiene Board of California, How To Qualify for a RDH License: application fee $200.00; National Board score; after approval, schedule and pass the California Law and Ethics examination",
+      "url": "https://www.dhbc.ca.gov/formspubs/rdh_informational.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Dental Hygiene Board of California, Licensure by Clinical Exam application checklist: $200 fee, National Board Dental Hygiene Examination score, proof of current CPR, ADA radiation safety course, fingerprints",
+      "url": "https://www.dhbc.ca.gov/formspubs/rdh_clinical_checklist.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Dental Hygiene Board of California PSI candidate handbook (January 2026): RDH Laws and Ethics examination fee $32.07",
+      "url": "https://www.dhbc.ca.gov/formspubs/candidate_handbook.pdf",
+      "accessed": "2026-11-09"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Oxnard College's Dental Hygiene page says the 2027 application window is January 1 to March 19, 2027, but its 2026-2027 program information PDF (revised 7/2026) and its brochure say January 1 to March 15. The step tells students to apply by March 15 to be safe and gives both dates. Which date is right?]",
+    "[CONFIRM: Oxnard College's page says graduates take a regional clinical exam and the California Law and Ethics exam, but the Dental Hygiene Board says that since January 1, 2024, graduates of approved California programs who apply within three years of graduating do not need a separate clinical exam. Step 4 follows the board. OK?]",
+    "[CONFIRM: The $23,000 total for the two-year program is our sum of the college's $17,000 and $6,000 estimates; the program PDF's $11,000 plus about $12,000 gives the same total. OK to show it?]",
+    "[CONFIRM: The National Board Dental Hygiene Examination fee is not in step 4; we did not check it on ada.org. Add it?]",
+    "[CONFIRM: training_years_min of 4 is about 2 years for the associate degree (our math) plus the 2-year program; training_years_max of 5 allows one extra year for prerequisites or a second application round (students not selected must reapply each year). OK, or use 4 for both?]"
+  ]
+}

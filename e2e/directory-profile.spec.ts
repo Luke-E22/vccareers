@@ -103,9 +103,9 @@ test.describe("basic listing profile", () => {
   });
 
   test("with no career types listed, the empty state links the directory", async ({ page }) => {
-    await page.goto("/directory/port-of-hueneme");
+    await page.goto("/directory/deardorff-family-farms");
     const hiring = page.getByRole("region", { name: "Hiring for", exact: true });
-    await expect(hiring).toContainText("No career types are listed for Port of Hueneme yet.");
+    await expect(hiring).toContainText("No career types are listed for Deardorff Family Farms yet.");
     await expect(hiring.getByRole("link", { name: "Browse the directory" })).toHaveAttribute("href", "/directory");
   });
 
@@ -187,8 +187,8 @@ test.describe("industry page", () => {
     await expect(cards.first()).toContainText("Member");
     await expect(cards.first().getByRole("link")).toHaveAttribute("href", "/directory/curri");
     // Basic listings say so and, like every card, link to their profile; the claim offer is on it.
-    const port = employers.getByRole("link", { name: /Port of Hueneme/ });
-    await expect(port).toHaveAttribute("href", "/directory/port-of-hueneme");
+    const port = employers.locator('a[href="/directory/port-of-hueneme"]');
+    await expect(port).toContainText("Port of Hueneme");
     await expect(port).toContainText("Basic listing");
     await expect(port).toContainText("View profile");
     await expect(employers.locator('a[href^="/join"]')).toHaveCount(0);
@@ -231,14 +231,6 @@ test.describe("industry page", () => {
     expect(res.headers()["location"]).toMatch(/\/directory\/industries\/healthcare$/);
   });
 
-  test("an industry left off the index still answers by URL, with no zero counts", async ({ page }) => {
-    const res = await page.goto("/directory/industries/aerospace-defense");
-    expect(res?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aerospace and defense");
-    await expect(page.getByText("No employers are listed in Aerospace and defense yet.", { exact: false })).toBeVisible();
-    await expect(page.getByRole("main")).not.toContainText(/\b0 (employers|career types)/);
-  });
-
   test("an unknown industry is a 404", async ({ page }) => {
     const res = await page.goto("/directory/industries/no-such-industry");
     expect(res?.status()).toBe(404);
@@ -261,9 +253,8 @@ test.describe("industries index", () => {
     const cards = page.locator(`main a[href^="/directory/industries/"]`);
     const shown = await cards.count();
     expect(shown).toBeGreaterThan(1);
-    expect(shown).toBeLessThan(industries.length);
+    expect(shown).toBeLessThanOrEqual(industries.length);
     await expect(page.locator(".type-eyebrow").first()).toHaveText(`${shown} industries`);
-    await expect(page.locator('main a[href="/directory/industries/aerospace-defense"]')).toHaveCount(0);
     for (const industry of industries) {
       const card = page.locator(`main a[href="/directory/industries/${industry.slug}"]`);
       if ((await card.count()) === 0) continue;

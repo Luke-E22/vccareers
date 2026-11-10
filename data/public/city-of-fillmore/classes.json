@@ -3,7 +3,7 @@
     "slug": "city-of-fillmore",
     "name": "City of Fillmore",
     "kind": "city",
-    "employer_slug": null,
+    "employer_slug": "city-of-fillmore",
     "hr_url": "https://www.fillmoreca.gov/159/Human-Resources",
     "jobs_url": "https://www.fillmoreca.gov/Jobs.aspx",
     "platform": "civicplus",

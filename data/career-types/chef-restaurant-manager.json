@@ -1,0 +1,338 @@
+{
+  "slug": "chef-restaurant-manager",
+  "title": "Chef or restaurant manager",
+  "industry": "hospitality-retail",
+  "summary": "Chefs run the kitchen and restaurant managers run the business. You usually work up from kitchen jobs, and Oxnard College has culinary programs to help.",
+  "description": "Chefs and head cooks plan menus, order food and teach other cooks how to prepare each dish. They check food quality and make sure the kitchen stays clean and safe. Restaurant managers run the business side. They schedule staff, count money, keep records and solve problems when guests are unhappy.\n\nThe work is fast and you stand most of the day. Many chefs work more than 40 hours a week.\n\nYou usually reach these jobs after years of work in kitchens and dining rooms. California also requires food safety training for most restaurant workers. Oxnard College has culinary and restaurant management programs that can help you move up.",
+  "day_in_life": [
+    "Taste a sauce to check that it is ready to serve",
+    "Order produce, meat and other supplies for the week",
+    "Show a new cook how to plate a dish",
+    "Set the staff schedule for the next two weeks",
+    "Talk with a guest who had a problem with a meal"
+  ],
+  "skills": [
+    "Cooking and preparing food",
+    "Leading a team during a busy shift",
+    "Keeping a kitchen clean and food safe",
+    "Counting inventory and watching costs",
+    "Helping unhappy guests calmly"
+  ],
+  "onet_codes": [
+    "11-9051.00",
+    "35-1011.00"
+  ],
+  "riasec": {
+    "r": 4.5,
+    "i": 1.82,
+    "a": 2.17,
+    "s": 3.24,
+    "e": 5.55,
+    "c": 4.71
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 11-9051.00 and 35-1011.00",
+  "education_level": "high_school",
+  "training_years_min": 0.5,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "workshop_lab",
+  "schedule": "regular",
+  "median_pay_annual": 76878,
+  "entry_pay_annual": 49619,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 11-9051 Food Service Managers (first code; 35-1011 chefs and head cooks: median $64,206, 25th percentile $43,710); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 152,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 11-9051 Food Service Managers (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033, SOC 11-9051 Food Service Managers (first code): +10% growth vs +5.96% for all jobs (meets); 152 openings a year (1,520 over 10 years, meets the 50 minimum). Other code: 35-1011 Chefs and Head Cooks +15.56%, 64 openings a year (also meets).",
+  "related_slugs": [
+    "farm-supervisor",
+    "customer-support-specialist",
+    "fitness-trainer"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Start in a Ventura County restaurant kitchen and work your way up",
+      "body": "Chefs and restaurant managers usually earn those jobs after working in kitchens and dining rooms, so expect to start as a line cook or prep cook and learn each station. State job projections list five years or more of related work for chefs and under five years for food service managers.",
+      "duration_text": "5 years or more of related work for chefs; less than 5 years for food service managers (BLS categories in the EDD projections file)",
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx"
+    },
+    {
+      "position": 2,
+      "title": "Get a California Food Handler Card",
+      "body": "If you prepare, store or serve food in a restaurant, California law says you need this card within 30 days of being hired, and your employer must pay for the training and your time. You get it by taking a basic food safety course and passing a test, online or in a classroom, and an employer cannot require you to already have one.",
+      "duration_text": "Within 30 days of hire; the card is valid for 3 years",
+      "cost_text": "Your employer must pay for the course, the test and your time taking them (state law since January 2024); the law also says at least one course and test must cost $15 or less",
+      "institution": null,
+      "url": "https://rmadocs.venturacounty.gov/environmental-health/programs/consumer-food-protection/publications/environmental-health-californias-requirement-for-food-safety-certification.pdf",
+      "source_url": "https://california.public.law/codes/health_and_safety_code_section_113948"
+    },
+    {
+      "position": 3,
+      "title": "Earn the Lead Cook award at Oxnard College",
+      "body": "This 10-unit award prepares you for lead cook jobs and requires passing the ServSafe exam and a National Restaurant Association exam. California requires most restaurants to have at least one person with a food protection manager certificate, which is good for five years.",
+      "duration_text": "10 units in two courses over two terms on the 2026-2027 catalog's plan of study",
+      "cost_text": "$46 per unit enrollment fee, so 10 units come to $460 by our math (the exam costs are not listed); California residents who meet certain criteria may qualify for a California College Promise Grant",
+      "institution": "oxnard-college",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/lead-cook-pa/",
+      "source_url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees"
+    },
+    {
+      "position": 4,
+      "title": "Complete the Culinary Arts or Restaurant Management certificate at Oxnard College",
+      "body": "The Culinary Arts certificate (42.5 units) teaches cooking, baking, catering and dining room service, and the Restaurant Management certificate (23.5 units) prepares you to run the business side. Oxnard College says its student-run restaurant, The Bistro, will reopen for the 2026-27 year, so ask whether it has.",
+      "duration_text": "About two years for Culinary Arts (five terms on the 2026-2027 catalog's plan of study); two terms for Restaurant Management",
+      "cost_text": "$46 per unit enrollment fee, so 23.5 to 42.5 units come to $1,081 to $1,955 by our math; California residents who meet certain criteria may qualify for a California College Promise Grant",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/culinary-artsrestaurant-management",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/culinary-arts-coa/"
+    },
+    {
+      "position": 5,
+      "title": "Compare the Hospitality Management certificate at Moorpark College",
+      "body": "This 18-unit certificate covers managing hospitality staff, food service operations, customer service and accounting. If you want a bachelor's degree later, Moorpark's Hospitality Management transfer degree is built for moving on to a CSU campus.",
+      "duration_text": "Two terms (18 units) on the 2026-2027 program map",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 18 units come to $828 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://programmap.moorparkcollege.edu/program/hospitality-management-2/",
+      "source_url": "https://www.moorparkcollege.edu/start-and-enroll/fees"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), unweighted mean of 11-9051.00 and 35-1011.00, via data/sources/onet.json career_type_map (Machine Learning/Expert profiles dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 11-9051.00 and 35-1011.00, top 8 tasks each by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Food Service Managers (11-9051): median $76,878 a year; Chefs and Head Cooks (35-1011): median $64,206, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Food Service Managers (11-9051): 25th percentile $49,619 a year; Chefs and Head Cooks (35-1011): $43,710, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 11-9051: 1,520 total openings over 10 years (data/sources/edd-projections.json, first code)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +10% growth meets the +5.96% all-occupations rate and 152 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Short-term on-the-job training', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "California EDD 2023-2033 projections, work experience column (BLS category, data/sources/edd-projections.json): 35-1011 Chefs and Head Cooks: 5 years or more; 11-9051 Food Service Managers: Less than 5 years",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura County Environmental Health, California Food Handler Card Law FAQ: restaurant workers who prepare, store or serve food need the card; O*NET 31.0 Work Context 35-1011.00: Duration of Typical Work Week 79.17% more than 40 hours",
+      "url": "https://rmadocs.venturacounty.gov/images/pdf/eh/food/Cal-food-handlers-card-faq.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Oxnard College, Culinary Arts and Restaurant Management program page (no employer named in copy; department page only)",
+      "url": "https://www.oxnardcollege.edu/departments/academic/culinary-artsrestaurant-management",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 11-9051.00 (08/2025, Incumbent): Indoors, Environmentally Controlled 91.04% every day; Spend Time Sitting 81.88% never or less than half the time. 35-1011.00 (08/2025, Occupational Expert): Indoors 91.67% every day; sitting 95.83% never or less than half the time. Judged workshop_lab (a working kitchen).",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, Work Schedules: 11-9051.00 77.7% regular, 22.3% irregular; 35-1011.00 54.17% regular, 41.67% irregular, 4.17% seasonal; Duration of Typical Work Week more than 40 hours 41.15% (managers) and 79.17% (chefs). Judged regular.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Oxnard College, Lead Cook Proficiency Award sheet 2023-2024: 10 units in two courses, judged 0.5 years for one term of school; EDD lists 5 years or more of related work for chefs, which this number does not count",
+      "url": "https://www.oxnardcollege.edu/sites/oxnardcollege/files/media/pdf_document/2023/Lead%20Cook%20PA%2023-24.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Oxnard College 2026-2027 catalog, Culinary Arts Certificate of Achievement: 42.5 units over five terms in the plan of study, judged 2 years",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/culinary-arts-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura County Environmental Health Division, California Food Handler Card Law: The Basics and FAQ (undated, older county web address): within 30 days of hire; basic food safety course and a test passed at 70 percent or better, online or in a classroom; at least one provider must offer the course for $15 or less; managers with a food protection manager certification do not need the card; its answer that employers need not pay predates the January 2024 change in the law",
+      "url": "https://rmadocs.venturacounty.gov/images/pdf/eh/food/Cal-food-handlers-card-faq.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura County, California's Requirement for Food Safety Certification: a food handler card is valid for 3 years and must be obtained within 30 days after the date of hire",
+      "url": "https://rmadocs.venturacounty.gov/environmental-health/programs/consumer-food-protection/publications/environmental-health-californias-requirement-for-food-safety-certification.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California Health and Safety Code section 113948, updated January 1, 2024 (SB 476): food handler card within 30 days of hire and valid three years; at least one course and exam must cost no more than $15; the employer must treat the training and exam as paid hours worked and pay the employee's necessary expenses for the card, and cannot condition employment on an existing card",
+      "url": "https://california.public.law/codes/health_and_safety_code_section_113948",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, work experience in a related occupation (BLS category, data/sources/edd-projections.json): 35-1011 Chefs and Head Cooks: 5 years or more; 11-9051 Food Service Managers: Less than 5 years",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Culinary Arts & Restaurant Management brochure: the potential job market includes baker, line cook, prep cooks, pantry cooks, kitchen manager, restaurant manager and food service manager trainee",
+      "url": "https://www.oxnardcollege.edu/sites/oxnardcollege/files/files/departments/academic/culinary-arts/asm-culinary.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 catalog, Lead Cook Proficiency Award: 10 units over two terms in the plan of study; passing the ServSafe Certification exam and the National Restaurant Association certification exam is required",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/lead-cook-pa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College, Lead Cook Proficiency Award sheet 2023-2024: CRM R102A Institutional Food Production (7 units) and CRM R104 Sanitation and Environmental Control (3 units); required certifications ServSafe and National Restaurant Association; 10 total units",
+      "url": "https://www.oxnardcollege.edu/sites/oxnardcollege/files/media/pdf_document/2023/Lead%20Cook%20PA%2023-24.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura County, California's Requirement for Food Safety Certification: Health and Safety Code 113947.1 requires food facilities that prepare, handle or serve non-prepackaged potentially hazardous food to have at least one owner or employee who has passed an accredited food protection manager exam; the certification is valid for 5 years",
+      "url": "https://rmadocs.venturacounty.gov/environmental-health/programs/consumer-food-protection/publications/environmental-health-californias-requirement-for-food-safety-certification.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College 2026-2027 catalog, Culinary Arts Certificate of Achievement: 42.5 total required major units",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/culinary-arts-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College 2026-2027 catalog, Culinary Arts Certificate of Achievement: five terms in the plan of study (about two years)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/culinary-arts-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College program map, 2024-2025 catalog year, Restaurant Management Certificate of Achievement: 23.5 units over two terms (Fall 12, Spring 11.5); prepares students for restaurant management jobs",
+      "url": "https://oxnard.programmapper.com/academics/programs/cf68a859-2b4c-24a2-80a4-f19a7b6bb6a5",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College 2026-2027 catalog, Restaurant Management Certificate of Achievement: 23.5 total required major units over two terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/restaurant-management-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College, Culinary Arts COA 23-24 sheet (course list: culinary foundations, hospitality, food production, baking, catering, dining room service; 37.5 to 40.5 units in 2023-24; an older year used only for what the classes cover)",
+      "url": "https://www.oxnardcollege.edu/sites/oxnardcollege/files/media/pdf_document/2023/Culinary%20Arts%20COA%2023-24.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College, Culinary Arts and Restaurant Management: hands-on lab classes in a fully-equipped kitchen and restaurant; prepares students for restaurant management jobs",
+      "url": "https://www.oxnardcollege.edu/departments/academic/culinary-artsrestaurant-management",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College, The Bistro: student-run restaurant; 'The Bistro will reopen for the 2026-27 academic year'",
+      "url": "https://www.oxnardcollege.edu/departments/academic/culinary-artsrestaurant-management/bistro",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Hospitality Management, Certificate of Achievement: 18 units, 2 terms; management of hospitality staff, lodging and foodservice facilities, customer service, marketing, sales, accounting, purchasing, production and operations",
+      "url": "https://programmap.moorparkcollege.edu/program/hospitality-management-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Hospitality Management, Associate in Science for Transfer: intended for students who plan to complete a bachelor's degree in Hospitality Management or a similar major at a CSU campus",
+      "url": "https://programmap.moorparkcollege.edu/program/hospitality-management/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College, Fees: Enrollment Fee $46.00 per unit",
+      "url": "https://www.moorparkcollege.edu/start-and-enroll/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The Bistro page says it 'will reopen for the 2026-27 academic year' with details due in August, and shows no 2026 menus. Is the student restaurant open?]",
+    "[CONFIRM: The Ventura County food handler FAQ is undated and still says employers need not pay, but Health and Safety Code 113948 (updated January 1, 2024, SB 476) says they must pay for the training, the test and the time, and cannot require an existing card to hire. Step 2 follows the code, and the $15 rule is still in it. Should the county FAQ stay linked anywhere?]",
+    "[CONFIRM: schedule 'regular' follows O*NET (78% regular for managers, 54% for chefs), but restaurants often run evenings and weekends. Keep 'regular'?]",
+    "[CONFIRM: training_years 0.5 to 2 counts only school time. EDD lists 5 years or more of related work for chefs. OK to show?]"
+  ]
+}

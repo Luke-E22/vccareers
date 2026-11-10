@@ -7,11 +7,11 @@ Everything in `data/` is seed input for `scripts/seed.ts` (upsert by slug into S
 | File | Written by | Shape |
 | --- | --- | --- |
 | `industries.json` | hand (taxonomy) | `[{ slug, name, description, icon (lucide name), sort_order }]` |
-| `career-types.plan.json` | hand | the first 20 career types, their industry and SOC hints |
+| `career-types.plan.json` | hand | every planned career type (the first 20 plus 21 approved 2026-11-09), its industry and SOC hints; a planned type with no file yet is only a warning, and `hold: true` keeps a built type unpublished until its employers land |
 | `career-types/<slug>.json` | research | one career type with its pathway steps (below) |
 | `institutions.json` | research | `[{ slug, name, type, city, url, source_url }]`, `type` in `community_college`, `university`, `apprenticeship`, `training_provider`, `high_school_program`, `adult_school` |
 | `sources/*.json` | research | extracts of the bulk datasets with provenance (below); `sources/README.md` has the datasets, the rules that turn them into career type fields, the O*NET attribution and how to refresh |
-| `employers-sweep.csv` | Track B (20-row sample until then) | SPEC section 11 columns (below) |
+| `employers-sweep.csv` | research (the first 20 rows, then 227 from the 2026-11-10 sweep; PROGRESS.md, Employer research) | SPEC section 11 columns (below) |
 | `employer-career-types.csv` | research / admin | `employer_slug,career_type_slug,note,source_url`, then optional `evidence,confirm` (below) |
 | `members.json` | hand | seeded memberships: `[{ employer_slug, tier, status, confirm: string[] }]` |
 | `member-profiles.json` | research | member-only profile fields: `{ "<employer_slug>": { description (markdown), careers_url, logo_url, sources: [...] } }` |
@@ -46,7 +46,7 @@ Everything in `data/` is seed input for `scripts/seed.ts` (upsert by slug into S
   "in_demand": true,                        // rule in sources/README, computed from the projection
   "in_demand_basis": "...",                 // the numbers behind it
   "related_slugs": ["medical-assistant"],   // other career type slugs from the plan
-  "published": true,                        // false if riasec is null or there are fewer than 3 pathway steps
+  "published": true,                        // false if riasec is null, there are fewer than 3 pathway steps, or the plan marks the type "hold"
   "pathway_steps": [
     {
       "position": 1,
@@ -81,7 +81,7 @@ slug,name,website,careers_url,industry,sector,size,hq_city,cities,summary,source
 - `cities`: semicolon-separated Ventura County cities where the employer has sites (canonical names in `lib/geo.ts`). `hq_city` may be outside the county.
 - `summary`: under 160 characters, factual: what they do, where.
 - `source` and `source_url`: required on every row. `priority`: 1 to 3 per SPEC section 11.
-- Contact columns stay blank in the sample. Track B fills them for outreach; they never reach public pages.
+- Contact columns are blank on every row so far. Filling them is a separate outreach step; they never reach public pages.
 
 Two optional columns may follow `outreach_notes`. They are provenance only and are never imported:
 

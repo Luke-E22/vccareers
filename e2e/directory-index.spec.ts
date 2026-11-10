@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 /*
  * /directory (SPEC 14 Phase 4): URL-driven search and filters. Runs on seed data; the assertions
  * compare states with each other rather than naming employers, except for the Haas Automation
- * acceptance criterion, so they keep passing when Track B's sweep replaces the 20-row sample.
+ * acceptance criterion, so they keep passing as the employer list grows.
  */
 
 // A client navigation renders on the server; under next dev with other work on the machine that can
@@ -142,7 +142,16 @@ test.describe("directory index", () => {
       await page.getByRole("searchbox", { name: "Search employers" }).fill(term);
       await page.getByRole("searchbox", { name: "Search employers" }).press("Enter");
       await expect(page).toHaveURL(new RegExp(`/directory\\?q=${term}$`));
-      await expect(list(page).getByRole("heading", { name: "Haas Automation", level: 3 })).toBeVisible();
+      await settledNames(page);
+      // More employers can match than one page shows, so load until Haas appears.
+      const haas = list(page).getByRole("heading", { name: "Haas Automation", level: 3 });
+      const loadMore = page.getByRole("link", { name: "Load more" });
+      for (let n = 2; !(await haas.isVisible()) && (await loadMore.count()) > 0; n += 1) {
+        await loadMore.click();
+        await expect(page).toHaveURL(new RegExp(`[?&]page=${n}$`));
+        await settledNames(page);
+      }
+      await expect(haas).toBeVisible();
       await expectSameWindow(page);
       await expect(page.getByRole("searchbox", { name: "Search employers" })).toHaveValue(term);
     });
@@ -299,11 +308,11 @@ test.describe("directory index", () => {
 
   test("a page past the end redirects to the last page there is", async ({ page }) => {
     await page.goto("/directory?page=999");
-    await expect(page).toHaveURL(/\/directory$/);
-    await expect(page).toHaveTitle("Employers in Ventura County | VC Careers");
+    await expect(page).toHaveURL(/\/directory(\?page=\d{1,2})?$/);
+    await expect(page).toHaveTitle(/^Employers in Ventura County(, page \d+)? \| VC Careers$/);
     await page.goto("/directory?industry=healthcare&page=50");
-    await expect(page).toHaveURL(/\/directory\?industry=healthcare$/);
-    await expect(page).toHaveTitle("Employers in Ventura County: Healthcare | VC Careers");
+    await expect(page).toHaveURL(/\/directory\?industry=healthcare(&page=\d)?$/);
+    await expect(page).toHaveTitle(/^Employers in Ventura County: Healthcare(, page \d+)? \| VC Careers$/);
   });
 
   test("links to the industries index, and from there to every industry page", async ({ page }) => {
@@ -373,7 +382,7 @@ test.describe("directory index: counts and zeros (audit D7, D10)", () => {
     // Every employer the intro names is a listing a search finds.
     for (const name of ["Amgen", "Haas Automation", "County of Ventura", "Port of Hueneme"]) {
       await open(page, `/directory?q=${encodeURIComponent(name)}`);
-      await expect(list(page).getByRole("heading", { name, level: 3 })).toBeVisible();
+      await expect(list(page).getByRole("heading", { name, level: 3, exact: true })).toBeVisible();
     }
   });
 
@@ -382,8 +391,6 @@ test.describe("directory index: counts and zeros (audit D7, D10)", () => {
     await expect(filter(page, "Show only", "Hiring now")).toHaveCount(0);
     await expect(page.getByText("Hiring now means an opening posted in the last 30 days.")).toHaveCount(0);
     await expect(filter(page, "Show only", "Members only")).toBeVisible();
-    // Aerospace and defense has no employer in the seed data.
-    await expect(filter(page, "Industry", "Aerospace and defense")).toHaveCount(0);
     const chips = group(page, "Industry").getByRole("button");
     const hrefs = (await chips.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).slice(1);
     expect(hrefs.length).toBeGreaterThan(1);
@@ -394,15 +401,10 @@ test.describe("directory index: counts and zeros (audit D7, D10)", () => {
   });
 
   test("a URL with a hidden filter still works: its chip shows pressed, with the empty state", async ({ page }) => {
-    await open(page, "/directory?industry=aerospace-defense");
-    await expect(page).toHaveTitle("Employers in Ventura County: Aerospace and defense | VC Careers");
-    await expect(filter(page, "Industry", "Aerospace and defense")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByText(EMPTY_STATE, { exact: true })).toBeVisible();
-    await expect(countLine(page)).toHaveText("0 employers match");
-
     await open(page, "/directory?hiring=1");
     await expect(filter(page, "Show only", "Hiring now")).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText(EMPTY_STATE, { exact: true })).toBeVisible();
+    await expect(countLine(page)).toHaveText("0 employers match");
     await page.getByRole("link", { name: "Clear filters" }).first().click();
     await expect(page).toHaveURL(/\/directory$/);
     await expect(filter(page, "Show only", "Hiring now")).toHaveCount(0);

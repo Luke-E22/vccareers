@@ -14,7 +14,7 @@
     "series": 13,
     "classes_in_series": 35,
     "edges": 22,
-    "class_career_types": 2
+    "class_career_types": 8
   },
   "series": [
     {
@@ -122,7 +122,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "309",
+            "313"
+          ]
+        }
+      ]
     },
     {
       "slug": "building-inspector",
@@ -573,7 +584,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "police-officer",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "police-officer",
+          "class_keys": [
+            "403",
+            "407"
+          ]
+        }
+      ]
     },
     {
       "slug": "records-technician",
@@ -1366,17 +1388,54 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "customer-support-specialist"
+    },
+    {
+      "class_key": "309",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "313",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "403",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
+      "class_key": "407",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
+      "class_key": "703",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "809",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
     }
   ],
   "unmapped_top": [
     {
       "slug": "dual-operator",
       "name": "Dual Operator",
-      "class_count": 5
-    },
-    {
-      "slug": "police-officer",
-      "name": "Police Officer",
       "class_count": 5
     },
     {
@@ -1393,11 +1452,6 @@
       "slug": "facilities-maintenance-worker",
       "name": "Facilities Maintenance Worker",
       "class_count": 3
-    },
-    {
-      "slug": "administrative-assistant",
-      "name": "Administrative Assistant",
-      "class_count": 2
     },
     {
       "slug": "building-inspector",

@@ -33,8 +33,8 @@ export function industryCountLine(row: Pick<IndustryIndexRow, "employers" | "car
 }
 
 /**
- * The industries the index shows: those with at least one listed employer (audit D10 hides, for
- * example, Aerospace and defense until it has one). Its page still works by URL.
+ * The industries the index shows: those with at least one listed employer (audit D10 hides an
+ * industry until it has one). Its page still works by URL.
  */
 export function industriesWithEmployers<T extends Pick<IndustryIndexRow, "employers">>(rows: readonly T[]): T[] {
   return rows.filter((row) => row.employers > 0);

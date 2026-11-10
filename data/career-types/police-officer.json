@@ -1,0 +1,394 @@
+{
+  "slug": "police-officer",
+  "title": "Police officer or sheriff's deputy",
+  "industry": "government-public-safety",
+  "summary": "Police officers and deputies answer calls, patrol and write reports. Most must be 21 when appointed, and the local academy runs through Ventura College.",
+  "description": "Police officers and sheriff's deputies keep people safe and enforce the law. They answer emergency calls, patrol neighborhoods and roads, and arrest people suspected of crimes. At crash scenes they give first aid and work out what happened.\n\nOfficers write detailed reports and sometimes testify in court. Many work outdoors in all kinds of weather. Police coverage never stops, so officers work shifts, and the academy that trains them is physically hard and includes stressful role-play scenes.\n\nMost California officers must be at least 21 when they are appointed, and all must finish high school or pass an equivalency test. They must also pass a background check, a medical exam and a psychological exam. Locally, you can earn a related degree first and complete the required academy through Ventura College.",
+  "day_in_life": [
+    "Patrol a neighborhood and watch for anything unusual",
+    "Respond to a car crash and give first aid",
+    "Talk with witnesses and write down what they saw",
+    "Stop a speeding driver and write a ticket",
+    "Write a clear report about an arrest"
+  ],
+  "skills": [
+    "Staying calm when things get tense",
+    "Writing clear, accurate reports",
+    "Talking with all kinds of people",
+    "Making quick decisions that follow the law",
+    "Staying physically fit and alert"
+  ],
+  "onet_codes": [
+    "33-3051.00"
+  ],
+  "riasec": {
+    "r": 5.36,
+    "i": 2.76,
+    "a": 1.07,
+    "s": 3.45,
+    "e": 4.08,
+    "c": 4.35
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 33-3051.00",
+  "education_level": "high_school",
+  "training_years_min": 0.7,
+  "training_years_max": 3,
+  "paid_training": true,
+  "setting": "field",
+  "schedule": "shifts",
+  "median_pay_annual": 122670,
+  "entry_pay_annual": 100339,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 33-3051 Police and Sheriff's Patrol Officers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 98,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 33-3051 Police and Sheriff's Patrol Officers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +3.2% growth vs +5.96% for all jobs (below); 98 openings a year (980 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "firefighter",
+    "dispatcher",
+    "social-services-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn an administration of justice degree at Ventura College or Moorpark College",
+      "body": "Most officers must be at least 21 by the day they are appointed, and Ventura College suggests that people under 21 work on a criminal justice degree first. Under a state law signed in 2025, most people who become officers after 2030 must earn a degree or policing certificate within 36 months of receiving their state basic certificate.",
+      "duration_text": "4 terms at Ventura College or 5 terms at Moorpark College on each college's map (2026 to 2027 catalog year)",
+      "cost_text": "$46 per unit enrollment fee; 60 units come to $2,760 by our math. The California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/criminal-justice",
+      "source_url": "https://programmap.venturacollege.edu/program/administration-of-justice/"
+    },
+    {
+      "position": 2,
+      "title": "Pass the state hiring standards set by California POST",
+      "body": "POST, the state peace officer standards commission, requires a reading and writing test, an interview, a background check, and medical and psychological exams. Some agencies hire only academy graduates, while others hire you first and send you to the academy as a trainee.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://post.ca.gov/peace-officer-candidate-selection-standards",
+      "source_url": "https://post.ca.gov/how-do-I-become-a-peace-officer"
+    },
+    {
+      "position": 3,
+      "title": "Apply to the Basic Law Enforcement Academy at Ventura College",
+      "body": "If no agency has hired you, you can apply on your own, but only about 5 to 7 seats per class go to recruits without a sponsor, and finishing does not guarantee a job. You need a California driver's license and must pass fingerprint, drug, medical, reading, writing and physical agility checks, and the college says most people should not start unless they will be 21 by the end of training.",
+      "duration_text": "Applications normally open twice a year. The next window is December 7, 2026 to February 20, 2027, for the 2-week pre-academy that starts March 29, 2027 and the academy that starts April 12, 2027",
+      "cost_text": "$170 by our math for the background items: DMV printout $5, medical exam and drug test $120, Live Scan fingerprints $45",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science/post-basic-academy",
+      "source_url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/vc_police_academy_application_instructions-rev_june_2025-accessible.pdf"
+    },
+    {
+      "position": 4,
+      "title": "Complete the Basic Law Enforcement Academy at Ventura College",
+      "body": "This state-certified academy meets at the Ventura County Criminal Justice Training Center in Camarillo and includes classes, fitness training, firearms, emergency driving and stressful scenes. You can take it for college credit and earn a certificate, or as noncredit with no tuition, but you cannot switch to credit later.",
+      "duration_text": "26 weeks by our math: a 2-week orientation, then a 24-week academy, 5 days a week, 8 hours a day",
+      "cost_text": "About $6,000 for recruits with no agency sponsor, per the college's June 2025 packet, though its itemized list, which includes the step 3 items, adds up to $7,472 by our math. For credit, tuition is $46 a unit (35.5 units is $1,633 by our math); noncredit has no tuition",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science",
+      "source_url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/academy_admission_requirements_and_information-rev_june_2025-accessible.pdf"
+    },
+    {
+      "position": 5,
+      "title": "Complete field training and probation with the agency that hires you",
+      "body": "After the academy, new officers finish a POST-approved field training program that lasts at least 10 weeks, or at least 15 weeks in the Police Training Program. Probation lasts 12 to 24 months, and finishing it lets you apply for your POST Basic Certificate.",
+      "duration_text": "At least 10 weeks of field training (15 in the Police Training Program), then 12 to 24 months of probation",
+      "cost_text": null,
+      "institution": null,
+      "url": "https://post.ca.gov/field-training--police-training",
+      "source_url": "https://post.ca.gov/how-do-I-become-a-peace-officer"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 33-3051.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 33-3051.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Police and Sheriff's Patrol Officers (33-3051): median $122,670 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Police and Sheriff's Patrol Officers (33-3051): 25th percentile $100,339 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 33-3051: 980 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +3.2% growth is below the +5.96% all-occupations rate and 98 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Moderate-term on-the-job training', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements, 33-3051.00: testify in court to present evidence or act as a witness; investigate traffic accidents; patrol specific areas (data/sources/onet.json and the O*NET task file); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "California POST, How Do I Become a Peace Officer: minimum age of 21 on or before the date of appointment (Government Code 1031.4), United States high school graduation or passage of the GED or other approved equivalency test, background investigation, medical and psychological evaluation",
+      "url": "https://post.ca.gov/how-do-I-become-a-peace-officer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College Basic Law Enforcement Academy, Admission Requirements and Information (rev. June 2025): rigorous physical training; scenarios place students in stressful conditions",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/academy_admission_requirements_and_information-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Police and Detectives, Work Environment (modified 2026-08-27): shift work is necessary to protect the public at all times",
+      "url": "https://www.bls.gov/ooh/protective-service/police-and-detectives.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "summary",
+      "label": "California POST, How Do I Become a Peace Officer: minimum age of 21 on or before the date of appointment (Government Code 1031.4)",
+      "url": "https://post.ca.gov/how-do-I-become-a-peace-officer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "summary",
+      "label": "Ventura College, Police Science: the Basic Law Enforcement Academy (Regular Basic Course), certified by POST and required for all new law enforcement officers in California, is administered by the Ventura County Sheriff's Department in collaboration with the Ventura County Community College District (Ventura College)",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "0.7 by our math: Ventura College Police Science, 2-week orientation plus 24-week academy (26 weeks), plus the 10-week minimum for POST's Field Training Program, is 36 weeks, about 0.7 of a year; assumes the applicant is already 21 and needs no degree",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "3 by our math: Ventura College Program Mapper shows the Administration of Justice AS-T at 4 terms (2 years), plus the 26-week academy plus a 15-week Police Training Program (about 0.8 of a year), or about 2.8 years; Moorpark College's map is 5 terms, so we round to 3",
+      "url": "https://programmap.venturacollege.edu/program/administration-of-justice/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 33-3051.00: Outdoors, Exposed to All Weather Conditions every day 76.85%; Indoors, Environmentally Controlled every day 38.66%; Spend Time Sitting about half the time 30.78%, more than half the time 40.01%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 33-3051.00: Work Schedules regular 57.49%, irregular 42.51%; Duration of Typical Work Week more than 40 hours 68.41%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "BLS Occupational Outlook Handbook, Police and Detectives, Work Environment (modified 2026-08-27): most work full time, paid overtime is common, and shift work is necessary to protect the public at all times",
+      "url": "https://www.bls.gov/ooh/protective-service/police-and-detectives.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College Criminal Justice: degrees offered include Administration of Justice, Associate in Science for Transfer; Criminal Justice, Associate in Science; and Criminal Justice, Certificate of Achievement",
+      "url": "https://www.venturacollege.edu/departments/academic/criminal-justice",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College Program Mapper, Administration of Justice, Associate in Science for Transfer, catalog year 2026-2027: full-time map 60 to 74 units, 4 terms",
+      "url": "https://programmap.venturacollege.edu/program/administration-of-justice/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College Criminal Justice, Associate in Science in Administration of Justice for Transfer: minimum of 60 CSU transferable semester units; 18 specified major units",
+      "url": "https://www.moorparkcollege.edu/departments/academic/criminal-justice/associate-degree-for-transfer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College Program Mapper, Administration of Justice, Associate in Science for Transfer, catalog year 2026-2027: 59 to 90 units, 5 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/b7ad030b-c772-48b4-9238-f607b63bea11/?year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College Basic Law Enforcement Academy, Admission Requirements and Information (rev. June 2025): must be at least 21 to be a police officer in California; under 21, you may want to consider working on an Associate Degree in Criminal Justice",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/academy_admission_requirements_and_information-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "California POST, How Do I Become a Peace Officer: minimum age of 21 on or before the date of appointment, unless appointed under Penal Code 830.1(c) (Government Code 1031.4)",
+      "url": "https://post.ca.gov/how-do-I-become-a-peace-officer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Liebert Cassidy Whitmore, AB 992 and SB 385 summary: starting January 1, 2031, each peace officer must attain an enumerated degree or certificate no later than 36 months after receiving a POST basic certificate; excludes people enrolled in a basic academy or employed as a peace officer as of December 31, 2030, and has exceptions for out-of-state and military experience",
+      "url": "https://www.lcwlegal.com/news/ab-992-and-sb-385-update-education-criteria-for-peace-officers/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Assemblymember Jacqui Irwin press release, October 2, 2025: AB 992 signed October 1, 2025; beginning in 2031, candidates get 3 years to attain an associate degree, bachelor's degree, modern policing degree or professional policing certificate",
+      "url": "https://irwin.asmdc.org/press-releases/20251002-irwin-bill-increase-law-enforcement-education-standards-signed-governor",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California POST, Peace Officer Candidate Selection Standards (page updated 8/28/2026): reading and writing ability assessment, oral interview, background investigation, medical evaluation and psychological evaluation",
+      "url": "https://post.ca.gov/peace-officer-candidate-selection-standards",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California POST, How Do I Become a Peace Officer: some agencies hire only after a Basic Academy, others hire individuals and send them through an academy as trainees or cadets",
+      "url": "https://post.ca.gov/how-do-I-become-a-peace-officer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College, VC POST Basic Academy: Spring 2027 applications open December 7, 2026, due February 20, 2027; pre-academy starts March 29, 2027; academy starts April 12, 2027; graduation September 24, 2027",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science/post-basic-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College, Police Science: applications will normally be accepted twice yearly and admission is subject to available openings",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Basic Law Enforcement Academy, Application Instructions (rev. June 2025): non-sponsored seats limited to 15% of sponsored recruits, typically 5 to 7 per class; graduation does not guarantee a non-sponsored recruit a job; reading and writing measures, Live Scan, a valid California driver's license and driving record, medical screening with drug test, POST physical agility test at the pre-academy",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/vc_police_academy_application_instructions-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Basic Law Enforcement Academy, Admission Requirements and Information (rev. June 2025): better not to begin unless you are 21 or will be 21 by completion of training; background cost estimates (DMV printout $5, medical exam and drug test $120, Live Scan $45; $170 is our math)",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/academy_admission_requirements_and_information-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College, Police Science: 2-week orientation, 24-week academy, 5 days a week, 8 hours a day; certified by POST; POSC V01A (3.5 units) and POSC V01 (32 units) for credit, or POSC N101A and N101 noncredit with no tuition; noncredit cannot be converted to credit; 26 weeks is our math",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Basic Law Enforcement Academy, Admission Requirements and Information (rev. June 2025): estimated $6,000 for non-affiliates; itemized estimates of $5, $120, $45, $1,700, $750, $100, $400, $2,500, $1,660 and $192 sum to $7,472 by our math; academics, physical, firearms, driving and scenario training",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/academy_admission_requirements_and_information-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Basic Law Enforcement Academy, Application Instructions (rev. June 2025): POSC V01A and V01 credit tuition $46 per unit for California residents; 35.5 units x $46 = $1,633 is our math",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2025/vc_police_academy_application_instructions-rev_june_2025-accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Program Mapper, Basic Law Enforcement Academy, Certificate of Achievement, catalog year 2026-2027: 35.5 units, 1 term; state screening includes being at least 18",
+      "url": "https://programmap.venturacollege.edu/program/basic-law-enforcement-academy-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California POST, Basic Training Academies: Ventura County Criminal Justice Training Center, 106 Durley Avenue, Camarillo, CA 93010",
+      "url": "https://post.ca.gov/basic-training-academies",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California POST, Regular Basic Course (page updated 5/13/2026): the academy is the entry-level training requirement for many peace officers; 41 POST-certified academies; requalification required if not hired in a position within three years",
+      "url": "https://post.ca.gov/regular-basic-course",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California POST, Field Training / Police Training: the Field Training Program must be a minimum of 10 weeks and the Police Training Program a minimum of 15 weeks",
+      "url": "https://post.ca.gov/field-training--police-training",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California POST, How Do I Become a Peace Officer: probation periods range from 12 to 24 months; the POST Basic Certificate requires completing probation and a POST-certified Basic Course",
+      "url": "https://post.ca.gov/how-do-I-become-a-peace-officer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Administration of Justice Associate in Science for Transfer: 60 units, four terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/criminal-justice/administration-justice-ast/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Administration of Justice Associate in Science for Transfer: 60 units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-ast/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College POST Basic Academy page, re-read 2026-11-10: Spring 2027 applications December 7, 2026 to February 20, 2027; pre-academy March 29, 2027; academy April 12, 2027",
+      "url": "https://www.venturacollege.edu/departments/academic/police-science/post-basic-academy",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: POST says the 21-year minimum does not apply to people appointed under Penal Code section 830.1(c). The copy says most officers must be 21. Is that wording right for deputies?]",
+    "[CONFIRM: Ventura College's June 2025 academy packet estimates $6,000 for students with no agency sponsor, but its own itemized list adds up to $7,472 (including $1,700 registration fees and $2,500 ammunition). Which figure should the page show? Step 4 shows both.]",
+    "[CONFIRM: Ventura College's academy packet is dated June 2025. Are the $6,000 estimate and the $46 per unit figure still current for the Spring 2027 class?]",
+    "[CONFIRM: Ventura College's Program Mapper lists a state screening age of 'at least 18' to enter the Regular Basic Course, while its admission packet and POST say 21 to be appointed. Step 3 uses the packet's guidance (better to start only if you will be 21 by the end of training). OK?]",
+    "[CONFIRM: AB 992's 2031 rule is cited from the law firm Liebert Cassidy Whitmore and the author's press release, because leginfo.legislature.ca.gov blocks automated reading. Confirm against the chaptered bill and any POST bulletin before launch.]",
+    "[CONFIRM: schedule 'shifts' rests on BLS (shift work is necessary to protect the public at all times); O*NET Work Schedules is 57.49% regular and 42.51% irregular. OK?]",
+    "[CONFIRM: We did not name a high school program. The VCOE Career Education Center list shows no law enforcement course. Is there a district-run public safety program Luke wants to add?]"
+  ]
+}

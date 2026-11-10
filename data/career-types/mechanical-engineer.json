@@ -1,0 +1,346 @@
+{
+  "slug": "mechanical-engineer",
+  "title": "Mechanical engineer",
+  "industry": "aerospace-defense",
+  "summary": "Design and test machines, engines and tools. CSU Channel Islands offers a local degree that blends mechanical and electrical skills.",
+  "description": "Mechanical engineers design and test machines, from small devices to engines and cooling systems. They read drawings, use computers to model how parts will act, and find out why equipment fails. They also suggest changes that fix problems and save energy.\n\nMost jobs start with a bachelor's degree in engineering, and employers prefer accredited programs. You can begin at Moorpark, Ventura or Oxnard College. CSU Channel Islands has a mechatronics degree, which blends mechanical and electrical engineering with computer science.\n\nYou do not need a license for entry-level work. Engineers who sell their services to the public must be licensed, and that process starts with the Fundamentals of Engineering exam.",
+  "day_in_life": [
+    "Build a computer model of a part and test it on screen",
+    "Read blueprints to see how a machine fits together",
+    "Check why a machine broke down and suggest a fix",
+    "Meet with other engineers to solve a design problem",
+    "Write a report that explains your test results"
+  ],
+  "skills": [
+    "Using math and physics to solve problems",
+    "Using computer-aided design software",
+    "Reading technical drawings",
+    "Figuring out why things break",
+    "Working on a team and explaining ideas"
+  ],
+  "onet_codes": [
+    "17-2141.00"
+  ],
+  "riasec": {
+    "r": 6.39,
+    "i": 5.12,
+    "a": 2.02,
+    "s": 1.22,
+    "e": 1.97,
+    "c": 4.83
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 17-2141.00",
+  "education_level": "bachelor",
+  "training_years_min": 4,
+  "training_years_max": 6,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 120666,
+  "entry_pay_annual": 102090,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 17-2141 Mechanical Engineers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 53,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 17-2141 Mechanical Engineers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +7.32% growth vs +5.96% for all jobs (meets); 53 openings a year (530 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "cnc-machinist",
+    "software-developer",
+    "hvac-technician"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take ROP Product Innovation and Design at the VCOE Career Education Center",
+      "body": "Juniors and seniors design and build their own products with 3D printing, laser cutting and CNC machining, and they earn an OSHA 10 safety certification. It is a hands-on way to see if engineering fits you.",
+      "duration_text": "One school year, Tuesdays and Thursdays 2:30 to 6:30 p.m. (2026-2027 flyer)",
+      "cost_text": null,
+      "institution": "vcoe-career-education-center",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Product-Innovation-Design-Program",
+      "source_url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Product%20Innovation%20Design.pdf"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Engineering associate degree at Moorpark, Ventura or Oxnard College",
+      "body": "These Associate in Science degrees prepare you to transfer into an engineering program, with classes like calculus, physics and chemistry at Moorpark. Oxnard College warns that engineering majors are selective at most universities, so check ASSIST.org and see a counselor early.",
+      "duration_text": "Moorpark's 2026-2027 map shows 5 terms; Ventura's shows 7 to 8 full-time terms",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so Moorpark's 60 to 73 units, depending on the general education pattern, come to $2,760 to $3,358 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/engineering",
+      "source_url": "https://programmap.moorparkcollege.edu/program/engineering-2/"
+    },
+    {
+      "position": 3,
+      "title": "Earn the B.S. in Mechatronics Engineering at CSU Channel Islands",
+      "body": "Mechatronics blends mechanical and electrical engineering with computer science, so it is close to a mechanical engineering degree but not the same. The major is ABET accredited, but CSUCI's pages disagree on admission, with some describing a point system and one saying only first-time freshmen can apply, so ask the program first if you plan to transfer.",
+      "duration_text": "4 years on CSUCI's 2026-2027 degree chart",
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/index.html",
+      "source_url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/emec-degree-flowchart26.pdf"
+    },
+    {
+      "position": 4,
+      "title": "Compare the Mechanical Engineering B.S. at CSU Northridge",
+      "body": "CSU Northridge, in Los Angeles County, offers a Mechanical Engineering B.S. accredited by ABET, with design projects built into the curriculum. Cal Lutheran advises future mechanical engineers through its Physics major and does not list an engineering major.",
+      "duration_text": "126 units (catalog)",
+      "cost_text": "$4,164 a semester ($8,328 a year) in tuition and other fees for California undergraduates taking 7 or more units (2026-2027 estimate), before financial aid",
+      "institution": "csu-northridge",
+      "url": "https://catalog.csun.edu/academics/me/programs/bs-mechanical-engineering/",
+      "source_url": "https://www.csun.edu/financialaid/financial-aid-basics/cost-attendance/2026-2027-fall-and-spring-cost-attendance"
+    },
+    {
+      "position": 5,
+      "title": "Pass the Fundamentals of Engineering exam from NCEES",
+      "body": "This exam is made for students close to finishing an ABET-accredited engineering degree and for recent graduates, so it is optional early on. California's engineering board calls passing it the first step toward a Professional Engineer license.",
+      "duration_text": "One 6-hour exam appointment with 110 questions",
+      "cost_text": "$225 exam fee paid to NCEES",
+      "institution": null,
+      "url": "https://ncees.org/exams/fe-exam/",
+      "source_url": "https://www.bpelsg.ca.gov/applicants/eit_lsitapp.shtml"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 17-2141.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 17-2141.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Mechanical Engineers (17-2141): median $120,666 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Mechanical Engineers (17-2141): 25th percentile $102,090 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 17-2141: 530 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +7.32% growth meets the +5.96% all-occupations rate and 53 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Bachelor's degree' (BLS category), mapped to bachelor by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Mechanical Engineers (last modified 2026-08-27): typically need a bachelor's degree; most employers prefer an accredited program; licensure is not required for entry-level positions; engineers who sell services to the public must be licensed",
+      "url": "https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "California Board for Professional Engineers, Land Surveyors, and Geologists, EIT/LSIT page: passing the NCEES Fundamentals of Engineering (FE) exam is the first step towards Professional Engineer licensure",
+      "url": "https://www.bpelsg.ca.gov/applicants/eit_lsitapp.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "CSU Channel Islands Mechatronics Engineering degree chart, catalog year 2026-27: Year 1 to Year 4",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/emec-degree-flowchart26.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College program map, catalog year 2026-2027: Engineering (Traditional Path), Associate in Science, 8 terms (4 years), plus an estimated 2 years at a university after transfer (our estimate)",
+      "url": "https://programmap.venturacollege.edu/program/engineering-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 17-2141.00: Indoors, Environmentally Controlled every day 68.81%, once a week or more 27.1%; Outdoors, Exposed to All Weather Conditions never 34.27%, once a year or more 52.93%; Spend Time Sitting more than half the time 57.74%. BLS says mechanical engineers generally work in offices. Judged office",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 17-2141.00: Work Schedules regular 93.43%; Duration of Typical Work Week 40 hours 54.76%, more than 40 hours 45.24%. Judged regular",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, ROP Product Innovation & Design: grades 11 and 12, year-long course, Tuesdays and Thursdays 2:30 to 6:30 PM, August 11, 2026 to June 8, 2027, no prerequisite; 3D printing, laser cutting, CNC machining and laser welding; OSHA 10 Safety Certification; for students exploring design, engineering and manufacturing careers",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Product%20Innovation%20Design.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center, Product Innovation Design Program page",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Product-Innovation-Design-Program",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College Engineering department page: Associate in Science in Engineering, 41 to 46 specified units plus general education; prepares students for transfer as well as entry-level engineering jobs; required courses include general chemistry, calculus and physics",
+      "url": "https://www.moorparkcollege.edu/departments/academic/engineering",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Engineering Associate in Science: 60 to 64 units with the Moorpark general education pattern, 68 to 73 with Cal-GETC; five terms on the 2026-2027 program map",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/engineering/engineering-as/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Engineering department page: two-year lower-division program that prepares students for transfer; program map, catalog year 2026-2027: Engineering Associate in Science, Traditional Path 98 to 100 units over 8 terms, Fast Track 92 units over 7 terms, Part-Time 75 units over 10 terms",
+      "url": "https://www.venturacollege.edu/departments/academic/engineering",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College program map, catalog year 2026-2027: Engineering Associate in Science pathways (Traditional Path 8 terms, Fast Track 7 terms, Part-Time 10 terms)",
+      "url": "https://programmap.venturacollege.edu/program/engineering-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College Engineering department page: Associate in Science in Engineering prepares students to transfer into an engineering program at a four-year university",
+      "url": "https://www.oxnardcollege.edu/departments/academic/engineering",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College program map, catalog year 2025-2026: Engineering Associate in Science, 68 units over 5 terms or 61 to 73.5 units over 4 terms; engineering majors are highly selective and impacted at most universities; students should consult a counselor, assist.org and university websites",
+      "url": "https://oxnard.programmapper.org/program/engineering/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, About Mechatronics Engineering: combines electrical and mechanical engineering with computer science; ABET accredited since October 1, 2022",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/about.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, Mechatronics Prospective Students: due to impaction status granted by the CSU Chancellor's Office, a supplemental criteria point system is used to determine admission",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/prospective-students.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, BS Mechatronics Engineering (older department page): 'At this time, it is only available to first-time freshmen'",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, Academic Programs and Planning, Impacted Programs: names only the BS Nursing program as awaiting preliminary impaction status; mechatronics is not listed",
+      "url": "https://www.csuci.edu/office-departments/app/impacted-programs.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Mechatronics Engineering degree chart, catalog year 2026-27: courses laid out Year 1 to Year 4; a second page lays out Year 3 and Year 4 only",
+      "url": "https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme/emec-degree-flowchart26.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Financial Aid, Cost of Attendance: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (California residents, nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/financial-aid/cost-of-attendance.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Northridge catalog, Mechanical Engineering, B.S.: total units required 126; accredited by the Engineering Accreditation Commission of ABET; design concepts and projects are integrated throughout the curriculum",
+      "url": "https://catalog.csun.edu/academics/me/programs/bs-mechanical-engineering/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CSU Northridge Financial Aid, 2026-2027 Fall and Spring Cost of Attendance: undergraduate tuition and other fees $4,164 a semester and $8,328 a year for seven or more units per semester",
+      "url": "https://www.csun.edu/financialaid/financial-aid-basics/cost-attendance/2026-2027-fall-and-spring-cost-attendance",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Pre-Engineering Advising Program: students choose a major, with an advising plan for Mechanical Engineering (Physics major); graduates enroll in engineering graduate programs or go directly to industry",
+      "url": "https://www.callutheran.edu/academics/advising/pre-engineering/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Undergraduate Majors: Pre-Engineering is listed as an advising program; no engineering major is listed",
+      "url": "https://www.callutheran.edu/academics/majors/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "NCEES, FE Exam: generally the first step toward becoming a licensed professional engineer; designed for recent graduates and students close to finishing an undergraduate engineering degree from an EAC/ABET-accredited program; 110 questions, 6-hour appointment; $225 exam fee paid to NCEES",
+      "url": "https://ncees.org/exams/fe-exam/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Board for Professional Engineers, Land Surveyors, and Geologists: passing the FE exam is the first step towards Professional Engineer licensure; Engineer-in-Training certification is optional",
+      "url": "https://www.bpelsg.ca.gov/applicants/eit_lsitapp.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "BLS Occupational Outlook Handbook, Mechanical Engineers (last modified 2026-08-27): licensure is not required for entry-level positions",
+      "url": "https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm",
+      "accessed": "2026-11-09"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: CSUCI's mechatronics major: the Prospective Students page and an older department page cite impaction and a point system, and only the older page says it is 'only available to first-time freshmen'. But CSUCI's Impacted Programs page names only Nursing, a 2023 CSU report snippet said mechatronics impaction was discontinued, the 2026-27 degree chart has a second page that starts at Year 3, and CSUCI's catalog lists a two-year transfer roadmap (seen only in a search excerpt; catalog.csuci.edu blocked automated reading). Is the major impacted now, and is it open to transfer students for Fall 2027?]",
+    "[CONFIRM: The 2025-2026 degree chart states 'Total units: 125' for the Mechatronics B.S.; the 2026-27 chart shows Years 1 to 4 but no total, and its courses add up to about 120 to 122 units by our count. Should a unit total be added to step 3 once the 2026-2027 catalog is read?]",
+    "[CONFIRM: Cal Lutheran is hiring a chair for a 'new B.S. degree program in engineering' (faculty posting opened 11/02/2026, careers.callutheran.edu/postings/13732), but its majors page does not list it yet. Should step 4 change when it launches?]",
+    "[CONFIRM: The VCOE flyer lists no fee for the high school ROP Product Innovation and Design course. Is it free to students? cost_text is null until confirmed.]",
+    "[CONFIRM: Step 4 is outside Ventura County (CSU Northridge in Los Angeles County), and csu-northridge is a new institution. Keep it, or add other out-of-county options such as UC Santa Barbara or Cal Poly San Luis Obispo?]",
+    "[CONFIRM: training_years 4 to 6: 4 is CSUCI's four-year chart and 6 is Ventura College's 8-term traditional map plus two years at a university (our estimate). OK, or use 4 to 5?]",
+    "[CONFIRM: Oxnard College's engineering program maps are still dated 2025-2026. Re-check when the 2026-2027 maps are posted.]"
+  ]
+}

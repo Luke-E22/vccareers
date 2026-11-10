@@ -1,0 +1,373 @@
+{
+  "slug": "teaching-assistant",
+  "title": "Teaching assistant",
+  "industry": "education",
+  "summary": "Teaching assistants help teachers and work with students one on one. Ventura County job posts often ask for 48 college units or a passing test score.",
+  "description": "Teaching assistants, also called paraeducators or instructional aides, help teachers run a classroom. They work with students alone or in small groups and go over lessons again. They also take attendance and watch students at lunch, at recess and on field trips.\n\nSome assistants support students with special needs, helping with behavior plans or daily tasks like eating. The job is mostly indoors and often follows the school calendar. Many assistants work fewer than 40 hours a week.\n\nVentura County job posts often ask for a high school diploma plus 48 college units, an associate degree or a passing skills test. Some call the college units highly desirable instead of required. The college classes you take can also count toward becoming a classroom teacher.",
+  "day_in_life": [
+    "Help a small group sound out words during reading time",
+    "Walk students to the cafeteria and watch them at lunch",
+    "Take attendance and record it for the teacher",
+    "Go over a math problem with a student who got stuck",
+    "Set out paper and supplies before class starts"
+  ],
+  "skills": [
+    "Staying patient with kids who learn differently",
+    "Explaining reading and math clearly",
+    "Keeping students safe and on task",
+    "Following a teacher's lesson plan",
+    "Working well with teachers and families"
+  ],
+  "onet_codes": [
+    "25-9042.00"
+  ],
+  "riasec": {
+    "r": 2.55,
+    "i": 2.3,
+    "a": 2.78,
+    "s": 6.52,
+    "e": 2.98,
+    "c": 4.25
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 25-9042.00",
+  "education_level": "certificate",
+  "training_years_min": 0,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "clinic_classroom",
+  "schedule": "regular",
+  "median_pay_annual": 49200,
+  "entry_pay_annual": 44995,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 25-9045 Teaching Assistants, Except Postsecondary (annual wages only: EDD publishes no hourly wage because these workers may not work full-time all year-round); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 400,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 25-9045 Teaching Assistants, Except Postsecondary",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +2.74% growth vs +5.96% for all jobs (below); 400 openings a year (4,000 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "elementary-teacher",
+    "social-services-assistant",
+    "nursing-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn 48 college units at Ventura, Moorpark or Oxnard College",
+      "body": "To work as a substitute paraeducator for the Ventura County Office of Education you must be 18 and have a high school diploma plus 48 college semester units or a passing test score. Child development and education classes are a good way to earn those units.",
+      "duration_text": "48 semester units, about two years of full-time college by our math",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 48 units come to $2,208 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/child-development",
+      "source_url": "https://www.vcoe.org/subs"
+    },
+    {
+      "position": 2,
+      "title": "Compare the ParaPro test and the VCOE paraeducator test",
+      "body": "The county office also accepts a passing score on the ParaPro Assessment, where the Ventura County qualifying score is 458, or on its own written test of language arts, reading and math. Some county school districts use their own competency exam in reading, writing and math instead.",
+      "duration_text": "VCOE written test: two hours, at least 70 percent on each section, up to three tries (June 2026 job description)",
+      "cost_text": "ParaPro: $85 to take it at home, or $55 at a community test center, where some sites charge more (ETS lists no center in Ventura County); VCOE's page lists no fee for its test",
+      "institution": null,
+      "url": "https://www.vcoe.org/subs",
+      "source_url": "https://parapro.ets.org/how-to-register.html"
+    },
+    {
+      "position": 3,
+      "title": "Earn the Associate Teacher certificate at Ventura College",
+      "body": "This 12-unit certificate has no prerequisites and meets the education rules for a state Child Development Permit at the Associate Teacher level, which helps with preschool jobs. Ventura College also has a 10-unit Special Needs Teaching certificate, Moorpark College has a similar Associate Teacher certificate, and Oxnard College has a 15-unit Paraeducator certificate for aide jobs from transitional kindergarten through 3rd grade.",
+      "duration_text": "Two terms (12 units) for Associate Teacher; two terms (10 units) for Special Needs Teaching (2026-2027 program maps); four terms (15 units) for Oxnard College's Paraeducator certificate (2026-2027 catalog)",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 10 to 15 units come to $460 to $690 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/associate-teacher/",
+      "source_url": "https://programmap.venturacollege.edu/program/special-needs-teaching/"
+    },
+    {
+      "position": 4,
+      "title": "Apply for paraeducator jobs on EdJoin",
+      "body": "Local districts and the county office post paraeducator jobs on EdJoin, and they may ask for transcripts, a year of experience with school-age children, a TB clearance and fingerprinting.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.edjoin.org/",
+      "source_url": "https://www.vcoe.org/Portals/7/Human-Resources/Documents/Substitutes/Subtitute%20Paraeducator%20Job%20Description%2006_2026.pdf?ver=F0Qh4pXzIidGZxxWIr6W8w%3d%3d"
+    },
+    {
+      "position": 5,
+      "title": "Transfer from Moorpark College toward becoming an elementary teacher",
+      "body": "If you want your own classroom someday, Moorpark College's Elementary Teacher Education AA-T guarantees admission to the CSU system, though not to a particular campus or major, and its intro course includes at least 45 hours of fieldwork in public elementary classrooms. The elementary school teacher page on this site shows the rest of that path.",
+      "duration_text": "Five terms on the 2026-2027 program map (54 to 62 units)",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/education",
+      "source_url": "https://programmap.moorparkcollege.edu/program/elementary-teacher-education/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 25-9042.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 25-9042.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Teaching Assistants, Except Postsecondary (25-9045): median $49,200 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Teaching Assistants, Except Postsecondary (25-9045): 25th percentile $44,995 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 25-9045: 4,000 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +2.74% growth is below the +5.96% all-occupations rate and 400 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Some college, no degree' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura County Office of Education, Substitute Paraeducator requirements and June 2026 job description: support with academic instruction, behavior plans and self-help skills such as eating; O*NET 31.0 Work Context 25-9042.00: 39.35% work less than 40 hours a week, Work Schedules 6.16% seasonal",
+      "url": "https://www.vcoe.org/subs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "EDD pay note for SOC 25-9045: annual wages only because these workers may not work full-time all year-round (data/sources/edd-oews.json, in pay_source above)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Teacher Assistants (last modified 2026-08-27): generally do not work during the summer; most work full time, although part-time work is common; typically need at least 2 years of college coursework; in Title I programs staff must have a 2-year degree, 2 years of college or pass a state or local assessment",
+      "url": "https://www.bls.gov/ooh/education-training-and-library/teacher-assistants.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "EdJoin, paraeducator postings open in Ventura County on 2026-11-09: this posting at a county school district (Paraeducator - Deaf & Hard of Hearing, posted 11/09/2026) requires high school plus 48 semester units, an associate degree or a passing score on an exam; another district's Paraeducator III posting and others are cited under step 2",
+      "url": "https://www.edjoin.org/Home/JobPosting/2014362",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "EdJoin, Paraeducator I posting at a Ventura County school district (posted 6/11/2026, seen 2026-11-09): high school or GED required; 48 units or an associate degree highly desirable",
+      "url": "https://www.edjoin.org/Home/JobPosting/607069",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 25-9042.00 (08/2024, Incumbent): Indoors, Environmentally Controlled 92.54% every day; Outdoors 51.3% once a week or more (two categories flagged low precision); Spend Time Sitting 56.8% never or less than half the time. Judged clinic_classroom (a classroom).",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 25-9042.00 (08/2024, Incumbent): Work Schedules 91.9% regular, 6.16% seasonal, 1.94% irregular; Duration of Typical Work Week 39.35% less than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura County Office of Education, Substitute Paraeducator Requirements: a passing ParaPro or VCOE test score can replace 48 college units, so no college time is required on that route, judged 0",
+      "url": "https://www.vcoe.org/subs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "48 college semester units, about two years of full-time college, judged 2 (Ventura County Office of Education requirement; the two-year figure is our math)",
+      "url": "https://www.vcoe.org/subs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura County Office of Education, Substitute Teacher and Paraeducator Information: applicant must be 18 and have a high school diploma or equivalent and 48 college semester units (verified), or a passing ParaPro score, or a passing score on VCOE's Substitute Paraeducator Test",
+      "url": "https://www.vcoe.org/subs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College, Child Development and Elementary Teacher Education: child development courses and a lab school; the department serves students headed for school-district and early-childhood jobs",
+      "url": "https://www.venturacollege.edu/departments/academic/child-development",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura County Office of Education, Substitute Paraeducator Requirements: verification of a passing score on the ParaPro Exam or on VCOE's Substitute Paraeducator Test can replace 48 college units",
+      "url": "https://www.vcoe.org/subs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "VCOE Substitute Paraeducator job description (June 2026), written test section: all multiple choice, two hours, must score 70% or higher on each section (language arts, reading comprehension, math), up to three tries",
+      "url": "https://www.vcoe.org/Portals/7/Human-Resources/Documents/Substitutes/Subtitute%20Paraeducator%20Job%20Description%2006_2026.pdf?ver=F0Qh4pXzIidGZxxWIr6W8w%3d%3d",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "ETS, ParaPro State Requirements: the qualifying score for ParaPro (Ventura County) is 458",
+      "url": "https://parapro.ets.org/state-requirements.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "EdJoin, Paraeducator III posting at a Ventura County school district (posted 10/27/2026, seen 2026-11-09): high school plus 48 semester units or an associate degree, or passing the district's competency exam in reading, writing and mathematics",
+      "url": "https://www.edjoin.org/Home/JobPosting/2290187",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "EdJoin, Paraeducator I, Special Education posting at another Ventura County school district (posted 7/23/2026, seen 2026-11-09): high school plus successful completion of the district's competency exam in reading, writing and mathematics; 48 semester units or an associate degree highly desirable",
+      "url": "https://www.edjoin.org/Home/JobPosting/557139",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "ETS, ParaPro How to Register: at-home test fee $85 (reschedule fee $40); community-based test centers charge $55 and some may charge more",
+      "url": "https://parapro.ets.org/how-to-register.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "ETS, ParaPro test centers: the California community-based centers listed are in Anaheim, Burbank, Daly City, Milpitas and Stockton; none in Ventura County",
+      "url": "https://parapro.ets.org/test-centers/test-centers.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College program map 2026-2027, Associate Teacher, Certificate of Achievement: 12 units, 2 terms; meets educational requirements for a Child Development Permit at the Associate Teacher level and Title 22; no prerequisites",
+      "url": "https://programmap.venturacollege.edu/program/associate-teacher/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College program map 2026-2027, Special Needs Teaching, Certificate of Achievement: 10 units, 2 terms; completers may work in school districts and other agencies supporting children with special needs",
+      "url": "https://programmap.venturacollege.edu/program/special-needs-teaching/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College program map 2026-2027, Child Development Associate Teacher, Certificate of Achievement: students must complete 12 specified units (the map shows 10 to 12 units, 1 term)",
+      "url": "https://programmap.moorparkcollege.edu/program/child-development-associate-teacher/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "EdJoin: job listing site for education jobs, including paraeducator postings",
+      "url": "https://www.edjoin.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura County Office of Education, Substitute Paraeducator job description (June 2026): apply on EdJoin; education and experience include one year working with school-age children and 48 college units or an AA; freedom from tuberculosis statement; fingerprinting; proof of authorization to work",
+      "url": "https://www.vcoe.org/Portals/7/Human-Resources/Documents/Substitutes/Subtitute%20Paraeducator%20Job%20Description%2006_2026.pdf?ver=F0Qh4pXzIidGZxxWIr6W8w%3d%3d",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "EdJoin, Ventura County Office of Education paraeducator eligibility pool posting (closed; seen 2026-11-09): application package includes transcripts or proof of high school completion and one year of experience with school-age children",
+      "url": "https://www.edjoin.org/Home/JobPosting/2256899",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "EdJoin, Paraeducator II posting at a Ventura County school district (posted 6/11/2026, seen 2026-11-09): high school diploma or equivalent; 48 units or an associate degree highly desirable; one year of experience working with children, adolescents and young adults in an organizational setting",
+      "url": "https://www.edjoin.org/Home/JobPosting/1107475",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College, Education: EDU M02 Introduction to Elementary Teaching (3 units) with a minimum of 45 hours of structured fieldwork in public school elementary classrooms; AA-T in Elementary Teacher Education guarantees admission to the CSU system, but not necessarily a particular campus or major",
+      "url": "https://www.moorparkcollege.edu/departments/academic/education",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Elementary Teacher Education, Associate in Arts for Transfer: 54 to 62 units, 5 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/elementary-teacher-education/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 catalog, Early Childhood Education Paraeducator Certificate of Achievement: 15 units over four terms in the plan of study; meets the requirements for paraprofessional or instructional aide jobs in TK to 3rd grade classrooms",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-education-paraeducator-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College 2026-2027 catalog, Child Development: Associate Teacher Certificate of Achievement: 12 units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/child-development/child-development-associate-teacher-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: VCOE's /subs page accepts a ParaPro pass for substitute paraeducators, but its June 2026 job description names only 48 units, an AA degree or the VCOE written exam. Does VCOE still take ParaPro?]",
+    "[CONFIRM: ETS's test center list shows no ParaPro community test center in Ventura County, and step 2 says so. Does any county site offer it?]",
+    "[CONFIRM: The Ventura County EdJoin postings cited here are open now, but two close on 11/13 and 11/21/2026 and then return HTTP 410. Re-check current postings for the 48-unit, associate degree or test wording when this file is next refreshed.]",
+    "[CONFIRM: training_years_min of 0 assumes the test route (no college) and max of 2 assumes the 48-unit route. OK to show?]"
+  ]
+}

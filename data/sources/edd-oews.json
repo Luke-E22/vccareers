@@ -9,7 +9,7 @@
   "employment_period": "May 2025",
   "accessed": "2026-10-27",
   "pay_source_text": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment); entry pay is the 25th percentile",
-  "notes": "Source is EDD, not BLS: EDD surveys the same OEWS sample, then ages the wages to 2026 Q1 with the U.S. Employment Cost Index. EDD says these aged wages are not official BLS series. Employment, mean hourly, mean annual, 25th, median and 75th percentile hourly, and both relative standard errors come from the xlsx file. The xlsx has no annual percentile columns, so pct25_annual and median_annual come from the EDD Wages Data Search Tool (2026, 1st Qtr, Oxnard-Thousand Oaks-Ventura MSA, Total All Industries), cached in .cache/sources/edd/raw/wage-tool. The tool and the xlsx agree on every field both publish (checked by the build script). All wages are USD. Hourly values carry cents as published; annual values are whole dollars as published. RSE values are percents. Flags are copied from the source and never filled: (2) hourly wage not feasible because workers may not work full-time all year (annual only); (3) employment estimate could not be provided; (4) wage estimate could not be provided. A value like *115.00 marks a starred source value whose meaning the file does not state; no plan occupation has one. EDD rounds applicable wages up to the state minimum ($16.50 an hour, $34,320 a year as of 2025-01-01). No plan occupation has a 25th percentile at or below $16.50. The tool prints an asterisk after the title \"Market Research Analysts and Marketing Specialists*\" (13-1161) with no footnote; the xlsx title has none. OEWS covers wage and salary workers, not the self-employed.",
+  "notes": "Source is EDD, not BLS: EDD surveys the same OEWS sample, then ages the wages to 2026 Q1 with the U.S. Employment Cost Index. EDD says these aged wages are not official BLS series. Employment, mean hourly, mean annual, 25th, median and 75th percentile hourly, and both relative standard errors come from the xlsx file. The xlsx has no annual percentile columns, so pct25_annual and median_annual come from the EDD Wages Data Search Tool (2026, 1st Qtr, Oxnard-Thousand Oaks-Ventura MSA, Total All Industries), cached in .cache/sources/edd/raw/wage-tool. The tool and the xlsx agree on every field both publish (checked by the build script). All wages are USD. Hourly values carry cents as published; annual values are whole dollars as published. RSE values are percents. Flags are copied from the source and never filled: (2) hourly wage not feasible because workers may not work full-time all year (annual only); (3) employment estimate could not be provided; (4) wage estimate could not be provided. A value like *115.00 marks a starred source value whose meaning the file does not state; no plan occupation has one. EDD rounds applicable wages up to the state minimum ($16.50 an hour, $34,320 a year as of 2025-01-01). No plan occupation has a 25th percentile at or below $16.50. The tool prints an asterisk after the titles \"Market Research Analysts and Marketing Specialists*\" (13-1161) and \"Teaching Assistants, Except Postsecondary*\" (25-9045) with no footnote; the xlsx titles have none. Rows for the codes added to the plan on 2026-11-09 use the same xlsx file; their annual percentiles were read from the Wages Data Search Tool on 2026-11-09. OEWS covers wage and salary workers, not the self-employed.",
   "rows": {
     "00-0000": {
       "title": "Total all occupations",
@@ -481,6 +481,458 @@
       "flags": [
         "(2) hourly_not_feasible"
       ]
+    },
+    "33-3051": {
+      "title": "Police and Sheriff's Patrol Officers",
+      "plan_slugs": [
+        "police-officer"
+      ],
+      "published": true,
+      "employment": 1330,
+      "employment_rse": 1.5,
+      "mean_hourly": 54.67,
+      "mean_annual": 113719,
+      "mean_rse": 0.5,
+      "pct25_hourly": 48.24,
+      "pct25_annual": 100339,
+      "median_hourly": 58.98,
+      "median_annual": 122670,
+      "pct75_hourly": 59.94,
+      "flags": []
+    },
+    "33-2011": {
+      "title": "Firefighters",
+      "plan_slugs": [
+        "firefighter"
+      ],
+      "published": true,
+      "employment": 660,
+      "employment_rse": 4.2,
+      "mean_hourly": 35.71,
+      "mean_annual": 74275,
+      "mean_rse": 1.2,
+      "pct25_hourly": 29.46,
+      "pct25_annual": 61274,
+      "median_hourly": 38.15,
+      "median_annual": 79361,
+      "pct75_hourly": 38.77,
+      "flags": []
+    },
+    "29-2061": {
+      "title": "Licensed Practical and Licensed Vocational Nurses",
+      "plan_slugs": [
+        "licensed-vocational-nurse"
+      ],
+      "published": true,
+      "employment": 1230,
+      "employment_rse": 4.3,
+      "mean_hourly": 39.85,
+      "mean_annual": 82877,
+      "mean_rse": 0.8,
+      "pct25_hourly": 37.12,
+      "pct25_annual": 77202,
+      "median_hourly": 39.05,
+      "median_annual": 81232,
+      "pct75_hourly": 42.31,
+      "flags": []
+    },
+    "31-1131": {
+      "title": "Nursing Assistants",
+      "plan_slugs": [
+        "nursing-assistant"
+      ],
+      "published": true,
+      "employment": 2070,
+      "employment_rse": 5.5,
+      "mean_hourly": 23.49,
+      "mean_annual": 48867,
+      "mean_rse": 0.6,
+      "pct25_hourly": 21.97,
+      "pct25_annual": 45709,
+      "median_hourly": 23.07,
+      "median_annual": 47985,
+      "pct75_hourly": 24.68,
+      "flags": []
+    },
+    "29-1292": {
+      "title": "Dental Hygienists",
+      "plan_slugs": [
+        "dental-hygienist"
+      ],
+      "published": true,
+      "employment": 500,
+      "employment_rse": 19.7,
+      "mean_hourly": 61.19,
+      "mean_annual": 127266,
+      "mean_rse": 2,
+      "pct25_hourly": 60.95,
+      "pct25_annual": 126782,
+      "median_hourly": 62.53,
+      "median_annual": 130072,
+      "pct75_hourly": 62.95,
+      "flags": []
+    },
+    "29-2056": {
+      "title": "Veterinary Technologists and Technicians",
+      "plan_slugs": [
+        "veterinary-technician"
+      ],
+      "published": true,
+      "employment": 390,
+      "employment_rse": 7.9,
+      "mean_hourly": 29.64,
+      "mean_annual": 61649,
+      "mean_rse": 2,
+      "pct25_hourly": 24.73,
+      "pct25_annual": 51451,
+      "median_hourly": 29.85,
+      "median_annual": 62101,
+      "pct75_hourly": 30.6,
+      "flags": []
+    },
+    "47-2031": {
+      "title": "Carpenters",
+      "plan_slugs": [
+        "carpenter"
+      ],
+      "published": true,
+      "employment": 2050,
+      "employment_rse": 6.7,
+      "mean_hourly": 37.48,
+      "mean_annual": 77946,
+      "mean_rse": 2.2,
+      "pct25_hourly": 30.27,
+      "pct25_annual": 62950,
+      "median_hourly": 36.57,
+      "median_annual": 76066,
+      "pct75_hourly": 41.49,
+      "flags": []
+    },
+    "47-2152": {
+      "title": "Plumbers, Pipefitters, and Steamfitters",
+      "plan_slugs": [
+        "plumber-pipefitter"
+      ],
+      "published": true,
+      "employment": 1230,
+      "employment_rse": 8.1,
+      "mean_hourly": 36.78,
+      "mean_annual": 76508,
+      "mean_rse": 3,
+      "pct25_hourly": 27.36,
+      "pct25_annual": 56901,
+      "median_hourly": 30.76,
+      "median_annual": 63988,
+      "pct75_hourly": 40.32,
+      "flags": []
+    },
+    "49-9021": {
+      "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+      "plan_slugs": [
+        "hvac-technician"
+      ],
+      "published": true,
+      "employment": 750,
+      "employment_rse": 8.8,
+      "mean_hourly": 35.57,
+      "mean_annual": 73974,
+      "mean_rse": 2.4,
+      "pct25_hourly": 26.98,
+      "pct25_annual": 56123,
+      "median_hourly": 34.47,
+      "median_annual": 71681,
+      "pct75_hourly": 39.92,
+      "flags": []
+    },
+    "49-3023": {
+      "title": "Automotive Service Technicians and Mechanics",
+      "plan_slugs": [
+        "auto-technician"
+      ],
+      "published": true,
+      "employment": 1450,
+      "employment_rse": 3.4,
+      "mean_hourly": 31.27,
+      "mean_annual": 65049,
+      "mean_rse": 1.4,
+      "pct25_hourly": 21.59,
+      "pct25_annual": 44915,
+      "median_hourly": 32.22,
+      "median_annual": 67002,
+      "pct75_hourly": 37.08,
+      "flags": []
+    },
+    "45-1011": {
+      "title": "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+      "plan_slugs": [
+        "farm-supervisor"
+      ],
+      "published": true,
+      "employment": 290,
+      "employment_rse": 6.2,
+      "mean_hourly": 29.12,
+      "mean_annual": 60568,
+      "mean_rse": 3.8,
+      "pct25_hourly": 20.8,
+      "pct25_annual": 43261,
+      "median_hourly": 24.27,
+      "median_annual": 50482,
+      "pct75_hourly": 35.71,
+      "flags": []
+    },
+    "11-9013": {
+      "title": "Farmers, Ranchers, and Other Agricultural Managers",
+      "plan_slugs": [
+        "farm-supervisor"
+      ],
+      "published": true,
+      "employment": 60,
+      "employment_rse": 11,
+      "mean_hourly": 58.46,
+      "mean_annual": 121606,
+      "mean_rse": 4.1,
+      "pct25_hourly": 49.02,
+      "pct25_annual": 101952,
+      "median_hourly": 53.35,
+      "median_annual": 110971,
+      "pct75_hourly": 69.71,
+      "flags": []
+    },
+    "11-9051": {
+      "title": "Food Service Managers",
+      "plan_slugs": [
+        "chef-restaurant-manager"
+      ],
+      "published": true,
+      "employment": 590,
+      "employment_rse": 20.5,
+      "mean_hourly": 39.45,
+      "mean_annual": 82064,
+      "mean_rse": 8.2,
+      "pct25_hourly": 23.85,
+      "pct25_annual": 49619,
+      "median_hourly": 36.96,
+      "median_annual": 76878,
+      "pct75_hourly": 46.07,
+      "flags": []
+    },
+    "35-1011": {
+      "title": "Chefs and Head Cooks",
+      "plan_slugs": [
+        "chef-restaurant-manager"
+      ],
+      "published": true,
+      "employment": 480,
+      "employment_rse": 13.6,
+      "mean_hourly": 32.05,
+      "mean_annual": 66667,
+      "mean_rse": 5.1,
+      "pct25_hourly": 21.02,
+      "pct25_annual": 43710,
+      "median_hourly": 30.87,
+      "median_annual": 64206,
+      "pct75_hourly": 39.16,
+      "flags": []
+    },
+    "39-9031": {
+      "title": "Exercise Trainers and Group Fitness Instructors",
+      "plan_slugs": [
+        "fitness-trainer"
+      ],
+      "published": true,
+      "employment": 860,
+      "employment_rse": 6.9,
+      "mean_hourly": 29.47,
+      "mean_annual": 61284,
+      "mean_rse": 3.2,
+      "pct25_hourly": 20.94,
+      "pct25_annual": 43546,
+      "median_hourly": 28.22,
+      "median_annual": 58680,
+      "pct75_hourly": 35.88,
+      "flags": []
+    },
+    "21-1093": {
+      "title": "Social and Human Service Assistants",
+      "plan_slugs": [
+        "social-services-assistant"
+      ],
+      "published": true,
+      "employment": 940,
+      "employment_rse": 7.7,
+      "mean_hourly": 27.86,
+      "mean_annual": 57948,
+      "mean_rse": 1.2,
+      "pct25_hourly": 22.66,
+      "pct25_annual": 47123,
+      "median_hourly": 25.79,
+      "median_annual": 53641,
+      "pct75_hourly": 29.87,
+      "flags": []
+    },
+    "25-9045": {
+      "title": "Teaching Assistants, Except Postsecondary",
+      "plan_slugs": [
+        "teaching-assistant"
+      ],
+      "published": true,
+      "employment": 3870,
+      "employment_rse": 9.6,
+      "mean_hourly": null,
+      "mean_annual": 50752,
+      "mean_rse": 2.3,
+      "pct25_hourly": null,
+      "pct25_annual": 44995,
+      "median_hourly": null,
+      "median_annual": 49200,
+      "pct75_hourly": null,
+      "flags": [
+        "(2) hourly_not_feasible"
+      ]
+    },
+    "27-1024": {
+      "title": "Graphic Designers",
+      "plan_slugs": [
+        "graphic-designer"
+      ],
+      "published": true,
+      "employment": 390,
+      "employment_rse": 6.1,
+      "mean_hourly": 39.05,
+      "mean_annual": 81222,
+      "mean_rse": 14.3,
+      "pct25_hourly": 27.02,
+      "pct25_annual": 56200,
+      "median_hourly": 33.27,
+      "median_annual": 69184,
+      "pct75_hourly": 42.87,
+      "flags": []
+    },
+    "27-4021": {
+      "title": "Photographers",
+      "plan_slugs": [
+        "photographer-video-producer"
+      ],
+      "published": true,
+      "employment": 90,
+      "employment_rse": 17.1,
+      "mean_hourly": 28.01,
+      "mean_annual": 58256,
+      "mean_rse": 15.5,
+      "pct25_hourly": 17.88,
+      "pct25_annual": 37183,
+      "median_hourly": 21.68,
+      "median_annual": 45098,
+      "pct75_hourly": 29.1,
+      "flags": []
+    },
+    "27-4032": {
+      "title": "Film and Video Editors",
+      "plan_slugs": [
+        "photographer-video-producer"
+      ],
+      "published": true,
+      "employment": 60,
+      "employment_rse": 26.8,
+      "mean_hourly": 40.65,
+      "mean_annual": 84532,
+      "mean_rse": 5.6,
+      "pct25_hourly": 29.81,
+      "pct25_annual": 61998,
+      "median_hourly": 39.06,
+      "median_annual": 81253,
+      "pct75_hourly": 48.58,
+      "flags": []
+    },
+    "43-6014": {
+      "title": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+      "plan_slugs": [
+        "administrative-assistant"
+      ],
+      "published": true,
+      "employment": 2980,
+      "employment_rse": 5.3,
+      "mean_hourly": 27.96,
+      "mean_annual": 58154,
+      "mean_rse": 1.5,
+      "pct25_hourly": 22.75,
+      "pct25_annual": 47314,
+      "median_hourly": 26.66,
+      "median_annual": 55452,
+      "pct75_hourly": 32.12,
+      "flags": []
+    },
+    "43-6013": {
+      "title": "Medical Secretaries and Administrative Assistants",
+      "plan_slugs": [
+        "administrative-assistant"
+      ],
+      "published": true,
+      "employment": 2460,
+      "employment_rse": 7.5,
+      "mean_hourly": 26.08,
+      "mean_annual": 54254,
+      "mean_rse": 1.6,
+      "pct25_hourly": 22.57,
+      "pct25_annual": 46945,
+      "median_hourly": 24.51,
+      "median_annual": 50978,
+      "pct75_hourly": 29.59,
+      "flags": []
+    },
+    "15-1232": {
+      "title": "Computer User Support Specialists",
+      "plan_slugs": [
+        "it-support-specialist"
+      ],
+      "published": true,
+      "employment": 860,
+      "employment_rse": 7.9,
+      "mean_hourly": 36.11,
+      "mean_annual": 75115,
+      "mean_rse": 1.5,
+      "pct25_hourly": 29.06,
+      "pct25_annual": 60456,
+      "median_hourly": 35.39,
+      "median_annual": 73625,
+      "pct75_hourly": 40.6,
+      "flags": []
+    },
+    "17-2141": {
+      "title": "Mechanical Engineers",
+      "plan_slugs": [
+        "mechanical-engineer"
+      ],
+      "published": true,
+      "employment": 950,
+      "employment_rse": 3.4,
+      "mean_hourly": 59.97,
+      "mean_annual": 124747,
+      "mean_rse": 1.1,
+      "pct25_hourly": 49.08,
+      "pct25_annual": 102090,
+      "median_hourly": 58.01,
+      "median_annual": 120666,
+      "pct75_hourly": 68.57,
+      "flags": []
+    },
+    "19-2041": {
+      "title": "Environmental Scientists and Specialists, Including Health",
+      "plan_slugs": [
+        "environmental-scientist"
+      ],
+      "published": true,
+      "employment": 170,
+      "employment_rse": 11.3,
+      "mean_hourly": 52.93,
+      "mean_annual": 110098,
+      "mean_rse": 2.4,
+      "pct25_hourly": 40.46,
+      "pct25_annual": 84172,
+      "median_hourly": 54.49,
+      "median_annual": 113346,
+      "pct75_hourly": 61.27,
+      "flags": []
     }
   }
 }

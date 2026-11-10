@@ -3,7 +3,7 @@
     "slug": "city-of-port-hueneme",
     "name": "City of Port Hueneme",
     "kind": "city",
-    "employer_slug": null,
+    "employer_slug": "city-of-port-hueneme",
     "hr_url": "https://www.ci.port-hueneme.ca.us/891/Human-Resources-Risk-Management",
     "jobs_url": "https://www.governmentjobs.com/careers/porthueneme",
     "platform": "neogov",

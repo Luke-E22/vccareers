@@ -1,0 +1,339 @@
+{
+  "slug": "nursing-assistant",
+  "title": "Nursing assistant",
+  "industry": "healthcare",
+  "summary": "Nursing assistants help patients bathe, eat, move and stay safe. In Ventura County, juniors, seniors and adults can train in about one semester.",
+  "description": "Nursing assistants give hands-on care to people who need help with daily life. They help patients bathe, dress, eat and walk, and they turn patients who cannot move on their own. They answer call lights and tell nurses about any changes they notice.\n\nThe work is physical, and you are on your feet most of the day. Nursing homes and hospitals care for people at all hours, so you may work nights, weekends or holidays.\n\nCalifornia requires a state-approved training program and a state exam. Juniors and seniors can train through the VCOE Career Education Center, and adults can train at Ventura College or Simi Institute. Ventura College's registered nursing program also requires a current nursing assistant certificate or a psychiatric technician or LVN license.",
+  "day_in_life": [
+    "Help a patient get out of bed and walk to breakfast",
+    "Turn a patient in bed so they stay comfortable",
+    "Answer a call light and find out what someone needs",
+    "Measure what a patient eats and drinks and record it",
+    "Tell the nurse about a change you noticed"
+  ],
+  "skills": [
+    "Being patient and kind with people",
+    "Lifting and moving people safely",
+    "Noticing small changes in someone's health",
+    "Keeping accurate records of care",
+    "Following infection control steps"
+  ],
+  "onet_codes": [
+    "31-1131.00"
+  ],
+  "riasec": {
+    "r": 4.58,
+    "i": 2.72,
+    "a": 1,
+    "s": 5.7,
+    "e": 1.77,
+    "c": 4.24
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 31-1131.00",
+  "education_level": "certificate",
+  "training_years_min": 0.4,
+  "training_years_max": 1,
+  "paid_training": false,
+  "setting": "clinic_classroom",
+  "schedule": "shifts",
+  "median_pay_annual": 47985,
+  "entry_pay_annual": 45709,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 31-1131 Nursing Assistants; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 279,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 31-1131 Nursing Assistants",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +4.76% growth vs +5.96% for all jobs (below); 279 openings a year (2,790 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "licensed-vocational-nurse",
+    "registered-nurse",
+    "medical-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take ROP Certified Nurse Assistant at the VCOE Career Education Center",
+      "body": "Juniors and seniors with a B or better in Intro to Patient Care or Anatomy/Physiology can choose a semester or full-year course with an internship at a long-term care site. You need a ride to the internship, a California ID for fingerprints, and the physical exam and shots the site requires.",
+      "duration_text": "One semester (Mondays and Wednesdays, 2:30 to 7:30 pm) or one year (Tuesdays, 2:30 to 7:30 pm), 2026 to 2027",
+      "cost_text": "No fee is listed on the 2026 to 2027 flyers",
+      "institution": "vcoe-career-education-center",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Semester-Certified-Nurse-Assistant-Program",
+      "source_url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Semester.pdf"
+    },
+    {
+      "position": 2,
+      "title": "Complete the state-approved CNA program at Ventura College",
+      "body": "This 6-unit course has 3.5 hours of class and 7.5 hours of clinical work a week, and you must be 18 by January 1 for spring or August 1 for fall and clear a background check, drug and alcohol screen and required shots. The first 50 people to apply are tentatively admitted and the rest go on a waitlist; the Spring 2027 window has closed, and the next one runs April 1 to 21, 2027, for fall.",
+      "duration_text": "One semester (6 units)",
+      "cost_text": "About $884 in all on the college's estimate, including a $120 to $150 state exam; a physical, lab tests, CPR and immunizations cost extra. The California College Promise Grant waives the $46 per unit fee for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/application-process",
+      "source_url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/cna-program-fees"
+    },
+    {
+      "position": 3,
+      "title": "Compare the adult CNA course at Simi Institute",
+      "body": "If you are 18 or older, this course in Simi Valley teaches resident care, vital signs, nutrition and emergency procedures, by day or on evenings and Saturdays, with clinical hours at an outside site. Registration for Spring 2027 opens November 17, 2026, and you take a reading test at the first class.",
+      "duration_text": "About 4 to 5 months of class by our math: January 12 to May 25, 2027 (day) or January 13 to June 5, 2027 (evening and Saturday); Simi Institute lists clinical dates as to be determined",
+      "cost_text": "$1,300, including textbooks, supplies, CPR training, uniforms and clinicals",
+      "institution": "simi-institute-for-careers-and-education",
+      "url": "https://www.simiinstitute.org/programs/medical-careers/certified-nurse-assistant",
+      "source_url": null
+    },
+    {
+      "position": 4,
+      "title": "Apply to the California Department of Public Health and pass the state CNA exam",
+      "body": "To be certified, you must be at least 16, finish a CDPH-approved training program, pass the competency exam and clear a criminal record check with Live Scan fingerprints. CDPH's paper application goes in when you enroll in training, your program tells you how to schedule the exam, and CDPH says to wait at least 30 days for your results to reach it.",
+      "duration_text": "Allow at least 30 days for your exam results to reach CDPH",
+      "cost_text": "$120 to $150 for the state exam on Ventura College's estimate",
+      "institution": null,
+      "url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/How-to-Complete-Your-Initial-Application.aspx",
+      "source_url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/cna-program-fees"
+    },
+    {
+      "position": 5,
+      "title": "Build toward registered nursing at Ventura College",
+      "body": "Ventura College's nursing program requires a current CNA certificate, or a psychiatric technician or LVN license, so this job can be your first step toward becoming a registered nurse. Some vocational nursing programs in Ventura County also require one or give CNAs priority, and the VCOE flyer notes CNAs can go on to become home health aides.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/nursing-science",
+      "source_url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 31-1131.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 31-1131.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Nursing Assistants (31-1131): median $47,985 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Nursing Assistants (31-1131): 25th percentile $45,709 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 31-1131: 2,790 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +4.76% growth is below the +5.96% all-occupations rate and 279 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Postsecondary non-degree award' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Simi Institute, Certified Nurse Assistant, Job Duties and Work Environment: nursing assistants spend much of their time on their feet",
+      "url": "https://www.simiinstitute.org/programs/medical-careers/certified-nurse-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Nursing Assistants and Orderlies, Work Environment (modified 2026-08-27): because facilities provide care at all hours, these workers may need to work nights, weekends and holidays",
+      "url": "https://www.bls.gov/ooh/healthcare/nursing-assistants.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College Certified Nursing Assistant: CNA certification is a requirement of students entering the Ventura College Nursing Program",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College Nursing, Prerequisites to apply (rev. June 2026): current certification as a CA CNA or Psych Tech or LVN or equivalent as determined by the School of Nursing",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Nursing%20webpage%20June%20%202026%20Prerequisites%20rev.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "California Department of Public Health, How to Complete Your Initial CNA Application: complete a CDPH-approved training program, pass an exam and clear a criminal record check",
+      "url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/How-to-Complete-Your-Initial-Application.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "summary",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: Semester Option (grades 11 and 12, one semester); Ventura College CNA program application page (one semester, must be 18)",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Semester.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "0.4 by our judgment: Simi Institute's Spring 2027 classroom session runs January 12 to May 25, 2027 (about 4.4 months), and Ventura College and the VCOE semester option each take one semester",
+      "url": "https://www.simiinstitute.org/programs/medical-careers/certified-nurse-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "1: the VCOE Career Education Center Year Option runs August 4, 2026 to June 10, 2027",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Year.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 31-1131.00: Indoors, Environmentally Controlled every day 70.01%; Outdoors, Exposed to All Weather Conditions never 62.62%; Spend Time Sitting never 32.96%, less than half the time 64.92%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 31-1131.00: Work Schedules regular 88.86%, irregular 5.6%, seasonal 5.53%; Duration of Typical Work Week 40 hours 61.76%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "BLS Occupational Outlook Handbook, Nursing Assistants and Orderlies, Work Environment (modified 2026-08-27): because nursing and residential care facilities and hospitals provide care at all hours, these workers may be scheduled for overnight, weekend and holiday hours",
+      "url": "https://www.bls.gov/ooh/healthcare/nursing-assistants.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: Semester Option (updated 1.20.26): grades 11 and 12, prerequisite Intro to Patient Care or Anatomy/Physiology with a B or higher, M/W 2:30 to 7:30 pm, August 3 to December 17, 2026 and January 4 to June 9, 2027, internship in a long-term care facility, eligible for the state CNA competency exam, transportation, Live Scan and physical and immunization requirements; no fee listed",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Semester.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: Year Option (updated 1.20.26): Tuesdays 2:30 to 7:30 pm, August 4, 2026 to June 10, 2027; state exam June 12, 2027; no fee listed",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Year.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College CNA Application Process: first 50 applicants tentatively admitted, others waitlisted; Spring 2027 window September 14 to October 5, 2026; Fall 2027 window April 1 to 21, 2027; 18 by January 1 for spring or August 1 for fall; one semester, 6 units; 3.5 hours of theory and 7.5 hours of clinical per week; background check with no convictions in the past seven years, drug and alcohol screening, physical, TB clearance and immunizations including Covid and flu",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/application-process",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College CNA Program Fees: approximate total $884 for California residents, including a $120 to $150 state exam; physical exam, lab tests, CPR and immunizations are additional",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/cna-program-fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Certified Nursing Assistant: approved by the California Department of Public Health; prepares students for state certification testing",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Simi Institute for Careers & Education, Certified Nurse Assistant (AH201): Spring 2027 registration opens November 17; classroom January 12 to May 25, 2027 (day) or January 13 to June 5, 2027 (evening and Saturday); $1,300 including textbooks, supplies, CPR training, uniforms and clinicals; offsite clinicals with dates listed as TBD; mandatory reading comprehension test at the first class; students should be 18 or older",
+      "url": "https://www.simiinstitute.org/programs/medical-careers/certified-nurse-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California Department of Public Health, Certified Nurse Assistant (CNA) Training Programs: Simi Institute for Careers & Education, 1880 Blackstock Avenue, Simi Valley, listed under Ventura County",
+      "url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/Certified-Nurse-Assistant-Training-Programs.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Department of Public Health, How to Complete Your Initial CNA Application: at least 16 years old, CDPH-approved training program with an exam, criminal record check, CDPH 283B and Live Scan; the mailed CDPH 283B is submitted when you enroll in the training program; training provider gives exam scheduling instructions; wait at least 30 days for CDPH to receive results",
+      "url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/How-to-Complete-Your-Initial-Application.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College CNA Program Fees: State Certification Exam $120 to $150",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/cna-program-fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Certified Nursing Assistant: CNA certification is a requirement of students entering the Ventura College Nursing Program and other health care programs in the county",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Nursing, Prerequisites to apply (rev. June 2026): current certification as a CA CNA or Psych Tech or LVN or equivalent as determined by the School of Nursing",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Nursing%20webpage%20June%20%202026%20Prerequisites%20rev.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Nursing Science: two-year associate degree in nursing approved by the Board of Registered Nursing",
+      "url": "https://www.venturacollege.edu/departments/academic/nursing-science",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Certified Nurse Assistant: a CNA may go on to become a Home Health Aide, Registered Nurse or Licensed Vocational Nurse",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/CNA%20Semester.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura Training Institute, Programs, Vocational Nurse: admission requires a current CNA state certification",
+      "url": "https://venturatraininginstitute.com/programs/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Professional Medical Careers Institute, LVN: CNA graduates get priority placement into the LVN program",
+      "url": "https://pmcicareers.com/lvn",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College CNA application process, re-read 2026-11-10: Spring 2027 applications September 14 to October 5, 2026; Fall 2027 applications April 1 to 21, 2027",
+      "url": "https://www.venturacollege.edu/departments/academic/certified-nursing-assistant/application-process",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The VCOE Career Education Center flyers for its high school CNA courses list no fee. Is the course free to students? Step 1 says no fee is listed.]",
+    "[CONFIRM: The CDPH approved-program list also shows Oxnard Adult School at 1800 Solar Drive, but the school's own career page lists only a medical assistant program. Is a CNA course running there now? We left it out.]",
+    "[CONFIRM: The CDPH list also shows Ventura Training Institute, Professional Medical Careers Institute, Trinity School of Nursing and Ventura County Care Academy as CNA programs in Ventura County. Should the step 3 comparison name them? We kept to the public programs.]",
+    "[CONFIRM: schedule 'shifts' rests on BLS (facilities provide care at all hours); O*NET Work Schedules shows 88.86% regular, based on 2020 data. OK, or use 'regular'?]",
+    "[CONFIRM: Ventura College estimates about $884, not including a physical, lab tests, CPR and immunizations. Is there a total including those?]",
+    "[CONFIRM: The CDPH page says CNA applicants must be at least 16, but Ventura College and Simi Institute require 18 and the VCOE course is for juniors and seniors. Do any local programs admit 16-year-olds?]"
+  ]
+}

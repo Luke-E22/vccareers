@@ -1,0 +1,346 @@
+{
+  "slug": "fitness-trainer",
+  "title": "Fitness trainer",
+  "industry": "hospitality-retail",
+  "summary": "Fitness trainers coach people through workouts and teach exercise classes. You can earn a local two-semester certificate and take a national exam.",
+  "description": "Fitness trainers help people get stronger and healthier. They check what a person can do, plan workouts and show how to use equipment safely. Group instructors lead classes and offer easier or harder moves so that everyone can keep up.\n\nYou spend most of the day on your feet in a gym or studio. Some trainers work with one client at a time, and others lead full classes. Hours can be irregular, and many trainers work part time.\n\nMany gyms want trainers to hold a national certification, such as one from NASM or ACE, along with current CPR training. Local colleges offer a certificate and degree that prepare you for those exams.",
+  "day_in_life": [
+    "Ask a new client about goals and past injuries",
+    "Show someone how to use a weight machine safely",
+    "Lead a group class and offer easier moves for beginners",
+    "Track a client's progress and change their workout plan",
+    "Set up equipment before your next session"
+  ],
+  "skills": [
+    "Explaining exercises in a clear way",
+    "Watching how people move and correcting form",
+    "Planning workouts for different fitness levels",
+    "Motivating people to keep going",
+    "Knowing basic anatomy and nutrition"
+  ],
+  "onet_codes": [
+    "39-9031.00"
+  ],
+  "riasec": {
+    "r": 5.23,
+    "i": 2.71,
+    "a": 2.4,
+    "s": 5.62,
+    "e": 3.51,
+    "c": 2.98
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 39-9031.00",
+  "education_level": "high_school",
+  "training_years_min": 0.5,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "mixed",
+  "schedule": "regular",
+  "median_pay_annual": 58680,
+  "entry_pay_annual": 43546,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 39-9031 Exercise Trainers and Group Fitness Instructors; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 223,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 39-9031 Exercise Trainers and Group Fitness Instructors",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +20% growth vs +5.96% for all jobs (meets); 223 openings a year (2,230 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "medical-assistant",
+    "nursing-assistant",
+    "teaching-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take First Aid, CPR and AED training at Moorpark College",
+      "body": "NASM and ACE both require current CPR and AED certification before you take their trainer exams, and ACE asks for an adult course with a hands-on skills check. Moorpark College's First Aid, CPR, AED and Emergency Procedures class (HED M05) is one of the electives for the Fitness Specialist certificate, but ask whether its card comes from a provider your exam accepts.",
+      "duration_text": null,
+      "cost_text": "3 units at the $46 per unit enrollment fee come to $138 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://programmap.moorparkcollege.edu/pathway/exercise-science-fitness-specialist-to-career/?pt=map&year=2026",
+      "source_url": "https://www.nasm.org/products/become-a-personal-trainer"
+    },
+    {
+      "position": 2,
+      "title": "Earn the Fitness Specialist certificate at Moorpark College",
+      "body": "Core classes cover personal training, teaching group fitness, the foundations of fitness and business, and they have no prerequisites. Many classes are offered online, and after each core class the college says you can take a NASM certification exam at extra cost.",
+      "duration_text": "Two semesters (18 units in the 2026-2027 catalog)",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 18 units come to $828 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/kinesiology/exercise-science-fitness-specialist-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Compare NASM exam prep at Simi Institute and Ventura College",
+      "body": "Simi Institute for Careers & Education lists a self-paced online NASM course with an exam voucher, and Ventura College lists a 3-unit class, KIN V85, that prepares you for the NASM exam. NASM says buying study materials is not required to take its exam.",
+      "duration_text": null,
+      "cost_text": "KIN V85: 3 units at $46 per unit come to $138 by our math; see Simi Institute's enrollment page for its course price",
+      "institution": "simi-institute-for-careers-and-education",
+      "url": "https://www.simiinstitute.org/online-courses/health-fitness/nasm-certified-personal-trainer-and-exam-preparation-voucher-included",
+      "source_url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2026/Ventura%20College%20KIN%20Comparables%202025-2026.docx_.pdf"
+    },
+    {
+      "position": 4,
+      "title": "Pass a national personal trainer exam from NASM or ACE",
+      "body": "The NASM-CPT exam and the ACE Certified Personal Trainer exam are both accredited by the NCCA and ask for a high school diploma or equivalent plus current CPR and AED, and you must be at least 18 on test day. NASM's exam has 120 questions and a two-hour limit, and you must recertify every two years.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "source_url": "https://www.acefitness.org/fitness-certifications/personal-trainer-certification/default.aspx"
+    },
+    {
+      "position": 5,
+      "title": "Earn an Exercise Science degree or Kinesiology transfer degree at Moorpark College",
+      "body": "The Exercise Science degree prepares you for entry-level fitness jobs, and Moorpark also runs an on-campus Fitness Specialist internship with its student athletes. If you are aiming for physical therapy, athletic training or teaching PE, the college points you to its Kinesiology transfer degree (AA-T) instead.",
+      "duration_text": "About two years full time (60 units), the college says",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 60 units come to $2,760 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://programmap.moorparkcollege.edu/program/exercise-science/",
+      "source_url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 39-9031.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 39-9031.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Exercise Trainers and Group Fitness Instructors (39-9031): median $58,680 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Exercise Trainers and Group Fitness Instructors (39-9031): 25th percentile $43,546 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 39-9031: 2,230 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +20% growth meets the +5.96% all-occupations rate and 223 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Short-term on-the-job training', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "NASM, Certified Personal Trainer program page: NCCA accreditation is what most major gyms and health clubs require or prefer; Moorpark College Fitness Specialist certificate: a primary hiring qualification for major fitness employers",
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Work Context, 39-9031.00: Work Schedules 42.86% irregular; Duration of Typical Work Week 42.86% less than 40 hours",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 39-9031.00 (08/2025, Occupational Expert): Indoors, Environmentally Controlled 100% every day; Outdoors 28.57% once a week or more; Spend Time Sitting 95.24% never or less than half the time. Judged mixed (on your feet moving around a gym).",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 39-9031.00 (08/2025, Occupational Expert): Work Schedules 57.14% regular, 42.86% irregular; Duration of Typical Work Week 42.86% less than 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "NASM says you must take the exam within 180 days of purchase, so a self-study route is judged at 0.5 years; Simi Institute's course is self-paced",
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Moorpark College, Exercise Science: the AS is set up to be completed in two years by a full-time student (60 units), judged 2",
+      "url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College program map 2026-2027, Exercise Science: Fitness Specialist: HED M05 First Aid, CPR, AED & Emergency Procedures is on the certificate's elective list",
+      "url": "https://programmap.moorparkcollege.edu/pathway/exercise-science-fitness-specialist-to-career/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College, Exercise Science and Fitness Specialist: HED M05 First Aid, CPR and Emergency Procedures, 3.0 units",
+      "url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "NASM, Certified Personal Trainer program: a current CPR/AED certification is required before you take the NASM-CPT exam",
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "ACE, Personal Trainer Certification: exam candidates must hold a current adult CPR and AED certificate with a hands-on skills check",
+      "url": "https://www.acefitness.org/fitness-certifications/personal-trainer-certification/default.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "NASM blog, NASM-CPT requirements: approved CPR/AED providers include the American Heart Association, American Red Cross, American Safety and Health Institute, St. John Ambulance, Emergency Care & Safety Institute or Emergency Medical Technician",
+      "url": "https://www.nasm.org/resource-center/blog/certification/nasm-cpt-requirements-prerequisites-what-you-need-before-signing-up",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Exercise Science: Fitness Specialist Certificate of Achievement: 18 units; KIN M16, KIN M17, KIN M18, BUS M30 and at least 6 units of electives",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/kinesiology/exercise-science-fitness-specialist-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College, Exercise Science and Fitness Specialist: certificate is 18 or more units, designed for two semesters; core classes (BUS M30, KIN M16, KIN M17, KIN M18) have no prerequisites, some electives do; many courses online; after each core class students may take NASM certification exams at additional cost",
+      "url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Simi Institute for Careers & Education, NASM Certified Personal Trainer and Exam Preparation Voucher Included: 100% online, self-paced, no specific prerequisites",
+      "url": "https://www.simiinstitute.org/online-courses/health-fitness/nasm-certified-personal-trainer-and-exam-preparation-voucher-included",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College, Kinesiology Comparables 2025-2026: KIN V85 Personal Fitness Training for Certification: NASM CPT Preparation (3 units)",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2026/Ventura%20College%20KIN%20Comparables%202025-2026.docx_.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "NASM, Certified Personal Trainer program: purchase of self-study or preparation material is not required to sit for the NASM-CPT exam",
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "NASM, Certified Personal Trainer program: NCCA-accredited exam, 120 questions, two hours, passing score 70, must be taken within 180 days of purchase; high school diploma or GED; recertify every two years",
+      "url": "https://www.nasm.org/products/become-a-personal-trainer",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "NASM blog, NASM-CPT requirements: candidates must be at least 18 years old to sit for the exam; CPR/AED must be current before the exam",
+      "url": "https://www.nasm.org/resource-center/blog/certification/nasm-cpt-requirements-prerequisites-what-you-need-before-signing-up",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ACE, Personal Trainer Certification: the ACE Certified Personal Trainer exam is NCCA-accredited; at least 18, high school diploma or equivalent, current adult CPR and AED with hands-on skills check; exam fee not included in the study program price; ACE's separate non-proctored Personal Training Certificate exam is not the NCCA-accredited one",
+      "url": "https://www.acefitness.org/fitness-certifications/personal-trainer-certification/default.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Exercise Science, Associate in Science: entry-level fitness jobs; five terms on the maps (36 to 87 and 49 to 71 units across the two pathway maps)",
+      "url": "https://programmap.moorparkcollege.edu/program/exercise-science/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College, Exercise Science and Fitness Specialist: the AS requires 60 total units and is set up for two years full time; on-campus Fitness Specialist internship with student athletes; for physical therapy, athletic training or PE teaching, consider the AA-T in Kinesiology",
+      "url": "https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Kinesiology, Associate in Arts for Transfer: 55.5 to 69 units, 5 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/kinesiology/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The only current evidence for Ventura College's KIN V85 (NASM CPT Preparation, 3 units) is a 2025-2026 comparable-course list on the college site. We did not see a class schedule. Is it offered?]",
+    "[CONFIRM: NASM and ACE exam prices are not shown as plain text on their pages (they vary by study package), so step 4 has no cost. Add a price?]",
+    "[CONFIRM: The NSCA site returned 403 errors, so step 4 names NASM and ACE only, not NSCA. Add NSCA-CPT once its prerequisites page can be read?]",
+    "[CONFIRM: Simi Institute's course page sends you to an ed2go enrollment page for the price, and that page returned an Access Denied error when we tried to read it on 2026-11-09. Add the price if the school can give it?]",
+    "[CONFIRM: setting 'mixed' because O*NET says always indoors but rarely sitting, and a gym floor fits neither office nor classroom well. OK?]",
+    "[CONFIRM: schedule 'regular' follows O*NET's 57% regular, but 43% report irregular schedules. Keep 'regular'?]",
+    "[CONFIRM: training_years_min of 0.5 is a judgment based on NASM's 180-day exam window, and the local certificate takes two semesters. OK?]"
+  ]
+}

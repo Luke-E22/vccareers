@@ -1,0 +1,369 @@
+{
+  "slug": "photographer-video-producer",
+  "title": "Photographer or video producer",
+  "industry": "sales-marketing",
+  "summary": "Shoot and edit photos and video for people and businesses. Colleges in Moorpark, Ventura and Oxnard offer training. A strong portfolio matters.",
+  "description": "Photographers and video producers plan and shoot pictures and video for families, businesses, news, events and the web. They choose the shot, set up cameras and lights, and fix images on a computer. Video editors cut raw footage into a finished story and add sound and music.\n\nYou can train close to home. Community colleges in Moorpark, Ventura and Oxnard have photo, film and video programs. California Lutheran University in Thousand Oaks has a bachelor's degree in film and TV.\n\nMany photographers work for themselves, part-time work is common, and some workloads change with the season, so income can be uneven. For photographers, a strong portfolio of your best work is essential, and college is not always required. Video editors and camera operators more often need a bachelor's degree.",
+  "day_in_life": [
+    "Set up lights and a camera for a family portrait",
+    "Scout an outdoor spot before a photo or video shoot",
+    "Upload photos and fix the color on a computer",
+    "Cut video clips into a short story and add music",
+    "Send a client the finished photos or video"
+  ],
+  "skills": [
+    "Using cameras, lenses and lighting",
+    "Editing photos and video on a computer",
+    "Telling a story with pictures and sound",
+    "Working with clients and meeting deadlines",
+    "Finding your own clients and paid work"
+  ],
+  "onet_codes": [
+    "27-4021.00",
+    "27-4032.00"
+  ],
+  "riasec": {
+    "r": 4.34,
+    "i": 2.05,
+    "a": 5.45,
+    "s": 1.95,
+    "e": 2.68,
+    "c": 3.55
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 27-4021.00 and 27-4032.00",
+  "education_level": "high_school",
+  "training_years_min": 0.5,
+  "training_years_max": 4,
+  "paid_training": true,
+  "setting": "mixed",
+  "schedule": "shifts",
+  "median_pay_annual": 45098,
+  "entry_pay_annual": 37183,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 27-4021 Photographers (first code; 27-4032 film and video editors: median $81,253, 25th percentile $61,998); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 26,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 27-4021 Photographers (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033, SOC 27-4021 Photographers (first code): +0% growth vs +5.96% for all jobs (below); 26 openings a year (260 over 10 years, below the 50 minimum). Other code: 27-4032 Film and Video Editors +0%, 7 openings a year (does not meet).",
+  "related_slugs": [
+    "graphic-designer",
+    "digital-marketing-specialist",
+    "product-designer"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Photography certificate at Moorpark College",
+      "body": "This Certificate of Achievement teaches black and white and color photography on film and digital cameras, and Moorpark calls the field very competitive. The college also offers a Photography associate degree and a Studio Lighting certificate.",
+      "duration_text": "19.5 units; Moorpark's 2026-2027 program map lays it out over 2 terms",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 19.5 units come to $897 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/photography",
+      "source_url": "https://programmap.moorparkcollege.edu/program/photography/"
+    },
+    {
+      "position": 2,
+      "title": "Compare Photography at Ventura College",
+      "body": "Ventura College's program prepares students to transfer to art schools and universities and gives job training too. It offers a Photography Certificate of Achievement and an Associate in Arts.",
+      "duration_text": "Certificate: 30 units over 4 terms; associate degree: 60 units over 4 terms (2026-2027 catalog and program maps)",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so the 30-unit certificate comes to $1,380 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/photography",
+      "source_url": "https://programmap.venturacollege.edu/program/photography/"
+    },
+    {
+      "position": 3,
+      "title": "Earn a film or video certificate at Moorpark or Oxnard College",
+      "body": "Moorpark's Film, Television and Media Arts certificates each take 9 units and focus on audio, directing, editing, film, screenwriting or TV. Oxnard College's 24-unit production certificate teaches camera, lighting, audio and video editing and can be finished in one year.",
+      "duration_text": "Moorpark: 9 units per certificate; Oxnard: 24 units, 2 terms on its 2025-2026 map",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog): 9 units come to $414 and 24 units come to $1,104 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/film-television-media",
+      "source_url": "https://oxnard.programmapper.org/program/film-television-and-electronic-media-production-2/"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.A. in Film and Television at California Lutheran University",
+      "body": "The Production emphasis teaches camera work, editing, lighting, writing, directing and producing, and it requires an internship. Moorpark, Ventura and Oxnard College each offer a Film, Television, and Electronic Media transfer degree if you plan to go to a CSU campus instead.",
+      "duration_text": "124 credits to graduate, including at least 49 in this emphasis (catalog)",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/film-television/",
+      "source_url": "https://catalog.callutheran.edu/programs/UG.BA.FILM.PROD"
+    },
+    {
+      "position": 5,
+      "title": "Build a portfolio and look for paid work",
+      "body": "Many photographers are self-employed and often start as an assistant to a professional, and part-time work is common, so income can be uneven. Keep adding your best work to a portfolio, which the U.S. Bureau of Labor Statistics calls essential for photographers.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://www.bls.gov/ooh/media-and-communication/photographers.htm"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), unweighted mean of 27-4021.00 and 27-4032.00, via data/sources/onet.json career_type_map (Machine Learning/Expert profiles dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 27-4021.00 and 27-4032.00, top 8 tasks each by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Photographers (27-4021): median $45,098 a year; Film and Video Editors (27-4032): median $81,253, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Photographers (27-4021): 25th percentile $37,183 a year; Film and Video Editors (27-4032): $61,998, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 27-4021: 260 total openings over 10 years (data/sources/edd-projections.json, first code)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +0% growth is below the +5.96% all-occupations rate and 26 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Moderate-term on-the-job training', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Photographers (last modified 2026-08-27): many photographers are self-employed (67% in the employment table); part-time work is common and workloads may fluctuate with the season; developing a portfolio is essential; postsecondary education is not always required",
+      "url": "https://www.bls.gov/ooh/media-and-communication/photographers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Film and Video Editors and Camera Operators (last modified 2026-08-27): typically need a bachelor's degree; many videographers run their own business or do freelance work (35% self-employed in the employment table)",
+      "url": "https://www.bls.gov/ooh/media-and-communication/film-and-video-editors-and-camera-operators.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Moorpark College program map, catalog year 2026-2027: FTMA: Film Certificate of Achievement, 7 to 10 units, 1 term (half a year); the department page lists 9 units per FTMA certificate",
+      "url": "https://programmap.moorparkcollege.edu/program/ftma-film/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Cal Lutheran catalog, Graduation Requirements: 124 semester credits, about 4 years at a full-time pace of 15 to 16 credits a semester (our estimate; the page gives no length in years)",
+      "url": "https://catalog.callutheran.edu/undergraduate/graduation-requirements",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context: Photographers (27-4021.00) Outdoors, Exposed to All Weather Conditions once a week or more 50%, once a month or more 31.82%, Indoors, Environmentally Controlled every day 40.91%; Film and Video Editors (27-4032.00) Indoors, Environmentally Controlled every day 98.14%. Judged mixed",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context: Photographers (27-4021.00) Work Schedules irregular 81.82%, regular 13.64%, seasonal 4.55%; Film and Video Editors (27-4032.00) regular 97.15%. Photographers is the first code and BLS says photographers' schedules vary, including evenings and weekends, so judged shifts",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "BLS Occupational Outlook Handbook, Photographers (last modified 2026-08-27): part-time work is common, and work schedules may vary, including evenings and weekends",
+      "url": "https://www.bls.gov/ooh/media-and-communication/photographers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College Photography department page: Certificate of Achievement in Photography, 19.5 specified units; black and white and color photography, analog and digital technologies; 'the very competitive profession of photography'; Photography Associate in Science (31.5 specified units plus general education, minimum 60 units); Studio Lighting Certificate of Achievement",
+      "url": "https://www.moorparkcollege.edu/departments/academic/photography",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College program map, catalog year 2026-2027: Photography Certificate of Achievement, 2 terms (pathway shows 18 units; the program details give 19.5 specified units)",
+      "url": "https://programmap.moorparkcollege.edu/program/photography/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Photography department page: prepares students to transfer to art schools and universities and provides vocational training; Associate of Arts, Certificate of Achievement and Proficiency Award listed",
+      "url": "https://www.venturacollege.edu/departments/academic/photography",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College program map, catalog year 2026-2027: Photography Certificate of Achievement, 30 units, 4 terms",
+      "url": "https://programmap.venturacollege.edu/program/photography/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Photography Associate in Arts: 60 units; four terms on the 2026-2027 program map",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/photography/photography-aa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College Film, Television & Media Arts department page: Certificates of Achievement in FTMA: Audio, Directing, Editing, Film, Screenwriting and Television, 9 units each",
+      "url": "https://www.moorparkcollege.edu/departments/academic/film-television-media",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College program map, catalog year 2025-2026: Film, Television, and Electronic Media Production Certificate of Achievement, 24 units, 2 terms; camera and lighting, audio production, video editing and media content creation; may be completed in one year",
+      "url": "https://oxnard.programmapper.org/program/film-television-and-electronic-media-production-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Film, Television, and Electronic Media department page: courses in screenwriting, video production, digital editing, directing, lighting and audio production",
+      "url": "https://www.oxnardcollege.edu/departments/academic/film-television-and-electronic-media",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "VCCCD 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit, set by the State of California",
+      "url": "https://catalog.vcccd.edu/oxnard/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Film and Television (Bachelor of Arts): Production emphasis builds skills in camera operations, editing, lighting, writing, directing and producing",
+      "url": "https://www.callutheran.edu/academics/majors/film-television/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Bachelor of Arts - Film and Television with a Production Emphasis: required 49 credits minimum, 33 upper division; FILM 492 Internship in the required courses",
+      "url": "https://catalog.callutheran.edu/programs/UG.BA.FILM.PROD",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Graduation Requirements: students must complete 124 semester credits to earn a degree",
+      "url": "https://catalog.callutheran.edu/undergraduate/graduation-requirements",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Moorpark College program map, catalog year 2026-2027: Film, Television, and Electronic Media Associate in Science for Transfer, 56 to 87 units, 4 terms",
+      "url": "https://programmap.moorparkcollege.edu/program/film-television-and-electronic-media/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College program map, catalog year 2026-2027: Film, Television, and Electronic Media Associate in Science for Transfer, 59 to 64 units, 4 terms",
+      "url": "https://programmap.venturacollege.edu/program/film-television-and-electronic-media/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College program map, catalog year 2025-2026: Film, Television, and Electronic Media Associate in Science for Transfer, 53 to 73 units, 4 terms",
+      "url": "https://oxnard.programmapper.org/program/film-television-and-electronic-media/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "BLS Occupational Outlook Handbook, Photographers (last modified 2026-08-27): many photographers are self-employed (67% in the employment table); photographers often start as an assistant to a professional photographer; part-time work is common; workloads may fluctuate with the season; a portfolio is essential; postsecondary education is not always required",
+      "url": "https://www.bls.gov/ooh/media-and-communication/photographers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "BLS Occupational Outlook Handbook, Film and Video Editors and Camera Operators (last modified 2026-08-27): many videographers run their own business or do freelance work; film workers may look for work once a film is complete",
+      "url": "https://www.bls.gov/ooh/media-and-communication/film-and-video-editors-and-camera-operators.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Photography Certificate of Achievement: 19.5 units for the major",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/photography/photography-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Moorpark College 2026-2027 catalog, FTMA certificates of achievement (Audio, Directing, Film, Screenwriting, Television): 9 units each",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/film-television-media-arts/ftma-film-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 catalog, Film, Television and Electronic Media Production Certificate of Achievement: 24 units",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/film-television-electronic-media/film-television-electronic-media-production-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Oxnard College's program maps are still dated 2025-2026 (no 2026-2027 map yet). Re-check the 24-unit certificate and the AS-T when they update.]",
+    "[CONFIRM: The BLS page says 67% of photographers are self-employed nationally; we say 'many' in the copy. Pay data from EDD does not include the self-employed. Should the page note that?]",
+    "[CONFIRM: setting 'mixed' and schedule 'shifts' follow Photographers (27-4021.00, first code, 81.82% irregular schedule). Film and video editors (27-4032.00) are office-based with 97.15% regular schedules. OK to use the first code's pattern, or should this type be 'regular'?]",
+    "[CONFIRM: training_years 0.5 to 4: 0.5 is a 9-unit Moorpark film and TV certificate and 4 is a full-time Cal Lutheran bachelor's (our estimate; no length on the page). EDD says high school is typical for photographers. Keep the range?]",
+    "[CONFIRM: education_level is 'high_school' and paid_training is true under the EDD rule for Photographers (first code: moderate-term on-the-job training), but BLS says film and video editors typically need a bachelor's degree. Keep the EDD rule values?]"
+  ]
+}

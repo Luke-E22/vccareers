@@ -1,0 +1,345 @@
+{
+  "slug": "social-services-assistant",
+  "title": "Social services assistant",
+  "industry": "healthcare",
+  "summary": "Social services assistants connect people to help with housing, food and counseling. Ventura and Oxnard College have programs to get you started.",
+  "description": "Social services assistants help people through hard times. They meet with clients and families, find out what each person needs, and connect them with housing, food aid or counseling. They also keep careful records and report to the social worker or counselor they work under.\n\nYou might work in a group home, a county or nonprofit office, a school program or a treatment center. Much of the day is spent talking with people and writing notes, though some assistants visit clients at home. The work can be sad or stressful, so patience and good boundaries matter. Some employers ask for a background check or a driver's license.\n\nThe state lists a high school diploma as the usual start. In a national survey, though, most workers in this job said it needs some college. Local colleges offer certificates and transfer degrees that include real field experience.",
+  "day_in_life": [
+    "Meet with a family to find out what help they need",
+    "Call a shelter to see if a bed is open tonight",
+    "Help a client fill out a form for food benefits",
+    "Drive to a home to check how someone is doing",
+    "Write up case notes before the end of the day"
+  ],
+  "skills": [
+    "Listening carefully without judging people",
+    "Keeping private information safe",
+    "Writing clear notes and reports",
+    "Knowing what community services are available",
+    "Staying calm when someone is upset"
+  ],
+  "onet_codes": [
+    "21-1093.00"
+  ],
+  "riasec": {
+    "r": 1.28,
+    "i": 2.8,
+    "a": 1.95,
+    "s": 6.09,
+    "e": 3.61,
+    "c": 4.57
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 21-1093.00",
+  "education_level": "high_school",
+  "training_years_min": 0.5,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 53641,
+  "entry_pay_annual": 47123,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 21-1093 Social and Human Service Assistants; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 127,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 21-1093 Social and Human Service Assistants",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +12.04% growth vs +5.96% for all jobs (meets); 127 openings a year (1,270 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "teaching-assistant",
+    "nursing-assistant",
+    "medical-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Social Services Affiliate award in Human Services at Ventura College",
+      "body": "This award covers the basics of social work, social problems and human development. The college says it prepares you for basic work in the field or for more classes.",
+      "duration_text": "One term (15 units) on the 2026-2027 program map",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 15 units come to $690 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/human-services-social-services-affiliate-proficiency-award/",
+      "source_url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Complete the Social Work/Human Services certificate at Ventura College",
+      "body": "This certificate adds social work skills classes and a fieldwork course with 105 lab hours, and it prepares you for work in places like group homes, youth agencies and community mental health centers. Ventura College's Certified Wellness Coach pathway sits inside this program, and its first level needs an associate degree plus 150 hours of field experience.",
+      "duration_text": "Three terms (30 to 31 units) in the 2026-2027 catalog",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 30 to 31 units come to $1,380 to $1,426 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/social-work-and-human-services",
+      "source_url": "https://programmap.venturacollege.edu/pathway/social-work-human-services-to-certificate/?pt=map&year=2026"
+    },
+    {
+      "position": 3,
+      "title": "Compare Human Services and Addictive Disorders Studies at Oxnard College",
+      "body": "Oxnard College's Human Services option takes 18 units for entry-level agency work, while Addictive Disorders Studies trains future alcohol and drug counselors and includes field hours at licensed treatment centers. Some treatment sites ask for CPR training, a TB test, a drug screen or a background check first.",
+      "duration_text": "Human Services: 18 units over 2 terms; Addictive Disorders Studies: 42 units over 5 terms (2026-2027 catalog)",
+      "cost_text": "$46 per unit enrollment fee, so 18 units come to $828 and 42 units come to $1,932 by our math; California residents who meet certain criteria may qualify for a California College Promise Grant",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/sociology",
+      "source_url": "https://www.oxnardcollege.edu/departments/academic/addictive-disorders-studies"
+    },
+    {
+      "position": 4,
+      "title": "Apply to register as an addiction counselor with CCAPP",
+      "body": "If you want to work in alcohol and drug counseling, registering with a state-approved group such as CCAPP is the entry point, and state rules give you five years from your first registration to earn certification. CCAPP's CADC-I level takes 315 hours of education, 3,000 hours of supervised work (2,080 with a related associate degree) and a passing exam score.",
+      "duration_text": "10-hour orientation first, then 80 hours of education within the first 6 months; up to 5 years from first registration to certification",
+      "cost_text": "$100 to register and $60 to renew; the CADC-I application is $250 for members or $550 for non-members",
+      "institution": null,
+      "url": "https://ccappcredentialing.org/sud-career-ladder/radt-registered-trainee-intern/",
+      "source_url": "https://ccappcredentialing.org/sud-career-ladder/cadc-i/"
+    },
+    {
+      "position": 5,
+      "title": "Transfer from Ventura or Moorpark College to CSU Channel Islands",
+      "body": "The Social Work and Human Services transfer degree (AA-T) guarantees admission to the CSU system, but not to one campus or major. CSU Channel Islands says its sociology majors go into social services and community work, and that some continue on to a master's in social work.",
+      "duration_text": "60 units at Ventura or Moorpark College in the 2026-2027 catalog, four terms on Ventura's plan of study, then a bachelor's program",
+      "cost_text": "$46 per unit enrollment fee at Ventura and Moorpark colleges (2026-2027 catalog); the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/social-work-and-human-services/",
+      "source_url": "https://www.csuci.edu/arts-sciences/sociology/careerchoices.html"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 21-1093.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 21-1093.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Social and Human Service Assistants (21-1093): median $53,641 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Social and Human Service Assistants (21-1093): 25th percentile $47,123 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 21-1093: 1,270 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +12.04% growth meets the +5.96% all-occupations rate and 127 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Short-term on-the-job training', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Education (Required Level of Education), 21-1093.00 (08/2020, Incumbent): 10.41% high school diploma, 89.59% some college or more; EDD projections file lists 'High school diploma or equivalent' as typical entry education",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College program map 2026-2027, Social Work/Human Services: employment settings such as group homes, community mental health centers, family, child and youth service agencies",
+      "url": "https://programmap.venturacollege.edu/program/social-work-human-services/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Social and Human Service Assistants (last modified 2026-08-27): work in offices, clinics, hospitals, group homes and shelters; many work for nonprofits, for-profit agencies and state and local governments; typically need at least a high school diploma, and some employers require or prefer an associate's or bachelor's; assistants work with people dealing with stressful and difficult situations; some employers may require a criminal background check, and assistants also may need a valid driver's license",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/social-and-human-service-assistants.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 21-1093.00 (08/2020, Incumbent): Indoors, Environmentally Controlled 80.47% every day; Outdoors 48.16% never and 14.3% every day; Spend Time Sitting 46.71% more than half the time or continually, 29.02% about half. Judged office.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 21-1093.00 (08/2020, Incumbent): Work Schedules 84.41% regular, 15.59% irregular; Duration of Typical Work Week 49.86% 40 hours. Judged regular.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura College Human Services: Social Services Affiliate, Proficiency Award: one term (15 units) on the 2026-2027 program map, judged 0.5 years; EDD lists no related work experience requirement for this job",
+      "url": "https://programmap.venturacollege.edu/program/human-services-social-services-affiliate-proficiency-award/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College Social Work and Human Services AA-T: four terms on the 2026-2027 program map, judged 2 years",
+      "url": "https://programmap.venturacollege.edu/program/social-work-and-human-services/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College program map 2026-2027, Human Services: Social Services Affiliate, Proficiency Award: 15 units, 1 term; SWHS V01, SOC V02, PSY V15, a human development course, PSYC C1000; the map says it prepares students for basic work in the field (its wording: 'basic in the social work and human services field') or provides foundation for further classes",
+      "url": "https://programmap.venturacollege.edu/program/human-services-social-services-affiliate-proficiency-award/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Social Work/Human Services Certificate of Achievement: 30 to 31 units over three terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/social-work-human-services/social-work-human-services-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College, Social Work and Human Services (program name changing from Human Services): employment settings including group homes, family, child and youth service agencies and community mental health centers",
+      "url": "https://www.venturacollege.edu/departments/academic/social-work-and-human-services",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College, Certified Wellness Coach (CWC) pathway: embedded within the Human Services program; CWC I at the associate degree level includes required fieldwork",
+      "url": "https://www.venturacollege.edu/departments/academic/social-work-and-human-services/certified-wellness-coach-cwc",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California HCAI, Becoming and Serving as a Certified Wellness Coach: CWC I requires an associate degree and a 150-hour minimum of field experience",
+      "url": "https://hcai.ca.gov/workforce/initiatives/cwc/becoming-and-serving-as-cwc/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College, Sociology and Human Services: Human Services Option, a certificate for a student earning 18 units of academic preparation for entry-level positions in human service agencies or nonprofit community organizations",
+      "url": "https://www.oxnardcollege.edu/departments/academic/sociology",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 catalog, Human Services Certificate of Achievement: 18 required units over two terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/sociology/human-services-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College, Addictive Disorders Studies: prepares students for alcohol and drug counseling; field experience at DHCS licensed or certified treatment facilities; some sites ask for CPR/First Aid, COVID-19 vaccination, TB screening, drug screening, Live Scan or a background check; program accredited by CAADE through 10/2027 and CCAPP through 12/30/26",
+      "url": "https://www.oxnardcollege.edu/departments/academic/addictive-disorders-studies",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College 2026-2027 catalog, Addictive Disorders Studies Certificate of Achievement: 42 required units over five terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/addictive-disorders-studies/addictive-disorders-studies-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College fees: Enrollment Fee $46.00 per unit for California residents; California residents who meet certain criteria may be eligible for a California College Promise Grant (formerly the BOG fee waiver)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CCAPP Credentialing, RADT Registered Trainee and Intern: registered trainee level is the entry point; 10-hour orientation and an application, 80 hours of core competency education within 6 months; state regulations limit registration to five years from the initial date; fees $100 initial and $60 renewal (August 1, 2025)",
+      "url": "https://ccappcredentialing.org/sud-career-ladder/radt-registered-trainee-intern/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CCAPP Credentialing, CADC-I: 315 hours of education from a CCAPP approved college, 3,000 hours of supervised work experience (including 255 hours of field practicum), or with an associate degree in behavioral science or an allied mental health field 2,080 hours (including 255 of practicum), passing score on the IC&RC ADC exam; application total $250 for members or $550 for non-members; accredited with NCCA and approved by DHCS",
+      "url": "https://ccappcredentialing.org/sud-career-ladder/cadc-i/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Social Work and Human Services Associate in Arts for Transfer: 60 units over four terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/social-work-human-services/social-work-human-services-aat/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College program map 2026-2027, Social Work and Human Services, Associate in Arts for Transfer: 57 to 80 units, 4 terms; guaranteed admission to the CSU system, but not to a particular campus or major; which majors are similar varies by CSU campus",
+      "url": "https://programmap.moorparkcollege.edu/program/social-work-and-human-services/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSU Channel Islands, Sociology, Career Choices: sociology majors pursue careers in social services and community work; some students continue into graduate programs including Social Work (MSW)",
+      "url": "https://www.csuci.edu/arts-sciences/sociology/careerchoices.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College 2026-2027 catalog, Social Work and Human Services Associate in Arts for Transfer: 60 units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/sociology/social-work-and-human-services-aat/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Oxnard College's Addictive Disorders Studies page says CCAPP accreditation runs through 12/30/26 and CAADE through 10/2027. Re-check after December 2026.]",
+    "[CONFIRM: The state rules in step 4 are cited from CCAPP because the DHCS counselor certification pages returned a block page. Are CCAPP, CADTP and CAADE all still DHCS-approved certifying organizations?]",
+    "[CONFIRM: Step 5 does not say which CSU Channel Islands majors count as 'similar' to the Social Work and Human Services AA-T because we could not read the CSU transfer search tool. Is Sociology similar at CSUCI?]",
+    "[CONFIRM: Ventura College's department page says Human Services is being renamed Social Work and Human Services; the program maps already use the new name. Is the renaming done?]",
+    "[CONFIRM: setting 'office' follows O*NET (indoors 80% every day, sitting about half the time or more), but some assistants visit clients at home ('mixed'). OK?]",
+    "[CONFIRM: training_years 0.5 to 2 assumes starting with the 15-unit award or finishing the AA-T. Some jobs ask for a bachelor's degree. OK?]"
+  ]
+}

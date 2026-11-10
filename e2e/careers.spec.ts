@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -55,9 +57,11 @@ async function jsonLdTypes(page: Page): Promise<string[]> {
   });
 }
 
-test("the index lists all 20 career types grouped by industry, with a link to the quiz", async ({ page }) => {
+test("the index lists every published career type grouped by industry, with a link to the quiz", async ({ page }) => {
+  const dir = path.join(process.cwd(), "data", "career-types");
+  const published = readdirSync(dir).filter((f) => (JSON.parse(readFileSync(path.join(dir, f), "utf8")) as { published: boolean }).published);
   const links = await careerTypeLinks(page);
-  expect(links).toHaveLength(20);
+  expect(links).toHaveLength(published.length);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Careers you can start right here");
   const main = page.getByRole("main");
   const quizLinks = main.getByRole("link", { name: "Take the quiz", exact: true });

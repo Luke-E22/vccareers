@@ -1,0 +1,308 @@
+{
+  "slug": "graphic-designer",
+  "title": "Graphic designer",
+  "industry": "sales-marketing",
+  "summary": "Graphic designers make logos, layouts and images for print and screens. Colleges in Moorpark and Ventura offer certificates, and a portfolio is key.",
+  "description": "Graphic designers plan how words and images work together. They create logos, posters, ads, packaging and graphics for websites. They talk with clients or supervisors about what is needed, build layouts on a computer, and choose the size and style of type. When a design is done, they check it and get the files ready for printing or the web.\n\nYou can start with a certificate at the community colleges in Moorpark or Ventura. For a bachelor's degree with design courses, you can transfer to CSU Channel Islands in Camarillo or California Lutheran University in Thousand Oaks.\n\nTwo things help you get hired. Many employers want a bachelor's degree, and they rely on your portfolio, a collection of your best work, when they choose who to hire. Some designers work for themselves and find their own clients, which can mean evening or weekend hours.",
+  "day_in_life": [
+    "Talk with a client about what a new logo should say",
+    "Lay out text and pictures for a poster or ad",
+    "Try different fonts and colors until a design feels right",
+    "Clean up a photo in editing software",
+    "Get final files ready for the printer or a website"
+  ],
+  "skills": [
+    "Using design software for images and layouts",
+    "Choosing fonts, colors and layouts that work together",
+    "Turning a client's idea into a design",
+    "Taking feedback and making changes",
+    "Meeting deadlines on several projects at once"
+  ],
+  "onet_codes": [
+    "27-1024.00"
+  ],
+  "riasec": {
+    "r": 3.38,
+    "i": 2.86,
+    "a": 7,
+    "s": 2.16,
+    "e": 3.43,
+    "c": 3.92
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 27-1024.00",
+  "education_level": "bachelor",
+  "training_years_min": 1.5,
+  "training_years_max": 4,
+  "paid_training": false,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 69184,
+  "entry_pay_annual": 56200,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 27-1024 Graphic Designers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 37,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 27-1024 Graphic Designers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 37 openings a year (370 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "product-designer",
+    "digital-marketing-specialist",
+    "photographer-video-producer"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Graphic Design certificate at Moorpark College",
+      "body": "This Certificate of Achievement teaches design principles, computer illustration, image editing and page layout. It ends with a Design Portfolio class, and Moorpark encourages an internship.",
+      "duration_text": "The 2026-2027 catalog says 24 units, though the courses it lists add up to 27; Moorpark's course of study runs 3 semesters",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 24 to 27 units come to $1,104 to $1,242 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/design",
+      "source_url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 2,
+      "title": "Compare the Fine Art-Graphic Design certificate at Ventura College",
+      "body": "This Certificate of Achievement builds traditional and digital commercial design skills. Ventura College says it is meant to go with art degree work, as a second focus alongside an Art associate degree.",
+      "duration_text": "15 units over 4 terms on Ventura College's 2026-2027 program map",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 15 units come to $690 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/fine-art-graphic-design/",
+      "source_url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/"
+    },
+    {
+      "position": 3,
+      "title": "Transfer to CSU Channel Islands for the Art major, Studio Art emphasis",
+      "body": "CSUCI has no separate graphic design degree, but this emphasis lets you take many design, web and multimedia classes and build a portfolio. You do not need a portfolio to enter the major.",
+      "duration_text": null,
+      "cost_text": "$4,086 a semester in tuition and campus fees for full-time California undergraduates (Spring 2027); CSUCI estimates $8,172 for the 2026-2027 year, before financial aid",
+      "institution": "csu-channel-islands",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/studio-art.html",
+      "source_url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html"
+    },
+    {
+      "position": 4,
+      "title": "Compare the B.A. in Digital Media and Design at California Lutheran University",
+      "body": "The Graphic Design emphasis prepares you for fields like publication and package design, brand identity and digital illustration. You put together a professional portfolio in your final year.",
+      "duration_text": "124 credits to graduate, including at least 62 in this major (catalog)",
+      "cost_text": "$53,650 a year in tuition for 2026-2027 (12 to 18 credits a semester), plus required fees of $280 for student government, $300 for technology and $250 for wellness ($830 a year by our math), before financial aid",
+      "institution": "california-lutheran-university",
+      "url": "https://www.callutheran.edu/academics/majors/multimedia/",
+      "source_url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html"
+    },
+    {
+      "position": 5,
+      "title": "Build a portfolio and show it when you look for work",
+      "body": "Employers rely on portfolios when they choose who to hire, so collect your strongest, most original work. Many college design programs, including Moorpark's Design Portfolio class, help you build one.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 27-1024.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 27-1024.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Graphic Designers (27-1024): median $69,184 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Graphic Designers (27-1024): 25th percentile $56,200 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 27-1024: 370 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +0% growth is below the +5.96% all-occupations rate and 37 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Bachelor's degree' (BLS category), mapped to bachelor by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Graphic Designers (last modified 2026-10-29): usually need a bachelor's degree; employers rely on portfolios in making hiring decisions; self-employed designers may meet clients in the evenings or on weekends and spend time finding new projects",
+      "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Moorpark College Design department page, Graphic Design Certificate of Achievement: 24 units, course of study runs 3 semesters (1.5 years)",
+      "url": "https://www.moorparkcollege.edu/departments/academic/design",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Bachelor's degree is the typical entry education (EDD projections file, BLS category); BLS says graphic designers usually need one. The CSUCI and Cal Lutheran pages give no length in years, so 4 is a full-time bachelor's degree",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 27-1024.00: Indoors, Environmentally Controlled every day 73.68%; Spend Time Sitting continually or almost continually 78.95%; Outdoors, Exposed to All Weather Conditions never 68.42%. Judged office",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 27-1024.00: Work Schedules regular 65%, irregular 35%; Duration of Typical Work Week more than 40 hours 55%, 40 hours 45%. Judged regular",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College Design department page: Graphic Design, Certificate of Achievement, 24 specified units; well-versed in design principles applied in computer illustration, image manipulation, print-based page layout and production; course of study of 3 semesters, ending with DES M190 Design Portfolio; internship strongly encouraged",
+      "url": "https://www.moorparkcollege.edu/departments/academic/design",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Graphic Design, Certificate of Achievement: students must complete 24 specified units and are encouraged to take a 1-2 unit internship; the course list shows nine 3-unit courses plus DES M80 (1-2 units)",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/graphic-design-coa/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Fees and Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/moorpark/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College program map, catalog year 2026-2027: Fine Art-Graphic Design, Certificate of Achievement, 15 units, 4 terms; traditional and digital commercial design skills; a secondary area of emphasis that can complement any Art AA or AA-T degree",
+      "url": "https://programmap.venturacollege.edu/program/fine-art-graphic-design/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Art department page: areas of concentration after foundation courses include Graphic Design and Digital Media",
+      "url": "https://www.venturacollege.edu/departments/academic/art",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands, Studio Art Major: Art major with an emphasis in studio art, combining fine art, digital art technology, graphic design and art history; graduates have gone into graphic design and other fields",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/studio-art.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Art FAQ: no separate degree in Graphic Design; students can take design, web and multimedia courses to build a portfolio; there is no portfolio requirement to enter the program",
+      "url": "https://www.csuci.edu/arts-sciences/art/programs/faq.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Student Business Services, Spring 2027 Tuition & Fees: undergraduate total $4,086.00 for 6.1+ units (tuition $3,419.00 plus campus fees)",
+      "url": "https://www.csuci.edu/office-departments/sbs/tuition-and-payments/tuition-and-other-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "CSU Channel Islands Financial Aid, Cost of Attendance: estimated 2026-2027 full-time undergraduate tuition and fees $8,172 (California residents, nine-month academic year)",
+      "url": "https://www.csuci.edu/cost-aid/financial-aid/cost-of-attendance.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California Lutheran University, Digital Media and Design (Bachelor of Arts): Graphic Design emphasis (careers such as publication and package design, advertising and brand identity design, digital illustration and image editing); portfolio or demo reel assembled in the final year",
+      "url": "https://www.callutheran.edu/academics/majors/multimedia/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Bachelor of Arts - Digital Media and Design: required 62 credits minimum, 36 credits upper division; emphases Graphic Design, Interactive Media, Motion Design and Visual Effects",
+      "url": "https://catalog.callutheran.edu/programs/UG.BA.DMD",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran catalog, Graduation Requirements: students must complete 124 semester credits to earn a degree",
+      "url": "https://catalog.callutheran.edu/undergraduate/graduation-requirements",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Cal Lutheran Financial Aid, Tuition and Fees for Traditional Undergraduate Students 2026-2027: tuition $53,650 a year (12-18 credits a semester); mandatory ASCLU (student government and activity) $280, technology $300 and wellness $250 fees ($830 a year by our math)",
+      "url": "https://www.callutheran.edu/financial-aid/undergraduate/tuition-fees.html",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "BLS Occupational Outlook Handbook, Graphic Designers (last modified 2026-10-29): employers rely on portfolios in making hiring decisions; candidates should have a portfolio demonstrating creativity and originality; many programs give students the chance to build a portfolio",
+      "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Moorpark College Design department page: DES M190 Design Portfolio is part of the Graphic Design certificate course of study",
+      "url": "https://www.moorparkcollege.edu/departments/academic/design",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Moorpark College 2026-2027 catalog, Graphic Design Certificate of Achievement: 'must complete 24 specified units'; the nine required courses listed are 3 units each (27 by our math), plus an encouraged 1 to 2 unit internship",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/graphic-design-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Moorpark College's 2026-2027 catalog says the Graphic Design Certificate of Achievement is 24 specified units, but the courses it lists add up to 27 units (28 to 29 with the DES M80 internship), and the Design department page shows a different 24-unit course list. The 2026-2027 program map does not list the certificate at all. Is it still offered, and which course list is current?]",
+    "[CONFIRM: Ventura College's Fine Art-Graphic Design certificate is described as a secondary emphasis alongside an Art degree, not a stand-alone job program. Keep it as a Compare step?]",
+    "[CONFIRM: catalog.csuci.edu blocked automated reading, so step 3 uses CSUCI's department pages and shows no length. The product designer file has the same gap. Add units or years from the catalog?]",
+    "[CONFIRM: training_years 1.5 to 4: the minimum is Moorpark's 3-semester certificate and the maximum is a four-year bachelor's, which EDD lists as typical. OK, or use 4 for both?]",
+    "[CONFIRM: schedule 'regular' rests on O*NET Work Schedules of 65% regular and 35% irregular, with 55% working more than 40 hours. OK?]"
+  ]
+}

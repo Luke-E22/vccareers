@@ -3,7 +3,7 @@
     "slug": "city-of-moorpark",
     "name": "City of Moorpark",
     "kind": "city",
-    "employer_slug": null,
+    "employer_slug": "city-of-moorpark",
     "hr_url": "https://www.moorparkca.gov/144/Human-Resources",
     "jobs_url": "https://www.governmentjobs.com/careers/moorparkca",
     "platform": "neogov",

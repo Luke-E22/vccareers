@@ -1,0 +1,329 @@
+{
+  "slug": "farm-supervisor",
+  "title": "Farm supervisor or ranch manager",
+  "industry": "agriculture",
+  "summary": "Farm supervisors lead field crews and ranch managers run the operation. You get there through farm work, and Ventura College has classes to help.",
+  "description": "Farm supervisors lead the crews that plant, care for and pick crops. They hand out the day's jobs, train workers and make sure everyone follows safety rules. Ranch and farm managers look at the bigger picture. They decide when to plant and water, respond to pests or drought, and keep records on how the crops are growing.\n\nMost workdays include time outdoors, in hot sun or cold mornings, and many workers put in more than 40 hours a week. Supervisors also deal with hiring paperwork, wages and rules for breaks and safety. Speaking both Spanish and English can help, and Ventura College's supervisor classes build both.\n\nYou usually reach this job through farm work, not a school. The state's job projections list related work experience as typical for both jobs, and five years or more for ranch managers. Ventura College has a noncredit certificate for current farm workers, taught mostly in Spanish, plus certificates and a transfer degree in agriculture.",
+  "day_in_life": [
+    "Walk the rows early to decide what the crew will pick",
+    "Show a new worker how to use a harvest tool safely",
+    "Check soil and drip lines for signs of a problem",
+    "Count the day's harvest and write it in the log",
+    "Call in an expert when leaves start looking sick"
+  ],
+  "skills": [
+    "Leading a crew and giving clear directions",
+    "Speaking Spanish and English at work",
+    "Knowing farm safety and labor rules",
+    "Understanding plants, soil and water",
+    "Keeping accurate records"
+  ],
+  "onet_codes": [
+    "45-1011.00",
+    "11-9013.00"
+  ],
+  "riasec": {
+    "r": 5.35,
+    "i": 2.49,
+    "a": 1.03,
+    "s": 2.76,
+    "e": 5.77,
+    "c": 4.6
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), mean of 45-1011.00 and 11-9013.00",
+  "education_level": "high_school",
+  "training_years_min": 0.5,
+  "training_years_max": 2,
+  "paid_training": false,
+  "setting": "field",
+  "schedule": "regular",
+  "median_pay_annual": 50482,
+  "entry_pay_annual": 43261,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 45-1011 First-Line Supervisors of Farming, Fishing, and Forestry Workers (first code; 11-9013 farmers, ranchers, and other agricultural managers: median $110,971, 25th percentile $101,952); entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 150,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 45-1011 First-Line Supervisors of Farming, Fishing, and Forestry Workers (first code)",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033, SOC 45-1011 First-Line Supervisors of Farming, Fishing, and Forestry Workers (first code): +9.18% growth vs +5.96% for all jobs (meets); 150 openings a year (1,500 over 10 years, meets the 50 minimum). Other code: 11-9013 Farmers, Ranchers, and Other Agricultural Managers +8.33%, 725 openings a year (also meets).",
+  "related_slugs": [
+    "environmental-scientist",
+    "logistics-coordinator",
+    "warehouse-operations"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take an agriculture pathway at a Ventura County high school",
+      "body": "The Ventura County Office of Education lists agriculture pathways at Camarillo, Fillmore, Santa Paula and Ventura high schools. If you are still in school, ask your counselor whether you can join one.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.vcoe.org/Career-Education/Resources-For-Teachers/Curriculum-Resources/Agriculture-Natural-Resources",
+      "source_url": null
+    },
+    {
+      "position": 2,
+      "title": "Work on a Ventura County farm crew to build experience",
+      "body": "Supervisor jobs usually go to people who already know the work, so expect to start on a crew and move up. State job projections list under five years of related work as typical for first-line supervisors and five years or more for farm and ranch managers.",
+      "duration_text": "Less than 5 years of related work for supervisors; 5 years or more for farm and ranch managers (BLS categories in the EDD projections file)",
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx"
+    },
+    {
+      "position": 3,
+      "title": "Earn the Agriculture Field Supervisor certificate at Ventura College",
+      "body": "This noncredit certificate is for people already working in farm production and teaches crew management and labor law, mostly in Spanish, along with an English class you take at the same time. The newest class schedule we found on the college's site is from 2023, so ask the department when it runs next.",
+      "duration_text": "One term in the 2026-2027 catalog: 52.5 to 87.5 hours in two courses, plus the required English class",
+      "cost_text": "Free: the college's course handout (updated August 2023) says noncredit courses are free",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/agriculture-field-supervisor",
+      "source_url": "https://programmap.venturacollege.edu/pathway/agriculture-field-supervisor-noncredit-to-noncredit-certificate/?pt=map&year=2026"
+    },
+    {
+      "position": 4,
+      "title": "Earn an Agriculture Business or Plant Science certificate at Ventura College",
+      "body": "The Agriculture Business certificate teaches ag sales, accounting and economics, and the Plant Science certificate covers soil and how crops grow. Credits from both can count toward a degree, and credits from a longer Pest Control Adviser Preparation certificate (42 units) can count toward qualifying for the state adviser exam.",
+      "duration_text": "Two terms (25 to 29 units for Agriculture Business, 23 to 29 for Plant Science) in the 2026-2027 catalog",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog), so 23 to 29 units come to $1,058 to $1,334 by our math; the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/agriculture-business",
+      "source_url": "https://programmap.venturacollege.edu/pathway/agriculture-business-to-certificate/?pt=map&year=2026"
+    },
+    {
+      "position": 5,
+      "title": "Transfer from Ventura College to a CSU agriculture degree",
+      "body": "The Agriculture Business transfer degree guarantees admission to the CSU system, but not to one campus, and CSU agriculture programs such as Cal Poly Pomona's are outside Ventura County. Ventura College says the degree prepares you for careers in ag production and management, but ranch manager jobs usually still ask for years of farm experience.",
+      "duration_text": "Four terms on the 2026-2027 program map, then a bachelor's program at a CSU campus",
+      "cost_text": "$46 per unit enrollment fee at Ventura College (2026-2027 catalog); the California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "ventura-college",
+      "url": "https://programmap.venturacollege.edu/program/agriculture-business-2/",
+      "source_url": "https://www.cpp.edu/agri/index.shtml"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), unweighted mean of 45-1011.00 and 11-9013.00, via data/sources/onet.json career_type_map (Machine Learning/Expert profiles dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 45-1011.00 and 11-9013.00, top 8 tasks each by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, First-Line Supervisors of Farming, Fishing, and Forestry Workers (45-1011): median $50,482 a year; Farmers, Ranchers, and Other Agricultural Managers (11-9013): median $110,971, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, First-Line Supervisors of Farming, Fishing, and Forestry Workers (45-1011): 25th percentile $43,261 a year; Farmers, Ranchers, and Other Agricultural Managers (11-9013): $101,952, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 45-1011: 1,500 total openings over 10 years (data/sources/edd-projections.json, first code)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +9.18% growth meets the +5.96% all-occupations rate and 150 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "California EDD 2023-2033 projections, work experience column (BLS category, data/sources/edd-projections.json): 45-1011 Less than 5 years, 11-9013 5 years or more",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College program map 2026-2027, Agriculture Field Supervisor (Noncredit): prepares current agricultural production employees, courses taught primarily in Spanish, bilingual skills; Agriculture Business and Plant Science certificates and transfer degree",
+      "url": "https://programmap.venturacollege.edu/program/agriculture-field-supervisor-noncredit/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Work Context, 45-1011.00 (08/2022, Incumbent): Exposed to Very Hot or Cold Temperatures 30.63% every day and 33.35% once a week or more; Outdoors, Exposed to All Weather Conditions 70.9% every day (the 'hot sun or cold mornings' sentence)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 45-1011.00 (08/2022, Incumbent): Outdoors, Exposed to All Weather Conditions 70.9% every day; Indoors, Environmentally Controlled 31.93% every day; Spend Time Sitting 49.42% never or less than half the time. 11-9013.00 (11/2020, Analyst - Transition): outdoors mean 4.78 of 5. Judged field.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 45-1011.00 (08/2022, Incumbent): Work Schedules 62.94% regular, 33.54% irregular, 3.52% seasonal; Duration of Typical Work Week 66.43% more than 40 hours. 11-9013.00: Work Schedules mean 1.74 of 3 (Analyst - Transition). Judged regular.",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura College Agriculture Field Supervisor (Noncredit), one term on the 2026-2027 program map, judged 0.5 years. Most of the real preparation is farm work experience (EDD projections), which this number does not count.",
+      "url": "https://programmap.venturacollege.edu/program/agriculture-field-supervisor-noncredit/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College Agriculture Business, Associate in Science for Transfer: four terms on the 2026-2027 program map, judged 2 years (before any transfer)",
+      "url": "https://programmap.venturacollege.edu/program/agriculture-business-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura County Office of Education, Agriculture & Natural Resources in Ventura County Schools: these four high schools offer agriculture pathways: Camarillo, Fillmore (spelled Filmore on the page), Santa Paula, Ventura",
+      "url": "https://www.vcoe.org/Career-Education/Resources-For-Teachers/Curriculum-Resources/Agriculture-Natural-Resources",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, work experience in a related occupation (BLS category, data/sources/edd-projections.json): 45-1011 First-Line Supervisors of Farming, Fishing, and Forestry Workers: Less than 5 years; 11-9013 Farmers, Ranchers, and Other Agricultural Managers: 5 years or more",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College, Agriculture Field Supervisor program page: AG N150 Human Resource Management for Agriculture Field Supervisors and AG N151 Agricultural Laws and Regulations; program purpose",
+      "url": "https://www.venturacollege.edu/departments/academic/agriculture-field-supervisor",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College program map 2026-2027, Agriculture Field Supervisor (Noncredit): Certificate of Completion for current agricultural production employees, courses taught primarily in Spanish; one term; AG N150 26.25 hours and AG N151 26.25 hours (52.5 hours)",
+      "url": "https://programmap.venturacollege.edu/pathway/agriculture-field-supervisor-noncredit-to-noncredit-certificate/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Agriculture Field Supervisor course handout (updated 8/21/23): Noncredit Courses are FREE; students in AG N150 or AG N151 must concurrently enroll in an English (ESL) course; 212.5 to 262.5 total hours with ESL",
+      "url": "https://www.venturacollege.edu/sites/venturacollege/files/media/pdf_document/2023/vc_agfieldsup_course_handout_accessible.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Ag Field Supervisor flyer (Fall 2023 semester, August 22 to December 7, 2023): free courses, Tuesdays and Thursdays 6:00 to 7:20 pm; the newest schedule we found",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2023/VC_AG%20FS%20Employee%20Flyer_Eng_Span_PRINTa.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Agriculture Business Certificate of Achievement: 25 to 29 units; courses in agriculture business, sales, economics and accounting",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/agriculture/agriculture-business-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College program map 2026-2027, Plant Science, Certificate of Achievement: 23 to 29 units, 2 terms; plant science, soil science and agronomy; credits apply toward an associate degree",
+      "url": "https://programmap.venturacollege.edu/program/plant-science/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Agriculture Pest Control Adviser Preparation Certificate of Achievement: 42 units",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/agriculture/agriculture-pest-control-adviser-preparation-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College program map 2026-2027, Agriculture Business, Associate in Science for Transfer: 50 units, 4 terms; students completing the degree are guaranteed admission to the CSU",
+      "url": "https://programmap.venturacollege.edu/program/agriculture-business-2/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College program map 2026-2027, Early Childhood Education AS-T (standard transfer degree wording): guaranteed admission to the CSU system, but not to a particular campus or major; the Agriculture Business AS-T map text is cut off in the page at 'guaranteed admission to the CSU'",
+      "url": "https://programmap.venturacollege.edu/program/early-childhood-education/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College, Agriculture Business program page: graduates prepared for careers in agricultural sales, marketing, finance, accounting, production and management",
+      "url": "https://www.venturacollege.edu/departments/academic/agriculture-business",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Cal Poly Pomona, Don B. Huntley College of Agriculture: bachelor's programs including Agribusiness & Food Industry Management and Plant Science (Pomona is outside Ventura County)",
+      "url": "https://www.cpp.edu/agri/index.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California EDD 2023-2033 projections, work experience column (BLS category, data/sources/edd-projections.json): 11-9013 Farmers, Ranchers, and Other Agricultural Managers: 5 years or more",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College 2026-2027 catalog, Agriculture Field Supervisor Certificate of Completion (Noncredit): AG N150 and AG N151, 26.25 to 43.75 hours each, 52.5 to 87.5 hours in all, fall semester in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/agriculture/agriculture-field-supervisor-cocn/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College 2026-2027 catalog, Agriculture Business Associate in Science for Transfer: 60 units, four terms in the plan of study",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/agriculture/agriculture-business-ast/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: The Agriculture Field Supervisor certificate's newest schedule on the college site is a Fall 2023 flyer (Tuesday and Thursday evenings), and its handout is from August 2023. Is AG N150/N151 running now, and where? The 2023 flyer says classes were on the Oxnard College campus and the info session at VC East Campus, so the step gives no location.]",
+    "[CONFIRM: The VCOE page that names these four high school agriculture pathways also lists a September 2020 conference, so it looks about six years old. Are Camarillo, Fillmore, Santa Paula and Ventura still the schools with agriculture pathways?]",
+    "[CONFIRM: The Farm Bureau of Ventura County Agriculture Supervisor Leadership Development Program at Ventura College appears only in a September 2017 UC Cooperative Extension post ($600 course fee paid by employers), and the Farm Bureau page it linked is gone. It is left out of the steps. Does it still run?]",
+    "[CONFIRM: CSU Channel Islands' program list is a JavaScript page we could not read as text, so step 5 names Cal Poly Pomona as an out-of-county example. Does CSUCI have an agriculture major?]",
+    "[CONFIRM: training_years 0.5 to 2 counts only school time. The path is mainly years of farm work. OK to show?]",
+    "[CONFIRM: schedule 'regular' rests on O*NET (63% regular, 3.5% seasonal for supervisors), but farm work follows harvest seasons in Ventura County. Keep 'regular'?]",
+    "[CONFIRM: The step 5 wording 'not to one campus' comes from Ventura College's standard transfer degree language on other program maps. The 2026-2027 catalog page for this degree describes transfer to 'a CSU campus that accepts' it, but does not spell out that wording.]"
+  ]
+}

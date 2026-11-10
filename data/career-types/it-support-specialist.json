@@ -1,0 +1,305 @@
+{
+  "slug": "it-support-specialist",
+  "title": "IT support specialist",
+  "industry": "technology",
+  "summary": "IT support specialists fix computers and help people with tech problems. Local programs take from 30 weeks to three college terms, plus two CompTIA A+ exams.",
+  "description": "IT support specialists help people when computers stop working. They set up new equipment, install software, and answer questions about hardware and programs. When something breaks, they read manuals, talk with the person and run tests to find and fix the problem.\n\nMost of the job happens indoors, at a help desk or at someone's workstation. You keep clear records so the next person knows what was already tried.\n\nMany people start with some college classes, though some jobs ask for a four-year degree. Local colleges and Ventura Adult and Career Education teach the basics in under two years. A next step is the CompTIA A+ certification, which has two exams.",
+  "day_in_life": [
+    "Answer a help desk call about a broken laptop",
+    "Install software on a new employee's computer",
+    "Replace a bad cable or memory stick",
+    "Run tests to find out why the network is slow",
+    "Write down what you fixed so others can see it"
+  ],
+  "skills": [
+    "Troubleshooting problems step by step",
+    "Explaining tech in plain words",
+    "Being patient with frustrated people",
+    "Learning new software and hardware quickly",
+    "Keeping clear notes and records"
+  ],
+  "onet_codes": [
+    "15-1232.00"
+  ],
+  "riasec": {
+    "r": 4.13,
+    "i": 3.77,
+    "a": 1,
+    "s": 3.31,
+    "e": 2.36,
+    "c": 6.02
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 15-1232.00",
+  "education_level": "certificate",
+  "training_years_min": 0.6,
+  "training_years_max": 1.5,
+  "paid_training": true,
+  "setting": "office",
+  "schedule": "regular",
+  "median_pay_annual": 73625,
+  "entry_pay_annual": 60456,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 15-1232 Computer User Support Specialists; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 50,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 15-1232 Computer User Support Specialists",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +0% growth vs +5.96% for all jobs (below); 50 openings a year (500 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "customer-support-specialist",
+    "software-developer",
+    "data-analyst"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Computer Networking/IT certificate at Oxnard College",
+      "body": "You learn to support computers and networks, including Cisco networking, Windows, security and cloud tools, and each course lines up with an industry certification exam. The college lists IT support specialist among the jobs this certificate prepares you for and says its students can get discounted exam vouchers.",
+      "duration_text": "3 terms (30 to 33 units) in the 2026-2027 catalog",
+      "cost_text": "$46 per unit enrollment fee; 30 to 33 units come to $1,380 to $1,518 by our math. The California College Promise Grant waives the fee for eligible California residents.",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/computer-networkingit",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-networking-information-technology/computer-networking-information-technology-coa/"
+    },
+    {
+      "position": 2,
+      "title": "Compare the Technical Support Specialist certificate at Moorpark College",
+      "body": "This certificate has a help desk focus and teaches computer hardware, networking and software support through hands-on courses, and the college ties it to jobs like help desk technician.",
+      "duration_text": "2 terms (20 to 22 units in the 2026-2027 catalog)",
+      "cost_text": "$46 per unit enrollment fee; 20 to 22 units come to $920 to $1,012 by our math. The California College Promise Grant waives the fee for eligible California residents.",
+      "institution": "moorpark-college",
+      "url": "https://www.moorparkcollege.edu/departments/academic/computer-network-systems-engineering",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-network-systems-engineering/cnse-technical-support-specialist-coa/"
+    },
+    {
+      "position": 3,
+      "title": "Compare the Computer Support Technician program at Ventura Adult and Career Education",
+      "body": "If you are 18 or older with a high school diploma or equivalent, this on-campus program in Ventura is built for people with little or no computer experience and covers hardware, Windows 11, command-line tools and networking, then preparation for the CompTIA A+ exams. Classes meet 20 hours a week, with 2027 start dates of January 12, March 9 and May 11.",
+      "duration_text": "30 weeks (720 hours)",
+      "cost_text": "$5,758.22 in all: $4,500 course fees, $10 registration, $107.22 books, $883 miscellaneous and $258 test fees (2026-2027 catalog). Financial aid is available to those who qualify.",
+      "institution": "ventura-adult-and-career-education",
+      "url": "https://www.adultedventura.edu/programs/career-technical-education/programs-offered-design-2",
+      "source_url": "https://www.adultedventura.edu/fs/resource-manager/view/7713a631-ea6b-4ce6-adec-120723278be4"
+    },
+    {
+      "position": 4,
+      "title": "Pass the two CompTIA A+ certification exams",
+      "body": "You pass two exams, in either order: Core 1 on hardware and networking, and Core 2 on operating systems and security, each with up to 90 questions in 90 minutes. CompTIA recommends about 12 months of hands-on experience first.",
+      "duration_text": null,
+      "cost_text": "$274 per exam voucher (CompTIA's list price), so two vouchers come to $548 by our math. Oxnard College says its program's students can get discounted vouchers.",
+      "institution": null,
+      "url": "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/",
+      "source_url": null
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 15-1232.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 15-1232.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Computer User Support Specialists (15-1232): median $73,625 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Computer User Support Specialists (15-1232): 25th percentile $60,456 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 15-1232: 500 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +0% growth is below the +5.96% all-occupations rate and 50 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Some college, no degree' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Moderate-term on-the-job training', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Education, 15-1232.00: 47.32% of respondents say a bachelor's degree is required, 32.33% a post-secondary certificate, 13.74% an associate degree",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Program pages for the local options: Oxnard College Computer Networking/IT, Ventura Adult and Career Education Computer Support Technician, CompTIA A+ (see the step sources below); O*NET 31.0 Education, 15-1232.00, for typical preparation (see confirm)",
+      "url": "https://www.comptia.org/en-us/certifications/a/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura Adult and Career Education 2026-2027 catalog, Computer Support Technician: 30 weeks (30/52 = 0.58, rounded to 0.6 years)",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/7713a631-ea6b-4ce6-adec-120723278be4",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Oxnard College program map, Computer Networking Information Technology Certificate of Achievement: 3 terms (1.5 years)",
+      "url": "https://oxnard.programmapper.org/program/computer-networking-information-technology/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 15-1232.00: Indoors, Environmentally Controlled every day 95.3%; Spend Time Sitting about half the time 36.49%, more than half 32.48%, continually 30.45% (some categories low precision)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 15-1232.00: Work Schedules regular 100%; Duration of Typical Work Week more than 40 hours 58.11%, 40 hours 41.18% (low precision)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Computer Networking/IT: each CNIT course prepares students for a certification exam; students eligible for significant discounts on exams through academic partnerships; associate degree, certificate and proficiency awards offered",
+      "url": "https://www.oxnardcollege.edu/departments/academic/computer-networkingit",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Program Pathways Mapper, Computer Networking Information Technology Certificate of Achievement, 2025-2026: prepares for jobs such as IT support specialist; every course mapped to a certification; 28 to 33 units on that year's map (the 2026-2027 catalog says 30 to 33), 3 terms including IT Essentials, Cisco CCNA, Windows, Security+ and cloud courses",
+      "url": "https://oxnard.programmapper.org/program/computer-networking-information-technology/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Program Pathways Mapper, CNIT certificate pathway map (catalog year 2025-2026): term-by-term courses and units",
+      "url": "https://oxnard.programmapper.org/pathway/computer-networking-information-technology-to-career/?pt=map&year=2025",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College Fees: enrollment fee $46.00 per unit; the California College Promise Grant waives enrollment fees for eligible California residents (28 x $46 = $1,288 and 33 x $46 = $1,518 is our math)",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College Computer Network Systems Engineering department page: Technical Specialist Certificate of Achievement, troubleshooting focus, help desk, 17 to 21 units (older figure; see confirm)",
+      "url": "https://www.moorparkcollege.edu/departments/academic/computer-network-systems-engineering",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College program map, CNSE: Technical Support Specialist Certificate of Achievement (2026-2027 catalog year): students must complete a minimum of 20-22 units; hands-on training in computer hardware, networking and software; occupations include help-desk technicians",
+      "url": "https://programmap.moorparkcollege.edu/program/cnse-technical-support-specialist/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College program map, CNSE: Technical Support Specialist pathway, 2026-2027: 2 terms; total printed as 17 to 18 units, but the first row (choose CNSE M06 or CNSE M105) shows no units, and the other five courses are 4, 4, 3 to 4, 3 and 3 units",
+      "url": "https://programmap.moorparkcollege.edu/pathway/cnse-technical-support-specialist-to-certificate/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College CNSE comparable course list, 2024-2025: CNSE M06 is 4 units and CNSE M105 is 3 units, so the six courses come to 20 to 22 units by our math (20 x $46 = $920 and 22 x $46 = $1,012 is our math)",
+      "url": "https://www.moorparkcollege.edu/sites/moorparkcollege/files/media/pdf_document/2024/MC%20Computer%20Network%20System%20Engineering%20Comparables%202024-2025.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College advising sheet, CNSE Technical Support Specialist Certificate: CNSE M01, M05 and M06 at 4 units each; the certificate requires a total of 20-22 units",
+      "url": "https://www.moorparkcollege.edu/sites/moorparkcollege/files/media/document/2021/CNSE%20Tech%20Support%20CERT.docx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College Fees: enrollment fee $46.00 per unit; the California College Promise Grant waives enrollment fees for eligible California residents",
+      "url": "https://www.moorparkcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura Adult and Career Education 2026-2027 catalog: Computer Support Technician, 30 weeks, 720 hours; designed for students with little or no previous computer experience; hardware, Windows 11, command line, networking, CompTIA A+ Core 1 and 2 preparation; fees $4,500, registration $10, books $107.22, miscellaneous $883, test fees $258, total $5,758.22; starts 10/6/26, 1/12/27, 3/9/27, 5/11/27",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/7713a631-ea6b-4ce6-adec-120723278be4",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura Adult and Career Education, CTE program FAQ (revised 7/14/26): at least 18 with a high school diploma or equivalent; on-campus classes 20 hours a week; financial aid for those who qualify",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/95dfdc1e-c1d2-46bb-a38a-c9760798ab2a",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura Adult and Career Education, Computer Support Technician flyer (shows total cost $5,596.06; see confirm)",
+      "url": "https://www.adultedventura.edu/fs/resource-manager/view/e26163bc-6cb9-46e5-ade3-91466d538dad",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura Adult and Career Education, Career Technical Education Programs Offered: Computer Support Technician listed under Computer Systems Technology",
+      "url": "https://www.adultedventura.edu/programs/career-technical-education/programs-offered-design-2",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CompTIA A+ Core 1 and 2 (V15): exams 220-1201 and 220-1202, maximum 90 questions, 90 minutes per exam, passing 675 and 700 on a 900 scale, 12 months of hands-on experience recommended; A+ Voucher USD list price $274 per exam in the page's product data, two vouchers needed ($548 is our math)",
+      "url": "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "CompTIA A+ certification page: two exams, Core 1 (hardware and networking) and Core 2 (operating systems and security), taken in any order",
+      "url": "https://www.comptia.org/en-us/certifications/a/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College Computer Networking/IT: students are eligible for significant discounts on many industry certification exams through academic partnerships",
+      "url": "https://www.oxnardcollege.edu/departments/academic/computer-networkingit",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College 2026-2027 catalog, Computer Networking/IT Certificate of Achievement: 30 to 33 required units, three terms in the plan of study; prepares students for jobs such as IT support specialist",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/computer-networking-information-technology/computer-networking-information-technology-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College 2026-2027 catalog, CNSE: Technical Support Specialist Certificate of Achievement: 20 to 22 units",
+      "url": "https://catalog.vcccd.edu/moorpark/programs-courses/computer-network-systems-engineering/cnse-technical-support-specialist-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Ventura Adult and Career Education's FAQ says students attend on campus 20 hours a week, but its 2026-2027 catalog lists 720 hours over 30 weeks, which is 24 hours a week. Step 3 prints both as the school does. Which is right?]",
+    "[CONFIRM: Ventura Adult and Career Education's Computer Support Technician flyer shows a total of $5,596.06 ($978.84 materials and tests), but its 2026-2027 catalog fee table shows $5,758.22 ($883 miscellaneous plus $258 test fees). We used the catalog. Which is current?]",
+    "[CONFIRM: The $274 CompTIA A+ voucher price is the USD list price in comptia.org's product data on 2026-11-09. Vouchers may be cheaper through colleges or bundles. Re-check before publishing.]",
+    "[CONFIRM: education_level is 'certificate' under the EDD rule (some college, no degree), but O*NET's education survey for 15-1232.00 shows 47.32% of respondents saying a bachelor's degree is required. Keep 'certificate'?]",
+    "[CONFIRM: We did not list Conejo Valley Adult Education's CompTIA course; it is online through Ed2Go and its page shows no price or length. Add it?]",
+    "[CONFIRM: training_years_min of 0.6 is the 30-week adult school program; training_years_max of 1.5 is Oxnard College's three-term certificate. OK?]"
+  ]
+}

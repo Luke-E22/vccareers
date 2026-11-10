@@ -1,0 +1,304 @@
+{
+  "slug": "plumber-pipefitter",
+  "title": "Plumber or pipefitter",
+  "industry": "construction-trades",
+  "summary": "Plumbers and pipefitters install and repair pipes for water, gas and steam. In Ventura County you can learn the trade in a paid five-year union apprenticeship.",
+  "description": "Plumbers and pipefitters install and repair the pipes that carry water, gas and waste through buildings. They read blueprints, plan where pipes will go, then cut, thread and join them. Some work on steam and heating systems in large buildings.\n\nThe work is hands-on. You may lay underground lines or shut off valves before a repair. You use saws, torches and pipe threaders, and you follow plumbing codes.\n\nThe usual path is a paid apprenticeship. In Ventura County, the local plumbers and pipefitters union runs a five-year program that mixes paid job site work with classes. Later, you can earn a state contractor license if you want your own business.",
+  "day_in_life": [
+    "Read a blueprint to plan where pipes will run",
+    "Cut a steel pipe and thread the end",
+    "Solder copper pipe joints at a new building",
+    "Shut off a water valve before fixing a leak",
+    "Lay a new drain line underground"
+  ],
+  "skills": [
+    "Reading blueprints and plumbing codes",
+    "Doing math for pipe lengths and layouts",
+    "Cutting, threading and joining pipe",
+    "Using hand and power tools safely",
+    "Finding and fixing leaks"
+  ],
+  "onet_codes": [
+    "47-2152.00"
+  ],
+  "riasec": {
+    "r": 7,
+    "i": 2.2,
+    "a": 1,
+    "s": 1.16,
+    "e": 1,
+    "c": 3.72
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 47-2152.00",
+  "education_level": "high_school",
+  "training_years_min": 4,
+  "training_years_max": 5,
+  "paid_training": true,
+  "setting": "field",
+  "schedule": "regular",
+  "median_pay_annual": 63988,
+  "entry_pay_annual": 56901,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 47-2152 Plumbers, Pipefitters, and Steamfitters; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 103,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 47-2152 Plumbers, Pipefitters, and Steamfitters",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +14.14% growth vs +5.96% for all jobs (meets); 103 openings a year (1,030 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "electrician",
+    "hvac-technician",
+    "carpenter"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Start with the free VC BuildForward pre-apprenticeship in Ventura County",
+      "body": "This no-cost class is only for Ventura County residents who want to enter the building trades, and spots are limited. It covers tools, safety, blueprint reading and basic construction math, and you can get tutoring and help applying to union apprenticeships.",
+      "duration_text": null,
+      "cost_text": "No cost to participate",
+      "institution": "vc-buildforward",
+      "url": "https://www.vcbuildforward.org/",
+      "source_url": "https://venturacounty.gov/human-services-agency/blog/2026/06/25/start-a-career-in-construction-with-vc-build-forward/"
+    },
+    {
+      "position": 2,
+      "title": "Apply to the plumbing and pipefitting apprenticeship at UA Local 484 in Ventura",
+      "body": "Entry is highly selective and depends on how many workers the local needs. You need an original California driver's license, Social Security card and diploma or GED, then must score 70% on a basic pre-algebra test and pass an interview and possibly a drug test; you can apply at 18 (or 17 if you graduate in June) on the 1st and 3rd Wednesday of each month.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": "ua-local-484",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=529"
+    },
+    {
+      "position": 3,
+      "title": "Complete the five-year apprenticeship with UA Local 484",
+      "body": "You train as a plumber or as a steamfitter and pipefitter, working 7,500 paid hours on the job and taking 1,080 hours of classes taught by Local 484 journeymen. The local's training area covers Ventura County.",
+      "duration_text": "5 years",
+      "cost_text": "Paid while training: the starting wage is a percentage of the journeyman rate, with raises as you advance",
+      "institution": "ua-local-484",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=527"
+    },
+    {
+      "position": 4,
+      "title": "Compare the four-year plumbing apprenticeship at ABC Southern California",
+      "body": "This Associated Builders and Contractors program pays for 7,200 job site hours, with classes one night a week plus three Saturdays a semester at its LA/Ventura site in San Fernando, in Los Angeles County. You must be at least 17 and a half (a parent signs if under 18) with a diploma or GED, a year of high school algebra and a driver's license, pass a skills test and an interview, and may wait on a list.",
+      "duration_text": "4 years (48 months)",
+      "cost_text": "Paid at wage rates set by the state; you pay only for required tools and yearly textbooks",
+      "institution": "abc-southern-california-apprenticeship",
+      "url": "https://abcsocal.org/education-training/apprenticeship-program/",
+      "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=2262"
+    },
+    {
+      "position": 5,
+      "title": "Earn a C-36 plumbing contractor license from the Contractors State License Board",
+      "body": "To run your own plumbing business in California you need a C-36 license for most jobs, which takes passing the state exams and four years of journey-level experience from the last ten, and an apprenticeship can count for up to three of those years. Ventura College lists Uniform Plumbing Code and Plumbing Code Certification Preparation classes if you want code training.",
+      "duration_text": null,
+      "cost_text": "$450 application fee plus a $200 initial license fee for a sole owner, or $650 by our math; a $25,000 contractor bond is also required",
+      "institution": null,
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Experience_For_Exam.aspx",
+      "source_url": "https://www.cslb.ca.gov/About_Us/Library/Fees.aspx"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 47-2152.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 47-2152.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Plumbers, Pipefitters, and Steamfitters (47-2152): median $63,988 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Plumbers, Pipefitters, and Steamfitters (47-2152): 25th percentile $56,901 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 47-2152: 1,030 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +14.14% growth meets the +5.96% all-occupations rate and 103 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'High school diploma or equivalent' (BLS category), mapped to high_school by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Apprenticeship', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "ABC Southern California apprenticeship program, Plumbing: length of the program is four years, 7,200 on-the-job hours",
+      "url": "https://abcsocal.org/education-training/apprenticeship-program/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "UA Local 484, Join Our Union: five (5) year program of 7,500 hours on-the-job and 1,080 hours of classroom training",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 47-2152.00: Outdoors, Exposed to All Weather Conditions every day 28.49% and once a week or more 47.06%; Indoors, Environmentally Controlled every day 19.36%; Spend Time Sitting never or less than half the time 99.7%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 47-2152.00: Work Schedules regular 61.48%, irregular 38.52%; Duration of Typical Work Week 40 hours 72.93%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VC BuildForward, program page: no-cost pre-apprenticeship for Ventura County residents only, limited spots, Multi-Craft Core Curriculum topics including tools and materials, health and safety, blueprint reading and basic math for construction, with help applying to union trades and math tutoring; no cohort dates, length or age limit shown",
+      "url": "https://www.vcbuildforward.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "County of Ventura Human Services Agency, Start a Career in Construction with VC Build Forward (June 25, 2026): no cost, Ventura County residents only, limited spots",
+      "url": "https://venturacounty.gov/human-services-agency/blog/2026/06/25/start-a-career-in-construction-with-vc-build-forward/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "UA Local 484, Join Our Union: highly selective, acceptance depends on the local's manpower needs; minimum requirements (18, or 17 if graduating in June but 18 to be dispatched; original California driver's license, Social Security card and high school diploma or GED, pre-algebra math test at 70% or better, oral interview, possible drug or alcohol test); applications on the 1st and 3rd Wednesday of every month",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "California DIR apprenticeship database, Ventura County Plumbing & Pipefitting J.A.C., Plumber: minimum age 18, high school/GED, driver's license, written and oral exams, 1955 N. Ventura Avenue, Ventura; data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=529",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "UA Local 484 home page: address 1955 North Ventura Avenue, Ventura, CA 93001",
+      "url": "https://www.ualocal484.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "UA Local 484, Join Our Union: plumber and steamfitter/pipefitter apprentice fields; five (5) year program, 7,500 hours on-the-job and 1,080 hours classroom; starting wage a percentage of the journeyman rate with a graduating increase; geographical area is Ventura County",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "UA Local 484 home page: 5-year program registered with the State of California, taught by Local 484 journeyman instructors",
+      "url": "https://www.ualocal484.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California DIR apprenticeship database, Ventura County Plumbing & Pipefitting J.A.C., Pipefitter: program length 60 months, data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=527",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California DIR apprenticeship database, Ventura County Plumbing & Pipefitting J.A.C., Plumber: program length 60 months, data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=529",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California DIR apprenticeship database, Ventura County Plumbing & Pipefitting J.A.C., Steamfitter: program length 48 months, data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=526",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ABC Southern California, Apprenticeship Program: plumbing program length four years, 7,200 on-the-job hours; classes one night a week plus three mandatory Saturdays a semester; requirements (at least 17 and a half with guardian signature, high school diploma or GED, driver's license and DMV record, one year of high school algebra, TABE test 70%, oral interview 80%); waitlist; out-of-pocket costs are tools and textbooks; wages set by the State and Department of Labor",
+      "url": "https://abcsocal.org/education-training/apprenticeship-program/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "ABC Southern California, Chapter Staff and Locations: ABC SoCal Los Angeles, 12979 Arroyo Avenue, San Fernando, CA 91340",
+      "url": "https://abcsocal.org/about-us/chapter-staff-location/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California DIR apprenticeship database, Southern California Chapter of ABC Plumbers Unilateral Apprenticeship Committee: program length 48 months, minimum age 18, high school/GED, one year of high school algebra, written and oral exams, listed for Ventura County; data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=2262",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Before Applying for the Examination: applicants must be 18 or older, and the qualifier must have at least four full years of journey-level, foreman, supervisor or contractor experience within the ten years before applying; who must be licensed: any project needing a permit or additional workers, or $1,000 or more in labor and materials",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Before_Applying_For_License.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Qualifying Experience for the Examination: up to three years of the four-year requirement may be credited for apprenticeship training (a Certificate of Completion of Apprenticeship or a union statement); at least one year must be practical experience",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Experience_For_Exam.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, List of All CSLB Fees: original application (exam or waiver for one classification) $450; initial license fee $200 sole owner, $350 non-sole owner ($450 + $200 = $650 is our math)",
+      "url": "https://www.cslb.ca.gov/About_Us/Library/Fees.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Issuing My License: applicants who pass the examination(s) get a bond and fee letter; initial license fee $200 sole owner; $25,000 contractor bond or cashier's check required for issuance",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Issuing_My_License.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB classification C-36, Plumbing Contractor",
+      "url": "https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Construction Technology, Courses: CT V71 Uniform Plumbing Code and CT V41 Plumbing Code Certification Preparation",
+      "url": "https://www.venturacollege.edu/departments/academic/construction-technology/courses",
+      "accessed": "2026-11-09"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: UA Local 484 does not publish a dollar starting wage, dues or a current application window beyond the 1st and 3rd Wednesday. Should we add a wage if the union can give one?]",
+    "[CONFIRM: The state listing shows 60 months for Plumber and Pipefitter but 48 months for Steamfitter, while the union says five years for all its apprenticeships. The copy uses the union's five years. OK?]",
+    "[CONFIRM: VC BuildForward's page shows no cohort dates, length or age limit. A search excerpt of an apprenticeship.gov listing says 18 and older, but that page blocked our read. Confirm age, next cohort and length with the Workforce Development Board of Ventura County.]",
+    "[CONFIRM: ABC SoCal's Plumbing page says classes meet at its LA/Ventura location, which is 12979 Arroyo Avenue in San Fernando. Are classes actually held in Ventura County at all, or only there?]",
+    "[CONFIRM: Conejo Valley Adult Education also sells an online Plumbing Foundations course through ed2go; its price page blocked our read and its job numbers are old. We left it out. Add it?]",
+    "[CONFIRM: education_level is 'high_school' under the EDD rule, but O*NET's education survey shows 43.26% of plumbers say a post-secondary certificate is required. Keep 'high_school'?]",
+    "[CONFIRM: schedule 'regular' is a moderately close call: O*NET Work Schedules show regular 61.48% and irregular 38.52%. OK?]"
+  ]
+}

@@ -9,9 +9,8 @@ import type { Answers } from "@/lib/quiz/scoring";
  *
  * Seed mode (no Supabase), so sessions are local ids ("l1-" plus the 40 answers) that the page
  * re-scores. The two answer sets below were found by running scoreQuiz and topFive over the real
- * seed data in data/ (20 career types; Curri, the one active featured placement, hires for 14 of
- * them: everything except biotech-lab-technician, cnc-machinist, electrician, elementary-teacher,
- * medical-assistant and registered-nurse). Re-run that check if data/ changes:
+ * seed data in data/ (41 career types; Curri, the one active featured placement, hires for 14 of
+ * them). Re-run that check if data/ changes:
  *   scoreQuiz(answers, seedCareerTypes(store)) -> topFive(result) vs data/employer-career-types.csv.
  */
 
@@ -20,8 +19,9 @@ import type { Answers } from "@/lib/quiz/scoring";
  * other interest at 1. Block B all 3. Block C: in college (Q33 B), a four-year degree (Q34 D), a
  * clear ladder (Q35 B), a desk (Q36 C), anywhere in the county (Q37 D), not sure when (Q38 D), a
  * clean quiet place (Q39 D), a different problem every day (Q40 B).
- * Top five on 2026-10-28: software-developer, data-analyst, accountant, digital-marketing-specialist,
- * product-designer. Curri hires for all five, so the gate passes and Curri is the featured card.
+ * Top five on 2026-11-10: software-developer, data-analyst, environmental-scientist,
+ * mechanical-engineer, accountant. Curri hires for three of them, so the gate passes and Curri is
+ * the featured card.
  */
 const GATE_PASSES: Answers = {
   1: 1, 2: 1, 3: 1, 4: 1, 5: 5, 6: 5, 7: 5, 8: 5, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1,
@@ -33,13 +33,13 @@ const GATE_PASSES_ID = "l1-11115555111111111111444433333333BDBCDDDB";
 /**
  * GATE FAILS. Found by a hill-climbing search over answer sets (scratch script, not kept) for a top
  * five with none of Curri's career types, then pushed for margin: Curri's best type
- * (software-developer, fit 0.717) sits 0.10 below the fifth (electrician, 0.816).
+ * (software-developer, fit 0.717) sits 0.12 below the fifth (veterinary-technician, 0.839).
  * Mixed hands-on, helping and creative interests; in college (Q33 B), a four-year degree (Q34 D),
  * paid while training (Q35 A), a shop or studio (Q36 E), East County (Q37 B), within a year (Q38 B),
  * blood fine but indoors (Q39 C), a different problem every day (Q40 B).
- * Top five on 2026-10-28: medical-assistant, cnc-machinist, registered-nurse, elementary-teacher,
- * electrician. 11 basic listings match; the page shows nine. Haas Automation, the only CNC machinist
- * employer, has no East County site and sorts last; the top-3 coverage rule (audit Q9) keeps it in.
+ * Top five on 2026-11-10: dental-hygienist, fitness-trainer, firefighter, medical-assistant,
+ * veterinary-technician. More basic listings match than the nine the page shows; the top-3 coverage
+ * rule (audit Q9) keeps an employer for each of the top three in.
  */
 const GATE_FAILS: Answers = {
   1: 3, 2: 5, 3: 5, 4: 4, 5: 4, 6: 3, 7: 4, 8: 1, 9: 1, 10: 1, 11: 4, 12: 3, 13: 3, 14: 2, 15: 4, 16: 5,
@@ -106,11 +106,12 @@ test.describe("quiz results", () => {
       return { tags: y(".vcc-card__tags"), title: y(".vcc-card__title") };
     });
     expect(order.tags).toBeLessThan(order.title);
-    // Audit Q2: each reason leads with the taker's own answers; no pay line, no repeated "start at".
+    // Audit Q2: each reason leads with the taker's own answers, with no pay line. These three do
+    // not all start at the same college, so the cards say where each path starts.
     const reasons = top.nth(0).getByRole("listitem");
     await expect(reasons.first()).toHaveText("You like figuring things out, and this job is about solving problems.");
     await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("Median pay in Ventura County");
-    await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("You can start this path at");
+    await expect(page.getByRole("list", { name: "Top career types" })).toContainText("You can start this path at");
     await expect(page.getByText("Top match", { exact: true })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 2, name: "3 more to explore" })).toBeVisible();
     await expect(page.getByRole("list", { name: "More career types" }).locator(":scope > li")).toHaveCount(3);
@@ -216,22 +217,18 @@ test.describe("quiz results", () => {
   test("no featured card when none of the top five is a type Curri hires for", async ({ page }) => {
     await page.goto(`/quiz/results/${GATE_FAILS_ID}`);
     const top = page.getByRole("list", { name: "Top career types" }).locator(":scope > li");
-    await expect(top.nth(0)).toContainText("Medical assistant");
+    await expect(top.nth(0)).toContainText("Dental hygienist");
     const employers = page.getByRole("list", { name: "Employers" }).locator(":scope > li");
     await expect(employers).toHaveCount(9);
     await expect(page.getByText("Featured employer", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Curri" })).toHaveCount(0);
     await expect(page.getByText(/^The first card is a featured employer/)).toHaveCount(0);
-    // Audit Q9: the #2 match's only employer makes the nine, and says what it hires for.
-    const haas = page.getByRole("list", { name: "Employers" }).getByRole("link", { name: /Haas Automation/ });
-    await expect(haas).toBeVisible();
-    await expect(haas).toContainText("CNC machinist");
+    // Audit Q9: an employer for the #2 match makes the nine, and says what it hires for.
+    await expect(page.getByRole("list", { name: "Employers" }).getByRole("link", { name: /Fitness trainer/ }).first()).toBeVisible();
     // Audit Q2: the top match leads with the taker's own answers, never the median pay.
     const reasons = top.nth(0).getByRole("listitem");
-    await expect(reasons.first()).toHaveText("You like helping people, and this job has you working with people.");
+    await expect(reasons.first()).toHaveText("You like helping people, and this job is about working with people and helping them.");
     await expect(top.nth(0)).not.toContainText("Median pay in Ventura County");
-    // All three top types start at the same place, so no card repeats it.
-    await expect(page.getByRole("list", { name: "Top career types" })).not.toContainText("You can start this path at");
     // The disclosure still ends the page.
     await expect(page.getByRole("link", { name: DISCLOSURE, exact: true })).toBeVisible();
   });

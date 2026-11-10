@@ -3,7 +3,7 @@
     "slug": "city-of-ojai",
     "name": "City of Ojai",
     "kind": "city",
-    "employer_slug": null,
+    "employer_slug": "city-of-ojai",
     "hr_url": "https://ojai.ca.gov/417/Human-Resources",
     "jobs_url": "https://ojaicity.applicantpro.com/jobs/",
     "platform": "applicantpro",

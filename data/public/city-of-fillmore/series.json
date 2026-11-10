@@ -14,7 +14,7 @@
     "series": 6,
     "classes_in_series": 17,
     "edges": 10,
-    "class_career_types": 1
+    "class_career_types": 4
   },
   "series": [
     {
@@ -132,7 +132,17 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "firefighter",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "firefighter",
+          "class_keys": [
+            "firefighter"
+          ]
+        }
+      ]
     },
     {
       "slug": "fiscal-assistant",
@@ -662,6 +672,27 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "administrative-assistant",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "firefighter",
+      "career_type": "firefighter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "firefighter"
+    },
+    {
+      "class_key": "information-technology-technician",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
     }
   ],
   "unmapped_top": [
@@ -674,11 +705,6 @@
       "slug": "pool-lifeguard",
       "name": "Pool Lifeguard",
       "class_count": 4
-    },
-    {
-      "slug": "firefighter",
-      "name": "Firefighter",
-      "class_count": 3
     },
     {
       "slug": "fiscal-assistant",

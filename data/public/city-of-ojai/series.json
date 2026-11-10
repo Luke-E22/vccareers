@@ -14,7 +14,7 @@
     "series": 12,
     "classes_in_series": 32,
     "edges": 20,
-    "class_career_types": 2
+    "class_career_types": 4
   },
   "series": [
     {
@@ -257,7 +257,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "administrative-assistant-1",
+            "administrative-assistant-2"
+          ]
+        }
+      ]
     },
     {
       "slug": "deputy-city-clerk",
@@ -1261,6 +1272,20 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "administrative-assistant-1",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "administrative-assistant-2",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
     }
   ],
   "unmapped_top": [
@@ -1293,11 +1318,6 @@
       "slug": "recreation-leader",
       "name": "Recreation Leader",
       "class_count": 3
-    },
-    {
-      "slug": "administrative-assistant",
-      "name": "Administrative Assistant",
-      "class_count": 2
     },
     {
       "slug": "deputy-city-clerk",

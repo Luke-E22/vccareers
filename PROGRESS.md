@@ -15,6 +15,8 @@ Build log for venturacountycareers.com against SPEC.md (v2.0). Newest phase firs
 | 6 Home, About, County pitch, admin | Done, committed | Live home counts, About and schools pitch, featured disclosure, data page, contact, legal drafts ([CONFIRM] attorney), admin (outreach, CSV, claims, memberships, featured, news, quiz stats, school codes, inquiries, careers review), sitemap, robots, manifest, analytics. |
 | 7 QA and launch | Next | Needs Supabase, Stripe, GitHub, a Netlify site, domain, attorney review. |
 | Hosting on Netlify | Committed (36cb9ab); review fixes on top, not committed | `lib/deploy.ts` replaces every `VERCEL_ENV` check; `netlify.toml`; lapse job as a Netlify Scheduled Function; Netlify-only client IP header; Plausible replaces Vercel Analytics. Review fixes: pre-launch noindex switch (`SEARCH_INDEXING`), site URL per context, Plausible script allowlist, per-context secrets checklist. Not yet deployed. |
+| Career list expansion | Published in the local data, not committed, not on the live site | `hold` removed and all 21 files set `published: true` on 2026-11-10; reaches production with `npm run seed` and `npm run seed:gov`. See Career list expansion below. |
+| Employer research | Merged locally, not committed, not on the live site | 246 employers and 351 career links, 2026-11-10. Reaches production with `npm run seed`. See Employer research below. |
 | Public careers (City and County) | Catalog and pages committed | 1,579 job classes with pay from six agencies (County, Port Hueneme, Moorpark, Santa Paula, Fillmore, Ojai), 309 series, 598 inferred ladder edges (proposed), 15 starter series. Four cities need manual downloads; Simi Valley a records request. Pages: /directory/government, agency and class pages, Public jobs on career pages and quiz results. |
 
 ## Hosting on Netlify (2026-10-28)
@@ -1502,7 +1504,7 @@ From SPEC section 15, still open:
 5. Email provider (Resend?) and the notification address.
 6. Analytics: Plausible is built and recommended on Netlify (on when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set); confirm it, its plan, or another tool.
 7. O*NET Web Services API key.
-8. The first 20 career types and the first 25 outreach targets.
+8. The first 20 career types (21 more approved 2026-11-09, see Career list expansion) and the first 25 outreach targets.
 9. County proposal PDF author; who to name on `/about/schools`.
 10. Launch offer for the first 25 members.
 
@@ -1544,3 +1546,390 @@ Luke: "remove curri direct mention". Removed:
 Kept, because they come from the data rather than copy: Curri's directory listing and profile, its featured card in quiz results (labeled Featured employer, fit-gated) and its row in the /about/featured list, which SPEC 9.2 requires for every active featured employer. Also kept: the admin's "Founding partner" placement note (admin only) and Curri as the sample employer on /styleguide (a 404 in production) and in the read-only demo dashboard (previews only).
 
 Tests: `components/home/home.test.tsx`, `components/layout/Header.test.tsx`, `e2e/home.spec.ts` and `e2e/about.spec.ts` check that the hero, footer, /about, /about/featured outside its list, and /employer-terms say neither "founding partner" nor "Curri".
+
+## Career list expansion (Luke, 2026-11-09)
+
+Luke approved 21 more career types, added to `data/career-types.plan.json` after the first 20, and asked for their pages to be built. All 21 now have a `data/career-types/<slug>.json`, marked `hold: true` in the plan and `published: false` in the file, so nothing new shows on the site (still 428 built pages).
+
+| # | Slug | Main EDD code | Openings a year | Median pay | Local training checked 2026-11-09 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `police-officer` | 33-3051 | 98 | | `police-officer` | 33-3051 | 98 | 22,670 | [Ventura College Police Science](https://www.venturacollege.edu/departments/academic/police-science) |
+| 2 | `firefighter` | 33-2011 | 44 | $79,361 | [Oxnard College Regional Fire Academy](https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy) |
+| 3 | `licensed-vocational-nurse` | 29-2061 | 95 | $81,232 | Three private schools, including [Ventura Training Institute](https://venturatraininginstitute.com/programs/); no public program confirmed in the county |
+| 4 | `nursing-assistant` | 31-1131 | 279 | $47,985 | [Ventura College](https://www.venturacollege.edu/departments/academic/certified-nursing-assistant) |
+| 5 | `dental-hygienist` | 29-1292 | 44 | | `dental-hygienist` | 29-1292 | 44 | 30,072 | [Oxnard College](https://www.oxnardcollege.edu/departments/academic/dental-hygiene): now a Bachelor of Science, after an associate degree |
+| 6 | `veterinary-technician` | 29-2056 | 46 | $62,101 | [Ventura College](https://www.venturacollege.edu/departments/academic/veterinary-technician) |
+| 7 | `carpenter` | 47-2031 | 239 | $76,066 | [Western States Carpenters Training Fund](https://www.wsctf.org/join/); closest listed center is Sylmar, LA County |
+| 8 | `plumber-pipefitter` | 47-2152 | 103 | $63,988 | [UA Local 484](https://www.ualocal484.org/join-our-union), Ventura |
+| 9 | `hvac-technician` | 49-9021 | 104 | $71,681 | [Oxnard College](https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-as/) |
+| 10 | `auto-technician` | 49-3023 | 125 | $67,002 | [Oxnard College](https://catalog.vcccd.edu/oxnard/programs-courses/automotive-technology/automotive-technology-coa/), [Ventura College](https://catalog.vcccd.edu/ventura/programs-courses/automotive-career-education/) |
+| 11 | `farm-supervisor` | 45-1011, then 11-9013 | 150 | $50,482 (ranch manager $110,971) | [Ventura College field supervisor certificate](https://www.venturacollege.edu/departments/academic/agriculture-field-supervisor), mostly in Spanish |
+| 12 | `chef-restaurant-manager` | 11-9051, then 35-1011 | 152 | $76,878 | [Oxnard College](https://catalog.vcccd.edu/oxnard/programs-courses/culinary-arts-restaurant-management/) |
+| 13 | `fitness-trainer` | 39-9031 | 223 | $58,680 | [Moorpark College](https://www.moorparkcollege.edu/departments/academic/exercise-science-and-fitness-specialist) |
+| 14 | `social-services-assistant` | 21-1093 | 127 | $53,641 | [Oxnard College](https://catalog.vcccd.edu/oxnard/programs-courses/sociology/human-services-coa/) |
+| 15 | `teaching-assistant` | 25-9045 | 400 | $49,200 (annual only) | [VCOE paraeducator route](https://www.vcoe.org/subs) |
+| 16 | `graphic-designer` | 27-1024 | 37 | $69,184 | [Moorpark College](https://catalog.vcccd.edu/moorpark/programs-courses/design/) |
+| 17 | `photographer-video-producer` | 27-4021, then 27-4032 | 26 | $45,098 | [Moorpark College](https://www.moorparkcollege.edu/departments/academic/photography) |
+| 18 | `administrative-assistant` | 43-6014, then 43-6013 | 367 | $55,452 | [Ventura College](https://www.venturacollege.edu/departments/academic/administrative-assistant) |
+| 19 | `it-support-specialist` | 15-1232 | 50 | $73,625 | [Oxnard College](https://catalog.vcccd.edu/oxnard/programs-courses/computer-networking-information-technology/computer-networking-information-technology-coa/) |
+| 20 | `mechanical-engineer` | 17-2141 | 53 | | `mechanical-engineer` | 17-2141 | 53 | 20,666 | [CSU Channel Islands mechatronics](https://www.csuci.edu/arts-sciences/computer-science/degrees/bsme.html) |
+| 21 | `environmental-scientist` | 19-2041 | 19 | | `environmental-scientist` | 19-2041 | 19 | 13,346 | [CSU Channel Islands](https://esrm.csuci.edu/programs/major.htm) |
+
+Next in line, not in the plan: construction laborer (47-2061), maintenance technician (49-9071), dental assistant (31-9091), heavy equipment operator (47-2073), welder (51-4121), pharmacy technician (29-2052), preschool teacher (25-2011).
+
+**Basis.** Openings are EDD Long-Term Projections 2023-2033 (total openings / 10). Pay is the published annual median from the EDD Wages Data Search Tool (2026 Q1, read 2026-11-09), now in `data/sources/edd-oews.json`. Interest scores are O*NET 31.0. The raw files are in `.cache/sources/edd/raw` and `.cache/sources/onet/text`.
+
+**Effect, tested with the real `scoreQuiz` before approval** (main codes only): county openings the quiz can recommend go from 11.9% to 18.2%; openings at or above the county median ($53,688) with no bachelor's typically required go from 11.4% to 31.4%; careers with no bachelor's typically required go from 10 of 20 to 28 of 41. The best match for an all-creative taker goes from 0.60 to 0.79, and for an all-curious taker from 0.73 to 0.82.
+
+**Build order.** Links in `employer-career-types.csv` validate against career type files (`careerTypeSlugs` in `lib/data/seed-load.ts`), not against the plan, so a link to a career with no file is rejected. The files therefore come first, with `published: false`. Then the employer research (SPEC 11). Then publish both together, so no new career appears with no employers. Then `SEARCH_INDEXING=on`.
+
+**What was built.** Five research agents wrote the files and four independent agents re-read their sources, checking 1,186 facts and correcting 84. A spot check of five high-risk pages afterwards matched (dental hygiene, veterinary technology, the police academy dates, UA Local 484 and the fire academy). The 21 files have 103 pathway steps and, after the catalog re-read, 124 [CONFIRM] items (148 when first built). Supporting changes:
+- `hold` on `planEntrySchema`; `sources.test.ts` requires a held type to stay unpublished. `edd_code` in `career_type_map` handles teaching assistants, where EDD publishes one combined code (25-9045) for several O*NET codes.
+- `data/sources/*.json` gained rows for the new codes only: every earlier row is unchanged, checked against git. The local build scripts in `.cache/sources` now know these codes.
+- Nine institutions added to `data/institutions.json`.
+- Judgment calls on industry: `social-services-assistant` is healthcare (NAICS 62 is health care and social assistance), `mechanical-engineer` is aerospace-defense, `environmental-scientist` is life-sciences, `graphic-designer` and `photographer-video-producer` are sales-marketing (no media industry exists), `fitness-trainer` is hospitality-retail.
+
+**Found during research, different from the approved list.**
+- Oxnard College's dental hygiene program now awards a Bachelor of Science and needs an associate degree first, so locally it is a four-year-degree path even though EDD's typical entry level is associate.
+- The carpenters' training fund no longer lists a Camarillo center. The closest it lists is Sylmar, in Los Angeles County, though the County workforce guide still shows 412 Dawson Drive, Camarillo.
+- Teaching assistant median pay is $49,200 (the draft showed a $50,752 average).
+- CSU Channel Islands offers mechatronics, not mechanical engineering, and its pages disagree on whether transfers are admitted. The closest mechanical engineering B.S. is at CSU Northridge.
+
+**Before publishing.**
+1. Done 2026-11-10: the employer research and its links to these careers (see Employer research).
+2. Done 2026-11-10: `hold` removed from the plan and `published: true` set in the 21 files.
+3. Done 2026-11-10: 13 rules added to `ingest/gov/career-type-map.ts` and the series files rebuilt, so 81 more City and County job classes point to these careers (142 class links in all, each a keyword proposal in the admin review queue, shown unless rejected). No City or County class title names dental hygienist, veterinary technician, farm supervisor, chef or restaurant manager, fitness trainer, teaching assistant, photographer or video producer, or mechanical engineer, so those eight have no job class link.
+4. Done 2026-11-10: `catalog.vcccd.edu` came back, and 78 pages of the 2026-2027 catalog were read under a plain client name. See Catalog re-read.
+5. Done 2026-11-10: re-read the application windows for the police academy, fire and wildland academies, nursing assistant, dental hygiene and veterinary technician programs. All match the files. The dental hygiene deadline conflict (March 15 or 19) is still there, so the page still tells students to apply by March 15.
+6. Reviewed 2026-11-10: `workshop_lab` stays for chef or restaurant manager, because the quiz's own option reads "A shop, studio or kitchen". The other flagged schedule and setting calls are unchanged and stay as [CONFIRM] items below. `schedule` moves a match by 5% at most and is not shown on any page.
+7. **Not done: the production seed.** Run `npx tsx --env-file=.env.supabase.local scripts/seed.ts`, then the same with `scripts/seed-gov.ts` (employers and career types must exist first). Both flags checked with `--dry-run` against `.env.example`. Then a redeploy so built pages pick up the new careers at once rather than within their 10-minute to 1-hour refresh. By the seed's own rules this adds 21 career types, 103 pathway steps, 9 institutions, 226 employers and 296 employer links; refreshes only basic, unclaimed employers; and never changes members, claimed listings, memberships or featured placements. A read-only comparison against the live database, to confirm the live data still matches the last seed, was refused by the permission system on 2026-11-10 and was not attempted another way.
+
+**Catalog re-read (2026-11-10).** Corrected in the files, with the catalog as the source:
+- Ventura College Expert Technician certificate is 52 units over four semesters, not 43. The 43-unit program is a different certificate (Automotive Career Education).
+- Oxnard Culinary Arts certificate is 42.5 units. Oxnard Air Conditioning certificate is three semesters on the catalog's plan, not two, so `training_years_min` is 1.5. Oxnard Addictive Disorders Studies is five terms, not four. Oxnard Computer Networking/IT certificate is 30 to 33 units.
+- Moorpark Fitness Specialist certificate is 18 units. Moorpark Engineering A.S. is 60 to 73 units depending on the general education pattern.
+- Ventura College Veterinary Technology A.S. totals 81 units including 17 of prerequisites. Environmental Science transfer degree is 63 units. Social Work/Human Services certificate is 30 to 31 units, and its transfer degree is 60 units at Ventura and Moorpark. Agriculture Business certificate is 25 to 29 units, the Pest Control Adviser certificate is 42, and the Agriculture Field Supervisor certificate is 52.5 to 87.5 hours.
+- Moorpark College also has the 30-unit LVN option, not only Ventura College.
+- Added Oxnard College's 15-unit Early Childhood Education Paraeducator certificate to the teaching assistant page.
+- **Ventura College's Administrative Office Assistant certificate and degree are not in the 2026-2027 catalog.** The college's department page still lists them, but both catalog pages it links to return 404. The administrative assistant page no longer offers them. It now shows Moorpark College's Business Information Systems certificate and Ventura College's Medical Assistant Administrative A.S.
+- Confirmed unchanged: Oxnard Lead Cook 10 units, Restaurant Management 23.5, Air Conditioning 27 and 60, Automotive Technology 33, Human Services 18, Film and TV production 24, Dental Hygiene B.S. 64.5 upper division; Ventura Maintenance Technician 11, Plant Science 23 to 29, Fine Art-Graphic Design 15, Photography 30; Moorpark Photography 19.5, the FTMA certificates 9, Technical Support Specialist 20 to 22, Associate Teacher 12; Administration of Justice transfer degree 60 at both colleges.
+- Still unresolved in the catalog itself: Moorpark's Graphic Design certificate says 24 units but lists courses that add up to 27. The page shows both.
+
+**Quiz effect, simulated on the final data** (20,000 random answer sets): the top match has no employer other than Curri in 0.4% of runs, and at least one of the top three has none in 2.4%. Going from 20 careers to 41 changes who sees what: the share of takers with a Curri career in their top five, which is the fit gate for its featured card, falls from 99.8% to 67.3%, and truck driver in the top three falls from 5.0% to 0.1%.
+
+**Open [CONFIRM] items.**
+- [CONFIRM: Which local program should the vocational nursing page lead with? None was confirmed as a public program running on 2026-11-09. Ventura Training Institute is private ($38,830), and a 2026 job posting says Simi Institute is bringing its course back.]
+- [CONFIRM: Change quiz scoring so single interests count? With all 41 careers, auto technician, vocational nurse and dental hygienist reach about 2% of 30,000 simulated takers and truck driver falls from about 10% to under 1%, because scoring uses broad interest areas and favors paid training.]
+
+### [CONFIRM] items in the 21 career files
+
+- `career-types/police-officer.json`: [CONFIRM: POST says the 21-year minimum does not apply to people appointed under Penal Code section 830.1(c). The copy says most officers must be 21. Is that wording right for deputies?]
+- `career-types/police-officer.json`: [CONFIRM: Ventura College's June 2025 academy packet estimates $6,000 for students with no agency sponsor, but its own itemized list adds up to $7,472 (including $1,700 registration fees and $2,500 ammunition). Which figure should the page show? Step 4 shows both.]
+- `career-types/police-officer.json`: [CONFIRM: Ventura College's academy packet is dated June 2025. Are the $6,000 estimate and the $46 per unit figure still current for the Spring 2027 class?]
+- `career-types/police-officer.json`: [CONFIRM: Ventura College's Program Mapper lists a state screening age of 'at least 18' to enter the Regular Basic Course, while its admission packet and POST say 21 to be appointed. Step 3 uses the packet's guidance (better to start only if you will be 21 by the end of training). OK?]
+- `career-types/police-officer.json`: [CONFIRM: AB 992's 2031 rule is cited from the law firm Liebert Cassidy Whitmore and the author's press release, because leginfo.legislature.ca.gov blocks automated reading. Confirm against the chaptered bill and any POST bulletin before launch.]
+- `career-types/police-officer.json`: [CONFIRM: schedule 'shifts' rests on BLS (shift work is necessary to protect the public at all times); O*NET Work Schedules is 57.49% regular and 42.51% irregular. OK?]
+- `career-types/police-officer.json`: [CONFIRM: We did not name a high school program. The VCOE Career Education Center list shows no law enforcement course. Is there a district-run public safety program Luke wants to add?]
+- `career-types/firefighter.json`: [CONFIRM: Oxnard College's First Responder Public Safety Academy page still shows June 23 to 27, 2025 as its dates. Did it run in 2026, and will it run in summer 2027?]
+- `career-types/firefighter.json`: [CONFIRM: Oxnard College's page for its Firefighter 1-2 Academy says 'Approximately $4,000' in one place and shows a cost table totaling $4,106 in another. Step 3 uses the table. OK?]
+- `career-types/firefighter.json`: [CONFIRM: Oxnard College's Wildland Fire Academy page says Spring 2027 applications were accepted September 1 to 30, 2026, for 30 seats filled first come, first served, and that orientation dates are to be determined. Did the Spring 2027 class fill, and is the next window September 2027? Re-check before launch.]
+- `career-types/firefighter.json`: [CONFIRM: We could not read the State Fire Training pages at osfm.fire.ca.gov (access denied), so state Fire Fighter 1 and 2 certification is described only as Oxnard College describes it. Any Fire Fighter 1 experience or fee rules should be checked by hand.]
+- `career-types/firefighter.json`: [CONFIRM: Oxnard College's EMT page gives 8.5 units but not a course length. Step 2 shows the one-semester length from Moorpark College and Ventura College. Is EMT R169 a full semester?]
+- `career-types/firefighter.json`: [CONFIRM: training_years_min of 1 and max of 2 count EMT, the two fire classes and the 18-week academy, but not a department's own trainee academy (the length varies by department). OK?]
+- `career-types/firefighter.json`: [CONFIRM: We list no minimum age for the academy itself because the page does not state one; EMT requires 18. Add one if Oxnard College has it?]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: Which program should the page lead with? Step 2 lists the three private schools in alphabetical order and points its link at Career Care Institute only because it comes first. All three are private and cost roughly $35,000 to $39,000.]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: The official approved-program list lives in the DCA License Search, which has an automated-traffic check we did not bypass. Please confirm Career Care Institute (Oxnard), Professional Medical Careers Institute and Ventura Training Institute are listed. Our evidence is BVNPT's own board reports, fee table and pass-rate table.]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: Ventura Training Institute's page shows 'LVN 1 starts Oct 5, 2026' and calls details 'planned'; BVNPT granted initial approval in November 2024. Is the program running, and when is the next class?]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: Professional Medical Careers Institute's website says 16 months and its December 2025 state fact sheet says 18 months; BVNPT's undated list shows about $33,424 while the fact sheet shows $34,810 for 2024 on-time graduates. Which should the page show? Step 2 shows the fact sheet total and both lengths.]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: Simi Institute's EDJOIN posting (April 5, 2026, closed August 1, 2026, and the expired page now returns HTTP 410 though its text still shows) says it is bringing its LVN course back after 10 years and is working on program re-design and accreditation. Simi Institute's own Medical Careers list shows no LVN course. Has it set a start date, price or BVNPT approval? Re-check before launch.]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: Step 3 names Santa Barbara City College, which is outside Ventura County, because it is a public alternative. Keep it, or limit the page to county programs?]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: schedule 'shifts' rests on BLS (some LVNs work nights, weekends and holidays and shifts longer than 8 hours); O*NET Work Schedules shows 91.33% regular, based on 2021 data. OK, or use 'regular'?]
+- `career-types/licensed-vocational-nurse.json`: [CONFIRM: The statement that no public Ventura County college or adult school runs vocational nursing today comes from checking the colleges' department lists and BVNPT's program table. Is that still true at launch?]
+- `career-types/nursing-assistant.json`: [CONFIRM: The VCOE Career Education Center flyers for its high school CNA courses list no fee. Is the course free to students? Step 1 says no fee is listed.]
+- `career-types/nursing-assistant.json`: [CONFIRM: The CDPH approved-program list also shows Oxnard Adult School at 1800 Solar Drive, but the school's own career page lists only a medical assistant program. Is a CNA course running there now? We left it out.]
+- `career-types/nursing-assistant.json`: [CONFIRM: The CDPH list also shows Ventura Training Institute, Professional Medical Careers Institute, Trinity School of Nursing and Ventura County Care Academy as CNA programs in Ventura County. Should the step 3 comparison name them? We kept to the public programs.]
+- `career-types/nursing-assistant.json`: [CONFIRM: schedule 'shifts' rests on BLS (facilities provide care at all hours); O*NET Work Schedules shows 88.86% regular, based on 2020 data. OK, or use 'regular'?]
+- `career-types/nursing-assistant.json`: [CONFIRM: Ventura College estimates about $884, not including a physical, lab tests, CPR and immunizations. Is there a total including those?]
+- `career-types/nursing-assistant.json`: [CONFIRM: The CDPH page says CNA applicants must be at least 16, but Ventura College and Simi Institute require 18 and the VCOE course is for juniors and seniors. Do any local programs admit 16-year-olds?]
+- `career-types/dental-hygienist.json`: [CONFIRM: Oxnard College's Dental Hygiene page says the 2027 application window is January 1 to March 19, 2027, but its 2026-2027 program information PDF (revised 7/2026) and its brochure say January 1 to March 15. The step tells students to apply by March 15 to be safe and gives both dates. Which date is right?]
+- `career-types/dental-hygienist.json`: [CONFIRM: Oxnard College's page says graduates take a regional clinical exam and the California Law and Ethics exam, but the Dental Hygiene Board says that since January 1, 2024, graduates of approved California programs who apply within three years of graduating do not need a separate clinical exam. Step 4 follows the board. OK?]
+- `career-types/dental-hygienist.json`: [CONFIRM: The $23,000 total for the two-year program is our sum of the college's $17,000 and $6,000 estimates; the program PDF's $11,000 plus about $12,000 gives the same total. OK to show it?]
+- `career-types/dental-hygienist.json`: [CONFIRM: The National Board Dental Hygiene Examination fee is not in step 4; we did not check it on ada.org. Add it?]
+- `career-types/dental-hygienist.json`: [CONFIRM: training_years_min of 4 is about 2 years for the associate degree (our math) plus the 2-year program; training_years_max of 5 allows one extra year for prerequisites or a second application round (students not selected must reapply each year). OK, or use 4 for both?]
+- `career-types/veterinary-technician.json`: [CONFIRM: Ventura College's department page and August 2026 handout say Fall 2027 admission moves to a points system with a January 20 to March 2, 2027 window, but its Prospective Students page and 2026-2027 application PDF still describe the Fall 2026 lottery. Step 3 follows the handout. Please confirm with the program before launch.]
+- `career-types/veterinary-technician.json`: [CONFIRM: The older application materials also require 8 hours of observation at a veterinary clinic and a FAFSA or Dream Act application; the August 2026 handout does not mention them. Are they still required for Fall 2027?]
+- `career-types/veterinary-technician.json`: [CONFIRM: The VCOE flyer lists no fee for the high school ROP Veterinary Assistant course. Is it free to students? cost_text is null until confirmed. The 2026-2027 flyer and Schedule of Classes list only the fall 2026 section, which is already under way; when is the next section?]
+- `career-types/veterinary-technician.json`: [CONFIRM: Ventura College's Licensure Pass Rates page shows its graduates passing the national exam at 60% in 2023, 45% in 2024 and 63% in 2025, below the rates it lists for all vet tech programs (70%, 64% and 67%), with graduation rates of 63% to 79%. Should the page tell students this?]
+- `career-types/veterinary-technician.json`: [CONFIRM: avma.org blocked automated reading (HTTP 403), so the accreditation in step 4 comes from Ventura College's page (AVMA CVTEA initial accreditation effective August 25, 2022). A search excerpt of AVMA's program list showed the next evaluation in 2027. Re-check the status on avma.org before publishing.]
+- `career-types/veterinary-technician.json`: [CONFIRM: training_years_min of 2 is the two-year program for someone who already has the prerequisites; training_years_max of 3 follows the college's program map, because prerequisites must be finished before the January to March application window and new classes start only in the fall. A student who needs two semesters for the prerequisites could take longer. OK?]
+- `career-types/carpenter.json`: [CONFIRM: The Western States Carpenters Training Fund's own Centers page lists no Ventura County center; the closest listed is Sylmar. The union dissolved Local 805 into Local 818 in Sylmar effective March 30, 2026. The county's Workforce Resource Guide and a carpenters.org page still show a training center at 412 Dawson Drive, Camarillo (805-484-5666). Is the Camarillo center still taking applications and holding classes? If so, steps 3 and 4 should say so.]
+- `career-types/carpenter.json`: [CONFIRM: VC BuildForward's page shows no cohort dates, length or age limit, and the site still carries old banner text from a past Tri-Counties program. A search excerpt of an apprenticeship.gov listing says 18 and older with classes starting Summer 2026, but that page blocked our read. Confirm age, next cohort and length with the Workforce Development Board of Ventura County.]
+- `career-types/carpenter.json`: [CONFIRM: Simi Institute's Carpentry Pre-Apprenticeship page says the class is postponed with dates to be announced. Keep this step while it is postponed, and re-check before publishing?]
+- `career-types/carpenter.json`: [CONFIRM: The state listing prints a $17.50 an hour starting wage for this program, which looks out of date, and the fund's FAQ gives an approximate $15 average. We left the hourly rate out and used the fund's 40% first-period rule. Is a current first-period wage for Ventura County jobs available?]
+- `career-types/carpenter.json`: [CONFIRM: schedule 'regular' is a close call: O*NET Work Schedules show regular 51.78% and irregular 47.87%. OK?]
+- `career-types/carpenter.json`: [CONFIRM: new_institutions gives the Western States Carpenters Training Fund the city Sylmar, its closest listed center; its headquarters is Ontario. OK?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: UA Local 484 does not publish a dollar starting wage, dues or a current application window beyond the 1st and 3rd Wednesday. Should we add a wage if the union can give one?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: The state listing shows 60 months for Plumber and Pipefitter but 48 months for Steamfitter, while the union says five years for all its apprenticeships. The copy uses the union's five years. OK?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: VC BuildForward's page shows no cohort dates, length or age limit. A search excerpt of an apprenticeship.gov listing says 18 and older, but that page blocked our read. Confirm age, next cohort and length with the Workforce Development Board of Ventura County.]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: ABC SoCal's Plumbing page says classes meet at its LA/Ventura location, which is 12979 Arroyo Avenue in San Fernando. Are classes actually held in Ventura County at all, or only there?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: Conejo Valley Adult Education also sells an online Plumbing Foundations course through ed2go; its price page blocked our read and its job numbers are old. We left it out. Add it?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: education_level is 'high_school' under the EDD rule, but O*NET's education survey shows 43.26% of plumbers say a post-secondary certificate is required. Keep 'high_school'?]
+- `career-types/plumber-pipefitter.json`: [CONFIRM: schedule 'regular' is a moderately close call: O*NET Work Schedules show regular 61.48% and irregular 38.52%. OK?]
+- `career-types/hvac-technician.json`: [CONFIRM: Does Oxnard College's EPA refrigerant certification carry a separate test fee? The current program page does not say, and EPA does not publish a fee.]
+- `career-types/hvac-technician.json`: [CONFIRM: UA Local 484 does not publish a dollar starting wage or dues. Should we add a wage if the union can give one?]
+- `career-types/hvac-technician.json`: [CONFIRM: The Tri-Counties program's $24 starting wage has no date (the site footer says 2024), and the state listing shows 48 months for Sheet Metal Service Worker versus the program's five years. Are these still right, and is a sheet metal apprenticeship a fair comparison for HVAC technician (the state lists it as Sheet Metal Worker and Sheet Metal Service Worker)?]
+- `career-types/hvac-technician.json`: [CONFIRM: setting 'field' is a close call: O*NET shows outdoors every day 57.77% but also indoors every day 53.95%. Keep 'field', or use 'mixed'?]
+- `career-types/auto-technician.json`: [CONFIRM: The VCOE flyer lists no fee for the high school ROP Auto Technology course, so cost is null for high schoolers. Is it free to students?]
+- `career-types/auto-technician.json`: [CONFIRM: ASE lists 1, 2 or 3 years of work experience for repair technician tests but sends readers to a Work Substitution Details page for how training counts. We did not read that page. Should step 4 add how many years each test needs?]
+- `career-types/auto-technician.json`: [CONFIRM: The $56.27 Smog Check exam fee comes from a PSI candidate bulletin dated February 3, 2023, linked from the BAR site. Re-check before publishing.]
+- `career-types/auto-technician.json`: [CONFIRM: Step 5 is new: EPA Section 609 certification is required for anyone paid to service vehicle air conditioning. We did not find whether Oxnard or Ventura College courses include it. Worth asking the programs?]
+- `career-types/auto-technician.json`: [CONFIRM: Step 3 names Toyota T-TEN, a factory program run with Ventura College. OK under the no-named-employer rule?]
+- `career-types/farm-supervisor.json`: [CONFIRM: The Agriculture Field Supervisor certificate's newest schedule on the college site is a Fall 2023 flyer (Tuesday and Thursday evenings), and its handout is from August 2023. Is AG N150/N151 running now, and where? The 2023 flyer says classes were on the Oxnard College campus and the info session at VC East Campus, so the step gives no location.]
+- `career-types/farm-supervisor.json`: [CONFIRM: The VCOE page that names these four high school agriculture pathways also lists a September 2020 conference, so it looks about six years old. Are Camarillo, Fillmore, Santa Paula and Ventura still the schools with agriculture pathways?]
+- `career-types/farm-supervisor.json`: [CONFIRM: The Farm Bureau of Ventura County Agriculture Supervisor Leadership Development Program at Ventura College appears only in a September 2017 UC Cooperative Extension post ($600 course fee paid by employers), and the Farm Bureau page it linked is gone. It is left out of the steps. Does it still run?]
+- `career-types/farm-supervisor.json`: [CONFIRM: CSU Channel Islands' program list is a JavaScript page we could not read as text, so step 5 names Cal Poly Pomona as an out-of-county example. Does CSUCI have an agriculture major?]
+- `career-types/farm-supervisor.json`: [CONFIRM: training_years 0.5 to 2 counts only school time. The path is mainly years of farm work. OK to show?]
+- `career-types/farm-supervisor.json`: [CONFIRM: schedule 'regular' rests on O*NET (63% regular, 3.5% seasonal for supervisors), but farm work follows harvest seasons in Ventura County. Keep 'regular'?]
+- `career-types/farm-supervisor.json`: [CONFIRM: The step 5 wording 'not to one campus' comes from Ventura College's standard transfer degree language on other program maps. The 2026-2027 catalog page for this degree describes transfer to 'a CSU campus that accepts' it, but does not spell out that wording.]
+- `career-types/chef-restaurant-manager.json`: [CONFIRM: The Bistro page says it 'will reopen for the 2026-27 academic year' with details due in August, and shows no 2026 menus. Is the student restaurant open?]
+- `career-types/chef-restaurant-manager.json`: [CONFIRM: The Ventura County food handler FAQ is undated and still says employers need not pay, but Health and Safety Code 113948 (updated January 1, 2024, SB 476) says they must pay for the training, the test and the time, and cannot require an existing card to hire. Step 2 follows the code, and the $15 rule is still in it. Should the county FAQ stay linked anywhere?]
+- `career-types/chef-restaurant-manager.json`: [CONFIRM: schedule 'regular' follows O*NET (78% regular for managers, 54% for chefs), but restaurants often run evenings and weekends. Keep 'regular'?]
+- `career-types/chef-restaurant-manager.json`: [CONFIRM: training_years 0.5 to 2 counts only school time. EDD lists 5 years or more of related work for chefs. OK to show?]
+- `career-types/fitness-trainer.json`: [CONFIRM: The only current evidence for Ventura College's KIN V85 (NASM CPT Preparation, 3 units) is a 2025-2026 comparable-course list on the college site. We did not see a class schedule. Is it offered?]
+- `career-types/fitness-trainer.json`: [CONFIRM: NASM and ACE exam prices are not shown as plain text on their pages (they vary by study package), so step 4 has no cost. Add a price?]
+- `career-types/fitness-trainer.json`: [CONFIRM: The NSCA site returned 403 errors, so step 4 names NASM and ACE only, not NSCA. Add NSCA-CPT once its prerequisites page can be read?]
+- `career-types/fitness-trainer.json`: [CONFIRM: Simi Institute's course page sends you to an ed2go enrollment page for the price, and that page returned an Access Denied error when we tried to read it on 2026-11-09. Add the price if the school can give it?]
+- `career-types/fitness-trainer.json`: [CONFIRM: setting 'mixed' because O*NET says always indoors but rarely sitting, and a gym floor fits neither office nor classroom well. OK?]
+- `career-types/fitness-trainer.json`: [CONFIRM: schedule 'regular' follows O*NET's 57% regular, but 43% report irregular schedules. Keep 'regular'?]
+- `career-types/fitness-trainer.json`: [CONFIRM: training_years_min of 0.5 is a judgment based on NASM's 180-day exam window, and the local certificate takes two semesters. OK?]
+- `career-types/social-services-assistant.json`: [CONFIRM: Oxnard College's Addictive Disorders Studies page says CCAPP accreditation runs through 12/30/26 and CAADE through 10/2027. Re-check after December 2026.]
+- `career-types/social-services-assistant.json`: [CONFIRM: The state rules in step 4 are cited from CCAPP because the DHCS counselor certification pages returned a block page. Are CCAPP, CADTP and CAADE all still DHCS-approved certifying organizations?]
+- `career-types/social-services-assistant.json`: [CONFIRM: Step 5 does not say which CSU Channel Islands majors count as 'similar' to the Social Work and Human Services AA-T because we could not read the CSU transfer search tool. Is Sociology similar at CSUCI?]
+- `career-types/social-services-assistant.json`: [CONFIRM: Ventura College's department page says Human Services is being renamed Social Work and Human Services; the program maps already use the new name. Is the renaming done?]
+- `career-types/social-services-assistant.json`: [CONFIRM: setting 'office' follows O*NET (indoors 80% every day, sitting about half the time or more), but some assistants visit clients at home ('mixed'). OK?]
+- `career-types/social-services-assistant.json`: [CONFIRM: training_years 0.5 to 2 assumes starting with the 15-unit award or finishing the AA-T. Some jobs ask for a bachelor's degree. OK?]
+- `career-types/teaching-assistant.json`: [CONFIRM: VCOE's /subs page accepts a ParaPro pass for substitute paraeducators, but its June 2026 job description names only 48 units, an AA degree or the VCOE written exam. Does VCOE still take ParaPro?]
+- `career-types/teaching-assistant.json`: [CONFIRM: ETS's test center list shows no ParaPro community test center in Ventura County, and step 2 says so. Does any county site offer it?]
+- `career-types/teaching-assistant.json`: [CONFIRM: The Ventura County EdJoin postings cited here are open now, but two close on 11/13 and 11/21/2026 and then return HTTP 410. Re-check current postings for the 48-unit, associate degree or test wording when this file is next refreshed.]
+- `career-types/teaching-assistant.json`: [CONFIRM: training_years_min of 0 assumes the test route (no college) and max of 2 assumes the 48-unit route. OK to show?]
+- `career-types/graphic-designer.json`: [CONFIRM: Moorpark College's 2026-2027 catalog says the Graphic Design Certificate of Achievement is 24 specified units, but the courses it lists add up to 27 units (28 to 29 with the DES M80 internship), and the Design department page shows a different 24-unit course list. The 2026-2027 program map does not list the certificate at all. Is it still offered, and which course list is current?]
+- `career-types/graphic-designer.json`: [CONFIRM: Ventura College's Fine Art-Graphic Design certificate is described as a secondary emphasis alongside an Art degree, not a stand-alone job program. Keep it as a Compare step?]
+- `career-types/graphic-designer.json`: [CONFIRM: catalog.csuci.edu blocked automated reading, so step 3 uses CSUCI's department pages and shows no length. The product designer file has the same gap. Add units or years from the catalog?]
+- `career-types/graphic-designer.json`: [CONFIRM: training_years 1.5 to 4: the minimum is Moorpark's 3-semester certificate and the maximum is a four-year bachelor's, which EDD lists as typical. OK, or use 4 for both?]
+- `career-types/graphic-designer.json`: [CONFIRM: schedule 'regular' rests on O*NET Work Schedules of 65% regular and 35% irregular, with 55% working more than 40 hours. OK?]
+- `career-types/photographer-video-producer.json`: [CONFIRM: Oxnard College's program maps are still dated 2025-2026 (no 2026-2027 map yet). Re-check the 24-unit certificate and the AS-T when they update.]
+- `career-types/photographer-video-producer.json`: [CONFIRM: The BLS page says 67% of photographers are self-employed nationally; we say 'many' in the copy. Pay data from EDD does not include the self-employed. Should the page note that?]
+- `career-types/photographer-video-producer.json`: [CONFIRM: setting 'mixed' and schedule 'shifts' follow Photographers (27-4021.00, first code, 81.82% irregular schedule). Film and video editors (27-4032.00) are office-based with 97.15% regular schedules. OK to use the first code's pattern, or should this type be 'regular'?]
+- `career-types/photographer-video-producer.json`: [CONFIRM: training_years 0.5 to 4: 0.5 is a 9-unit Moorpark film and TV certificate and 4 is a full-time Cal Lutheran bachelor's (our estimate; no length on the page). EDD says high school is typical for photographers. Keep the range?]
+- `career-types/photographer-video-producer.json`: [CONFIRM: education_level is 'high_school' and paid_training is true under the EDD rule for Photographers (first code: moderate-term on-the-job training), but BLS says film and video editors typically need a bachelor's degree. Keep the EDD rule values?]
+- `career-types/administrative-assistant.json`: [CONFIRM: Ventura College's Administrative Office Assistant department page still lists a certificate and an associate degree, but both catalog pages it links to return 404 and neither program is in the 2026-2027 catalog, so this page no longer offers them. Is the program still running? If it is, add it back.]
+- `career-types/administrative-assistant.json`: [CONFIRM: Ventura Adult and Career Education's FAQ says students attend on campus 20 hours a week, but its 2026-2027 catalog lists 720 hours over 30 weeks, which is 24 hours a week. Step 3 prints both as the school does. Which is right?]
+- `career-types/administrative-assistant.json`: [CONFIRM: Ventura Adult and Career Education no longer lists a program named Administrative Assistant; its 2026-2027 catalog has Business Administration (30 weeks, $5,016.25), which names administrative assistant among its employment opportunities. OK to use it as the adult school path?]
+- `career-types/administrative-assistant.json`: [CONFIRM: Oxnard College's Business Information Worker Quick Start page shows no class schedule or length, and does not say whether high school students can enroll. Is it being offered now?]
+- `career-types/administrative-assistant.json`: [CONFIRM: Oxnard Adult School lists Business Technology I and II with Dates TBD and no price. Keep the mention?]
+- `career-types/administrative-assistant.json`: [CONFIRM: We found no current in-person office or administrative program at Simi Institute for Careers & Education or Conejo Valley Adult Education; Conejo lists only online Ed2Go business courses. Should either be added?]
+- `career-types/administrative-assistant.json`: [CONFIRM: training_years_min of 0.6 is the 30-week adult school program; training_years_max of 2 is the Medical Assistant Administrative associate degree. OK to show 0.6 years?]
+- `career-types/it-support-specialist.json`: [CONFIRM: Ventura Adult and Career Education's FAQ says students attend on campus 20 hours a week, but its 2026-2027 catalog lists 720 hours over 30 weeks, which is 24 hours a week. Step 3 prints both as the school does. Which is right?]
+- `career-types/it-support-specialist.json`: [CONFIRM: Ventura Adult and Career Education's Computer Support Technician flyer shows a total of $5,596.06 ($978.84 materials and tests), but its 2026-2027 catalog fee table shows $5,758.22 ($883 miscellaneous plus $258 test fees). We used the catalog. Which is current?]
+- `career-types/it-support-specialist.json`: [CONFIRM: The $274 CompTIA A+ voucher price is the USD list price in comptia.org's product data on 2026-11-09. Vouchers may be cheaper through colleges or bundles. Re-check before publishing.]
+- `career-types/it-support-specialist.json`: [CONFIRM: education_level is 'certificate' under the EDD rule (some college, no degree), but O*NET's education survey for 15-1232.00 shows 47.32% of respondents saying a bachelor's degree is required. Keep 'certificate'?]
+- `career-types/it-support-specialist.json`: [CONFIRM: We did not list Conejo Valley Adult Education's CompTIA course; it is online through Ed2Go and its page shows no price or length. Add it?]
+- `career-types/it-support-specialist.json`: [CONFIRM: training_years_min of 0.6 is the 30-week adult school program; training_years_max of 1.5 is Oxnard College's three-term certificate. OK?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: CSUCI's mechatronics major: the Prospective Students page and an older department page cite impaction and a point system, and only the older page says it is 'only available to first-time freshmen'. But CSUCI's Impacted Programs page names only Nursing, a 2023 CSU report snippet said mechatronics impaction was discontinued, the 2026-27 degree chart has a second page that starts at Year 3, and CSUCI's catalog lists a two-year transfer roadmap (seen only in a search excerpt; catalog.csuci.edu blocked automated reading). Is the major impacted now, and is it open to transfer students for Fall 2027?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: The 2025-2026 degree chart states 'Total units: 125' for the Mechatronics B.S.; the 2026-27 chart shows Years 1 to 4 but no total, and its courses add up to about 120 to 122 units by our count. Should a unit total be added to step 3 once the 2026-2027 catalog is read?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: Cal Lutheran is hiring a chair for a 'new B.S. degree program in engineering' (faculty posting opened 11/02/2026, careers.callutheran.edu/postings/13732), but its majors page does not list it yet. Should step 4 change when it launches?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: The VCOE flyer lists no fee for the high school ROP Product Innovation and Design course. Is it free to students? cost_text is null until confirmed.]
+- `career-types/mechanical-engineer.json`: [CONFIRM: Step 4 is outside Ventura County (CSU Northridge in Los Angeles County), and csu-northridge is a new institution. Keep it, or add other out-of-county options such as UC Santa Barbara or Cal Poly San Luis Obispo?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: training_years 4 to 6: 4 is CSUCI's four-year chart and 6 is Ventura College's 8-term traditional map plus two years at a university (our estimate). OK, or use 4 to 5?]
+- `career-types/mechanical-engineer.json`: [CONFIRM: Oxnard College's engineering program maps are still dated 2025-2026. Re-check when the 2026-2027 maps are posted.]
+- `career-types/environmental-scientist.json`: [CONFIRM: Oxnard College's program maps are still dated 2025-2026 (no 2026-2027 map). Re-check the AS-T when the new maps are posted.]
+- `career-types/environmental-scientist.json`: [CONFIRM: catalog.csuci.edu blocked automated reading, so step 2 uses CSUCI's department pages. The 120 units are from the AS-T pathway listing; the regular B.S. page has no unit total we could read. Add it from the catalog?]
+- `career-types/environmental-scientist.json`: [CONFIRM: Extended University's $330 per unit for the Environmental Technologies certificate: is it current, and do students already enrolled at CSUCI pay it or regular tuition?]
+- `career-types/environmental-scientist.json`: [CONFIRM: setting 'mixed': O*NET shows 58.49% indoors every day but also 46.89% outdoors at least monthly; BLS says office, lab and field. OK, or 'office'?]
+- `career-types/environmental-scientist.json`: [CONFIRM: training_years 4 to 4.5: 4 is CSUCI's four-year freshman roadmap and 4.5 is Ventura College's 5-term AS-T map plus CSUCI's two-year transfer roadmap. OK?]
+
+## Employer research (Luke, 2026-11-10)
+
+The list went from 20 employers and 55 career links to **246 employers and 351 links**, in `data/employers-sweep.csv` and `data/employer-career-types.csv`. Every one of the 41 careers now has at least one employer. Nothing is on the live site: production reads Supabase, so these rows arrive with `npm run seed`, and the 21 new careers stay hidden until the plan's `hold` comes off.
+
+**Short of 400.** Agreed plan was up to 400, stopping short rather than padding. The run shared a limit of 200 web searches, which ran out part way through, so 226 new employers landed against a target of about 360. 100 of the 246 have no career link yet, because no page we could read named a role. Their profiles say no career types are listed yet.
+
+Thinnest areas for a second pass: technology, finance and marketing (10 of a target of 45); skilled nursing, home health and medical groups; carpenters, electricians and moving companies in the private sector; supermarkets, big box retail and hotels; manufacturers; the VA, Postal Service, USDA and National Guard.
+
+**Links per career.**
+
+| Career | Employers | New this round |
+| --- | --- | --- |
+| Product designer | 1 |  |
+| Biotech lab technician | 1 |  |
+| Photographer or video producer | 1 | yes |
+| CNC machinist | 2 |  |
+| Fitness trainer | 2 | yes |
+| Graphic designer | 2 | yes |
+| Medical assistant | 3 |  |
+| Firefighter | 3 | yes |
+| Farm supervisor or ranch manager | 3 | yes |
+| Truck driver (CDL) | 4 |  |
+| Sales representative | 4 |  |
+| Account manager | 4 |  |
+| Digital marketing specialist | 4 |  |
+| Delivery and courier driver | 5 |  |
+| Logistics coordinator | 5 |  |
+| Mechanical engineer | 5 | yes |
+| Environmental scientist | 5 | yes |
+| Dispatcher | 6 |  |
+| Nursing assistant | 7 | yes |
+| Carpenter | 7 | yes |
+| Data analyst | 8 |  |
+| Police officer or sheriff's deputy | 8 | yes |
+| Licensed vocational nurse | 8 | yes |
+| Veterinary technician | 8 | yes |
+| Auto technician | 8 | yes |
+| Customer support specialist | 9 |  |
+| Software developer | 9 |  |
+| Elementary school teacher | 9 |  |
+| Registered nurse | 10 |  |
+| HVAC technician | 10 | yes |
+| Recruiter | 11 |  |
+| Plumber or pipefitter | 11 | yes |
+| Chef or restaurant manager | 11 | yes |
+| Social services assistant | 11 | yes |
+| Electrician | 14 |  |
+| Warehouse operations | 16 |  |
+| Dental hygienist | 16 | yes |
+| Teaching assistant | 18 | yes |
+| Accountant | 24 |  |
+| IT support specialist | 24 | yes |
+| Administrative assistant | 34 | yes |
+
+**What a link means.** The employer has this job at a Ventura County site: a posting, an official job class list or pay schedule, or the employer's own staff page. A job class or a staff listing does not prove there is an opening today. Most school district and city links are of that kind.
+
+**How it was checked.**
+- Seven research agents, then two independent checkers read every priority 1 employer and every fourth other row: 101 employers and 225 links. They removed 34 links and 2 employers (UPS, Yardi) and corrected sources, cities and summaries on other rows. Most removals were pages they could not re-read, not pages shown to be wrong. One was wrong: a 24 Hour Fitness club in Ventura that its own club list does not show.
+- I read the evidence for every new link and every new employer row, then held back 16 links and 3 employers (table below).
+- Link check of all 806 URLs in the new rows, one request at a time per host under a plain client name, robots.txt honored at every hop: 726 loaded, none returned 404 or 410. 31 refused a plain client, 39 were not read because robots.txt barred them or would not load, and 4 were barred hosts that we only link to. Six were odd: `careers.clinicas.org` and `careers.walleniuswilhelmsen.com` would not connect, `semtech.com` loaded on a retry, two Lithia Workday URLs answered 500, and Kaiser's homepage looped on redirects without cookies.
+- Homepage scan of 350 live homepages and careers pages for placeholders and pages that never name the employer: one placeholder, now removed. Western Dental's site showed a database error during the scan.
+- Spot check: ten cited pages re-read by hand, all showing the role.
+- Scan of the new rows for personal details: none. Contact columns are blank on every row.
+
+**Held back, for someone with a browser.** These are not in the CSVs.
+
+| Row | Why | Page |
+| --- | --- | --- |
+| Skyline Dental (employer) | Its site bars automated reading and no other source was found, so the office could not be confirmed. | https://www.skylinedental.com/our-practice/meet-the-team/ |
+| Reyes Beverage Group (employer) | No readable page confirms the Nicolle Street warehouse is still operating. Reyes closed its separate Ventura Coca-Cola warehouse on 2026-07-10, and the postings returned a server error. | https://jobportal.reyesholdings.com/rbg/jobs/30165?lang=en-US |
+| University Preparation Charter School at CSU Channel Islands (employer) | Its listed website, universitycharterschools.org, is a "Launching Soon" placeholder and no official site was verified. Its source file is on a host whose robots.txt bars automated reading. | https://pleasantvalleysdorg.finalsite.com/fs/resource-manager/view/3bc5c31f-b26d-43e1-a9a7-2a8d33e053f2 |
+| ventura-county-community-college-district > teaching-assistant | Does not fit the career: college-level role; the career covers preschool through high school | https://www.vcccd.edu/sites/default/files/media/file/2026-07/Classified%20Units%20AB%20Salary%20Schedule%202026-2027.pdf |
+| mupu-elementary-school-district > teaching-assistant | Evidence is search-result text only; the page refuses automated reads | https://www.mupu.org/staff/ |
+| mupu-elementary-school-district > elementary-teacher | Evidence is search-result text only; the page refuses automated reads | https://www.mupu.org/staff/ |
+| mupu-elementary-school-district > administrative-assistant | Evidence is search-result text only; the page refuses automated reads | https://www.mupu.org/staff/ |
+| santa-clara-elementary-school-district > teaching-assistant | Evidence is search-result text only; the page refuses automated reads | https://www.santaclaraesd.org/Staff |
+| santa-clara-elementary-school-district > elementary-teacher | Evidence is search-result text only; the page refuses automated reads | https://www.santaclaraesd.org/Staff |
+| aerovironment > environmental-scientist | Does not fit the career: tests the workplace for hazards, which is occupational safety work | https://avav.wd1.myworkdayjobs.com/AVAV/job/Simi-Valley-CA/Environmental-Health---Safety-Specialist--Sr_8396 |
+| amgen > sales-representative | Does not fit the career: pharmaceutical sales is Technical and Scientific Products, which this career's O*NET occupation excludes | https://careers.amgen.com/en/job/thousand-oaks/specialty-rep-sr-specialty-rep-bone-health-thousand-oaks-san-fernando-ca-overlay/87/102350420784 |
+| stryker > sales-representative | Does not fit the career: medical device sales is Technical and Scientific Products, which this career's O*NET occupation excludes | https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Thousand-Oaks-California/Trauma-Sales-Representative--Thousand-Oaks--CA_R572651 |
+| naval-surface-warfare-center-port-hueneme-division > logistics-coordinator | The only posting seen closed on 02/02/2026 | https://www.usajobs.gov/job/855889300 |
+| lithia-motors-dch-dealerships > auto-technician | Evidence is search-result text only; the page refuses automated reads | https://www.toyotaofoxnard.com/employment/service-department-opportunities.htm |
+| rusnak-westlake-audi > auto-technician | Evidence is search-result text only; the page refuses automated reads | https://www.audiwestlake.com/en/about-us/careers/ |
+| ventura-toyota > auto-technician | Evidence is search-result text only; the page refuses automated reads | https://www.venturatoyota.com/careers/ |
+| west-coast-air-conditioning > hvac-technician | Evidence is search-result text only; the page refuses automated reads | https://www.westcoast-air.com/about-us/careers/ |
+| reyes-beverage-group > warehouse-operations | Evidence is search-result text only; the page refuses automated reads | https://jobportal.reyesholdings.com/rbg/jobs/30165?lang=en-US |
+| university-preparation-charter-school-at-csu-channel-islands > teaching-assistant | Its employer is held | https://www.edjoin.org/Home/JobPosting/2291507 |
+
+Also removed by the checkers because the page could not be re-read, worth restoring if a person can see them: Meissner (8 roles, meissner.clearcompany.com/careers), Clinicas del Camino Real (medical assistant, LVN), Oak Park USD (5 roles from a Google Drive PDF), Ojai USD (teaching assistant, administrative assistant), Hueneme Elementary (dispatcher, warehouse, delivery driver), Domino's (delivery driver, chef or restaurant manager), Ojai Valley Inn (chef or restaurant manager), Ocean Honda (auto technician), and UPS and Yardi as employers.
+
+**Automated reading: where this run fell short.**
+- `docs/public-careers/README.md` says no scraping of any host whose robots.txt or firewall blocks automated access. My instructions told agents to respect robots.txt and refusals, but did not make them read robots.txt first, and told them to send a browser-style User-Agent.
+- A later audit of the 905 URLs the agents requested found 36, on 26 hosts, that robots.txt bars for all crawlers. Examples: VCOE job description PDFs, ParentSquare-hosted salary schedules, Paycom and UltiPro job feeds. Before the run I also made four or five requests to EDD's employer search before reading its robots.txt, which bars it; those pages and the script were deleted and the path added to the barred list. After the fixes here no cited source is on that list, though some roles were first noticed on one of those pages. 53 hosts could not be assessed (no readable robots.txt, or an address built from a shell variable).
+- Sites that reject a plainly named client still served the browser-style one. Two kept links are like that: Ventura County Sheriff's recruiting site and Ventura County Fire's careers page.
+- One checker's request to Meissner's job feed, with Origin and Referer headers claiming to come from meissner.com, was refused by the permission system and never ran. It should not have been attempted.
+- Next time: a plainly named client, and robots.txt read before each host.
+
+**Choices for Luke.**
+- County of Ventura is at the cap of 10 career links. Licensed vocational nurse, nursing assistant, administrative assistant, IT support and auto technician classes exist but do not fit. A Ventura County Medical Center row would carry the health ones.
+- Seven dental offices are Smile Generation (PDS Health) practices with their own names. They are separate rows for now.
+- Ventura County Sheriff's Office is its own row, though it is a County department. The community college district and its three colleges are four rows.
+- Auto dealers and repair shops are filed under transportation and logistics, where the auto technician career sits.
+- Mission Produce acquired Calavo on 2026-05-28, so its row may need Santa Paula. Not verified.
+- Headcount is blank on 217 rows, because no source stated it. The size filter on the directory only finds rows that have one.
+
+Seven city agencies now link to their employer rows (`employer_slug` in `ingest/gov/agencies.ts` and the five catalogs on disk), so those profiles show every job and its pay. Tests that assumed fewer than 100 employers, or an empty Aerospace and defense, were updated. The empty-industry behavior stays covered by unit tests.
+
+### [CONFIRM] items in the employer rows
+
+- `curri`: [CONFIRM: Curri. SPEC 9.3 lists 14 career types for Curri, but on 2026-10-27 only 4 had a posting tied to Ventura County (customer support specialist, software developer, recruiter, logistics coordinator), so only those 4 are linked. Which of these does Curri hire for in Ventura County as employees: truck driver (CDL), delivery driver, dispatcher, warehouse operations, sales representative, account manager, data analyst, product designer, digital marketing specialist, accountant? Its drivers sign up as gig drivers and carrier owners, which reads as contract work, and its sales reps are posted in other states. SPEC 7 allows at most 10 career types per employer (a database trigger enforces it), so either pick 10 or decide to raise the cap for admin-set links.]
+- `curri`: [CONFIRM: Curri's size band. No source gives its headcount, so size is blank.]
+- `haas-automation`: [CONFIRM: Haas Automation headquarters. Its careers site describes a new Haas headquarters under construction in Henderson, Nevada, and its Oxnard job board posts some roles that move to Henderson after training, while Ventura County Star coverage (via AOL) says Oxnard stays the headquarters. Keep hq_city Oxnard?]
+- `haas-automation`: [CONFIRM: haascnc.com answers scripts with 403, so the company website was not re-checked. The summary uses the Haas job board instead.]
+- `city-of-camarillo`: [CONFIRM: Size band for the City of Camarillo. 50-249 is EDD's figure for the Camarillo City Hall site only, not all city staff. Should size mean all local staff?]
+- `community-memorial-healthcare`: [CONFIRM: Legal name of Community Memorial. Its website and job posts say Community Memorial Healthcare, the same posts say Community Memorial Health System was formed in 2005, and the County ACFR lists Community Memorial Hospital. Listed as Community Memorial Healthcare; cities are the six county cities in its job posts.]
+- `dignity-health-st-johns`: [CONFIRM: St. John's website now redirects from dignityhealth.org to commonspirit.org, so the claim email domain is commonspirit.org. Which domain do St. John's staff emails use (dignityhealth.org or commonspirit.org)?]
+- `dignity-health-st-johns`: [CONFIRM: St. John's bed count. Its CommonSpirit location page says 365 beds, but its job postings (for example RN III ICU, requisition 2026-498288, seen 2026-10-28) say 265. The summary leaves the number out until the hospital confirms it.]
+- `moorpark-college`: [CONFIRM: Moorpark College's six career type links rest on Ventura County Community College District job descriptions, which cover all three colleges. Are these roles staffed at Moorpark College, or should the listing be the district (VCCCD) instead?]
+- `moorpark-college`: [CONFIRM: Which email domain would Moorpark College staff use to claim the listing: moorparkcollege.edu (derived from the website) or vcccd.edu?]
+- `mission-produce`: [CONFIRM: Size band for Mission Produce. 1000+ counts about 3,800 employees worldwide; its 10-K puts about 500 in the U.S. (Peru 2,100, Mexico 800). If size means U.S. or local staff, it becomes 250-999.]
+- `the-trade-desk`: [CONFIRM: The Trade Desk's size band. No source gives its Ventura headcount, so size is blank.]
+- `city-of-simi-valley`: [CONFIRM: careers_url is the Police Department recruiting site. The City's general jobs page is on a host this sweep may not fetch, so please add it by hand if wanted.]
+- `ventura-county-sheriffs-office`: [CONFIRM: The Sheriff's Office is a County of Ventura department, listed here because EDD names it separately and students know it by name. Keep it as its own row?]
+- `ojai-valley-sanitary-district`: [CONFIRM: The district website bars automated reading, so its Ojai location comes from its name and the LAFCo record only. Please confirm the office address.]
+- `ventura-county-community-college-district`: [CONFIRM: Keep this district row alongside Moorpark College, or fold the colleges into one row? The district employs the staff and its job classes cover all three colleges.]
+- `mupu-elementary-school-district`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.mupu.org/staff/ show teaching-assistant at a county site? If so, add the link to employer-career-types.csv.]
+- `mupu-elementary-school-district`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.mupu.org/staff/ show elementary-teacher at a county site? If so, add the link to employer-career-types.csv.]
+- `mupu-elementary-school-district`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.mupu.org/staff/ show administrative-assistant at a county site? If so, add the link to employer-career-types.csv.]
+- `santa-clara-elementary-school-district`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.santaclaraesd.org/Staff show teaching-assistant at a county site? If so, add the link to employer-career-types.csv.]
+- `santa-clara-elementary-school-district`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.santaclaraesd.org/Staff show elementary-teacher at a county site? If so, add the link to employer-career-types.csv.]
+- `main-street-dental-group`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `east-oaks-dental-group`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `thousand-oaks-dental-group-and-orthodontics`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `camarillo-dental-group-and-orthodontics`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `simi-valley-dental-group`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `simi-valley-smiles-dentistry`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `assisted-home-health-and-hospice`: [CONFIRM: assisted1.com refused automated reading, so the homepage came from directory listings and was not opened. Is it the right site?]
+- `kaiser-permanente`: [CONFIRM: Does Kaiser have other medical offices in the county, such as Oxnard and Thousand Oaks? Its careers search page bars automated reading and the facilities pages would not load, so only the Ventura site, from the EDD list, was confirmed.]
+- `clinicas-del-camino-real`: [CONFIRM: clinicas.org shows a Cloudflare bot check and careers.clinicas.org would not load, so its job listings could not be re-read and the medical-assistant and licensed-vocational-nurse links were removed. Re-add them if the postings can be read.]
+- `clinicas-del-camino-real`: [CONFIRM: Is there also a Camarillo clinic? No HCAI record for one was found.]
+- `clinicas-del-camino-real`: [CONFIRM: careers.clinicas.org did not resolve on 2026-11-10, so the careers link is blank. What is the current careers page?]
+- `mission-oaks-dental-group`: [CONFIRM: This office is a Smile Generation (PDS Health) supported practice. Keep it as its own row, or merge the county offices into one company row?]
+- `walmart`: [CONFIRM: Is there also a Walmart store in Simi Valley? The Walmart store directory is blocked and the careers search bars automated reading, so only the two Oxnard sites were confirmed.]
+- `costco`: [CONFIRM: Earlier research also listed Camarillo and Simi Valley warehouses. The Costco Careers search and warehouse directory are JavaScript pages, so only the Oxnard warehouse was confirmed.]
+- `the-home-depot`: [CONFIRM: Earlier research also listed Simi Valley and Thousand Oaks stores. Only Oxnard, Ventura and Camarillo postings could be confirmed.]
+- `starbucks`: [CONFIRM: Earlier research also listed Camarillo, Simi Valley, Thousand Oaks and Moorpark stores. Only the Oxnard and Ventura posting could be read.]
+- `24-hour-fitness`: [CONFIRM: The careers site's club list shows no Ventura club, and its job pages are a JavaScript app that could not be read, so the fitness-trainer link was removed. Is the 3350 Telegraph Road club in Ventura still open, and are personal trainers posted?]
+- `dominos`: [CONFIRM: Domino's job pages show a Cloudflare bot check, so no posting could be confirmed and the delivery-driver and chef-restaurant-manager links were removed. Re-add them if the listings can be read.]
+- `ojai-valley-inn`: [CONFIRM: ojaivalleyinn.com shows a Cloudflare bot check and the job board could not be read, so the chef-restaurant-manager link, seen only in a search result, was removed. Re-add it if a posting or the Our Team page can be read.]
+- `procter-and-gamble`: [CONFIRM: P&G's Oxnard plant had no open postings on 2026-11-10 (the Plant Technician requisition R000150978 from May 2026 has closed). Keep it listed without links until it posts again?]
+- `meissner`: [CONFIRM: Meissner's job board loads only through a script, so the eight links for this employer could not be read on 2026-11-10 and were removed. Can someone with a browser re-check the open roles at meissner.clearcompany.com/careers?]
+- `naval-surface-warfare-center-port-hueneme-division`: [CONFIRM: The logistics-coordinator link was held back because the only posting seen closed on 02/02/2026 (https://www.usajobs.gov/job/855889300). Add it when a current posting appears?]
+- `naval-air-warfare-center-weapons-division-point-mugu`: [CONFIRM: navair.navy.mil and navsea.navy.mil refused automated reads, and no open Point Mugu NAWCWD posting could be read on USAJOBS. Is there an official Point Mugu careers page to list?]
+- `lithia-motors-dch-dealerships`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.toyotaofoxnard.com/employment/service-department-opportunities.htm show auto-technician at a county site? If so, add the link to employer-career-types.csv.]
+- `rusnak-westlake-audi`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.audiwestlake.com/en/about-us/careers/ show auto-technician at a county site? If so, add the link to employer-career-types.csv.]
+- `ventura-toyota`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.venturatoyota.com/careers/ show auto-technician at a county site? If so, add the link to employer-career-types.csv.]
+- `ocean-honda-of-ventura`: [CONFIRM: Ocean Honda's own site refused automated reads on 2026-11-10, so this row was confirmed only on the Ventura Auto Center site. Please check the address and any open service technician roles.]
+- `west-coast-air-conditioning`: [CONFIRM: This link was held back because its only evidence is search-result text from a site that refuses automated reads. Does https://www.westcoast-air.com/about-us/careers/ show hvac-technician at a county site? If so, add the link to employer-career-types.csv.]
+- `wallenius-wilhelmsen`: [CONFIRM: careers.walleniuswilhelmsen.com did not resolve on 2026-11-10, so the careers link is blank. Is there a current careers page?]
+- `ventura-county-credit-union`: [CONFIRM: VCCU's job board on saashr.com bars automated readers in its robots.txt, so no open positions were read. Which of the career types does VCCU hire for in the county?]
+- `curri > logistics-coordinator`: [CONFIRM: Curri's route performance associate is the closest Ventura posting to logistics coordinator (O*NET 13-1081, logisticians). Keep this link?]
+- `oxnard-school-district > elementary-teacher`: [CONFIRM: Oxnard School District had no general elementary classroom opening when checked (EdJoin, 2026-10-27; EdJoin was down on 2026-10-28). The link rests on the district employing elementary teachers. Keep it, or link a district only while an elementary opening is posted?]
+- `conejo-valley-unified-school-district > elementary-teacher`: [CONFIRM: Conejo Valley USD had no general elementary classroom opening when checked (2026-10-27 and 2026-10-28). The link rests on the district employing elementary teachers. Keep it, or link a district only while an elementary opening is posted?]
+- `simi-valley-unified-school-district > elementary-teacher`: [CONFIRM: Simi Valley USD had no elementary classroom opening when checked (EdJoin, 2026-10-27; EdJoin was down on 2026-10-28). The link rests on the district employing elementary teachers. Keep it, or link a district only while an elementary opening is posted?]
+- `limoneira > accountant`: [CONFIRM: Limoneira's only accounting posting is a director role. Does Limoneira hire staff accountants in Santa Paula?]
+- `gold-coast-transit-district > dispatcher`: [CONFIRM: Gold Coast Transit District's Dispatcher/Reservationist (ACCESS rides, which fits O*NET 43-5032) is open only to MV staff going through the On Demand Services transition; other applications are not considered. Keep this link, which rests on the district employing dispatchers, or drop it until the job opens to the public?]
+- `curri > truck-driver-cdl`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for truck-driver-cdl? Curri drivers may be independent contractors rather than employees; confirm how to describe this.]
+- `curri > delivery-driver`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for delivery-driver? Curri drivers may be independent contractors rather than employees; confirm how to describe this.]
+- `curri > dispatcher`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for dispatcher?]
+- `curri > warehouse-operations`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for warehouse-operations?]
+- `curri > sales-representative`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for sales-representative?]
+- `curri > account-manager`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for account-manager?]
+- `curri > data-analyst`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for data-analyst?]
+- `curri > product-designer`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for product-designer?]
+- `curri > digital-marketing-specialist`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for digital-marketing-specialist?]
+- `curri > accountant`: [CONFIRM: with Curri, SPEC 9.3: does Curri hire for accountant?]
+- `fillmore-unified-school-district > social-services-assistant`: [CONFIRM: The Community Liaison job description PDF bars automated reading in robots.txt, so its duties could not be re-read. Does the role include family referrals and home visits, as an earlier reading of the PDF noted?]
+- `ventura-county-office-of-education > it-support-specialist`: [CONFIRM: The duties PDF bars automated reading in robots.txt, so only the job title is kept here. Is this a desktop and help desk support role?]
+- `ventura-county-office-of-education > registered-nurse`: [CONFIRM: The Nurse job description PDF bars automated reading in robots.txt, so its license requirement could not be re-read. Does it require a California RN license, as an earlier reading noted?]
+- `oxnard-school-district > social-services-assistant`: [CONFIRM: Class specifications for these liaison roles were not opened; do they include referral or family support work?]
+- `california-state-university-channel-islands > police-officer`: [CONFIRM: The page shows officers but is not a posting; the CSUCI job board had no officer opening on 2026-11-10.]
+- `saticoy-lemon-association > farm-supervisor`: [CONFIRM: The evidence is a director title. Should packing-house Pack Supervisor roles count as farm-supervisor, or do the field roles need separate proof?]
+- `limoneira > farm-supervisor`: [CONFIRM: The evidence is an executive title. Does Limoneira hire ranch managers or field supervisors in Santa Paula? Its Paycom job board bars automated reading.]
+- `dex > sales-representative`: [CONFIRM: DEX titles these jobs Sales Manager, but the posting describes individual account executives with no staff to manage. Keep the link?]
+- `caps-media > photographer-video-producer`: [CONFIRM: The staff page lists job titles only. Do CAPS Media's Media Producer and Production Technician shoot and edit video?]

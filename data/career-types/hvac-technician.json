@@ -1,0 +1,320 @@
+{
+  "slug": "hvac-technician",
+  "title": "HVAC technician",
+  "industry": "construction-trades",
+  "summary": "HVAC technicians keep heating and cooling systems working. In Ventura County you can start with a college certificate or a paid apprenticeship.",
+  "description": "HVAC technicians install, test and repair the heating, air conditioning and refrigeration equipment in homes, schools and businesses. They talk with customers about what is wrong, test electrical parts and replace what is broken.\n\nThe work can be indoors or outdoors, and some spaces get very hot or cold. Technicians wire thermostats, connect new units and keep track of parts and supplies. Federal rules require certification before you handle refrigerants.\n\nYou can start at Oxnard College with a one-year certificate or train in a paid apprenticeship. Apprentices earn pay on the job and take classes too. Later, you can earn a state contractor license to run your own business.",
+  "day_in_life": [
+    "Talk with a customer about a furnace that will not start",
+    "Test a circuit with a meter to find a bad part",
+    "Replace a broken part and check that the system runs",
+    "Wire a new thermostat to a heating system",
+    "Check an air conditioning unit outside a building"
+  ],
+  "skills": [
+    "Finding and fixing electrical problems",
+    "Reading wiring diagrams",
+    "Using meters and hand tools",
+    "Explaining problems clearly to customers",
+    "Handling refrigerants safely",
+    "Keeping track of parts and jobs"
+  ],
+  "onet_codes": [
+    "49-9021.00"
+  ],
+  "riasec": {
+    "r": 6.96,
+    "i": 2.82,
+    "a": 1.04,
+    "s": 1.47,
+    "e": 1.2,
+    "c": 4.29
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 49-9021.00",
+  "education_level": "certificate",
+  "training_years_min": 1.5,
+  "training_years_max": 5,
+  "paid_training": true,
+  "setting": "field",
+  "schedule": "regular",
+  "median_pay_annual": 71681,
+  "entry_pay_annual": 56123,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 49-9021 Heating, Air Conditioning, and Refrigeration Mechanics and Installers; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 104,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 49-9021 Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+  "openings_as_of": "2023-01-01",
+  "in_demand": true,
+  "in_demand_basis": "Ventura County 2023-2033: +18.95% growth vs +5.96% for all jobs (meets); 104 openings a year (1,040 over 10 years, meets the 50 minimum)",
+  "related_slugs": [
+    "electrician",
+    "plumber-pipefitter",
+    "auto-technician"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Earn the Air Conditioning and Refrigeration certificate at Oxnard College",
+      "body": "This 27-unit certificate teaches refrigeration, electrical systems, airflow, heating and controls in classes and hands-on labs, and the college says you will receive EPA refrigerant certification. You can keep going to a 60-unit Associate in Science degree in the same field.",
+      "duration_text": "Three semesters (27 units) for the certificate on the 2026-2027 catalog's plan of study; 60 units for the degree, about four semesters full time by our math",
+      "cost_text": "$46 a unit enrollment fee (2026-2027 catalog), so 27 units come to $1,242 and 60 units to $2,760 by our math; the California College Promise Grant waives enrollment fees for eligible students",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/air-conditioningautomation-control-systems",
+      "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-coa/"
+    },
+    {
+      "position": 2,
+      "title": "Pass the EPA Section 608 technician certification test",
+      "body": "Federal rules say technicians who service or dispose of equipment that could release refrigerants must be certified, and you take the test through an EPA-approved certifying organization. Apprentices are exempt only while a certified technician closely supervises them, and the certification does not expire.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+      "source_url": null
+    },
+    {
+      "position": 3,
+      "title": "Compare the HVAC (Refrigeration) apprenticeship at UA Local 484 in Ventura",
+      "body": "This highly selective five-year paid program depends on how many workers the local needs, with 7,500 hours on the job and 1,080 hours in class. You need a California driver's license, a diploma or GED, 70% or better on a pre-algebra test and a passing interview, may face a drug test, and can apply at 18 (or 17 if you graduate in June) on the 1st and 3rd Wednesday of each month.",
+      "duration_text": "5 years",
+      "cost_text": "Paid while training: the starting wage is a percentage of the journeyman rate, with raises as you advance",
+      "institution": "ua-local-484",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "source_url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9488"
+    },
+    {
+      "position": 4,
+      "title": "Compare the Tri-Counties Sheet Metal Apprenticeship in Ventura",
+      "body": "This union sheet metal program puts a special focus on HVAC and pays you while you train, with free classes at training centers in Ventura, Nipomo and Santa Maria. You need a diploma or GED, a California driver's license and a negative drug test and must be 18 to start; you apply online, take an entrance exam and interview with a committee, and the program lasts five years.",
+      "duration_text": "5 years",
+      "cost_text": "No charge for training; pay starts at $24 an hour plus benefits and rises every six months, per the program's undated Q&A page",
+      "institution": "tri-counties-sheet-metal-apprenticeship",
+      "url": "https://tcjatc.org/",
+      "source_url": "https://tcjatc.org/questions/"
+    },
+    {
+      "position": 5,
+      "title": "Earn a C-20 or C-38 contractor license from the Contractors State License Board",
+      "body": "To run your own HVAC business in California you need a C-20 license for heating and air conditioning or a C-38 license for refrigeration for most jobs. You must be 18, pass the required state exams and have four years of journey-level experience from the last ten, and an apprenticeship can count for up to three of them.",
+      "duration_text": null,
+      "cost_text": "$450 application fee plus a $200 initial license fee for a sole owner, or $650 by our math; a $25,000 contractor bond is also required",
+      "institution": null,
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Experience_For_Exam.aspx",
+      "source_url": "https://www.cslb.ca.gov/About_Us/Library/Fees.aspx"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 49-9021.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 49-9021.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Heating, Air Conditioning, and Refrigeration Mechanics and Installers (49-9021): median $71,681 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Heating, Air Conditioning, and Refrigeration Mechanics and Installers (49-9021): 25th percentile $56,123 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 49-9021: 1,040 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +18.95% growth meets the +5.96% all-occupations rate and 104 openings a year meets the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Postsecondary non-degree award' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Long-term on-the-job training', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Oxnard College 2026-2027 catalog, Air Conditioning and Refrigeration Certificate of Achievement: 27 required units; the plan of study runs Fall, Spring and Fall (1.5 years)",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-coa/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "training_years_max",
+      "label": "UA Local 484, Join Our Union: five (5) year program of 7,500 hours on-the-job and 1,080 hours of classroom training",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 49-9021.00: Outdoors, Exposed to All Weather Conditions every day 57.77%; Indoors, Environmentally Controlled every day 53.95%; Spend Time Sitting about half the time 46.49%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 49-9021.00: Work Schedules regular 89.11%, irregular 10.89%; Duration of Typical Work Week 40 hours 83.48%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Oxnard College, Air Conditioning and Refrigeration department page: worksites may be very hot or cold, and some parts of these systems are located outdoors",
+      "url": "https://www.oxnardcollege.edu/departments/academic/air-conditioningautomation-control-systems",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Tri-Counties Sheet Metal Apprenticeship home page: earn while you learn, on the job with journeymen while earning a wage and in classroom and shop education; UA Local 484: 7,500 hours on-the-job and 1,080 hours classroom (the 'earn pay on the job and take classes' sentence)",
+      "url": "https://tcjatc.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College program map, 2024-2025 catalog year, Air Conditioning & Refrigeration Certificate of Achievement: 27.0 units (Fall 15.0, Spring 12.0); description says EPA refrigerant certification will be received",
+      "url": "https://oxnard.programmapper.com/academics/interest-clusters/6b6bde82-7d2b-46b7-9c20-7a929f2d372c/programs/4fc6fe43-5619-4277-f9ab-b8705518555d",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College program map, 2024-2025 catalog year, Air Conditioning & Refrigeration Associate in Science: 60.0 units over four terms",
+      "url": "https://oxnard.programmapper.com/academics/interest-clusters/6b6bde82-7d2b-46b7-9c20-7a929f2d372c/programs/211630fc-8b32-b610-49ab-dabe6fa6718d",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College, Air Conditioning and Refrigeration department page: Associate in Science, Certificate of Achievement and Proficiency Awards in HVAC/R",
+      "url": "https://www.oxnardcollege.edu/departments/academic/air-conditioningautomation-control-systems",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College, Fees: Enrollment Fee $46.00 per unit; California residents meeting certain criteria may be eligible for a California College Promise Grant",
+      "url": "https://www.oxnardcollege.edu/apply-and-enroll/paying-for-college/fees",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "U.S. EPA, Section 608 Technician Certification Requirements: technicians who maintain, service, repair or dispose of equipment that could release refrigerants must be certified; tests from an EPA-approved certifying organization; certification does not expire; apprentices exempt when closely and continually supervised by a certified technician (page updated July 15, 2026)",
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "UA Local 484, Join Our Union: HVAC (Refrigeration) Apprentice field; highly selective program depending on the local's manpower needs; 18 (or 17 if graduating in June, but 18 to be dispatched to an employer); California driver's license, Social Security card, diploma or GED; pre-algebra math test at 70% or better; oral interview; applicants who pass may be subject to a drug and alcohol test at an employer's request; applications on the 1st and 3rd Wednesday of every month; five (5) year program, 7,500 hours on-the-job and 1,080 hours classroom; starting wage a percentage of the journeyman rate",
+      "url": "https://www.ualocal484.org/join-our-union",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "California DIR apprenticeship database, Ventura County Plumbing & Pipefitting J.A.C., Refrigeration & Air Conditioning Mechanic: program length 60 months, minimum age 18, high school/GED, driver's license, written and oral exams; data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=9488",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Tri-Counties Sheet Metal Apprenticeship home page: special focus on HVAC; classroom and shop education for free at training facilities; union program; training centers in Ventura, Nipomo and Santa Maria",
+      "url": "https://tcjatc.org/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Tri-Counties Sheet Metal Apprenticeship, Q&A: high school diploma or GED, valid California driver's license, 18 years old to enter (may apply before your 18th birthday), negative drug test; fill out online application, entrance exam, committee interview; no charge for training; start $24/hr plus benefits ($40/hr package), pay increase every six months; program commitment 5 years; undated",
+      "url": "https://tcjatc.org/questions/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California DIR apprenticeship database, Tri Counties Sheet Metal & Air Conditioning Industry J.A.C., Sheet Metal Service Worker: program length 48 months, industry listed as Sheet Metal HVAC; data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=587",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "California DIR apprenticeship database, Tri Counties Sheet Metal & Air Conditioning Industry J.A.C., Sheet Metal Worker: program length 60 months, minimum age 18, high school/GED, written and oral exams, valid driver's license; data current as of 11/09/2026",
+      "url": "https://www.dir.ca.gov/databases/das/results_aigdetail.asp?varOccId=588",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Before Applying for the Examination: applicants must be 18 or older, and the qualifier must have at least four full years of journey-level, foreman, supervisor or contractor experience within the ten years before applying; who must be licensed: any project needing a permit or additional workers, or $1,000 or more in labor and materials",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Before_Applying_For_License.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Qualifying Experience for the Examination: up to three years of the four-year requirement may be credited for apprenticeship training (a Certificate of Completion of Apprenticeship or a union statement); at least one year must be practical experience",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Experience_For_Exam.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, List of All CSLB Fees: original application (exam or waiver for one classification) $450; initial license fee $200 sole owner, $350 non-sole owner ($450 + $200 = $650 is our math)",
+      "url": "https://www.cslb.ca.gov/About_Us/Library/Fees.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB, Issuing My License: after you pass the examination(s), CSLB sends a bond and fee letter; $25,000 contractor bond or cashier's check required for issuance",
+      "url": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Issuing_My_License.aspx",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB classification C-20, Warm-Air Heating, Ventilating and Air-Conditioning Contractor",
+      "url": "https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C20",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "CSLB classification C-38, Refrigeration Contractor",
+      "url": "https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C38",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College 2026-2027 catalog, Air Conditioning and Refrigeration: Certificate of Achievement 27 required units, three terms in the plan of study; Associate in Science 60 units",
+      "url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-coa/",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Does Oxnard College's EPA refrigerant certification carry a separate test fee? The current program page does not say, and EPA does not publish a fee.]",
+    "[CONFIRM: UA Local 484 does not publish a dollar starting wage or dues. Should we add a wage if the union can give one?]",
+    "[CONFIRM: The Tri-Counties program's $24 starting wage has no date (the site footer says 2024), and the state listing shows 48 months for Sheet Metal Service Worker versus the program's five years. Are these still right, and is a sheet metal apprenticeship a fair comparison for HVAC technician (the state lists it as Sheet Metal Worker and Sheet Metal Service Worker)?]",
+    "[CONFIRM: setting 'field' is a close call: O*NET shows outdoors every day 57.77% but also indoors every day 53.95%. Keep 'field', or use 'mixed'?]"
+  ]
+}

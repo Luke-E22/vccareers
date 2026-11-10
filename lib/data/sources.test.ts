@@ -56,7 +56,7 @@ interface Projections extends Extract<ProjectionRow> {
 }
 interface Onet extends Extract<{ riasec: Riasec | null }> {
   license: { attribution_modified: string };
-  career_type_map: Record<string, { onet_codes: string[]; riasec: Riasec; riasec_source: string }>;
+  career_type_map: Record<string, { onet_codes: string[]; riasec: Riasec; riasec_source: string; edd_code?: string }>;
 }
 interface CareerTypeFile {
   slug: string;
@@ -81,6 +81,9 @@ interface CareerTypeFile {
 const oews = read<Oews>("sources/edd-oews.json");
 const projections = read<Projections>("sources/edd-projections.json");
 const onet = read<Onet>("sources/onet.json");
+const plan = read<{ career_types: { slug: string; hold?: boolean }[] }>("career-types.plan.json");
+/** Built but kept off the site until their employers land (plan `hold`). */
+const held = new Set(plan.career_types.filter((p) => p.hold).map((p) => p.slug));
 const careerTypes = readdirSync(`${DATA}/career-types`)
   .filter((f) => f.endsWith(".json"))
   .map((f) => read<CareerTypeFile>(`career-types/${f}`));
@@ -148,7 +151,8 @@ describe("data/sources extracts", () => {
 
 describe.each(careerTypes.map((ct) => [ct.slug, ct] as const))("career-types/%s.json", (_slug, ct) => {
   const first = ct.onet_codes[0];
-  const code = first ? soc(first) : "";
+  // EDD sometimes publishes one combined code where O*NET has several; career_type_map names it.
+  const code = onet.career_type_map[ct.slug]?.edd_code ?? (first ? soc(first) : "");
 
   it("riasec is the O*NET OI value (or the unweighted mean of its codes, to 2 decimals)", () => {
     const rows = ct.onet_codes.map((c) => onet.rows[c]?.riasec ?? null);
@@ -200,7 +204,7 @@ describe.each(careerTypes.map((ct) => [ct.slug, ct] as const))("career-types/%s.
     expect(ct.openings_source?.startsWith(`${projections.openings_source_text}, SOC ${code} ${projTitle}`), `openings_source: ${ct.openings_source}`).toBe(true);
   });
 
-  it("published follows the rule (riasec and 3 or more steps)", () => {
-    expect(ct.published).toBe(ct.riasec !== null && ct.pathway_steps.length >= 3);
+  it("published follows the rule (riasec and 3 or more steps, and not held back in the plan)", () => {
+    expect(ct.published).toBe(ct.riasec !== null && ct.pathway_steps.length >= 3 && !held.has(ct.slug));
   });
 });

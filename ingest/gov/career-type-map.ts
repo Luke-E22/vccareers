@@ -9,9 +9,12 @@
  * Deliberately not mapped (see docs/public-careers/ingest.md):
  * - Public Safety Dispatcher and 911 titles: police/fire dispatch (SOC 43-5031), not the
  *   `dispatcher` career type (43-5032, freight and service dispatch).
- * - Nurse Practitioner, Clinical Nurse Specialist (advanced practice), Licensed Vocational Nurse,
- *   Nursing Assistant, Non-Registered Nurse, Nurse Extern, and nurse managers and directors.
- * - Medical Office Assistant (clerical) and Physician Assistant.
+ * - Nurse Practitioner, Clinical Nurse Specialist (advanced practice), Non-Registered Nurse,
+ *   Nurse Extern, and nurse managers and directors.
+ * - Physician Assistant. Medical Office Assistant is clerical (43-6013), so it maps to
+ *   administrative-assistant, never to medical-assistant.
+ * - Titles that do not say what the work is: Mechanic I (could be any fleet), Administrative
+ *   Specialist, Graphics Technician, Fire Engineer (a promotional rank).
  * - Managers, directors and chiefs of any of these occupations, and their supervisors
  *   ("Supervising Public Health Nurse", "Warehouse Supervisor"): first-line supervisors and managers
  *   have their own occupation codes, so every rule excludes both, the same way.
@@ -113,6 +116,97 @@ export const CAREER_TYPE_RULES: readonly CareerTypeRule[] = [
     include: [/\bteacher\b/],
     exclude: [MANAGEMENT, SUPERVISION, /\bassistant\b/, /\baide\b/, /\b(?:preschool|pre school|child development|infant|toddler|head start)\b/],
     note: "Only when the title says Teacher, and not preschool or child development teachers (a different SOC code).",
+  },
+  {
+    id: "police-officer",
+    career_type: "police-officer",
+    include: [/\bpolice (?:officer|recruit)\b/, /\bdeputy sheriff\b/],
+    exclude: [/\bcivilian\b/, MANAGEMENT, SUPERVISION],
+    note: "Sworn Police Officer, Police Recruit, Deputy Sheriff and their trainee and senior levels (33-3051). Civilian Police Officer is not sworn.",
+  },
+  {
+    id: "firefighter",
+    career_type: "firefighter",
+    include: [/\bfirefighter\b/, /\bfire control worker\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Firefighter, Firefighter Trainee and the County's Fire Control Worker hand crews (33-2011). Fire Engineer and Fire Captain are promotional ranks and are not mapped.",
+  },
+  {
+    id: "licensed-vocational-nurse",
+    career_type: "licensed-vocational-nurse",
+    include: [/\blicensed vocational nurse\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Only titles that say Licensed Vocational Nurse (29-2061).",
+  },
+  {
+    id: "nursing-assistant",
+    career_type: "nursing-assistant",
+    include: [/\bnursing assistant\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Only titles that say Nursing Assistant (31-1131).",
+  },
+  {
+    id: "carpenter",
+    career_type: "carpenter",
+    include: [/\bcarpenter\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Only titles that say Carpenter (47-2031).",
+  },
+  {
+    id: "plumber-pipefitter",
+    career_type: "plumber-pipefitter",
+    include: [/\bplumber\b/, /\bpipefitter\b/, /\bsteamfitter\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Titles that say Plumber, Pipefitter or Steamfitter (47-2152).",
+  },
+  {
+    id: "hvac-technician",
+    career_type: "hvac-technician",
+    include: [/\bhvac\b/, /\bair conditioning\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "HVAC and Air Conditioning/Heating Mechanic titles (49-9021).",
+  },
+  {
+    id: "auto-technician",
+    career_type: "auto-technician",
+    include: [/\bauto mechanic\b/, /\bautomotive (?:systems )?technician\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Auto Mechanic and Automotive Systems Technician (49-3023). Mechanic I and II do not say automotive, and heavy equipment, fire equipment and body/paint mechanics are other occupations.",
+  },
+  {
+    id: "social-services-assistant",
+    career_type: "social-services-assistant",
+    include: [/\bcase aide\b/, /\bcommunity services? worker\b/, /\bpeer specialist\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Case Aide, Community Services Worker and Peer Specialist (21-1093). Licensed social worker classes are not mapped.",
+  },
+  {
+    id: "graphic-designer",
+    career_type: "graphic-designer",
+    include: [/\bgraphic designer\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Only titles that say Graphic Designer (27-1024). Graphics Technician does not say what the work is.",
+  },
+  {
+    id: "administrative-assistant",
+    career_type: "administrative-assistant",
+    include: [/\badministrative assistant\b/, /\boffice assistant\b/, /\bsecretary\b/],
+    exclude: [/\bsupervisors\b/, /\blegal\b/, MANAGEMENT, SUPERVISION],
+    note: "Administrative Assistant, Office Assistant (including Medical Office Assistant, 43-6013) and Secretary. Executive and legal secretaries have their own codes, and the Board of Supervisors' assistants are political staff.",
+  },
+  {
+    id: "it-support-specialist",
+    career_type: "it-support-specialist",
+    include: [/\bdesktop support\b/, /\bhelp desk\b/, /\binformation (?:systems|technology) technician\b/, /\bit support\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Desktop Support, Help Desk, Information Systems or Information Technology Technician and IT Support (15-1232). IT Specialist and Systems Support Analyst do not say the work is user support.",
+  },
+  {
+    id: "environmental-scientist",
+    career_type: "environmental-scientist",
+    include: [/\benvironmental scientist\b/, /\benvironmental health specialist\b/],
+    exclude: [MANAGEMENT, SUPERVISION],
+    note: "Environmental Scientist and Environmental Health Specialist (19-2041).",
   },
 ];
 

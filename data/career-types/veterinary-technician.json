@@ -1,0 +1,346 @@
+{
+  "slug": "veterinary-technician",
+  "title": "Veterinary technician",
+  "industry": "healthcare",
+  "summary": "Vet techs give animals medicine, run lab tests and help in surgery. Ventura College has an accredited program that takes about three years with prerequisites.",
+  "description": "Veterinary technicians help veterinarians care for animals. They give medicine and vaccines, draw blood and run lab tests, and take X-rays. During surgery they help with anesthesia and watch how the animal is doing, then care for it as it wakes up.\n\nMost of the work happens inside animal hospitals and clinics, though some of it is outdoors, such as with horses and cows. You are on your feet most of the day. You may hold a scared dog still, clean surgical tools or keep a careful log of controlled drugs.\n\nHere the path runs through Ventura College's Veterinary Technology program in Santa Paula. You finish a few college classes, compete for one of 24 seats, then study for two years. Expect about three years in all, since each new class starts in the fall. After that, California requires a national exam and registration with the Veterinary Medical Board.",
+  "day_in_life": [
+    "Hold a scared dog still while the vet checks it",
+    "Give a cat its vaccine and note it in the chart",
+    "Run a blood test to help find out why a pet is sick",
+    "Watch a dog's breathing and heart rate during surgery",
+    "Clean and sterilize tools after a busy morning"
+  ],
+  "skills": [
+    "Staying calm around scared animals",
+    "Handling animals gently and safely",
+    "Doing dosage and lab math correctly",
+    "Taking careful notes and records",
+    "Learning biology and chemistry"
+  ],
+  "onet_codes": [
+    "29-2056.00"
+  ],
+  "riasec": {
+    "r": 6.71,
+    "i": 5.26,
+    "a": 1,
+    "s": 3.02,
+    "e": 1,
+    "c": 4.56
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 29-2056.00",
+  "education_level": "associate",
+  "training_years_min": 2,
+  "training_years_max": 3,
+  "paid_training": false,
+  "setting": "clinic_classroom",
+  "schedule": "regular",
+  "median_pay_annual": 62101,
+  "entry_pay_annual": 51451,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 29-2056 Veterinary Technologists and Technicians; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 46,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 29-2056 Veterinary Technologists and Technicians",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +22.22% growth vs +5.96% for all jobs (meets); 46 openings a year (460 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "medical-assistant",
+    "registered-nurse",
+    "biotech-lab-technician",
+    "dental-hygienist"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take ROP Veterinary Assistant at the VCOE Career Education Center",
+      "body": "Juniors and seniors with a B or better in biology get an introduction to animal care through lectures, online work and hands-on labs with models and live animals, and they finish with an ROP Certificate of Completion. The class meets Tuesdays and Thursdays from 2:30 to 6:30 PM and can count for A-G credit (category G).",
+      "duration_text": "One semester (the only 2026-2027 section on the schedule runs August 11 to December 17, 2026)",
+      "cost_text": null,
+      "institution": "vcoe-career-education-center",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Veterinary-Assistant-Program",
+      "source_url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Vet%20Assistant.pdf"
+    },
+    {
+      "position": 2,
+      "title": "Finish the prerequisite classes at Ventura College",
+      "body": "Before you can apply you must have finished statistics, college English, biology with a lab and elementary chemistry, each with a C or better, and you need a high school diploma or GED. Classes from other colleges can count if the college's counselors evaluate your transcripts.",
+      "duration_text": "One semester (17 units) on the college's 2026-2027 program map",
+      "cost_text": "$46 per unit enrollment fee (2026-2027 catalog); 17 units come to $782 by our math. The California College Promise Grant waives it for eligible students who file the FAFSA or California Dream Act Application.",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician",
+      "source_url": "https://programmap.venturacollege.edu/pathway/veterinary-technology-to-degree/?pt=map&year=2026"
+    },
+    {
+      "position": 3,
+      "title": "Apply to the Ventura College Veterinary Technology Program",
+      "body": "Applications for the Fall 2027 class open January 20 and close March 2, 2027, after you file the college application and an eligibility form. A new points system replaces the lottery and scores your grades, degrees, animal work or volunteer hours and a 300-word statement, and only the top 24 get in, so meeting the requirements does not guarantee a seat.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician",
+      "source_url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf"
+    },
+    {
+      "position": 4,
+      "title": "Complete the Veterinary Technology associate degree at Ventura College",
+      "body": "Classes meet at the East Campus in Santa Paula and cover dogs, cats, horses, cows and small pets, and the first year earns a Veterinary Assistant certificate. You need a physical exam and tetanus and rabies shots to start, and the program's initial accreditation from the American Veterinary Medical Association lets graduates take the national exam.",
+      "duration_text": "Two years once admitted (the 2026-2027 catalog totals 81 units, including 17 prerequisite units)",
+      "cost_text": "$46 per unit enrollment fee; the 81 units, which include the prerequisites, come to $3,726 by our math, plus about $300 for a textbook and supplies in the first year by our math. The California College Promise Grant waives the fee for eligible students who file the FAFSA or California Dream Act Application.",
+      "institution": "ventura-college",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician",
+      "source_url": "https://programmap.venturacollege.edu/pathway/veterinary-technology-to-degree/?pt=map&year=2026"
+    },
+    {
+      "position": 5,
+      "title": "Pass the national exam and register with the California Veterinary Medical Board",
+      "body": "Apply through the American Association of Veterinary State Boards to take the Veterinary Technician National Exam, then apply to the board with your transcripts, a Live Scan fingerprint check and your exam result. California no longer requires a separate state exam for registered veterinary technicians.",
+      "duration_text": null,
+      "cost_text": "$375 exam application fee and $50 to send your score to the board, then $225 board application fee and $225 initial license fee ($875 in all by our math), plus what the Live Scan site charges for fingerprints",
+      "institution": null,
+      "url": "https://vmb.ca.gov/applicants/rvt_forms.shtml",
+      "source_url": "https://www.aavsb.org/students-exams/veterinary-technician-national-exam/applying-to-take-the-vtne/"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 29-2056.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 29-2056.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Veterinary Technologists and Technicians (29-2056): median $62,101 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Veterinary Technologists and Technicians (29-2056): 25th percentile $51,451 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 29-2056: 460 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +22.22% growth meets the +5.96% all-occupations rate and 46 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Associate's degree' (BLS category), mapped to associate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'None', so paid_training is false under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College Veterinary Technology: the 24 highest-scoring applicants are admitted to the two-year program, with the program's East Campus location in Santa Paula",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "California Veterinary Medical Board, Registered Veterinary Technician application: the Veterinary Technician National Exam and the board's application are required",
+      "url": "https://vmb.ca.gov/applicants/rvt_forms.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College program map, Veterinary Technology 2026-2027: prerequisites in Term 1 (fall), the program from Term 2 (the next fall) through Term 6 (spring), about three years in all by our math",
+      "url": "https://programmap.venturacollege.edu/pathway/veterinary-technology-to-degree/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "description",
+      "label": "Ventura College Prospective Students FAQ: each fall semester a new cohort of no more than 24 students starts",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician/prospective-students",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "Ventura College Veterinary Technology, Overview of Application & Admissions Process (updated August 2026): the program is a two-year pathway; 2 years applies to a student who has already finished the prerequisites; our judgment",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "Ventura College program map, Veterinary Technology 2026-2027: prerequisites in Term 1 (fall), then the program from Term 2 (the next fall) through Term 6 (spring), because prerequisites must be finished before the January 20 to March 2 application window; about 3 years, our judgment",
+      "url": "https://programmap.venturacollege.edu/pathway/veterinary-technology-to-degree/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 29-2056.00: Indoors, Environmentally Controlled every day 82.79%; Outdoors, Exposed to All Weather Conditions every day 11.33%, once a week or more 9.99%, never 53.14%; Spend Time Sitting less than half the time 63.75%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 29-2056.00: Work Schedules regular 79.58%, irregular 19.25%, seasonal 1.18%; Duration of Typical Work Week 40 hours 55.78%, less than 40 hours 33.84%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center 2026-2027 flyer, Veterinary Assistant (ROP Veterinary Assistant, grades 11 and 12, one semester, biology or equivalent with a B or better, A-G credit G, Tuesdays and Thursdays 2:30 to 6:30 PM, August 11 to December 17, 2026, ROP Certificate of Completion)",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Vet%20Assistant.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center, Veterinary Assistant Program page",
+      "url": "https://www.vcoe.org/Career-Education/Career-Education-Center/Career-Education-High-School/High-School-Programs/Veterinary-Assistant-Program",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "VCOE Career Education Center, 2026-2027 Schedule of Classes: Vet Assistant is listed once, Tuesdays and Thursdays, August 11 to December 17, 2026, 2:30 to 6:30 PM",
+      "url": "https://www.vcoe.org/Portals/7/Career-Education/2026-2027/Schedule%20of%20Classes%20(1).pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Veterinary Technology, Overview of Application & Admissions Process (updated August 2026): statistics, Academic Reading and Writing, biology with lab, elementary chemistry completed with a C or higher before applying; high school diploma or GED; transcripts evaluated by counselors",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College program map, Veterinary Technology 2026-2027, Term 1: five prerequisite courses, 17 units (17 x $46 = $782 is our math)",
+      "url": "https://programmap.venturacollege.edu/pathway/veterinary-technology-to-degree/?pt=map&year=2026",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Veterinary Technology: starting Fall 2027 the program moves from a lottery to a Multi-criteria Screening Process; applications for the Fall 2027 cohort open January 20, 2027 and close March 2, 2027",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Ventura College Veterinary Technology, Overview of Application & Admissions Process (updated August 2026): general application, eligibility form, online program application, 300-word personal statement, points for degrees, GPA, work or volunteer experience and more; 24 highest scores admitted; meeting requirements does not guarantee acceptance",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Veterinary Technology: Associate in Science; first-year courses earn the Certificate of Achievement in Veterinary Assistant; AVMA CVTEA initial accreditation effective August 25, 2022, which allows graduates to sit for the Veterinary Technician National Exam",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Veterinary Technology, Overview of Application & Admissions Process (updated August 2026): two-year pathway beginning with the Veterinary Assistant certificate; curriculum covers dogs, cats, horses, cows, small ruminants, birds and small exotic pets; each entering student must show proof of a current tetanus vaccination and the rabies pre-exposure series",
+      "url": "https://www.venturacollege.edu/sites/default/files/media/pdf_document/2026/Vet%20Tech%20Program%20Application%20%26%20Admissions%20Overview%20-%20Updated%20Aug%202026.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Veterinary Technology Associate in Science: 17 prerequisite units, 52 major units, 24 general education units, less 12 double-counted, for 81 units (81 x $46 = $3,726 is our math)",
+      "url": "https://catalog.vcccd.edu/ventura/programs-courses/agriculture/veterinary-technology-as/",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Prospective Students FAQ: program is at the East Campus in Santa Paula; some live animal lab courses take field trips to local shelters, ranches and farms",
+      "url": "https://www.venturacollege.edu/departments/academic/veterinary-technician/prospective-students",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College Admitted Students FAQ: before classes start students must complete a physical exam and required vaccinations, including tetanus and the two-dose rabies series; required textbook about $150, stethoscope, scrubs and shoes about $150 ($300 is our math)",
+      "url": "https://www.venturacollege.edu/veterinary-technology-admitted-program-students-faqs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Veterinary Medical Board, Registered Veterinary Technician application: apply to the AAVSB to take the VTNE first; AVMA CVTEA degree pathway with official transcripts; request a score transfer through VAULT; Live Scan fingerprints; application fee $225, initial license fee $225",
+      "url": "https://vmb.ca.gov/applicants/rvt_forms.shtml",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Veterinary Medical Board, notice: on April 17, 2019 the board unapproved the California Veterinary Technician Examination; passing it is no longer required to be licensed as an RVT",
+      "url": "https://vmb.ca.gov/forms_pubs/cvtne_info.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "American Association of Veterinary State Boards, Applying to Take the VTNE: exam application fee $375 ($375 + $50 + $225 + $225 = $875 is our math)",
+      "url": "https://www.aavsb.org/students-exams/veterinary-technician-national-exam/applying-to-take-the-vtne/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "American Association of Veterinary State Boards, VAULT Services: national exam scores must be sent to the licensing board through VAULT; First License Service for veterinary technicians who have never been licensed, $50",
+      "url": "https://www.aavsb.org/licensure/vault-services/",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "California Veterinary Medical Board, fingerprinting instructions and Live Scan form: the applicant is responsible for paying all fees associated with fingerprinting",
+      "url": "https://vmb.ca.gov/applicants/fingerprint_require.pdf",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Ventura College Licensure Pass Rates: the Veterinary Technician National Exam is the exam taken to become a licensed veterinary technician or RVT, and there is no separate California exam",
+      "url": "https://www.venturacollege.edu/licensure-pass-rates",
+      "accessed": "2026-11-09"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Ventura College's department page and August 2026 handout say Fall 2027 admission moves to a points system with a January 20 to March 2, 2027 window, but its Prospective Students page and 2026-2027 application PDF still describe the Fall 2026 lottery. Step 3 follows the handout. Please confirm with the program before launch.]",
+    "[CONFIRM: The older application materials also require 8 hours of observation at a veterinary clinic and a FAFSA or Dream Act application; the August 2026 handout does not mention them. Are they still required for Fall 2027?]",
+    "[CONFIRM: The VCOE flyer lists no fee for the high school ROP Veterinary Assistant course. Is it free to students? cost_text is null until confirmed. The 2026-2027 flyer and Schedule of Classes list only the fall 2026 section, which is already under way; when is the next section?]",
+    "[CONFIRM: Ventura College's Licensure Pass Rates page shows its graduates passing the national exam at 60% in 2023, 45% in 2024 and 63% in 2025, below the rates it lists for all vet tech programs (70%, 64% and 67%), with graduation rates of 63% to 79%. Should the page tell students this?]",
+    "[CONFIRM: avma.org blocked automated reading (HTTP 403), so the accreditation in step 4 comes from Ventura College's page (AVMA CVTEA initial accreditation effective August 25, 2022). A search excerpt of AVMA's program list showed the next evaluation in 2027. Re-check the status on avma.org before publishing.]",
+    "[CONFIRM: training_years_min of 2 is the two-year program for someone who already has the prerequisites; training_years_max of 3 follows the college's program map, because prerequisites must be finished before the January to March application window and new classes start only in the fall. A student who needs two semesters for the prerequisites could take longer. OK?]"
+  ]
+}

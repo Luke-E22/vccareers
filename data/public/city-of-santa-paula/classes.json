@@ -3,7 +3,7 @@
     "slug": "city-of-santa-paula",
     "name": "City of Santa Paula",
     "kind": "city",
-    "employer_slug": null,
+    "employer_slug": "city-of-santa-paula",
     "hr_url": "https://www.spcity.org/292/Human-Resources",
     "jobs_url": "https://www.governmentjobs.com/careers/santapaulaca",
     "platform": "neogov",

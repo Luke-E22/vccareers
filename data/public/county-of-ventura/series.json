@@ -14,7 +14,7 @@
     "series": 237,
     "classes_in_series": 745,
     "edges": 485,
-    "class_career_types": 50
+    "class_career_types": 109
   },
   "series": [
     {
@@ -514,7 +514,20 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "00030",
+            "00031",
+            "01611",
+            "01615"
+          ]
+        }
+      ]
     },
     {
       "slug": "administrative-officer",
@@ -1742,7 +1755,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "01182",
+            "09195"
+          ]
+        }
+      ]
     },
     {
       "slug": "apcd-office-systems-coordinator",
@@ -2312,7 +2336,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "auto-technician",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "auto-technician",
+          "class_keys": [
+            "00091",
+            "00245",
+            "00251"
+          ]
+        }
+      ]
     },
     {
       "slug": "automotive-systems-technician",
@@ -2374,7 +2410,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "auto-technician",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "auto-technician",
+          "class_keys": [
+            "00385",
+            "00386",
+            "00387"
+          ]
+        }
+      ]
     },
     {
       "slug": "behavioral-health-clinic-administrator",
@@ -2994,7 +3042,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "social-services-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "social-services-assistant",
+          "class_keys": [
+            "00077",
+            "00078"
+          ]
+        }
+      ]
     },
     {
       "slug": "certified-phlebotomist",
@@ -4020,7 +4079,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "social-services-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "social-services-assistant",
+          "class_keys": [
+            "01157",
+            "01158"
+          ]
+        }
+      ]
     },
     {
       "slug": "contract-support-specialist",
@@ -4906,7 +4976,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "police-officer",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "police-officer",
+          "class_keys": [
+            "00550",
+            "00995",
+            "01057"
+          ]
+        }
+      ]
     },
     {
       "slug": "desktop-support-analyst",
@@ -4951,7 +5033,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "it-support-specialist",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "it-support-specialist",
+          "class_keys": [
+            "01553",
+            "01861"
+          ]
+        }
+      ]
     },
     {
       "slug": "digital-systems-electronic-technician",
@@ -5504,7 +5597,21 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "environmental-scientist",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "environmental-scientist",
+          "class_keys": [
+            "00943",
+            "00944",
+            "00945",
+            "01181",
+            "n0945"
+          ]
+        }
+      ]
     },
     {
       "slug": "environmental-res-analyst",
@@ -5825,7 +5932,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "firefighter",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "firefighter",
+          "class_keys": [
+            "00324",
+            "00325"
+          ]
+        }
+      ]
     },
     {
       "slug": "fire-equipment-mechanic",
@@ -6062,7 +6180,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "firefighter",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "firefighter",
+          "class_keys": [
+            "00770",
+            "00779"
+          ]
+        }
+      ]
     },
     {
       "slug": "fiscal-specialist",
@@ -6462,7 +6591,18 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "graphic-designer",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "graphic-designer",
+          "class_keys": [
+            "02280",
+            "02281"
+          ]
+        }
+      ]
     },
     {
       "slug": "graphics-technician",
@@ -9746,7 +9886,23 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "01328",
+            "01329",
+            "01330",
+            "02098",
+            "02099",
+            "02100",
+            "02110"
+          ]
+        }
+      ]
     },
     {
       "slug": "microbiologist",
@@ -9932,7 +10088,20 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "nursing-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "nursing-assistant",
+          "class_keys": [
+            "00156",
+            "00157",
+            "01404",
+            "02102"
+          ]
+        }
+      ]
     },
     {
       "slug": "nursing-care-coordinator",
@@ -10135,7 +10304,22 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "administrative-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "administrative-assistant",
+          "class_keys": [
+            "01339",
+            "01344",
+            "01345",
+            "01347",
+            "01350",
+            "01354"
+          ]
+        }
+      ]
     },
     {
       "slug": "office-systems-coordinator",
@@ -10834,7 +11018,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "licensed-vocational-nurse",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "licensed-vocational-nurse",
+          "class_keys": [
+            "00657",
+            "00658",
+            "00664"
+          ]
+        }
+      ]
     },
     {
       "slug": "pcc-registered-nurse",
@@ -10952,7 +11148,19 @@
           "attached_by": null
         }
       ],
-      "career_types": []
+      "career_types": [
+        {
+          "career_type": "social-services-assistant",
+          "match_basis": "keyword",
+          "reviewed": false,
+          "rule": "social-services-assistant",
+          "class_keys": [
+            "00556",
+            "00557",
+            "00558"
+          ]
+        }
+      ]
     },
     {
       "slug": "personnel-analyst",
@@ -28577,6 +28785,69 @@
   ],
   "class_career_types": [
     {
+      "class_key": "00030",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "00031",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "00077",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "00078",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "00091",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
+    },
+    {
+      "class_key": "00156",
+      "career_type": "nursing-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "nursing-assistant"
+    },
+    {
+      "class_key": "00157",
+      "career_type": "nursing-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "nursing-assistant"
+    },
+    {
+      "class_key": "00179",
+      "career_type": "hvac-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "hvac-technician"
+    },
+    {
+      "class_key": "00212",
+      "career_type": "licensed-vocational-nurse",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "licensed-vocational-nurse"
+    },
+    {
       "class_key": "00230",
       "career_type": "registered-nurse",
       "match_basis": "keyword",
@@ -28610,6 +28881,20 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "registered-nurse"
+    },
+    {
+      "class_key": "00245",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
+    },
+    {
+      "class_key": "00251",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
     },
     {
       "class_key": "00291",
@@ -28675,11 +28960,46 @@
       "rule": "warehouse-operations"
     },
     {
+      "class_key": "00324",
+      "career_type": "firefighter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "firefighter"
+    },
+    {
+      "class_key": "00325",
+      "career_type": "firefighter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "firefighter"
+    },
+    {
       "class_key": "00348",
       "career_type": "accountant",
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "00385",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
+    },
+    {
+      "class_key": "00386",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
+    },
+    {
+      "class_key": "00387",
+      "career_type": "auto-technician",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "auto-technician"
     },
     {
       "class_key": "00535",
@@ -28724,6 +29044,34 @@
       "rule": "registered-nurse"
     },
     {
+      "class_key": "00550",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
+      "class_key": "00556",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "00557",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "00558",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
       "class_key": "00616",
       "career_type": "registered-nurse",
       "match_basis": "keyword",
@@ -28757,6 +29105,27 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "registered-nurse"
+    },
+    {
+      "class_key": "00657",
+      "career_type": "licensed-vocational-nurse",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "licensed-vocational-nurse"
+    },
+    {
+      "class_key": "00658",
+      "career_type": "licensed-vocational-nurse",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "licensed-vocational-nurse"
+    },
+    {
+      "class_key": "00664",
+      "career_type": "licensed-vocational-nurse",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "licensed-vocational-nurse"
     },
     {
       "class_key": "00684",
@@ -28799,6 +29168,27 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "medical-assistant"
+    },
+    {
+      "class_key": "00744",
+      "career_type": "carpenter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "carpenter"
+    },
+    {
+      "class_key": "00770",
+      "career_type": "firefighter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "firefighter"
+    },
+    {
+      "class_key": "00779",
+      "career_type": "firefighter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "firefighter"
     },
     {
       "class_key": "00810",
@@ -28850,6 +29240,34 @@
       "rule": "accountant"
     },
     {
+      "class_key": "00943",
+      "career_type": "environmental-scientist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "environmental-scientist"
+    },
+    {
+      "class_key": "00944",
+      "career_type": "environmental-scientist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "environmental-scientist"
+    },
+    {
+      "class_key": "00945",
+      "career_type": "environmental-scientist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "environmental-scientist"
+    },
+    {
+      "class_key": "00995",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
       "class_key": "01003",
       "career_type": "software-developer",
       "match_basis": "keyword",
@@ -28871,11 +29289,53 @@
       "rule": "software-developer"
     },
     {
+      "class_key": "01057",
+      "career_type": "police-officer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "police-officer"
+    },
+    {
       "class_key": "01140",
       "career_type": "electrician",
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "electrician"
+    },
+    {
+      "class_key": "01151",
+      "career_type": "plumber-pipefitter",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "plumber-pipefitter"
+    },
+    {
+      "class_key": "01157",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "01158",
+      "career_type": "social-services-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "social-services-assistant"
+    },
+    {
+      "class_key": "01181",
+      "career_type": "environmental-scientist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "environmental-scientist"
+    },
+    {
+      "class_key": "01182",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
     },
     {
       "class_key": "01284",
@@ -28899,6 +29359,76 @@
       "rule": "delivery-driver"
     },
     {
+      "class_key": "01328",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01329",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01330",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01339",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01344",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01345",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01347",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01350",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01354",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01404",
+      "career_type": "nursing-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "nursing-assistant"
+    },
+    {
       "class_key": "01415",
       "career_type": "software-developer",
       "match_basis": "keyword",
@@ -28906,11 +29436,95 @@
       "rule": "software-developer"
     },
     {
+      "class_key": "01553",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "01611",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "01615",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
       "class_key": "01661",
       "career_type": "electrician",
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "electrician"
+    },
+    {
+      "class_key": "01861",
+      "career_type": "it-support-specialist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "it-support-specialist"
+    },
+    {
+      "class_key": "02098",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "02099",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "02100",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "02102",
+      "career_type": "nursing-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "nursing-assistant"
+    },
+    {
+      "class_key": "02110",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
+    },
+    {
+      "class_key": "02280",
+      "career_type": "graphic-designer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "graphic-designer"
+    },
+    {
+      "class_key": "02281",
+      "career_type": "graphic-designer",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "graphic-designer"
+    },
+    {
+      "class_key": "09195",
+      "career_type": "administrative-assistant",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "administrative-assistant"
     },
     {
       "class_key": "09200",
@@ -28925,6 +29539,13 @@
       "match_basis": "keyword",
       "reviewed": false,
       "rule": "accountant"
+    },
+    {
+      "class_key": "n0945",
+      "career_type": "environmental-scientist",
+      "match_basis": "keyword",
+      "reviewed": false,
+      "rule": "environmental-scientist"
     }
   ],
   "unmapped_top": [
@@ -28939,11 +29560,6 @@
       "class_count": 7
     },
     {
-      "slug": "medical-office-assistant",
-      "name": "Medical Office Assistant",
-      "class_count": 7
-    },
-    {
       "slug": "radiologic-technologist",
       "name": "Radiologic Technologist",
       "class_count": 7
@@ -28954,16 +29570,6 @@
       "class_count": 6
     },
     {
-      "slug": "deputy-sheriff",
-      "name": "Deputy Sheriff",
-      "class_count": 6
-    },
-    {
-      "slug": "firefighter",
-      "name": "Firefighter",
-      "class_count": 6
-    },
-    {
       "slug": "hs-client-benefit-specialist",
       "name": "HS Client Benefit Specialist",
       "class_count": 6
@@ -28971,11 +29577,6 @@
     {
       "slug": "management-assistant",
       "name": "Management Assistant",
-      "class_count": 6
-    },
-    {
-      "slug": "office-assistant",
-      "name": "Office Assistant",
       "class_count": 6
     },
     {
@@ -29001,11 +29602,6 @@
     {
       "slug": "cadastral-technician",
       "name": "Cadastral Technician",
-      "class_count": 5
-    },
-    {
-      "slug": "environmental-health-specialist",
-      "name": "Environmental Health Specialist",
       "class_count": 5
     },
     {
@@ -29074,8 +29670,33 @@
       "class_count": 4
     },
     {
-      "slug": "administrative-assistant",
-      "name": "Administrative Assistant",
+      "slug": "administrative-services-director",
+      "name": "Administrative Services Director",
+      "class_count": 4
+    },
+    {
+      "slug": "ag-weights-and-measures-inspector",
+      "name": "Ag/Weights and Measures Inspector",
+      "class_count": 4
+    },
+    {
+      "slug": "animal-care-technician",
+      "name": "Animal Care Technician",
+      "class_count": 4
+    },
+    {
+      "slug": "animal-control-officer",
+      "name": "Animal Control Officer",
+      "class_count": 4
+    },
+    {
+      "slug": "assessors-technician",
+      "name": "Assessor's Technician",
+      "class_count": 4
+    },
+    {
+      "slug": "behavioral-health-clinician",
+      "name": "Behavioral Health Clinician",
       "class_count": 4
     }
   ],

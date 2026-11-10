@@ -1,0 +1,310 @@
+{
+  "slug": "firefighter",
+  "title": "Firefighter",
+  "industry": "government-public-safety",
+  "summary": "Firefighters rescue people, put out fires and give first aid. Here, you become an EMT first, then train at Oxnard College's fire academy.",
+  "description": "Firefighters rescue people from fires, crashes and other dangerous places. They put on heavy protective gear and air tanks, drive fire engines, run pumps and hoses, and give first aid or CPR. They also keep their stations and equipment ready and train often.\n\nMuch of the job happens outdoors or on the move, and firefighters work as a crew. Some work 24-hour shifts followed by 48 or 72 hours off.\n\nTo get ready locally, you earn EMT certification, take two fire classes and complete a fire academy at Oxnard College's training center in Camarillo. To be hired, you also need to pass written and physical tests and interviews.",
+  "day_in_life": [
+    "Pull on protective gear and an air tank for a call",
+    "Drive a fire engine to a crash on the freeway",
+    "Run a hose and work the pump at a house fire",
+    "Search a smoky building for people who need help",
+    "Give first aid or CPR to an injured person"
+  ],
+  "skills": [
+    "Staying calm in an emergency",
+    "Working closely as part of a crew",
+    "Keeping strong and physically fit",
+    "Giving first aid and emergency care",
+    "Using hoses, pumps and rescue tools"
+  ],
+  "onet_codes": [
+    "33-2011.00"
+  ],
+  "riasec": {
+    "r": 6.49,
+    "i": 2.92,
+    "a": 1.31,
+    "s": 3.39,
+    "e": 3.01,
+    "c": 3.47
+  },
+  "riasec_source": "O*NET 31.0 Database, Career Interest Types (OI), 33-2011.00",
+  "education_level": "certificate",
+  "training_years_min": 1,
+  "training_years_max": 2,
+  "paid_training": true,
+  "setting": "field",
+  "schedule": "shifts",
+  "median_pay_annual": 79361,
+  "entry_pay_annual": 61274,
+  "pay_source": "California EDD LMI, OEWS, Oxnard-Thousand Oaks-Ventura MSA, 2026 1st Quarter wages (May 2025 employment), SOC 33-2011 Firefighters; entry pay is the 25th percentile",
+  "pay_as_of": "2026-03-31",
+  "openings_annual": 44,
+  "openings_source": "California EDD LMI, Long-Term Occupational Employment Projections 2023-2033, Ventura County, SOC 33-2011 Firefighters",
+  "openings_as_of": "2023-01-01",
+  "in_demand": false,
+  "in_demand_basis": "Ventura County 2023-2033: +1.72% growth vs +5.96% for all jobs (below); 44 openings a year (440 over 10 years, below the 50 minimum)",
+  "related_slugs": [
+    "police-officer",
+    "dispatcher",
+    "nursing-assistant"
+  ],
+  "published": true,
+  "pathway_steps": [
+    {
+      "position": 1,
+      "title": "Take the First Responder Public Safety Academy at Oxnard College",
+      "body": "If you are 16 or older, this free one-week summer course lets you try hands-on EMT, incident command, wildland and structural firefighting training. The latest dates on the college's page were June 2025, so ask whether it will run again.",
+      "duration_text": "One week in the summer",
+      "cost_text": "Free",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/public-safety-training-programs/first-responder-public-safety-academy",
+      "source_url": null
+    },
+    {
+      "position": 2,
+      "title": "Earn your EMT certification and take two fire classes at Oxnard College",
+      "body": "You must be 18 by the first day of EMT R169, earn a B or better, pass the national exam and apply for a license through the county EMS agency, and the fire academy also requires FT R151 and FT R154. Moorpark College and Ventura College also run one-semester EMT courses.",
+      "duration_text": "8.5 units at Oxnard College; Moorpark College and Ventura College run theirs in one semester",
+      "cost_text": "$1,094 to $1,342 for EMT R169 at Oxnard College by our math: $427 in enrollment fees, $572 to $810 for CPR, background check, health exam, books, uniform and supplies, and $95 to $105 for the national exam. Ventura College's EMT estimate also lists $75 for Live Scan fingerprints and $133 for California EMT certification, which Oxnard College's table leaves out. The two fire classes add the $46 per unit fee. The California College Promise Grant waives the per unit fee for eligible students who file the FAFSA or California Dream Act Application",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-emergency-medical-technician",
+      "source_url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy"
+    },
+    {
+      "position": 3,
+      "title": "Complete the Firefighter 1-2 Academy at Oxnard College",
+      "body": "At this 18-week academy in Camarillo you train Monday through Thursday from 5:30 am to 5:30 pm and take state Firefighter 1 and 2 exams, after a beep test score of at least 8.6 at orientation. Fall 2026 and Spring 2027 applications have closed, fall applications come in March and spring in September, and if more than 40 qualify, the date you applied can count.",
+      "duration_text": "18 weeks (one semester)",
+      "cost_text": "About $4,106 on the college's cost table, including $920 in unit fees for 20 units and about $2,000 for uniforms and rented protective gear",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "source_url": null
+    },
+    {
+      "position": 4,
+      "title": "Compare the Wildland Fire Academy at Oxnard College",
+      "body": "This spring program prepares you for wildland firefighting jobs, needs the same 8.6 beep test score, and fills its 30 seats in the order applications arrive. It meets Wednesday through Friday from January to the last week of March, and applications for Spring 2027 were taken September 1 to 30, 2026.",
+      "duration_text": "January to the last week of March, Wednesdays through Fridays, 8 am to 5 pm",
+      "cost_text": "About $1,171 on the college's cost table, which counts $75 for one state certification",
+      "institution": "oxnard-college",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-wildland-firefighter-academy",
+      "source_url": null
+    },
+    {
+      "position": 5,
+      "title": "Train at a department or state fire academy after you are hired",
+      "body": "Getting hired usually means passing written and physical tests and interviews, and new firefighters then train for a few months at an academy run by the department or the state. Keep your EMT license current while you apply, because California requires a refresher course to maintain it.",
+      "duration_text": null,
+      "cost_text": null,
+      "institution": null,
+      "url": null,
+      "source_url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy"
+    }
+  ],
+  "new_institutions": [],
+  "sources": [
+    {
+      "field": "riasec",
+      "label": "O*NET 31.0 Database, Career Interest Types (OI), 33-2011.00, via data/sources/onet.json (Machine Learning/Expert profile dated 02/2026)",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements and Task Ratings, 33-2011.00, top 8 tasks by importance (data/sources/onet.json); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "median_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Firefighters (33-2011): median $79,361 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "entry_pay_annual",
+      "label": "California EDD OEWS 2026 1st Quarter, Oxnard-Thousand Oaks-Ventura MSA, Firefighters (33-2011): 25th percentile $61,274 a year, Wages Data Search Tool (data/sources/edd-oews.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/cgi/dataanalysis/areaselection.asp?tablename=oeswage",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "openings_annual",
+      "label": "California EDD 2023-2033 Occupational Employment Projections, Ventura County, 33-2011: 440 total openings over 10 years (data/sources/edd-projections.json)",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "in_demand",
+      "label": "EDD projections rule in data/sources/edd-projections.json: +1.72% growth is below the +5.96% all-occupations rate and 44 openings a year is below the 50 minimum",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "education_level",
+      "label": "EDD projections file, typical entry education 'Postsecondary non-degree award' (BLS category), mapped to certificate by the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "paid_training",
+      "label": "EDD projections file, typical on-the-job training 'Long-term on-the-job training', so paid_training is true under the edd-projections.json rule",
+      "url": "https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "O*NET 31.0 Task Statements, 33-2011.00: clean and maintain fire stations and equipment, participate in drills and physical training, collaborate as a member of a firefighting crew (O*NET task file); copy rewritten in our own words",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "description",
+      "label": "BLS Occupational Outlook Handbook, Firefighters (modified 2026-10-29): firefighters may work 24-hour shifts on duty, followed by 48 or 72 hours off duty; prospective firefighters must pass written and physical tests, complete interviews and train at a fire academy",
+      "url": "https://www.bls.gov/ooh/protective-service/firefighters.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "description",
+      "label": "Oxnard College Regional Fire Academy: EMT and fire technology prerequisites; academy address 104 Durley Ave., Camarillo",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "summary",
+      "label": "Oxnard College Regional Fire Academy, prerequisites: a valid EMT certification or completion record; Oxnard College EMT R169 required to apply",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_min",
+      "label": "1 by our judgment: one semester for EMT R169 with FT R151 and FT R154, then the 18-week Firefighter 1-2 Academy (Oxnard College Regional Fire Academy page); does not count a department's own trainee academy",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "training_years_max",
+      "label": "2 by our judgment: allows up to one more year to spread out the EMT course and fire classes and to reach the next academy window (the college takes applications twice a year, in March and September)",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "setting",
+      "label": "O*NET 31.0 Work Context, 33-2011.00: Outdoors, Exposed to All Weather Conditions every day 33.23% and once a week or more 44.32%; Indoors, Environmentally Controlled every day 19.45%; Spend Time Sitting less than half the time 76.9%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "O*NET 31.0 Work Context, 33-2011.00: Work Schedules irregular 58.13%, regular 36.76%, seasonal 5.11%; Duration of Typical Work Week less than 40 hours 68.61%, more than 40 hours 31.39%",
+      "url": "https://www.onetcenter.org/database.html",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "schedule",
+      "label": "BLS Occupational Outlook Handbook, Firefighters (modified 2026-10-29): firefighters typically work long periods, overtime is common and hours vary; they may work 24-hour shifts followed by 48 or 72 hours off",
+      "url": "https://www.bls.gov/ooh/protective-service/firefighters.htm",
+      "accessed": "2026-11-10"
+    },
+    {
+      "field": "pathway_steps[1]",
+      "label": "Oxnard College, First Responder Public Safety Academy: entry-level training related to public safety careers, intended for students 16 or older, no cost, one week in the summer (June 23 to 27, 2025); course FT R875",
+      "url": "https://www.oxnardcollege.edu/public-safety-training-programs/first-responder-public-safety-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College EMT page: students must be 18 by the start of EMT R169; B or better required for the NREMT; license steps (course, skills exam, written exam, apply at the local EMS agency); Oxnard College EMT costs of $391 unit cost, $26 health fee, $10 student fee ($427 enrollment total on the page), $572 to $810 additional, NREMT registry exam $95 to $105; the $1,094 to $1,342 total is our math",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-emergency-medical-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Oxnard College Regional Fire Academy: prerequisites EMT R169 or a valid EMT certification, FT R151 Fire Protection Organizations and FT R154 Fire Behavior and Combustion; EMT R169 or college equivalent 8.5 units",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Moorpark College Emergency Medical Technician: one semester program; must be 18 by the first day of class; about $1,356.72 to $1,776.72 in the page's total cost estimate",
+      "url": "https://www.moorparkcollege.edu/departments/academic/emergency-medical-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College Emergency Medical Technician: EMS V10 and EMS V10L; proof of age 18 required by the midterm",
+      "url": "https://www.venturacollege.edu/departments/academic/emergency-medical-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College EMT Program Costs: one semester course EMS V10 (8 units) and EMS V10L (0.5 unit); total approximate program costs $1,163; charged separately by outside agencies: National Registry written exam $104, Live Scan fingerprinting $75, California EMT certification $133",
+      "url": "https://www.venturacollege.edu/departments/academic/emergency-medical-technician/emt-program-costs",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Fees/Tuition: enrollment fee $46.00 per unit",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[2]",
+      "label": "Ventura College 2026-2027 catalog, Financial Aid: the California College Promise Grant waives enrollment fees for eligible students who file a FAFSA or California Dream Act Application",
+      "url": "https://catalog.vcccd.edu/ventura/admissions-registration/fees-tuition/financial-aid/",
+      "accessed": "2026-10-27"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Regional Fire Academy: 18 standard semester weeks, Monday through Thursday 0530 to 1730, BEEP test score of 8.6 at orientation, State Fire Training certification exams, cost table total $4,106 (20 units at $46, $26 health fee, $10 student fee, $750 certifications, about $400 books, about $2,000 uniforms and rented turnout gear), Certificate of Achievement 34 units",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[3]",
+      "label": "Oxnard College Regional Fire Academy: fall applications accepted in March, spring in September; 'We are no longer accepting applications for Fall 2026'; Spring 2027 window September 1 to 30, 2026; when the completion-status pool exceeds 40, the submission date is factored",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College Wildland Fire Academy: Wednesdays, Thursdays and Fridays from 0800 to 1700, January to the last week of March; beep test score of at least 8.6; first-come, first-serve to fill 30 seats; Spring 2027 application posted August 31, 2026, with applications accepted September 1 to 30, 2026; approximate total cost $1,171 with State Fire Training certifications at $75 each; prepares students for employment as a wildland firefighter",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-wildland-firefighter-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Oxnard College Regional Fire Academy: primary objective is to prepare cadets for the rigor of Agency Trainee Academies",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-regional-fire-academy",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "BLS Occupational Outlook Handbook, Firefighters, How to Become One (modified 2026-10-29): prospective firefighters must pass written and physical tests, complete interviews and train at a fire academy; entry-level firefighters receive a few months of training at fire academies run by the fire department or by the state",
+      "url": "https://www.bls.gov/ooh/protective-service/firefighters.htm",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[5]",
+      "label": "Oxnard College EMT page: the EMT refresher course is mandated by California law to maintain an EMT license",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-emergency-medical-technician",
+      "accessed": "2026-11-09"
+    },
+    {
+      "field": "pathway_steps[4]",
+      "label": "Oxnard College Wildland Fire Academy page, re-read 2026-11-10: Spring 2027 application posted August 31, 2026; orientation dates to be determined",
+      "url": "https://www.oxnardcollege.edu/departments/academic/public-safety-fire-technology/public-safety-wildland-firefighter-academy",
+      "accessed": "2026-11-10"
+    }
+  ],
+  "confirm": [
+    "[CONFIRM: Oxnard College's First Responder Public Safety Academy page still shows June 23 to 27, 2025 as its dates. Did it run in 2026, and will it run in summer 2027?]",
+    "[CONFIRM: Oxnard College's page for its Firefighter 1-2 Academy says 'Approximately $4,000' in one place and shows a cost table totaling $4,106 in another. Step 3 uses the table. OK?]",
+    "[CONFIRM: Oxnard College's Wildland Fire Academy page says Spring 2027 applications were accepted September 1 to 30, 2026, for 30 seats filled first come, first served, and that orientation dates are to be determined. Did the Spring 2027 class fill, and is the next window September 2027? Re-check before launch.]",
+    "[CONFIRM: We could not read the State Fire Training pages at osfm.fire.ca.gov (access denied), so state Fire Fighter 1 and 2 certification is described only as Oxnard College describes it. Any Fire Fighter 1 experience or fee rules should be checked by hand.]",
+    "[CONFIRM: Oxnard College's EMT page gives 8.5 units but not a course length. Step 2 shows the one-semester length from Moorpark College and Ventura College. Is EMT R169 a full semester?]",
+    "[CONFIRM: training_years_min of 1 and max of 2 count EMT, the two fire classes and the 18-week academy, but not a department's own trainee academy (the length varies by department). OK?]",
+    "[CONFIRM: We list no minimum age for the academy itself because the page does not state one; EMT requires 18. Add one if Oxnard College has it?]"
+  ]
+}

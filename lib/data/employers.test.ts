@@ -22,7 +22,18 @@ const haas = data.employers.find((e) => e.slug === "haas-automation" && e.publis
 if (!haas) console.warn("[employers.test] haas-automation is not a published row in data/employers-sweep.csv yet; Haas search tests are skipped");
 
 const slugs = (items: { slug: string }[]) => items.map((i) => i.slug);
-const ALL = 1000;
+
+/** Every match, across pages: searchEmployers serves at most 100 rows at a time. */
+async function everyMatch(params: Parameters<typeof searchEmployers>[0] = {}) {
+  const first = await searchEmployers({ ...params, page: 1, perPage: 100 });
+  const items = [...first.items];
+  for (let page = 2; items.length < first.total; page += 1) {
+    const next = await searchEmployers({ ...params, page, perPage: 100 });
+    if (next.items.length === 0) break;
+    items.push(...next.items);
+  }
+  return { items, total: first.total };
+}
 
 describe("searchEmployers in seed mode", () => {
   it.skipIf(!haas)('finds Haas Automation for "haas"', async () => {
@@ -31,7 +42,7 @@ describe("searchEmployers in seed mode", () => {
   });
 
   it.skipIf(!haas)('finds Haas Automation for "oxnard"', async () => {
-    const { items } = await searchEmployers({ q: "oxnard", perPage: ALL });
+    const { items } = await everyMatch({ q: "oxnard" });
     expect(slugs(items)).toContain("haas-automation");
     // Every hit has "oxnard" in a city or the HQ (no employer name or industry contains it).
     for (const i of items) {
@@ -41,30 +52,30 @@ describe("searchEmployers in seed mode", () => {
   });
 
   it("lists members before basic listings", async () => {
-    const { items } = await searchEmployers({ perPage: ALL });
+    const { items } = await everyMatch();
     const firstBasic = items.findIndex((i) => i.status === "basic");
     const lastMember = items.map((i) => i.status).lastIndexOf("member");
     if (firstBasic >= 0 && lastMember >= 0) expect(lastMember).toBeLessThan(firstBasic);
   });
 
   it("round-trips every filter: each result satisfies it, and the filter never adds results", async () => {
-    const all = (await searchEmployers({ perPage: ALL })).items;
+    const all = (await everyMatch()).items;
     const sample = all.find((i) => i.industrySlug && i.cities.length > 0 && i.region.length > 0);
     if (!sample) return;
-    const byIndustry = (await searchEmployers({ industry: sample.industrySlug!, perPage: ALL })).items;
+    const byIndustry = (await everyMatch({ industry: sample.industrySlug! })).items;
     expect(byIndustry.length).toBeGreaterThan(0);
     expect(byIndustry.every((i) => i.industrySlug === sample.industrySlug)).toBe(true);
 
     const city = sample.cities[0]!;
-    const byCity = (await searchEmployers({ city: city.toUpperCase(), perPage: ALL })).items;
+    const byCity = (await everyMatch({ city: city.toUpperCase() })).items;
     expect(byCity.every((i) => i.cities.some((c) => c.toLowerCase() === city.toLowerCase()))).toBe(true);
     expect(slugs(byCity)).toContain(sample.slug);
 
     const region = sample.region[0]!;
-    const byRegion = (await searchEmployers({ region, perPage: ALL })).items;
+    const byRegion = (await everyMatch({ region })).items;
     expect(byRegion.every((i) => i.region.includes(region))).toBe(true);
 
-    const members = (await searchEmployers({ membersOnly: true, perPage: ALL })).items;
+    const members = (await everyMatch({ membersOnly: true })).items;
     expect(members.every((i) => i.status === "member")).toBe(true);
     expect(members.length).toBe(all.filter((i) => i.status === "member").length);
 
@@ -75,15 +86,15 @@ describe("searchEmployers in seed mode", () => {
   });
 
   it.skipIf(!haas)("filters by size and career type find Haas Automation", async () => {
-    if (haas?.size) expect(slugs((await searchEmployers({ size: haas.size, perPage: ALL })).items)).toContain("haas-automation");
+    if (haas?.size) expect(slugs((await everyMatch({ size: haas.size })).items)).toContain("haas-automation");
     const links = data.employerCareerTypes.filter((l) => l.employer_slug === "haas-automation");
     for (const l of links) {
-      expect(slugs((await searchEmployers({ careerType: l.career_type_slug, perPage: ALL })).items)).toContain("haas-automation");
+      expect(slugs((await everyMatch({ careerType: l.career_type_slug })).items)).toContain("haas-automation");
     }
   });
 
   it("pages consistently", async () => {
-    const all = await searchEmployers({ perPage: ALL });
+    const all = await everyMatch();
     const page2 = await searchEmployers({ perPage: 5, page: 2 });
     expect(page2.total).toBe(all.total);
     expect(slugs(page2.items)).toEqual(slugs(all.items.slice(5, 10)));

@@ -168,6 +168,8 @@ export const planEntrySchema = z.object({
   industry: slugSchema,
   soc_hint: z.array(z.string()).default([]),
   curri: z.boolean().default(false),
+  /** Built but kept off the site until its employers land: its file stays `published: false`. */
+  hold: z.boolean().default(false),
 });
 export const careerTypesPlanSchema = z.object({
   note: z.string().optional(),

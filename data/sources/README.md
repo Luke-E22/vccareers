@@ -12,7 +12,7 @@ Nothing here is typed from memory. A number carries a source and an as-of date, 
 | `edd-projections.json` | Long-Term Occupational Employment Projections 2023-2033, Oxnard-Thousand Oaks-Ventura MSA (Ventura County) | California EDD, Labor Market Information Division | 2023-2033 Occupational Employment Projections, published April 2026 | 2023-01-01 (start of the base year) | [page](https://labormarketinfo.edd.ca.gov/data/employment-projections.html), [xlsx](https://labormarketinfo.edd.ca.gov/file/occproj/vent$OccProj.xlsx) |
 | `onet.json` | O\*NET 31.0 Database (text files): Career Interest Types, Occupation Data, Job Zones, Task Statements, Task Ratings, Work Context, Education | National Center for O\*NET Development, U.S. Department of Labor | O\*NET 31.0 (August 2026 release) | 2026-08-01 (O\*NET gives the month only; the day is set to the 1st) | [database page](https://www.onetcenter.org/database.html), [zip](https://www.onetcenter.org/dl_files/database/db_31_0_text.zip) |
 
-All three were downloaded and checked on 2026-10-27. The Phase 2 data audit on 2026-10-28 downloaded them again and found the live files byte-identical to the cached ones, and re-derived every extract row from the raw files with no differences. Each extract's `notes` field lists the details: flags EDD prints instead of numbers, rounding, and which columns came from which file.
+All three were downloaded and checked on 2026-10-27. The annual wages for the codes added to the plan on 2026-11-09 were read from the Wages Data Search Tool that day. The Phase 2 data audit on 2026-10-28 downloaded them again and found the live files byte-identical to the cached ones, and re-derived every extract row from the raw files with no differences. Each extract's `notes` field lists the details: flags EDD prints instead of numbers, rounding, and which columns came from which file.
 
 Pathway steps (programs, lengths and costs) do not come from these datasets. Each step names its own page in `url` or `source_url`, and the career type file's `sources` list says what was checked there and when. Those pages are college catalogs and fee pages (VCCCD, CSU Channel Islands, California Lutheran University), the VCOE Career Education Center, adult schools, the California DMV, the FMCSA Training Provider Registry and state licensing boards. A step with no program behind it (for example on-the-job training) has `url: null` and cites its definition in `source_url`.
 
@@ -20,7 +20,7 @@ Pathway steps (programs, lengths and costs) do not come from these datasets. Eac
 
 ## How each career type field is computed
 
-A career type maps to one or more O\*NET-SOC codes (`onet_codes`; the choice is recorded in `onet.json` under `career_type_map`). EDD publishes six-digit SOC codes, so `29-1141.00` is looked up as `29-1141`.
+A career type maps to one or more O\*NET-SOC codes (`onet_codes`; the choice is recorded in `onet.json` under `career_type_map`). EDD publishes six-digit SOC codes, so `29-1141.00` is looked up as `29-1141`. Where EDD publishes one combined code for several O\*NET codes, `career_type_map` names it in `edd_code` (teaching assistants: 25-9045).
 
 **One code decides the numbers.** When a career type lists more than one code, the first code in `onet_codes` decides pay, openings, `in_demand`, `education_level` and `paid_training`. `in_demand_basis` names the other codes. `riasec` is the exception: it averages all the codes (see below).
 
@@ -37,7 +37,7 @@ A career type maps to one or more O\*NET-SOC codes (`onet_codes`; the choice is 
 | `riasec` | O\*NET Career Interest Types, Occupational Interest (OI) level on the 1 to 7 scale, for each of R, I, A, S, E, C. For a career type with several codes, the unweighted mean of the codes, rounded to 2 decimals (not weighted by employment). `riasec_source` names the release and codes. |
 | `training_years_min`, `training_years_max` | Judged per career type from the program lengths in its pathway steps and the BLS training category, rounded to one decimal. Each file explains its two numbers in a `sources` entry for `training_years`. |
 | `setting`, `schedule` | Judged per career type from O\*NET Work Context percentages (indoors or outdoors, sitting, schedule type), recorded in that file's `sources`. Close calls carry a `[CONFIRM]`. |
-| `published` | `true` only when `riasec` is set and there are 3 or more pathway steps. The seed tests enforce it, and so does a database check (a published career type needs riasec and a summary). |
+| `published` | `true` only when `riasec` is set, there are 3 or more pathway steps, and the plan does not mark the career type `hold` (built but kept off the site until its employers land). `sources.test.ts` enforces it, and so does a database check (a published career type needs riasec and a summary). |
 
 Education mapping:
 
@@ -52,7 +52,7 @@ Education mapping:
 | Master's degree | `graduate` |
 | Doctoral or professional degree | `graduate` |
 
-A value outside this table would be stored as `null` with a `[CONFIRM]`. None of the 20 career types needs that today.
+A value outside this table would be stored as `null` with a `[CONFIRM]`. None of the career types needs that today.
 
 ## Limits to keep in mind
 
