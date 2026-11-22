@@ -133,6 +133,21 @@ describe("Footer", () => {
     ]);
   });
 
+  it("credits Luke Erickson via The Website Grant, with plain links to both", () => {
+    render(<Footer />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toHaveTextContent("Website by Luke Erickson via The Website Grant");
+    for (const [name, href] of [
+      ["Luke Erickson", "https://lukeerickson.com"],
+      ["The Website Grant", "https://thewebsitegrant.com"],
+    ]) {
+      const link = within(footer).getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).not.toHaveAttribute("rel");
+      expect(link).not.toHaveAttribute("target");
+    }
+  });
+
   it("names each link list by its heading", () => {
     render(<Footer />);
     expect(screen.getByRole("list", { name: "Sections" })).toBeInTheDocument();

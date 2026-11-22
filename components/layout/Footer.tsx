@@ -6,6 +6,12 @@ import { Container } from "./Container";
 const linkClass =
   "type-body-sm -mx-2 inline-flex min-h-11 min-w-11 items-center rounded-md px-2 text-ink-on-dark underline-offset-4 hover:underline";
 
+/**
+ * Links inside the site credit line: same text as the line, underlined so they read as links, and
+ * kept whole so a narrow screen wraps between the names, never inside one.
+ */
+const creditLinkClass = "whitespace-nowrap rounded-sm underline underline-offset-4 hover:text-ink-on-dark";
+
 type FooterColumnProps = {
   title: string;
   links: ReadonlyArray<{ href: string; label: string }>;
@@ -34,7 +40,8 @@ function FooterColumn({ title, links }: FooterColumnProps) {
 /**
  * The site footer on `surface-ink` (brand patterns.md, Home 7): the reverse lockup, the line
  * `Keeping Ventura County talent in Ventura County.`, the five sections,
- * and Contact, Privacy, Terms, Employer terms and How featured results work. Text is `ink-on-dark`
+ * and Contact, Privacy, Terms, Employer terms and How featured results work, then the site credit
+ * (Luke Erickson via The Website Grant). Text is `ink-on-dark`
  * and `ink-muted-on-dark`; `vcc-on-ink` switches focus rings to `focus-on-dark`.
  */
 export function Footer() {
@@ -50,6 +57,17 @@ export function Footer() {
           <FooterColumn title="Sections" links={primaryNav} />
           <FooterColumn title="Contact and policies" links={footerLinks} />
         </nav>
+
+        <p className="type-body-sm text-ink-muted-on-dark md:col-span-2">
+          Website by{" "}
+          <a href="https://lukeerickson.com" className={creditLinkClass}>
+            Luke Erickson
+          </a>{" "}
+          via{" "}
+          <a href="https://thewebsitegrant.com" className={creditLinkClass}>
+            The Website Grant
+          </a>
+        </p>
       </Container>
     </footer>
   );
